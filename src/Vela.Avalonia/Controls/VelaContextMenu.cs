@@ -83,6 +83,7 @@ public class VelaContextMenu : StyledElement
     private Border? _highlight;
     private TranslateTransform? _hlTranslate;
     private Control? _target;
+    private Control? _detachedWatchTarget;
     private bool _ownsInheritedDataContext;
     private bool _highlightPlaced;
     private int _focusedRowIndex = -1;
@@ -186,16 +187,27 @@ public class VelaContextMenu : StyledElement
         var cancelArgs = new CancelEventArgs();
         Opening?.Invoke(this, cancelArgs);
         if (cancelArgs.Cancel)
+        {
+            ReleaseTargetReferences();
             return;
+        }
 
         if (!HasVisibleRows())
+        {
+            ReleaseTargetReferences();
             return;
+        }
 
         EnsurePopup();
         RebuildRows();
 
         if (_popup is null || _surface is null)
+        {
+            ReleaseTargetReferences();
             return;
+        }
+
+        AttachTargetDetachWatch(target);
 
         _popup.PlacementTarget = target;
         _popup.Placement = showAtPointer
@@ -256,17 +268,75 @@ public class VelaContextMenu : StyledElement
 
         if (_popup is not null)
         {
-            if (_popup.IsOpen)
-                _popup.IsOpen = false;
-            if (_popup.Parent is not null)
-                ((ISetLogicalParent)_popup).SetParent(null);
+            var popup = _popup;
+            _popup = null;
+            popup.Closed -= OnPopupClosed;
+            if (popup.IsOpen)
+                popup.IsOpen = false;
+            popup.Child = null;
+            popup.PlacementTarget = null;
+            if (popup.Parent is not null)
+                ((ISetLogicalParent)popup).SetParent(null);
         }
+
+        if (_menuTrack is not null)
+        {
+            _menuTrack.PointerExited -= OnMenuPointerExited;
+            _menuTrack = null;
+        }
+
+        if (_surface is not null)
+        {
+            _surface.KeyDown -= OnSurfaceKeyDown;
+            _surface.Child = null;
+            _surface = null;
+        }
+
+        _itemsHost?.Children.Clear();
+        _itemsHost = null;
+        _highlight = null;
+        _hlTranslate = null;
+        _runner = null;
+        _rows.Clear();
+        ReleaseTargetReferences();
 
         if (ReferenceEquals(s_activeMenu, this))
             s_activeMenu = null;
 
         if (wasOpen)
             Closed?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void AttachTargetDetachWatch(Control target)
+    {
+        DetachTargetDetachWatch();
+        _detachedWatchTarget = target;
+        target.DetachedFromVisualTree += OnShownTargetDetached;
+    }
+
+    private void DetachTargetDetachWatch()
+    {
+        if (_detachedWatchTarget is not null)
+        {
+            _detachedWatchTarget.DetachedFromVisualTree -= OnShownTargetDetached;
+            _detachedWatchTarget = null;
+        }
+    }
+
+    private void OnShownTargetDetached(object? sender, VisualTreeAttachmentEventArgs e)
+    {
+        Close();
+    }
+
+    private void ReleaseTargetReferences()
+    {
+        DetachTargetDetachWatch();
+        _target = null;
+        if (_ownsInheritedDataContext)
+        {
+            _ownsInheritedDataContext = false;
+            ClearValue(DataContextProperty);
+        }
     }
 
     private void CloseHierarchy()
@@ -287,6 +357,7 @@ public class VelaContextMenu : StyledElement
         _activeSubmenuAnchor = null;
         submenu._parentMenu = null;
         submenu.Close();
+        submenu.Items.Clear();
     }
 
     private void OpenSubmenu(VelaMenuItem parentItem, Border anchorRow)
@@ -431,72 +502,75 @@ public class VelaContextMenu : StyledElement
 
     private void EnsurePopup()
     {
-        if (_popup is not null)
-            return;
-
-        _hlTranslate = new TranslateTransform();
-        _highlight = new Border
+        if (_surface is null)
         {
-            CornerRadius = new CornerRadius(9),
-            Opacity = 0,
-            IsHitTestVisible = false,
-            RenderTransform = _hlTranslate,
-        };
+            _hlTranslate = new TranslateTransform();
+            _highlight = new Border
+            {
+                CornerRadius = new CornerRadius(9),
+                Opacity = 0,
+                IsHitTestVisible = false,
+                RenderTransform = _hlTranslate,
+            };
 
-        var highlightCanvas = new Canvas
+            var highlightCanvas = new Canvas
+            {
+                IsHitTestVisible = false,
+                Children = { _highlight },
+            };
+
+            _itemsHost = new StackPanel
+            {
+                Spacing = 1,
+            };
+
+            _menuTrack = new Grid
+            {
+                Children = { highlightCanvas, _itemsHost },
+            };
+            _menuTrack.PointerExited += OnMenuPointerExited;
+
+            var scrollViewer = new ScrollViewer
+            {
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                MaxHeight = MenuMaxHeight,
+                Content = _menuTrack,
+            };
+
+            _surface = new VelaPopupSurface
+            {
+                Margin = new Thickness(6, 4, 6, 14),
+                MinWidth = MenuMinWidth,
+                Padding = new Thickness(5),
+                CornerRadius = new CornerRadius(14),
+                BorderThickness = new Thickness(1),
+                Focusable = true,
+                Child = scrollViewer,
+            };
+            _surface[!Border.BackgroundProperty] = VelaResourceBinding.Create("VelaSurfaceRaisedBrush");
+            _surface[!Border.BorderBrushProperty] = VelaResourceBinding.Create("VelaBorderBrush");
+            _surface[!Border.BoxShadowProperty] = VelaResourceBinding.Create("VelaShadowFloating");
+            _surface.KeyDown += OnSurfaceKeyDown;
+
+            _highlight[!Border.BackgroundProperty] = VelaResourceBinding.Create("VelaSurfaceMutedBrush");
+            _runner = new SpringRunner(_surface, OnTick);
+        }
+
+        if (_popup is null)
         {
-            IsHitTestVisible = false,
-            Children = { _highlight },
-        };
-
-        _itemsHost = new StackPanel
-        {
-            Spacing = 1,
-        };
-
-        _menuTrack = new Grid
-        {
-            Children = { highlightCanvas, _itemsHost },
-        };
-        _menuTrack.PointerExited += OnMenuPointerExited;
-
-        var scrollViewer = new ScrollViewer
-        {
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-            MaxHeight = MenuMaxHeight,
-            Content = _menuTrack,
-        };
-
-        _surface = new VelaPopupSurface
-        {
-            Margin = new Thickness(6, 4, 6, 14),
-            MinWidth = MenuMinWidth,
-            Padding = new Thickness(5),
-            CornerRadius = new CornerRadius(14),
-            BorderThickness = new Thickness(1),
-            Focusable = true,
-            Child = scrollViewer,
-        };
-        _surface[!Border.BackgroundProperty] = VelaResourceBinding.Create("VelaSurfaceRaisedBrush");
-        _surface[!Border.BorderBrushProperty] = VelaResourceBinding.Create("VelaBorderBrush");
-        _surface[!Border.BoxShadowProperty] = VelaResourceBinding.Create("VelaShadowFloating");
-        _surface.KeyDown += OnSurfaceKeyDown;
-
-        _highlight[!Border.BackgroundProperty] = VelaResourceBinding.Create("VelaSurfaceMutedBrush");
-        _runner = new SpringRunner(_surface, OnTick);
-
-        _popup = new Popup
-        {
-            WindowManagerAddShadowHint = false,
-            IsLightDismissEnabled = true,
-            PlacementConstraintAdjustment = PopupPositionerConstraintAdjustment.FlipX
-                | PopupPositionerConstraintAdjustment.FlipY
-                | PopupPositionerConstraintAdjustment.SlideX
-                | PopupPositionerConstraintAdjustment.SlideY,
-            Child = _surface,
-        };
-        _popup.Closed += OnPopupClosed;
+            _popup = new Popup
+            {
+                WindowManagerAddShadowHint = false,
+                IsLightDismissEnabled = true,
+                PlacementConstraintAdjustment = PopupPositionerConstraintAdjustment.FlipX
+                    | PopupPositionerConstraintAdjustment.FlipY
+                    | PopupPositionerConstraintAdjustment.SlideX
+                    | PopupPositionerConstraintAdjustment.SlideY,
+                Child = _surface,
+            };
+            _popup.Closed += OnPopupClosed;
+        }
     }
 
     private void RebuildRows()

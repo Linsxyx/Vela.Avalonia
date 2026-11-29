@@ -34,6 +34,9 @@ public class VelaElasticSlider : TemplatedControl
     public static readonly StyledProperty<bool> ShowValueProperty =
         AvaloniaProperty.Register<VelaElasticSlider, bool>(nameof(ShowValue), true);
 
+    public static readonly StyledProperty<bool> AnimateProgrammaticChangesProperty =
+        AvaloniaProperty.Register<VelaElasticSlider, bool>(nameof(AnimateProgrammaticChanges), true);
+
     public static readonly StyledProperty<string> ValueSuffixProperty =
         AvaloniaProperty.Register<VelaElasticSlider, string>(nameof(ValueSuffix), string.Empty);
 
@@ -49,6 +52,7 @@ public class VelaElasticSlider : TemplatedControl
     public double Maximum { get => GetValue(MaximumProperty); set => SetValue(MaximumProperty, value); }
     public double Step { get => GetValue(StepProperty); set => SetValue(StepProperty, value); }
     public bool ShowValue { get => GetValue(ShowValueProperty); set => SetValue(ShowValueProperty, value); }
+    public bool AnimateProgrammaticChanges { get => GetValue(AnimateProgrammaticChangesProperty); set => SetValue(AnimateProgrammaticChangesProperty, value); }
     public string ValueSuffix { get => GetValue(ValueSuffixProperty); set => SetValue(ValueSuffixProperty, value); }
     public IReadOnlyList<double>? Marks { get => GetValue(MarksProperty); set => SetValue(MarksProperty, value); }
 
@@ -78,6 +82,7 @@ public class VelaElasticSlider : TemplatedControl
     private Canvas? _ticksCanvas;
 
     private ScaleTransform? _trackScale;
+    private TranslateTransform? _fillTranslate;
     private TranslateTransform? _thumbTranslate;
     private ScaleTransform? _thumbScale;
     private TranslateTransform? _bubbleTranslate;
@@ -90,6 +95,9 @@ public class VelaElasticSlider : TemplatedControl
     private double _lastPointerTime;
     private double _releaseVelocity;
     private double _railWidth = 200.0;
+    private double _lastFillRailWidth = double.NaN;
+    private long _lastProgrammaticUpdateTick;
+    private bool _lastTrackOriginRight;
     private bool _initialized;
 
     static VelaElasticSlider()
@@ -98,6 +106,7 @@ public class VelaElasticSlider : TemplatedControl
         ValueProperty.Changed.AddClassHandler<VelaElasticSlider>((s, _) => s.OnValuePropertyChanged());
         MinimumProperty.Changed.AddClassHandler<VelaElasticSlider>((s, _) => s.OnValuePropertyChanged());
         MaximumProperty.Changed.AddClassHandler<VelaElasticSlider>((s, _) => s.OnValuePropertyChanged());
+        ShowValueProperty.Changed.AddClassHandler<VelaElasticSlider>((s, _) => { if (s.ShowValue) s.UpdateFormattedValue(); });
         ValueSuffixProperty.Changed.AddClassHandler<VelaElasticSlider>((s, _) => s.UpdateFormattedValue());
         MarksProperty.Changed.AddClassHandler<VelaElasticSlider>((s, _) => s.RebuildTicks());
     }
@@ -134,6 +143,14 @@ public class VelaElasticSlider : TemplatedControl
             _trackScale = new ScaleTransform(1, 1);
             _track.RenderTransform = _trackScale;
             _track.RenderTransformOrigin = new RelativePoint(0, 0.5, RelativeUnit.Relative);
+            _lastTrackOriginRight = false;
+        }
+
+        if (_fill is not null)
+        {
+            _fillTranslate = new TranslateTransform();
+            _fill.RenderTransform = _fillTranslate;
+            _lastFillRailWidth = double.NaN;
         }
 
         if (_thumb is not null)
@@ -152,6 +169,7 @@ public class VelaElasticSlider : TemplatedControl
             _bubble.RenderTransformOrigin = new RelativePoint(0.5, 1.3, RelativeUnit.Relative);
             _bubble.RenderTransform = new TransformGroup { Children = { _bubbleScale, _bubbleRotate, _bubbleTranslate } };
             _bubble.Opacity = 0;
+            _bubble.IsVisible = false;
         }
 
         if (_hitArea is not null)
@@ -174,6 +192,7 @@ public class VelaElasticSlider : TemplatedControl
         _initialized = true;
         UpdateFormattedValue();
         RebuildTicks();
+        SyncFillRailWidth();
         ApplyVisuals();
     }
 
@@ -181,6 +200,17 @@ public class VelaElasticSlider : TemplatedControl
     {
         base.OnAttachedToVisualTree(e);
         ActualThemeVariantChanged += OnThemeVariantChanged;
+        if (_initialized)
+        {
+            var pct = ToPercent(Value);
+            if (!_dragging)
+            {
+                _posSpring.Jump(pct);
+                _bubblePosSpring.Jump(pct);
+            }
+            SyncFillRailWidth();
+            ApplyVisuals();
+        }
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
@@ -198,19 +228,47 @@ public class VelaElasticSlider : TemplatedControl
         if (e.Property == BoundsProperty && _hitArea is not null)
         {
             _railWidth = Math.Max(1.0, _hitArea.Bounds.Width - ThumbSize);
+            SyncFillRailWidth();
             RebuildTicks();
             ApplyVisuals();
         }
     }
 
+    private void SyncFillRailWidth()
+    {
+        if (_fill is null)
+            return;
+
+        if (Math.Abs(_lastFillRailWidth - _railWidth) > 0.25)
+        {
+            _lastFillRailWidth = _railWidth;
+            _fill.Width = _railWidth;
+        }
+    }
+
     private void OnValuePropertyChanged()
     {
-        UpdateFormattedValue();
+        if (ShowValue || _dragging)
+            UpdateFormattedValue();
+
         if (!_initialized || _dragging)
             return;
 
         var pct = ToPercent(Value);
-        if (VelaMotionOptions.ReducedMotion)
+        var nowTick = Environment.TickCount64;
+        var isRapidStream = _lastProgrammaticUpdateTick != 0 && (nowTick - _lastProgrammaticUpdateTick) < 80;
+        _lastProgrammaticUpdateTick = nowTick;
+
+        var isAttachedAndVisible = IsEffectivelyVisible && TopLevel.GetTopLevel(this) is not null;
+        if (!isAttachedAndVisible)
+        {
+            _posSpring.Jump(pct);
+            _bubblePosSpring.Jump(pct);
+            _runner.Stop();
+            return;
+        }
+
+        if (VelaMotionOptions.ReducedMotion || !AnimateProgrammaticChanges || isRapidStream)
         {
             _posSpring.Jump(pct);
             _bubblePosSpring.Jump(pct);
@@ -219,7 +277,11 @@ public class VelaElasticSlider : TemplatedControl
         }
 
         _posSpring.SetTarget(pct, VelaMotionTokens.Springs.Snappy);
-        _bubblePosSpring.SetTarget(pct, VelaMotionTokens.Springs.TrailingBubble);
+        if (_bubbleOpacitySpring.Value > 0.001 || _bubbleOpacitySpring.Target > 0.001)
+            _bubblePosSpring.SetTarget(pct, VelaMotionTokens.Springs.TrailingBubble);
+        else
+            _bubblePosSpring.Jump(pct);
+
         _runner.Wake();
     }
 
@@ -239,6 +301,8 @@ public class VelaElasticSlider : TemplatedControl
         _activeDetent = null;
         _releaseVelocity = 0;
         _railWidth = Math.Max(1.0, _hitArea.Bounds.Width - ThumbSize);
+        SyncFillRailWidth();
+        UpdateFormattedValue();
 
         var x = pt.Position.X - ThumbSize / 2.0;
         _lastPointerX = x;
@@ -438,44 +502,82 @@ public class VelaElasticSlider : TemplatedControl
 
         if (_track is not null && _trackScale is not null)
         {
+            var originRight = over < 0;
+            if (originRight != _lastTrackOriginRight)
+            {
+                _lastTrackOriginRight = originRight;
+                _track.RenderTransformOrigin = new RelativePoint(originRight ? 1.0 : 0.0, 0.5, RelativeUnit.Relative);
+            }
+
             var scaleX = 1.0 + Math.Abs(over) / Math.Max(1.0, _railWidth);
             var scaleY = (1.0 + press * 0.45) * (1.0 - (Math.Abs(over) / StretchLimit) * 0.32);
-            _track.RenderTransformOrigin = new RelativePoint(over < 0 ? 1.0 : 0.0, 0.5, RelativeUnit.Relative);
-            _trackScale.ScaleX = scaleX;
-            _trackScale.ScaleY = scaleY;
+            if (Math.Abs(_trackScale.ScaleX - scaleX) > 1e-4)
+                _trackScale.ScaleX = scaleX;
+            if (Math.Abs(_trackScale.ScaleY - scaleY) > 1e-4)
+                _trackScale.ScaleY = scaleY;
         }
 
-        if (_fill is not null)
+        if (_fillTranslate is not null)
+        {
+            var clampedThumbPx = Math.Clamp(thumbPx, 0.0, _railWidth);
+            var targetOffset = clampedThumbPx - _railWidth;
+            if (Math.Abs(_fillTranslate.X - targetOffset) > 1e-3)
+                _fillTranslate.X = targetOffset;
+        }
+        else if (_fill is not null)
+        {
             _fill.Width = Math.Max(0.0, thumbPx);
+        }
 
         if (_thumbTranslate is not null && _thumbScale is not null)
         {
-            _thumbTranslate.X = thumbPx + over;
+            var thumbX = thumbPx + over;
+            if (Math.Abs(_thumbTranslate.X - thumbX) > 1e-3)
+                _thumbTranslate.X = thumbX;
             var s = 1.0 + press * 0.14;
-            _thumbScale.ScaleX = s;
-            _thumbScale.ScaleY = s;
+            if (Math.Abs(_thumbScale.ScaleX - s) > 1e-4)
+            {
+                _thumbScale.ScaleX = s;
+                _thumbScale.ScaleY = s;
+            }
         }
 
+        var bubbleOpacity = Math.Clamp(_bubbleOpacitySpring.Value, 0.0, 1.0);
         if (_bubble is not null && _bubbleTranslate is not null && _bubbleRotate is not null && _bubbleScale is not null)
         {
-            var bubblePct = Math.Clamp(_bubblePosSpring.Value, 0.0, 100.0);
-            var bubbleX = (bubblePct / 100.0) * _railWidth + over;
-            var bubbleW = _bubble.Bounds.Width > 0 ? _bubble.Bounds.Width : 44.0;
-            var clampedX = Math.Clamp(bubbleX + ThumbSize / 2.0 - bubbleW / 2.0, 0.0, Math.Max(0.0, _railWidth + ThumbSize - bubbleW));
+            var bubbleVisible = bubbleOpacity > 0.001 || _dragging;
+            if (_bubble.IsVisible != bubbleVisible)
+                _bubble.IsVisible = bubbleVisible;
 
-            _bubbleTranslate.X = clampedX;
-            _bubbleRotate.Angle = VelaMotionOptions.ReducedMotion
-                ? 0.0
-                : Math.Clamp((-_bubblePosSpring.Velocity / 100.0) * _railWidth * 0.009, -11.0, 11.0);
+            if (bubbleVisible)
+            {
+                var bubblePct = Math.Clamp(_bubblePosSpring.Value, 0.0, 100.0);
+                var bubbleX = (bubblePct / 100.0) * _railWidth + over;
+                var bubbleW = _bubble.Bounds.Width > 0 ? _bubble.Bounds.Width : 44.0;
+                var clampedX = Math.Clamp(bubbleX + ThumbSize / 2.0 - bubbleW / 2.0, 0.0, Math.Max(0.0, _railWidth + ThumbSize - bubbleW));
 
-            var bs = _bubbleScaleSpring.Value;
-            _bubbleScale.ScaleX = bs;
-            _bubbleScale.ScaleY = bs;
-            _bubble.Opacity = Math.Clamp(_bubbleOpacitySpring.Value, 0.0, 1.0);
+                _bubbleTranslate.X = clampedX;
+                _bubbleRotate.Angle = VelaMotionOptions.ReducedMotion
+                    ? 0.0
+                    : Math.Clamp((-_bubblePosSpring.Velocity / 100.0) * _railWidth * 0.009, -11.0, 11.0);
+
+                var bs = _bubbleScaleSpring.Value;
+                _bubbleScale.ScaleX = bs;
+                _bubbleScale.ScaleY = bs;
+                _bubble.Opacity = bubbleOpacity;
+            }
+            else if (_bubble.Opacity != 0.0)
+            {
+                _bubble.Opacity = 0.0;
+            }
         }
 
-        if (_readout is not null)
-            _readout.Opacity = Math.Clamp(1.0 - _bubbleOpacitySpring.Value, 0.0, 1.0);
+        if (_readout is not null && ShowValue)
+        {
+            var readoutOpacity = Math.Clamp(1.0 - bubbleOpacity, 0.0, 1.0);
+            if (Math.Abs(_readout.Opacity - readoutOpacity) > 1e-3)
+                _readout.Opacity = readoutOpacity;
+        }
 
         UpdateTickStates(pct);
     }

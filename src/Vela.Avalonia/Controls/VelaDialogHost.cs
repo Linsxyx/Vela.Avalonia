@@ -960,7 +960,12 @@ public class VelaDialogHost : ContentControl
         if (_overlayLayer is not null)
             _overlayLayer.IsVisible = false;
         if (_cardShell is not null)
+        {
+            if (_cardShell.Child is Border frostedBorder)
+                VelaBackdropCacheHelper.Release(frostedBorder);
+            VelaBackdropCacheHelper.SuspendSubtree(_cardShell.Child);
             _cardShell.Child = null;
+        }
         if (_floatingEmblemHost is not null)
         {
             _floatingEmblemHost.Content = null;

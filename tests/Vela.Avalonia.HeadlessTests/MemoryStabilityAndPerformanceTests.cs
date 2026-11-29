@@ -343,6 +343,153 @@ public class MemoryStabilityAndPerformanceTests
         }
     }
 
+    [AvaloniaFact]
+    public void VelaElasticSlider_ProgrammaticValueStream_DoesNotTriggerLayoutPasses()
+    {
+        var slider = new VelaElasticSlider
+        {
+            Minimum = 0,
+            Maximum = 200,
+            Value = 0,
+            ShowValue = false,
+            AnimateProgrammaticChanges = false,
+            Width = 300,
+        };
+
+        var window = new Window
+        {
+            Width = 400,
+            Height = 200,
+            Content = slider,
+        };
+
+        try
+        {
+            window.Show();
+            HeadlessLeakVerifier.FlushLayoutAndRender(window, renderTicks: 2);
+
+            var layoutCount = 0;
+            slider.LayoutUpdated += (_, _) => layoutCount++;
+
+            for (var i = 1; i <= 30; i++)
+            {
+                slider.Value = i * 5;
+                Dispatcher.UIThread.RunJobs();
+            }
+
+            Assert.Equal(0, layoutCount);
+        }
+        finally
+        {
+            window.Content = null;
+            window.Close();
+            Dispatcher.UIThread.RunJobs();
+        }
+    }
+
+    [AvaloniaFact]
+    public void VelaCollapsePanel_CollapsedByDefault_SkipsChildMeasurementUntilExpanded()
+    {
+        var probe = new Border { Width = 120, Height = 80 };
+        var panel = new VelaCollapsePanel
+        {
+            IsExpanded = false,
+            Children = { probe },
+        };
+
+        var window = new Window
+        {
+            Width = 320,
+            Height = 240,
+            Content = new StackPanel { Children = { panel } },
+        };
+
+        var previousReducedMotion = VelaMotionOptions.ReducedMotion;
+        VelaMotionOptions.ReducedMotion = true;
+        try
+        {
+            window.Show();
+            HeadlessLeakVerifier.FlushLayoutAndRender(window, renderTicks: 1);
+
+            Assert.False(probe.IsVisible);
+            Assert.Equal(0, panel.Bounds.Height);
+
+            panel.IsExpanded = true;
+            HeadlessLeakVerifier.FlushLayoutAndRender(window, renderTicks: 1);
+
+            Assert.True(probe.IsVisible);
+            Assert.True(panel.Bounds.Height >= 79.0, $"Expected expanded height ~80, got {panel.Bounds.Height}.");
+
+            panel.IsExpanded = false;
+            HeadlessLeakVerifier.FlushLayoutAndRender(window, renderTicks: 1);
+
+            Assert.False(probe.IsVisible);
+            Assert.Equal(0, panel.Bounds.Height);
+        }
+        finally
+        {
+            VelaMotionOptions.ReducedMotion = previousReducedMotion;
+            window.Content = null;
+            window.Close();
+            Dispatcher.UIThread.RunJobs();
+        }
+    }
+
+    [AvaloniaFact]
+    public void VelaContextMenu_Close_ReleasesTargetAndInheritedDataContext()
+    {
+        var menu = new VelaContextMenu();
+        menu.Items.Add(new VelaMenuItem { Header = "Play" });
+        menu.Items.Add(new VelaMenuItem
+        {
+            Header = "More",
+            Items = { new VelaMenuItem { Header = "Share" } },
+        });
+
+        var window = new Window
+        {
+            Width = 320,
+            Height = 240,
+        };
+
+        try
+        {
+            window.Show();
+
+            object CreateAndClose()
+            {
+                var payload = new object();
+                var target = new Border
+                {
+                    Width = 80,
+                    Height = 32,
+                    DataContext = payload,
+                };
+                window.Content = target;
+                HeadlessLeakVerifier.FlushLayoutAndRender(window, renderTicks: 1);
+
+                menu.ShowAt(target, showAtPointer: false);
+                HeadlessLeakVerifier.FlushLayoutAndRender(window, renderTicks: 1);
+                menu.Close();
+                HeadlessLeakVerifier.FlushLayoutAndRender(window, renderTicks: 1);
+
+                window.Content = new Border();
+                HeadlessLeakVerifier.FlushLayoutAndRender(window, renderTicks: 1);
+                return payload;
+            }
+
+            HeadlessLeakVerifier.AssertCollected(CreateAndClose, "VelaContextMenu closed payload");
+            Assert.Null(menu.DataContext);
+        }
+        finally
+        {
+            menu.Close();
+            window.Content = null;
+            window.Close();
+            Dispatcher.UIThread.RunJobs();
+        }
+    }
+
     private static Control BuildCompositeDashboard()
     {
         var grid = new VelaDataGrid { Height = 180 };

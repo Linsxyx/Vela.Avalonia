@@ -1111,6 +1111,9 @@ public class VelaNavigationView : TemplatedControl
 
     private void OnNavTrackLayoutUpdated(object? sender, EventArgs e)
     {
+        if (!IsEffectivelyVisible)
+            return;
+
         if (!_hasPositionedIndicator)
         {
             UpdateIndicator(animate: false);
@@ -1163,6 +1166,18 @@ public class VelaNavigationView : TemplatedControl
             ? targetControl.Bounds.Width
             : Math.Max(36.0, Math.Min(targetControl.Bounds.Width, _paneWidthSpring.Value - 16.0 - targetX));
         var targetH = targetControl.Bounds.Height;
+
+        if (_hasPositionedIndicator &&
+            !animate &&
+            ReferenceEquals(_positionedItem, active) &&
+            _activeIndicator.Opacity >= 0.99 &&
+            Math.Abs(_indX.Value - targetX) < 0.25 &&
+            Math.Abs(_indY.Value - targetY) < 0.25 &&
+            Math.Abs(_indW.Value - targetW) < 0.25 &&
+            Math.Abs(_indH.Value - targetH) < 0.25)
+        {
+            return true;
+        }
 
         _activeIndicator.Opacity = 1.0;
         _positionedItem = active;

@@ -27,6 +27,9 @@ public class VelaSegmentedControl : ListBox
     private TranslateTransform? _indicatorTranslate;
     private bool _hasPositioned;
     private int _positionedIndex = -1;
+    private double _lastTargetX = double.NaN;
+    private double _lastTargetW = double.NaN;
+    private double _lastTargetH = double.NaN;
     private bool _isPointerSliding;
 
     protected override Type StyleKeyOverride => typeof(VelaSegmentedControl);
@@ -171,6 +174,9 @@ public class VelaSegmentedControl : ListBox
 
     private void OnTrackLayoutUpdated(object? sender, EventArgs e)
     {
+        if (!IsEffectivelyVisible)
+            return;
+
         if (!_hasPositioned)
         {
             UpdateIndicator(animate: false);
@@ -188,7 +194,9 @@ public class VelaSegmentedControl : ListBox
 
         if (SelectedIndex < 0 || SelectedIndex >= ItemCount)
         {
-            _indicator.Opacity = 0;
+            if (_indicator.Opacity != 0)
+                _indicator.Opacity = 0;
+            _lastTargetX = _lastTargetW = _lastTargetH = double.NaN;
             return true;
         }
 
@@ -202,8 +210,27 @@ public class VelaSegmentedControl : ListBox
 
         var targetX = origin.Value.X;
         var targetWidth = container.Bounds.Width;
-        _indicator.Height = container.Bounds.Height;
-        _indicator.Opacity = 1;
+        var targetHeight = container.Bounds.Height;
+
+        if (_hasPositioned &&
+            !animate &&
+            SelectedIndex == _positionedIndex &&
+            Math.Abs(_lastTargetX - targetX) < 0.25 &&
+            Math.Abs(_lastTargetW - targetWidth) < 0.25 &&
+            Math.Abs(_lastTargetH - targetHeight) < 0.25 &&
+            _indicator.Opacity >= 0.99)
+        {
+            return true;
+        }
+
+        _lastTargetX = targetX;
+        _lastTargetW = targetWidth;
+        _lastTargetH = targetHeight;
+
+        if (Math.Abs(_indicator.Height - targetHeight) > 0.25)
+            _indicator.Height = targetHeight;
+        if (_indicator.Opacity != 1)
+            _indicator.Opacity = 1;
         _positionedIndex = SelectedIndex;
 
         var shouldAnimate = _hasPositioned && animate && !VelaMotionOptions.ReducedMotion;

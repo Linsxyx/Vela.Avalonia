@@ -26,6 +26,8 @@ public sealed class VelaCollapsePanel : Panel
     private readonly SpringRunner _runner;
     private double _naturalHeight;
     private bool _hasMeasured;
+    private bool _childrenCollapsed;
+    private bool _pendingExpandAnimation;
 
     static VelaCollapsePanel()
     {
@@ -44,8 +46,34 @@ public sealed class VelaCollapsePanel : Panel
         _runner.Stop();
     }
 
+    private void SetChildrenCollapsed(bool collapsed)
+    {
+        if (_childrenCollapsed == collapsed)
+            return;
+
+        _childrenCollapsed = collapsed;
+        foreach (var child in Children)
+            child.IsVisible = !collapsed;
+    }
+
     private void OnExpandedChanged()
     {
+        if (IsExpanded)
+        {
+            SetChildrenCollapsed(false);
+            if (!_hasMeasured || _naturalHeight <= 0.0)
+            {
+                _pendingExpandAnimation = !VelaMotionOptions.ReducedMotion;
+                if (VelaMotionOptions.ReducedMotion)
+                {
+                    _opacitySpring.Jump(1.0);
+                    Opacity = 1.0;
+                }
+                InvalidateMeasure();
+                return;
+            }
+        }
+
         var targetH = IsExpanded ? _naturalHeight : 0.0;
         var targetO = IsExpanded ? 1.0 : 0.0;
 
@@ -54,10 +82,13 @@ public sealed class VelaCollapsePanel : Panel
             _heightSpring.Jump(targetH);
             _opacitySpring.Jump(targetO);
             Opacity = targetO;
+            if (!IsExpanded)
+                SetChildrenCollapsed(true);
             InvalidateMeasure();
             return;
         }
 
+        _pendingExpandAnimation = false;
         _heightSpring.SetTarget(targetH, VelaMotionTokens.Springs.Smooth);
         _opacitySpring.SetTarget(targetO, VelaMotionTokens.Springs.Snappy);
         _runner.Wake();
@@ -65,6 +96,21 @@ public sealed class VelaCollapsePanel : Panel
 
     protected override Size MeasureOverride(Size availableSize)
     {
+        // When collapsed and settled, skip measuring/arranging children so heavy subtrees
+        // (such as virtualized lists and images inside collapsed accordion items) are not
+        // realized until the user actually expands the section.
+        if (!IsExpanded && !_heightSpring.IsAnimating && _heightSpring.Value <= 0.01)
+        {
+            _hasMeasured = true;
+            _heightSpring.Jump(0.0);
+            _opacitySpring.Jump(0.0);
+            Opacity = 0.0;
+            SetChildrenCollapsed(true);
+            return default;
+        }
+
+        SetChildrenCollapsed(false);
+
         double maxW = 0;
         double maxH = 0;
 
@@ -83,6 +129,13 @@ public sealed class VelaCollapsePanel : Panel
             _opacitySpring.Jump(IsExpanded ? 1.0 : 0.0);
             Opacity = IsExpanded ? 1.0 : 0.0;
         }
+        else if (_pendingExpandAnimation && IsExpanded)
+        {
+            _pendingExpandAnimation = false;
+            _heightSpring.SetTarget(maxH, VelaMotionTokens.Springs.Smooth);
+            _opacitySpring.SetTarget(1.0, VelaMotionTokens.Springs.Snappy);
+            _runner.Wake();
+        }
         else if (IsExpanded && Math.Abs(_heightSpring.Target - maxH) > 0.5)
         {
             if (_heightSpring.IsAnimating)
@@ -97,6 +150,9 @@ public sealed class VelaCollapsePanel : Panel
 
     protected override Size ArrangeOverride(Size finalSize)
     {
+        if (_childrenCollapsed)
+            return finalSize;
+
         foreach (var child in Children)
             child.Arrange(new Rect(0, 0, finalSize.Width, _naturalHeight));
         return finalSize;
@@ -107,6 +163,8 @@ public sealed class VelaCollapsePanel : Panel
         var active = _heightSpring.Step(dt);
         active |= _opacitySpring.Step(dt);
         Opacity = Math.Clamp(_opacitySpring.Value, 0.0, 1.0);
+        if (!active && !IsExpanded && _heightSpring.Value <= 0.01)
+            SetChildrenCollapsed(true);
         InvalidateMeasure();
         return active;
     }

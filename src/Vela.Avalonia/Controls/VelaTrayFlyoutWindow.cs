@@ -163,6 +163,11 @@ internal sealed class VelaTrayFlyoutWindow : Window
 
     public void DetachHostedContent()
     {
+        if (_surface is not null)
+        {
+            VelaBackdropCacheHelper.Release(_surface);
+            VelaBackdropCacheHelper.SuspendSubtree(_surface);
+        }
         if (_headerPresenter is not null) _headerPresenter.Content = null;
         if (_popoverPresenter is not null) _popoverPresenter.Content = null;
         if (_footerPresenter is not null) _footerPresenter.Content = null;

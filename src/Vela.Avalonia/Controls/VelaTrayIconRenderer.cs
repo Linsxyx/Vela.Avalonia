@@ -444,12 +444,14 @@ public static class VelaTrayIconRenderer
             targetRect.Top + (targetRect.Height + scaledH) * 0.5f);
 
         using var image = SKImage.FromBitmap(source);
+        using var colorFilter = tint.HasValue
+            ? SKColorFilter.CreateBlendMode(tint.Value, SKBlendMode.SrcIn)
+            : null;
         using var paint = new SKPaint
         {
             IsAntialias = true,
+            ColorFilter = colorFilter,
         };
-        if (tint.HasValue)
-            paint.ColorFilter = SKColorFilter.CreateBlendMode(tint.Value, SKBlendMode.SrcIn);
 
         var sampling = new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear);
         canvas.DrawImage(image, dst, sampling, paint);
@@ -482,17 +484,19 @@ public static class VelaTrayIconRenderer
         canvas.DrawCircle(cx, cy, radius, fillPaint);
     }
 
-    private static void DrawCountBadge(SKCanvas canvas, int size, string label, SKColor fill, SKColor textColor)
-    {
-        var pillHeight = Math.Max(10f, size * 0.44f);
-        var fontSize = pillHeight * 0.66f;
-        var typeface = SKTypeface.FromFamilyName(
+    private static readonly SKTypeface s_boldBadgeTypeface =
+        SKTypeface.FromFamilyName(
             null,
             SKFontStyleWeight.Bold,
             SKFontStyleWidth.Normal,
             SKFontStyleSlant.Upright) ?? SKTypeface.Default;
 
-        using var font = new SKFont(typeface, fontSize)
+    private static void DrawCountBadge(SKCanvas canvas, int size, string label, SKColor fill, SKColor textColor)
+    {
+        var pillHeight = Math.Max(10f, size * 0.44f);
+        var fontSize = pillHeight * 0.66f;
+
+        using var font = new SKFont(s_boldBadgeTypeface, fontSize)
         {
             Edging = SKFontEdging.Antialias,
             Subpixel = true,

@@ -432,7 +432,12 @@ public class VelaDrawerHost : ContentControl
             _overlayLayer.IsVisible = false;
         ClearSheetBindings();
         if (_sheet is not null)
+        {
+            if (_sheet.Child is Border frostedBorder)
+                VelaBackdropCacheHelper.Release(frostedBorder);
+            VelaBackdropCacheHelper.SuspendSubtree(_sheet.Child);
             _sheet.Child = null;
+        }
     }
 
     private void ClearSheetBindings()
