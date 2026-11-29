@@ -369,6 +369,9 @@ public class VelaNavigationView : TemplatedControl
     public static readonly StyledProperty<VelaNavigationPaneVariant> PaneVariantProperty =
         AvaloniaProperty.Register<VelaNavigationView, VelaNavigationPaneVariant>(nameof(PaneVariant), VelaNavigationPaneVariant.Standard);
 
+    public static readonly StyledProperty<double> FrostedBlurRadiusProperty =
+        AvaloniaProperty.Register<VelaNavigationView, double>(nameof(FrostedBlurRadius), 18.0);
+
     public static readonly StyledProperty<bool> IsPaneOpenProperty =
         AvaloniaProperty.Register<VelaNavigationView, bool>(nameof(IsPaneOpen), true, defaultBindingMode: BindingMode.TwoWay);
 
@@ -491,6 +494,7 @@ public class VelaNavigationView : TemplatedControl
 
     public VelaNavigationDisplayMode DisplayMode { get => GetValue(DisplayModeProperty); set => SetValue(DisplayModeProperty, value); }
     public VelaNavigationPaneVariant PaneVariant { get => GetValue(PaneVariantProperty); set => SetValue(PaneVariantProperty, value); }
+    public double FrostedBlurRadius { get => GetValue(FrostedBlurRadiusProperty); set => SetValue(FrostedBlurRadiusProperty, value); }
     public bool IsPaneOpen { get => GetValue(IsPaneOpenProperty); set => SetValue(IsPaneOpenProperty, value); }
     public double OpenPaneLength { get => GetValue(OpenPaneLengthProperty); set => SetValue(OpenPaneLengthProperty, value); }
     public double CompactPaneLength { get => GetValue(CompactPaneLengthProperty); set => SetValue(CompactPaneLengthProperty, value); }
@@ -589,6 +593,7 @@ public class VelaNavigationView : TemplatedControl
     {
         DisplayModeProperty.Changed.AddClassHandler<VelaNavigationView>((v, _) => v.OnDisplayModeChanged());
         PaneVariantProperty.Changed.AddClassHandler<VelaNavigationView>((v, _) => v.OnPaneVariantChanged());
+        FrostedBlurRadiusProperty.Changed.AddClassHandler<VelaNavigationView>((v, _) => v.ApplyPaneBackdrop());
         ShowTopBarProperty.Changed.AddClassHandler<VelaNavigationView>((v, _) => v.UpdatePseudoClasses());
         ShowTopBarDividerProperty.Changed.AddClassHandler<VelaNavigationView>((v, _) => v.UpdatePseudoClasses());
         IsBottomBarVisibleProperty.Changed.AddClassHandler<VelaNavigationView>((v, _) => v.UpdatePseudoClasses());
@@ -867,7 +872,7 @@ public class VelaNavigationView : TemplatedControl
         VelaBackdropCacheHelper.ApplyBlur(
             _paneBorder,
             enabled: PaneVariant == VelaNavigationPaneVariant.Frosted && VisualRoot is not null,
-            radius: 18.0);
+            radius: Math.Clamp(FrostedBlurRadius, 0.0, 120.0));
     }
 
     private void OnPaneOpenChanged()
