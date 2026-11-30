@@ -271,7 +271,7 @@ public class VelaTabs : ListBox
         if (Variant == VelaTabsVariant.Underline && _indScale is not null)
         {
             // Unit-width bar scaled on the GPU compositor layer: zero per-frame layout passes.
-            if (Math.Abs(_indicator.Width - 1.0) > 1e-3)
+            if (double.IsNaN(_indicator.Width) || Math.Abs(_indicator.Width - 1.0) > 1e-3)
                 _indicator.Width = 1.0;
             _indScale.ScaleX = w;
         }
@@ -279,7 +279,7 @@ public class VelaTabs : ListBox
         {
             if (_indScale is not null && Math.Abs(_indScale.ScaleX - 1.0) > 1e-3)
                 _indScale.ScaleX = 1.0;
-            if (Math.Abs(_indicator.Width - w) > 0.25)
+            if (double.IsNaN(_indicator.Width) || Math.Abs(_indicator.Width - w) > 0.25)
                 _indicator.Width = w;
         }
     }

@@ -227,7 +227,7 @@ public class VelaSegmentedControl : ListBox
         _lastTargetW = targetWidth;
         _lastTargetH = targetHeight;
 
-        if (Math.Abs(_indicator.Height - targetHeight) > 0.25)
+        if (double.IsNaN(_indicator.Height) || Math.Abs(_indicator.Height - targetHeight) > 0.25)
             _indicator.Height = targetHeight;
         if (_indicator.Opacity != 1)
             _indicator.Opacity = 1;

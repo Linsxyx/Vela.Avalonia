@@ -239,7 +239,7 @@ public class VelaElasticSlider : TemplatedControl
         if (_fill is null)
             return;
 
-        if (Math.Abs(_lastFillRailWidth - _railWidth) > 0.25)
+        if (double.IsNaN(_lastFillRailWidth) || Math.Abs(_lastFillRailWidth - _railWidth) > 0.25)
         {
             _lastFillRailWidth = _railWidth;
             _fill.Width = _railWidth;
