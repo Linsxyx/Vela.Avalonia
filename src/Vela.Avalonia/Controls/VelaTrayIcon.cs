@@ -87,6 +87,9 @@ public class VelaTrayIcon : StyledElement, IDisposable
     public static readonly StyledProperty<VelaTrayClickBehavior> ClickBehaviorProperty =
         AvaloniaProperty.Register<VelaTrayIcon, VelaTrayClickBehavior>(nameof(ClickBehavior), VelaTrayClickBehavior.Default);
 
+    public static readonly StyledProperty<VelaTrayClickBehavior> RightClickBehaviorProperty =
+        AvaloniaProperty.Register<VelaTrayIcon, VelaTrayClickBehavior>(nameof(RightClickBehavior), VelaTrayClickBehavior.Default);
+
     public static readonly StyledProperty<VelaSurfaceMaterial> SurfaceMaterialProperty =
         AvaloniaProperty.Register<VelaTrayIcon, VelaSurfaceMaterial>(nameof(SurfaceMaterial), VelaSurfaceMaterial.Solid);
 
@@ -143,6 +146,7 @@ public class VelaTrayIcon : StyledElement, IDisposable
     public double? Progress { get => GetValue(ProgressProperty); set => SetValue(ProgressProperty, value); }
     public VelaTrayPresentation Presentation { get => GetValue(PresentationProperty); set => SetValue(PresentationProperty, value); }
     public VelaTrayClickBehavior ClickBehavior { get => GetValue(ClickBehaviorProperty); set => SetValue(ClickBehaviorProperty, value); }
+    public VelaTrayClickBehavior RightClickBehavior { get => GetValue(RightClickBehaviorProperty); set => SetValue(RightClickBehaviorProperty, value); }
     public VelaSurfaceMaterial SurfaceMaterial { get => GetValue(SurfaceMaterialProperty); set => SetValue(SurfaceMaterialProperty, value); }
     public VelaTrayFlyoutPlacement FlyoutPlacement { get => GetValue(FlyoutPlacementProperty); set => SetValue(FlyoutPlacementProperty, value); }
     public double FlyoutMinWidth { get => GetValue(FlyoutMinWidthProperty); set => SetValue(FlyoutMinWidthProperty, value); }
@@ -163,7 +167,9 @@ public class VelaTrayIcon : StyledElement, IDisposable
 
     /// <summary>Whether the native OS tray icon is currently attached on a desktop platform.</summary>
     public bool IsAttached => _attachedApp is not null
-        && (_nativeTray is not null || _macStatusItem is { IsCreated: true });
+        && (_nativeTray is not null
+            || _macStatusItem is { IsCreated: true }
+            || _windowsTray is { IsCreated: true });
 
     /// <summary>Whether the Vela floating flyout window is currently visible.</summary>
     public bool IsFlyoutOpen => _flyoutWindow is { IsVisible: true };
@@ -181,6 +187,7 @@ public class VelaTrayIcon : StyledElement, IDisposable
         Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime;
 
     public event EventHandler? Clicked;
+    public event EventHandler? RightClicked;
     public event EventHandler? FlyoutOpening;
     public event EventHandler? FlyoutOpened;
     public event EventHandler? FlyoutClosed;
@@ -191,6 +198,7 @@ public class VelaTrayIcon : StyledElement, IDisposable
     private TrayIcon? _nativeTray;
     private NativeMenu? _nativeMenu;
     private VelaMacOsStatusItem? _macStatusItem;
+    private VelaWindowsTrayIcon? _windowsTray;
     private VelaTrayFlyoutWindow? _flyoutWindow;
     private readonly List<Bitmap> _nativeMenuIconBitmaps = new();
     private long _lastFlyoutDismissTicks;
@@ -280,6 +288,7 @@ public class VelaTrayIcon : StyledElement, IDisposable
         DisposeFlyoutWindow();
         ClearNativeMenuIconBitmaps();
         DisposeMacStatusItem();
+        DisposeWindowsTray();
 
         VelaTheme.AccentChanged -= OnThemeOrAccentChanged;
 
@@ -361,6 +370,8 @@ public class VelaTrayIcon : StyledElement, IDisposable
         if (window.WindowState == WindowState.Minimized)
             window.WindowState = WindowState.Normal;
         window.Activate();
+        if (OperatingSystem.IsWindows())
+            VelaWindowsTrayIcon.BringWindowToForeground(window);
     }
 
     /// <summary>Hides the target window to the system tray.</summary>
@@ -527,6 +538,38 @@ public class VelaTrayIcon : StyledElement, IDisposable
         return requested;
     }
 
+    internal static VelaTrayClickBehavior ResolveEffectiveClickAction(
+        VelaTrayClickBehavior configured,
+        VelaTrayPresentation effectivePresentation,
+        bool isRightClick,
+        bool isMacOS,
+        bool hasTargetWindowOrCommand = true)
+    {
+        if (configured != VelaTrayClickBehavior.Default)
+            return configured;
+
+        if (isRightClick)
+        {
+            return effectivePresentation switch
+            {
+                VelaTrayPresentation.VelaMenu or VelaTrayPresentation.VelaPopover
+                    => VelaTrayClickBehavior.ToggleFlyout,
+                _ => VelaTrayClickBehavior.None,
+            };
+        }
+
+        return effectivePresentation switch
+        {
+            VelaTrayPresentation.VelaMenu when !isMacOS && hasTargetWindowOrCommand
+                => VelaTrayClickBehavior.RestoreMainWindow,
+            VelaTrayPresentation.VelaMenu or VelaTrayPresentation.VelaPopover
+                => VelaTrayClickBehavior.ToggleFlyout,
+            VelaTrayPresentation.CommandOnly or VelaTrayPresentation.Native
+                => VelaTrayClickBehavior.InvokeCommand,
+            _ => VelaTrayClickBehavior.None,
+        };
+    }
+
     internal static bool ShouldInterceptWindowClose(
         bool closeToTray,
         bool allowRealClose,
@@ -557,41 +600,66 @@ public class VelaTrayIcon : StyledElement, IDisposable
 
     private void OnNativeTrayClicked(object? sender, EventArgs e)
     {
-        Clicked?.Invoke(this, EventArgs.Empty);
+        var anchorPoint = e is VelaTrayClickEventArgs clickArgs ? clickArgs.AnchorPoint : null;
+        HandleTrayInteraction(isRightClick: false, anchorPoint);
+    }
+
+    private void OnNativeTrayRightClicked(object? sender, EventArgs e)
+    {
+        var anchorPoint = e is VelaTrayClickEventArgs clickArgs ? clickArgs.AnchorPoint : null;
+        HandleTrayInteraction(isRightClick: true, anchorPoint);
+    }
+
+    private void HandleTrayInteraction(bool isRightClick, PixelPoint? anchorPoint)
+    {
+        if (isRightClick)
+            RightClicked?.Invoke(this, EventArgs.Empty);
+        else
+            Clicked?.Invoke(this, EventArgs.Empty);
 
         // Guard against clicking the tray icon while flyout is closing via Deactivated
         var recentlyDismissed = Environment.TickCount64 - _lastFlyoutDismissTicks < 220;
 
-        if (ClickBehavior == VelaTrayClickBehavior.ToggleMainWindow)
-        {
-            ToggleWindowVisibility();
-            InvokeCommand();
-            return;
-        }
+        var configured = isRightClick ? RightClickBehavior : ClickBehavior;
+        var hasWindowOrCommand = ResolveTargetWindow() is not null || Command is not null;
+        var action = ResolveEffectiveClickAction(
+            configured,
+            EffectivePresentation,
+            isRightClick,
+            OperatingSystem.IsMacOS(),
+            hasWindowOrCommand);
 
-        if (ClickBehavior == VelaTrayClickBehavior.RestoreMainWindow)
+        switch (action)
         {
-            RestoreWindow();
-            InvokeCommand();
-            return;
-        }
-
-        switch (EffectivePresentation)
-        {
-            case VelaTrayPresentation.VelaMenu:
-            case VelaTrayPresentation.VelaPopover:
-                if (IsFlyoutOpen)
-                    HideFlyout();
-                else if (!recentlyDismissed)
-                    ShowFlyout();
+            case VelaTrayClickBehavior.ToggleFlyout:
+                if (EffectivePresentation is VelaTrayPresentation.VelaMenu or VelaTrayPresentation.VelaPopover)
+                {
+                    if (IsFlyoutOpen)
+                        HideFlyout();
+                    else if (!recentlyDismissed)
+                        ShowFlyout(anchorPoint);
+                }
                 break;
 
-            case VelaTrayPresentation.CommandOnly:
+            case VelaTrayClickBehavior.ToggleMainWindow:
+                HideFlyout();
+                ToggleWindowVisibility();
+                if (!isRightClick)
+                    InvokeCommand();
+                break;
+
+            case VelaTrayClickBehavior.RestoreMainWindow:
+                HideFlyout();
+                RestoreWindow();
+                if (!isRightClick)
+                    InvokeCommand();
+                break;
+
+            case VelaTrayClickBehavior.InvokeCommand:
                 InvokeCommand();
                 break;
 
-            case VelaTrayPresentation.Native:
-                InvokeCommand();
+            case VelaTrayClickBehavior.None:
                 break;
         }
     }
@@ -631,12 +699,14 @@ public class VelaTrayIcon : StyledElement, IDisposable
         if (useMacStatusItem)
         {
             DisposeNativeAvaloniaTray(app);
+            DisposeWindowsTray();
             if (_macStatusItem is null)
             {
                 var statusItem = new VelaMacOsStatusItem();
                 if (statusItem.IsCreated)
                 {
                     statusItem.Clicked += OnNativeTrayClicked;
+                    statusItem.RightClicked += OnNativeTrayRightClicked;
                     _macStatusItem = statusItem;
                 }
                 else
@@ -647,7 +717,35 @@ public class VelaTrayIcon : StyledElement, IDisposable
             return;
         }
 
+        // On Windows, Avalonia's TrayIcon only fires Clicked on left-click and binds right-click strictly to NativeMenu.
+        // Use our Win32 Shell_NotifyIconW bridge for interactive modes so left-click and right-click are handled independently.
+        var useWindowsTray = OperatingSystem.IsWindows() && effective != VelaTrayPresentation.Native;
+        if (useWindowsTray)
+        {
+            DisposeMacStatusItem();
+            if (_windowsTray is null)
+            {
+                var winTray = new VelaWindowsTrayIcon();
+                if (winTray.IsCreated)
+                {
+                    DisposeNativeAvaloniaTray(app);
+                    winTray.Clicked += OnNativeTrayClicked;
+                    winTray.RightClicked += OnNativeTrayRightClicked;
+                    _windowsTray = winTray;
+                    return;
+                }
+
+                winTray.Dispose();
+            }
+            else
+            {
+                DisposeNativeAvaloniaTray(app);
+                return;
+            }
+        }
+
         DisposeMacStatusItem();
+        DisposeWindowsTray();
         if (_nativeTray is null)
         {
             try
@@ -704,8 +802,20 @@ public class VelaTrayIcon : StyledElement, IDisposable
             return;
 
         _macStatusItem.Clicked -= OnNativeTrayClicked;
+        _macStatusItem.RightClicked -= OnNativeTrayRightClicked;
         _macStatusItem.Dispose();
         _macStatusItem = null;
+    }
+
+    private void DisposeWindowsTray()
+    {
+        if (_windowsTray is null)
+            return;
+
+        _windowsTray.Clicked -= OnNativeTrayClicked;
+        _windowsTray.RightClicked -= OnNativeTrayRightClicked;
+        _windowsTray.Dispose();
+        _windowsTray = null;
     }
 
     private void SyncNativeTrayState()
@@ -721,6 +831,12 @@ public class VelaTrayIcon : StyledElement, IDisposable
             _macStatusItem.SetToolTip(ToolTipText);
             _macStatusItem.SetIsVisible(IsVisible);
         }
+
+        if (_windowsTray is not null)
+        {
+            _windowsTray.SetToolTip(ToolTipText);
+            _windowsTray.SetIsVisible(IsVisible);
+        }
     }
 
     private void SyncPresentation()
@@ -729,13 +845,16 @@ public class VelaTrayIcon : StyledElement, IDisposable
         if (_attachedApp is not null)
         {
             var prevMac = _macStatusItem is not null;
+            var prevWindows = _windowsTray is not null;
             var prevNative = _nativeTray is not null;
             EnsurePlatformTrayBackend(_attachedApp);
 
             createdNativeNow = !prevNative && _nativeTray is not null;
 
-            // If we swapped backends (e.g. macOS Native <-> VelaMenu), re-push icon & tooltip state
-            if (prevMac != (_macStatusItem is not null) || prevNative != (_nativeTray is not null))
+            // If we swapped backends (e.g. Native <-> VelaMenu), re-push icon & tooltip state
+            if (prevMac != (_macStatusItem is not null)
+                || prevWindows != (_windowsTray is not null)
+                || prevNative != (_nativeTray is not null))
             {
                 SyncNativeTrayState();
                 RefreshRenderedIcon();
@@ -882,6 +1001,27 @@ public class VelaTrayIcon : StyledElement, IDisposable
 
             if (pngBytes is { Length: > 0 })
                 _macStatusItem.SetIconPng(pngBytes, useTemplate);
+        }
+
+        if (_windowsTray is { IsCreated: true })
+        {
+            byte[]? iconBytes = null;
+            if (Icon is not null
+                && BadgeVariant == VelaTrayBadgeVariant.None
+                && !Progress.HasValue
+                && IconBackground is null)
+            {
+                using var ms = new MemoryStream();
+                Icon.Save(ms);
+                iconBytes = ms.ToArray();
+            }
+            else
+            {
+                iconBytes = RenderIconPng();
+            }
+
+            if (iconBytes is { Length: > 0 })
+                _windowsTray.SetIconBytes(iconBytes);
         }
 
         if (_nativeTray is not null)

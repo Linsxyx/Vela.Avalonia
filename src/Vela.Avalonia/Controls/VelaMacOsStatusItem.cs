@@ -18,6 +18,9 @@ internal sealed class VelaMacOsStatusItem : IDisposable
     private const double SquareStatusItemLength = -2.0; // NSSquareStatusItemLength
     private const ulong EventMaskLeftMouseDown = 1UL << 1;
     private const ulong EventMaskRightMouseDown = 1UL << 3;
+    private const nuint EventTypeRightMouseDown = 3;
+    private const nuint EventTypeRightMouseUp = 4;
+    private const nuint EventModifierFlagControl = 1U << 18;
 
     private static readonly object TargetClassLock = new();
     private static nint _targetClass;
@@ -31,6 +34,7 @@ internal sealed class VelaMacOsStatusItem : IDisposable
     private bool _isDisposed;
 
     public event EventHandler? Clicked;
+    public event EventHandler? RightClicked;
 
     public bool IsCreated => _statusItem != nint.Zero && !_isDisposed;
 
@@ -298,15 +302,49 @@ internal sealed class VelaMacOsStatusItem : IDisposable
         if (!Targets.TryGetValue(self, out var weak) || !weak.TryGetTarget(out var owner) || owner._isDisposed)
             return;
 
+        // Read currentEvent synchronously before posting so left/right click detection stays accurate.
+        var isRightClick = IsCurrentEventRightClick();
+
         if (Dispatcher.UIThread.CheckAccess())
-            owner.RaiseClicked();
+            owner.RaiseClick(isRightClick);
         else
-            Dispatcher.UIThread.Post(owner.RaiseClicked);
+            Dispatcher.UIThread.Post(() => owner.RaiseClick(isRightClick));
     }
 
-    private void RaiseClicked()
+    private static bool IsCurrentEventRightClick()
     {
-        if (!_isDisposed)
+        try
+        {
+            var nsAppClass = objc_getClass("NSApplication");
+            var nsApp = objc_msgSend_RetPtr(nsAppClass, sel_registerName("sharedApplication"));
+            if (nsApp == nint.Zero)
+                return false;
+
+            var currentEvent = objc_msgSend_RetPtr(nsApp, sel_registerName("currentEvent"));
+            if (currentEvent == nint.Zero)
+                return false;
+
+            var eventType = objc_msgSend_RetNUInt(currentEvent, sel_registerName("type"));
+            if (eventType is EventTypeRightMouseDown or EventTypeRightMouseUp)
+                return true;
+
+            var modifiers = objc_msgSend_RetNUInt(currentEvent, sel_registerName("modifierFlags"));
+            return (modifiers & EventModifierFlagControl) != 0;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    private void RaiseClick(bool isRightClick)
+    {
+        if (_isDisposed)
+            return;
+
+        if (isRightClick)
+            RightClicked?.Invoke(this, EventArgs.Empty);
+        else
             Clicked?.Invoke(this, EventArgs.Empty);
     }
 
@@ -345,6 +383,9 @@ internal sealed class VelaMacOsStatusItem : IDisposable
 
     [DllImport(ObjCLib, EntryPoint = "objc_msgSend")]
     private static extern nint objc_msgSend_RetPtr(nint receiver, nint selector);
+
+    [DllImport(ObjCLib, EntryPoint = "objc_msgSend")]
+    private static extern nuint objc_msgSend_RetNUInt(nint receiver, nint selector);
 
     [DllImport(ObjCLib, EntryPoint = "objc_msgSend")]
     private static extern nint objc_msgSend_RetPtr_Ptr(nint receiver, nint selector, nint arg1);

@@ -80,18 +80,32 @@ public enum VelaTrayIconThemeMode
 }
 
 /// <summary>
-/// Controls default click behavior when interacting with <see cref="VelaTrayIcon"/>.
+/// Controls click behavior when interacting with <see cref="VelaTrayIcon"/> via primary (left) or secondary (right) click.
 /// </summary>
 public enum VelaTrayClickBehavior
 {
-    /// <summary>Follows <see cref="VelaTrayIcon.Presentation"/> (toggles Vela flyout or invokes Command).</summary>
+    /// <summary>
+    /// Platform-adaptive default:
+    /// - On macOS: primary and secondary clicks both toggle the Vela flyout in <see cref="VelaTrayPresentation.VelaMenu"/> and <see cref="VelaTrayPresentation.VelaPopover"/>.
+    /// - On Windows: in <see cref="VelaTrayPresentation.VelaMenu"/>, primary (left) click restores the main window (or invokes <see cref="VelaTrayIcon.Command"/>) while secondary (right) click opens the Vela floating menu.
+    /// - In <see cref="VelaTrayPresentation.VelaPopover"/>, clicking toggles the popover; in <see cref="VelaTrayPresentation.CommandOnly"/> and <see cref="VelaTrayPresentation.Native"/>, primary click invokes <see cref="VelaTrayIcon.Command"/>.
+    /// </summary>
     Default,
+
+    /// <summary>Toggles the Vela floating menu or popover flyout.</summary>
+    ToggleFlyout,
 
     /// <summary>Toggles visibility of the attached target window (hide to tray / restore &amp; activate).</summary>
     ToggleMainWindow,
 
     /// <summary>Always restores and activates the attached target window.</summary>
     RestoreMainWindow,
+
+    /// <summary>Invokes <see cref="VelaTrayIcon.Command"/> without changing window or flyout state.</summary>
+    InvokeCommand,
+
+    /// <summary>Performs no built-in action (only raises the corresponding click event).</summary>
+    None,
 }
 
 /// <summary>

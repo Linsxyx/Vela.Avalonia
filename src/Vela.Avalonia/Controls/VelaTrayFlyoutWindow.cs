@@ -121,6 +121,8 @@ internal sealed class VelaTrayFlyoutWindow : Window
 
         Show();
         Activate();
+        if (OperatingSystem.IsWindows())
+            VelaWindowsTrayIcon.BringWindowToForeground(this);
         _surface?.PlayEnter();
 
         // Refine position once real layout bounds are finalized (covers dynamic content / fonts)

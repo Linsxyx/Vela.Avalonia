@@ -1,3 +1,5 @@
+using System.Buffers.Binary;
+using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls;
@@ -404,6 +406,206 @@ public class VelaTrayIconTests
         Assert.Null(VelaTrayIcon.TryParseKeyGesture("⌘Q"));
         Assert.Null(VelaTrayIcon.TryParseKeyGesture(""));
         Assert.Null(VelaTrayIcon.TryParseKeyGesture(null));
+    }
+
+    [Fact]
+    public void ResolveEffectiveClickAction_SplitsLeftAndRightOnWindowsVelaMenuByDefault()
+    {
+        // Windows + VelaMenu: Left-click restores main window, Right-click opens VelaMenu flyout
+        Assert.Equal(
+            VelaTrayClickBehavior.RestoreMainWindow,
+            VelaTrayIcon.ResolveEffectiveClickAction(
+                VelaTrayClickBehavior.Default,
+                VelaTrayPresentation.VelaMenu,
+                isRightClick: false,
+                isMacOS: false,
+                hasTargetWindowOrCommand: true));
+
+        Assert.Equal(
+            VelaTrayClickBehavior.ToggleFlyout,
+            VelaTrayIcon.ResolveEffectiveClickAction(
+                VelaTrayClickBehavior.Default,
+                VelaTrayPresentation.VelaMenu,
+                isRightClick: true,
+                isMacOS: false,
+                hasTargetWindowOrCommand: true));
+
+        // Windows + VelaMenu with no window/command falls back to flyout on left-click
+        Assert.Equal(
+            VelaTrayClickBehavior.ToggleFlyout,
+            VelaTrayIcon.ResolveEffectiveClickAction(
+                VelaTrayClickBehavior.Default,
+                VelaTrayPresentation.VelaMenu,
+                isRightClick: false,
+                isMacOS: false,
+                hasTargetWindowOrCommand: false));
+    }
+
+    [Fact]
+    public void ResolveEffectiveClickAction_OpensFlyoutOnMacOsWithoutForcedSplit()
+    {
+        // macOS + VelaMenu: both left-click and right-click open the flyout by default
+        Assert.Equal(
+            VelaTrayClickBehavior.ToggleFlyout,
+            VelaTrayIcon.ResolveEffectiveClickAction(
+                VelaTrayClickBehavior.Default,
+                VelaTrayPresentation.VelaMenu,
+                isRightClick: false,
+                isMacOS: true));
+
+        Assert.Equal(
+            VelaTrayClickBehavior.ToggleFlyout,
+            VelaTrayIcon.ResolveEffectiveClickAction(
+                VelaTrayClickBehavior.Default,
+                VelaTrayPresentation.VelaMenu,
+                isRightClick: true,
+                isMacOS: true));
+
+        // Explicit overrides still work on macOS when opted in
+        Assert.Equal(
+            VelaTrayClickBehavior.RestoreMainWindow,
+            VelaTrayIcon.ResolveEffectiveClickAction(
+                VelaTrayClickBehavior.RestoreMainWindow,
+                VelaTrayPresentation.VelaMenu,
+                isRightClick: false,
+                isMacOS: true));
+
+        Assert.Equal(
+            VelaTrayClickBehavior.None,
+            VelaTrayIcon.ResolveEffectiveClickAction(
+                VelaTrayClickBehavior.None,
+                VelaTrayPresentation.VelaMenu,
+                isRightClick: true,
+                isMacOS: true));
+    }
+
+    [Fact]
+    public void ResolveEffectiveClickAction_HandlesPopoverCommandOnlyAndNativeDefaults()
+    {
+        // VelaPopover: left-click and right-click both toggle popover by default on all platforms
+        Assert.Equal(
+            VelaTrayClickBehavior.ToggleFlyout,
+            VelaTrayIcon.ResolveEffectiveClickAction(
+                VelaTrayClickBehavior.Default,
+                VelaTrayPresentation.VelaPopover,
+                isRightClick: false,
+                isMacOS: false));
+
+        Assert.Equal(
+            VelaTrayClickBehavior.ToggleFlyout,
+            VelaTrayIcon.ResolveEffectiveClickAction(
+                VelaTrayClickBehavior.Default,
+                VelaTrayPresentation.VelaPopover,
+                isRightClick: true,
+                isMacOS: false));
+
+        // CommandOnly & Native: left invokes command, right is no-op (OS handles native right-click menu)
+        Assert.Equal(
+            VelaTrayClickBehavior.InvokeCommand,
+            VelaTrayIcon.ResolveEffectiveClickAction(
+                VelaTrayClickBehavior.Default,
+                VelaTrayPresentation.CommandOnly,
+                isRightClick: false,
+                isMacOS: false));
+        Assert.Equal(
+            VelaTrayClickBehavior.None,
+            VelaTrayIcon.ResolveEffectiveClickAction(
+                VelaTrayClickBehavior.Default,
+                VelaTrayPresentation.CommandOnly,
+                isRightClick: true,
+                isMacOS: false));
+        Assert.Equal(
+            VelaTrayClickBehavior.InvokeCommand,
+            VelaTrayIcon.ResolveEffectiveClickAction(
+                VelaTrayClickBehavior.Default,
+                VelaTrayPresentation.Native,
+                isRightClick: false,
+                isMacOS: false));
+        Assert.Equal(
+            VelaTrayClickBehavior.None,
+            VelaTrayIcon.ResolveEffectiveClickAction(
+                VelaTrayClickBehavior.Default,
+                VelaTrayPresentation.Native,
+                isRightClick: true,
+                isMacOS: false));
+    }
+
+    [Fact]
+    public void WindowsTrayIcon_NativeStructSizesMatchWin32Abi()
+    {
+        var expectedNotifySize = nint.Size == 8 ? 976 : 956;
+        var expectedWndClassSize = nint.Size == 8 ? 80 : 48;
+
+        Assert.Equal(expectedNotifySize, Unsafe.SizeOf<VelaWindowsTrayIcon.NOTIFYICONDATAW>());
+        Assert.Equal(expectedWndClassSize, Unsafe.SizeOf<VelaWindowsTrayIcon.WNDCLASSEXW>());
+    }
+
+    [Fact]
+    public void WindowsTrayIcon_ExtractIconResourceSlice_HandlesPngAndMultiFrameIco()
+    {
+        // Raw PNG passes through intact
+        var png = new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3, 4 };
+        var pngSlice = VelaWindowsTrayIcon.ExtractIconResourceSlice(png, 32, out var pngOff, out var pngLen);
+        Assert.Equal(0, pngOff);
+        Assert.Equal(png.Length, pngLen);
+        Assert.True(pngSlice.SequenceEqual(png));
+
+        // Multi-frame ICO with 16x16 and 32x32 frames picks the 32x32 frame for desiredSize = 32
+        var frame16 = new byte[] { 0xAA, 0xBB, 0xCC, 0xDD };
+        var frame32 = new byte[] { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66 };
+        var ico = new byte[6 + 2 * 16 + frame16.Length + frame32.Length];
+        BinaryPrimitives.WriteUInt16LittleEndian(ico.AsSpan(0, 2), 0); // reserved
+        BinaryPrimitives.WriteUInt16LittleEndian(ico.AsSpan(2, 2), 1); // type = icon
+        BinaryPrimitives.WriteUInt16LittleEndian(ico.AsSpan(4, 2), 2); // count = 2
+
+        var off16 = 6 + 2 * 16;
+        var off32 = off16 + frame16.Length;
+
+        // Entry 0: 16x16, 32bpp
+        ico[6] = 16;
+        ico[7] = 16;
+        BinaryPrimitives.WriteUInt16LittleEndian(ico.AsSpan(6 + 6, 2), 32);
+        BinaryPrimitives.WriteUInt32LittleEndian(ico.AsSpan(6 + 8, 4), (uint)frame16.Length);
+        BinaryPrimitives.WriteUInt32LittleEndian(ico.AsSpan(6 + 12, 4), (uint)off16);
+
+        // Entry 1: 32x32, 32bpp
+        ico[22] = 32;
+        ico[23] = 32;
+        BinaryPrimitives.WriteUInt16LittleEndian(ico.AsSpan(22 + 6, 2), 32);
+        BinaryPrimitives.WriteUInt32LittleEndian(ico.AsSpan(22 + 8, 4), (uint)frame32.Length);
+        BinaryPrimitives.WriteUInt32LittleEndian(ico.AsSpan(22 + 12, 4), (uint)off32);
+
+        frame16.CopyTo(ico, off16);
+        frame32.CopyTo(ico, off32);
+
+        var picked32 = VelaWindowsTrayIcon.ExtractIconResourceSlice(ico, 32, out var outOff32, out var outLen32);
+        Assert.Equal(off32, outOff32);
+        Assert.Equal(frame32.Length, outLen32);
+        Assert.True(picked32.SequenceEqual(frame32));
+
+        var picked16 = VelaWindowsTrayIcon.ExtractIconResourceSlice(ico, 16, out var outOff16, out var outLen16);
+        Assert.Equal(off16, outOff16);
+        Assert.Equal(frame16.Length, outLen16);
+        Assert.True(picked16.SequenceEqual(frame16));
+    }
+
+    [Fact]
+    public void WindowsTrayIcon_WriteFixedTip_TruncatesAndNullTerminatesAt127Chars()
+    {
+        var tip = new VelaWindowsTrayIcon.FixedChar128();
+        var longText = new string('A', 200);
+        VelaWindowsTrayIcon.WriteFixedTip(ref tip, longText);
+
+        ReadOnlySpan<char> span = tip;
+        Assert.Equal(128, span.Length);
+        Assert.Equal('A', span[0]);
+        Assert.Equal('A', span[126]);
+        Assert.Equal('\0', span[127]);
+
+        VelaWindowsTrayIcon.WriteFixedTip(ref tip, "KA Music");
+        span = tip;
+        Assert.Equal("KA Music", span[..8].ToString());
+        Assert.Equal('\0', span[8]);
     }
 
     private static bool HasColorInRect(SKBitmap bmp, int x0, int y0, int x1, int y1, SKColor target, int tolerance)

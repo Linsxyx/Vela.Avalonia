@@ -137,6 +137,7 @@ public partial class SystemTrayViewModel : ViewModelBase
         {
             _trayIcon.RenderedIconChanged -= OnRenderedIconChanged;
             _trayIcon.Clicked -= OnTrayClicked;
+            _trayIcon.RightClicked -= OnTrayRightClicked;
             _trayIcon.FlyoutOpened -= OnFlyoutOpened;
             _trayIcon.FlyoutClosed -= OnFlyoutClosed;
         }
@@ -145,6 +146,7 @@ public partial class SystemTrayViewModel : ViewModelBase
         _trayIcon.BadgeCount = (int)Math.Round(BadgeCount);
         _trayIcon.RenderedIconChanged += OnRenderedIconChanged;
         _trayIcon.Clicked += OnTrayClicked;
+        _trayIcon.RightClicked += OnTrayRightClicked;
         _trayIcon.FlyoutOpened += OnFlyoutOpened;
         _trayIcon.FlyoutClosed += OnFlyoutClosed;
 
@@ -385,6 +387,7 @@ public partial class SystemTrayViewModel : ViewModelBase
 
     private void OnRenderedIconChanged(object? sender, EventArgs e) => RefreshPreviews();
     private void OnTrayClicked(object? sender, EventArgs e) => StatusText = Loc.Instance.Pick($"Clicked ({_trayIcon?.Presentation})", $"点击托盘（{_trayIcon?.Presentation}）");
+    private void OnTrayRightClicked(object? sender, EventArgs e) => StatusText = Loc.Instance.Pick($"Right-clicked ({_trayIcon?.Presentation})", $"右键托盘（{_trayIcon?.Presentation}）");
     private void OnFlyoutOpened(object? sender, EventArgs e) => StatusText = Loc.Instance.Pick($"Opened {_trayIcon?.Presentation}", $"打开浮窗（{_trayIcon?.Presentation}）");
     private void OnFlyoutClosed(object? sender, EventArgs e) => StatusText = Loc.Instance.Pick("Flyout closed", "浮窗已关闭");
 
