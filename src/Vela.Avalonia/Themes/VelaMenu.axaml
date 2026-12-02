@@ -42,16 +42,17 @@
                  IsOpen="{TemplateBinding IsOpen, Mode=TwoWay}"
                  PlacementTarget="PART_Trigger"
                  Placement="BottomEdgeAlignedLeft"
-                 VerticalOffset="6"
+                 HorizontalOffset="-20"
+                 VerticalOffset="-8"
                  IsLightDismissEnabled="True">
-            <controls:VelaPopupSurface Margin="6,2,6,16"
+            <controls:VelaPopupSurface Margin="20,14,20,26"
                                        MinWidth="{TemplateBinding MenuMinWidth}"
                                        Padding="5"
                                        CornerRadius="14"
                                        BorderThickness="1"
                                        Background="{DynamicResource VelaSurfaceRaisedBrush}"
                                        BorderBrush="{DynamicResource VelaBorderBrush}"
-                                       BoxShadow="{DynamicResource VelaShadowFloating}">
+                                       BoxShadow="{DynamicResource VelaShadowPopup}">
               <Grid x:Name="PART_MenuTrack">
                 <!-- Gliding hover highlight pill (transitions to soft danger tint on destructive items) -->
                 <Canvas IsHitTestVisible="False">
@@ -87,16 +88,19 @@
     <Setter Property="CornerRadius" Value="14" />
     <Setter Property="Padding" Value="5" />
     <Setter Property="MinWidth" Value="188" />
+    <Setter Property="HorizontalOffset" Value="-20" />
+    <Setter Property="VerticalOffset" Value="-14" />
+    <Setter Property="WindowManagerAddShadowHint" Value="False" />
     <Setter Property="Template">
       <ControlTemplate>
-        <controls:VelaPopupSurface Margin="4,2,4,12"
+        <controls:VelaPopupSurface Margin="20,14,20,26"
                                    Background="{TemplateBinding Background}"
                                    BorderBrush="{TemplateBinding BorderBrush}"
                                    BorderThickness="{TemplateBinding BorderThickness}"
                                    CornerRadius="{TemplateBinding CornerRadius}"
                                    Padding="{TemplateBinding Padding}"
                                    MinWidth="{TemplateBinding MinWidth}"
-                                   BoxShadow="{DynamicResource VelaShadowFloating}">
+                                   BoxShadow="{DynamicResource VelaShadowPopup}">
           <ScrollViewer HorizontalScrollBarVisibility="Disabled"
                         VerticalScrollBarVisibility="Auto">
             <ItemsPresenter x:Name="PART_ItemsPresenter"

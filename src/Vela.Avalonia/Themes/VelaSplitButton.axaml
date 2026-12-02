@@ -87,16 +87,17 @@
                  IsOpen="{TemplateBinding IsOpen, Mode=TwoWay}"
                  PlacementTarget="PART_Shell"
                  Placement="BottomEdgeAlignedRight"
-                 VerticalOffset="6"
+                 HorizontalOffset="20"
+                 VerticalOffset="-8"
                  IsLightDismissEnabled="True">
-            <controls:VelaPopupSurface Margin="6,2,6,16"
+            <controls:VelaPopupSurface Margin="20,14,20,26"
                                        MinWidth="{TemplateBinding MenuMinWidth}"
                                        Padding="5"
                                        CornerRadius="14"
                                        BorderThickness="1"
                                        Background="{DynamicResource VelaSurfaceRaisedBrush}"
                                        BorderBrush="{DynamicResource VelaBorderBrush}"
-                                       BoxShadow="{DynamicResource VelaShadowFloating}">
+                                       BoxShadow="{DynamicResource VelaShadowPopup}">
               <Grid x:Name="PART_MenuTrack">
                 <Canvas IsHitTestVisible="False">
                   <Border x:Name="PART_Highlight"

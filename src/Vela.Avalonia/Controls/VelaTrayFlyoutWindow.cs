@@ -18,6 +18,8 @@ namespace Vela.Avalonia.Controls;
 /// </summary>
 internal sealed class VelaTrayFlyoutWindow : Window
 {
+    private static readonly Thickness TrayShadowMargin = new(22, 16, 22, 28);
+
     private readonly SpringChannel _hlY = new(0.0, VelaMotionTokens.Springs.Snappy);
     private readonly SpringChannel _hlH = new(34.0, VelaMotionTokens.Springs.Snappy);
     private readonly SpringChannel _hlOpacity = new(0.0, VelaMotionTokens.Springs.Snappy);
@@ -76,8 +78,9 @@ internal sealed class VelaTrayFlyoutWindow : Window
         BuildContent(owner);
 
         // Measure before positioning so we know exact desired dimensions
+        var horizontalShadowPadding = TrayShadowMargin.Left + TrayShadowMargin.Right;
         Measure(new Size(
-            Math.Max(owner.FlyoutMinWidth, owner.FlyoutMaxWidth) + 24,
+            Math.Max(owner.FlyoutMinWidth, owner.FlyoutMaxWidth) + horizontalShadowPadding,
             double.PositiveInfinity));
 
         var primaryScaling = Screens?.Primary?.Scaling ?? 1.0;
@@ -88,19 +91,19 @@ internal sealed class VelaTrayFlyoutWindow : Window
         if (screen is not null)
         {
             var desired = DesiredSize;
-            var estWidth = desired.Width > 10 ? desired.Width : owner.FlyoutMinWidth + 24;
+            var estWidth = desired.Width > 10 ? desired.Width : owner.FlyoutMinWidth + horizontalShadowPadding;
             var estHeight = desired.Height > 10 ? desired.Height : 220.0;
             var pxWidth = Math.Max(1, (int)Math.Ceiling(estWidth * screen.Scaling));
             var pxHeight = Math.Max(1, (int)Math.Ceiling(estHeight * screen.Scaling));
-            var edgeMargin = (int)Math.Round(10 * screen.Scaling);
 
+            // TrayShadowMargin already provides transparent breathing room around the visible card.
             var layout = VelaTrayFlyoutPositioner.ComputePosition(
                 screen.WorkingArea,
                 new PixelSize(pxWidth, pxHeight),
                 resolvedAnchor,
                 owner.FlyoutPlacement,
                 OperatingSystem.IsMacOS(),
-                edgeMargin);
+                edgeMarginPx: 0);
 
             Position = layout.Position;
             anchoredAtTop = layout.AnchoredAtTop;
@@ -120,6 +123,8 @@ internal sealed class VelaTrayFlyoutWindow : Window
             VelaMacOsStatusItem.ActivateApplication();
 
         Show();
+        if (OperatingSystem.IsMacOS())
+            VelaMacOsStatusItem.SetWindowHasShadow(this, false);
         Activate();
         if (OperatingSystem.IsWindows())
             VelaWindowsTrayIcon.BringWindowToForeground(this);
@@ -137,7 +142,6 @@ internal sealed class VelaTrayFlyoutWindow : Window
 
             var pxWidth = Math.Max(1, (int)Math.Ceiling(actual.Width * screen.Scaling));
             var pxHeight = Math.Max(1, (int)Math.Ceiling(actual.Height * screen.Scaling));
-            var edgeMargin = (int)Math.Round(10 * screen.Scaling);
 
             var refined = VelaTrayFlyoutPositioner.ComputePosition(
                 screen.WorkingArea,
@@ -145,7 +149,7 @@ internal sealed class VelaTrayFlyoutWindow : Window
                 resolvedAnchor,
                 owner.FlyoutPlacement,
                 OperatingSystem.IsMacOS(),
-                edgeMargin);
+                edgeMarginPx: 0);
 
             Position = refined.Position;
         }, DispatcherPriority.Loaded);
@@ -255,11 +259,12 @@ internal sealed class VelaTrayFlyoutWindow : Window
                 BlurRadius = 56.0,
                 TintLevel = VelaGlassTintLevel.HighContrast,
                 Content = inner,
+                [!VelaGlassCard.CardShadowProperty] = VelaResourceBinding.Create("VelaShadowPopup"),
             };
 
             return new VelaPopupSurface
             {
-                Margin = new Thickness(12, 8, 12, 16),
+                Margin = TrayShadowMargin,
                 Background = Brushes.Transparent,
                 BorderThickness = new Thickness(0),
                 Padding = new Thickness(0),
@@ -280,7 +285,7 @@ internal sealed class VelaTrayFlyoutWindow : Window
 
             return new VelaPopupSurface
             {
-                Margin = new Thickness(12, 8, 12, 16),
+                Margin = TrayShadowMargin,
                 Background = Brushes.Transparent,
                 BorderThickness = new Thickness(0),
                 Padding = new Thickness(0),
@@ -290,7 +295,7 @@ internal sealed class VelaTrayFlyoutWindow : Window
 
         var surface = new VelaPopupSurface
         {
-            Margin = new Thickness(10, 6, 10, 14),
+            Margin = TrayShadowMargin,
             MinWidth = minWidth,
             MaxWidth = maxWidth,
             Padding = owner.FlyoutPadding,
@@ -298,7 +303,7 @@ internal sealed class VelaTrayFlyoutWindow : Window
             BorderThickness = new Thickness(1),
             Child = inner,
             [!Border.BorderBrushProperty] = VelaResourceBinding.Create("VelaBorderBrush"),
-            [!Border.BoxShadowProperty] = VelaResourceBinding.Create("VelaShadowFloating"),
+            [!Border.BoxShadowProperty] = VelaResourceBinding.Create("VelaShadowPopup"),
         };
 
         if (material == VelaSurfaceMaterial.Frosted)

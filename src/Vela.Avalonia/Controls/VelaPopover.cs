@@ -36,7 +36,15 @@ public class VelaPopover : ContentControl
     protected override Type StyleKeyOverride => typeof(VelaPopover);
 
     private Control? _triggerHost;
+    private Popup? _popup;
     private VelaPopupSurface? _surface;
+
+    static VelaPopover()
+    {
+        PlacementProperty.Changed.AddClassHandler<VelaPopover>((p, _) => p.SyncPopupPlacement());
+        HorizontalOffsetProperty.Changed.AddClassHandler<VelaPopover>((p, _) => p.SyncPopupPlacement());
+        VerticalOffsetProperty.Changed.AddClassHandler<VelaPopover>((p, _) => p.SyncPopupPlacement());
+    }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
@@ -46,12 +54,13 @@ public class VelaPopover : ContentControl
             _triggerHost.RemoveHandler(Button.ClickEvent, OnTriggerClick);
 
         _triggerHost = e.NameScope.Find<Control>("PART_TriggerHost");
+        _popup = e.NameScope.Find<Popup>("PART_Popup");
         _surface = e.NameScope.Find<VelaPopupSurface>("PART_Surface");
 
         if (_triggerHost is not null)
             _triggerHost.AddHandler(Button.ClickEvent, OnTriggerClick);
 
-        SyncSurfaceDirection();
+        SyncPopupPlacement();
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
@@ -63,19 +72,33 @@ public class VelaPopover : ContentControl
 
     private void OnTriggerClick(object? sender, RoutedEventArgs e)
     {
-        SyncSurfaceDirection();
+        SyncPopupPlacement();
         IsOpen = !IsOpen;
     }
 
-    private void SyncSurfaceDirection()
+    private void SyncPopupPlacement()
     {
-        if (_surface is null) return;
-        (_surface.EnterOffsetX, _surface.EnterOffsetY) = Placement switch
+        if (_surface is not null)
         {
-            PlacementMode.Top or PlacementMode.TopEdgeAlignedLeft or PlacementMode.TopEdgeAlignedRight => (0.0, 5.0),
-            PlacementMode.Left or PlacementMode.LeftEdgeAlignedTop or PlacementMode.LeftEdgeAlignedBottom => (5.0, 0.0),
-            PlacementMode.Right or PlacementMode.RightEdgeAlignedTop or PlacementMode.RightEdgeAlignedBottom => (-5.0, 0.0),
-            _ => (0.0, -5.0),
-        };
+            (_surface.EnterOffsetX, _surface.EnterOffsetY) = Placement switch
+            {
+                PlacementMode.Top or PlacementMode.TopEdgeAlignedLeft or PlacementMode.TopEdgeAlignedRight => (0.0, 5.0),
+                PlacementMode.Left or PlacementMode.LeftEdgeAlignedTop or PlacementMode.LeftEdgeAlignedBottom => (5.0, 0.0),
+                PlacementMode.Right or PlacementMode.RightEdgeAlignedTop or PlacementMode.RightEdgeAlignedBottom => (-5.0, 0.0),
+                _ => (0.0, -5.0),
+            };
+        }
+
+        if (_popup is not null)
+        {
+            var shadowMargin = _surface?.Margin ?? VelaPopupSurface.DefaultShadowMargin;
+            var (compensatedX, compensatedY) = VelaPopupSurface.ComputeShadowCompensatedOffsets(
+                Placement,
+                shadowMargin,
+                HorizontalOffset,
+                VerticalOffset);
+            _popup.HorizontalOffset = compensatedX;
+            _popup.VerticalOffset = compensatedY;
+        }
     }
 }

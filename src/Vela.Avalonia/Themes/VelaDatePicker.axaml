@@ -135,16 +135,17 @@
             <Popup IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
                    PlacementTarget="PART_Trigger"
                    Placement="BottomEdgeAlignedLeft"
-                   VerticalOffset="6"
+                   HorizontalOffset="-20"
+                   VerticalOffset="-8"
                    IsLightDismissEnabled="True"
                    WindowManagerAddShadowHint="False">
-              <controls:VelaPopupSurface Margin="6,2,6,16"
+              <controls:VelaPopupSurface Margin="20,14,20,26"
                                          Padding="16"
                                          CornerRadius="18"
                                          BorderThickness="1"
                                          Background="{DynamicResource VelaSurfaceRaisedBrush}"
                                          BorderBrush="{DynamicResource VelaBorderBrush}"
-                                         BoxShadow="{DynamicResource VelaShadowFloating}">
+                                         BoxShadow="{DynamicResource VelaShadowPopup}">
                 <controls:VelaCalendar x:Name="PART_Calendar"
                                        SelectedDate="{TemplateBinding SelectedDate, Mode=TwoWay}" />
               </controls:VelaPopupSurface>

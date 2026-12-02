@@ -17,11 +17,9 @@
                  IsOpen="{TemplateBinding IsOpen, Mode=TwoWay}"
                  PlacementTarget="PART_TriggerHost"
                  Placement="{TemplateBinding Placement}"
-                 VerticalOffset="{TemplateBinding VerticalOffset}"
-                 HorizontalOffset="{TemplateBinding HorizontalOffset}"
                  IsLightDismissEnabled="True">
             <controls:VelaPopupSurface x:Name="PART_Surface"
-                                       Margin="8,4,8,16"
+                                       Margin="20,14,20,26"
                                        MinWidth="220"
                                        MaxWidth="360"
                                        Padding="16"
@@ -29,7 +27,7 @@
                                        BorderThickness="1"
                                        Background="{DynamicResource VelaSurfaceRaisedBrush}"
                                        BorderBrush="{DynamicResource VelaBorderBrush}"
-                                       BoxShadow="{DynamicResource VelaShadowFloating}">
+                                       BoxShadow="{DynamicResource VelaShadowPopup}">
               <ContentPresenter Content="{TemplateBinding PopoverContent}" />
             </controls:VelaPopupSurface>
           </Popup>

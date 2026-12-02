@@ -11,6 +11,12 @@ namespace Vela.Avalonia.Controls;
 /// </summary>
 public class VelaPopupSurface : Border
 {
+    /// <summary>
+    /// Standard transparent outer margin reserved around <see cref="VelaPopupSurface"/> so
+    /// <c>VelaShadowPopup</c> fades to zero alpha before reaching the native popup window boundary.
+    /// </summary>
+    public static readonly Thickness DefaultShadowMargin = new(20, 14, 20, 26);
+
     public static readonly StyledProperty<double> EnterOffsetXProperty =
         AvaloniaProperty.Register<VelaPopupSurface, double>(nameof(EnterOffsetX), 0.0);
 
@@ -19,6 +25,56 @@ public class VelaPopupSurface : Border
 
     public double EnterOffsetX { get => GetValue(EnterOffsetXProperty); set => SetValue(EnterOffsetXProperty, value); }
     public double EnterOffsetY { get => GetValue(EnterOffsetYProperty); set => SetValue(EnterOffsetYProperty, value); }
+
+    /// <summary>
+    /// Compensates a <see cref="Popup"/>'s <c>HorizontalOffset</c> and <c>VerticalOffset</c> for
+    /// the transparent shadow margin around <see cref="VelaPopupSurface"/> so the visible card edge
+    /// remains aligned with the trigger or pointer.
+    /// </summary>
+    public static (double HorizontalOffset, double VerticalOffset) ComputeShadowCompensatedOffsets(
+        PlacementMode placement,
+        Thickness shadowMargin,
+        double horizontalOffset,
+        double verticalOffset)
+    {
+        var dx = placement switch
+        {
+            PlacementMode.Pointer
+                or PlacementMode.BottomEdgeAlignedLeft
+                or PlacementMode.TopEdgeAlignedLeft
+                or PlacementMode.Right
+                or PlacementMode.RightEdgeAlignedTop
+                or PlacementMode.RightEdgeAlignedBottom => -shadowMargin.Left,
+
+            PlacementMode.BottomEdgeAlignedRight
+                or PlacementMode.TopEdgeAlignedRight
+                or PlacementMode.Left
+                or PlacementMode.LeftEdgeAlignedTop
+                or PlacementMode.LeftEdgeAlignedBottom => shadowMargin.Right,
+
+            _ => (shadowMargin.Right - shadowMargin.Left) * 0.5,
+        };
+
+        var dy = placement switch
+        {
+            PlacementMode.Pointer
+                or PlacementMode.Bottom
+                or PlacementMode.BottomEdgeAlignedLeft
+                or PlacementMode.BottomEdgeAlignedRight
+                or PlacementMode.LeftEdgeAlignedTop
+                or PlacementMode.RightEdgeAlignedTop => -shadowMargin.Top,
+
+            PlacementMode.Top
+                or PlacementMode.TopEdgeAlignedLeft
+                or PlacementMode.TopEdgeAlignedRight
+                or PlacementMode.LeftEdgeAlignedBottom
+                or PlacementMode.RightEdgeAlignedBottom => shadowMargin.Bottom,
+
+            _ => (shadowMargin.Bottom - shadowMargin.Top) * 0.5,
+        };
+
+        return (horizontalOffset + dx, verticalOffset + dy);
+    }
 
     private readonly SpringChannel _opacity = new(0.0, VelaMotionTokens.Springs.Snappy);
     private readonly SpringChannel _scale = new(0.97, VelaMotionTokens.Springs.Snappy);

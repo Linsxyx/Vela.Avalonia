@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
+using Avalonia.Controls;
 using Avalonia.Threading;
 
 namespace Vela.Avalonia.Controls;
@@ -209,6 +210,32 @@ internal sealed class VelaMacOsStatusItem : IDisposable
         catch
         {
             // Safe no-op if activation fails.
+        }
+    }
+
+    /// <summary>
+    /// Configures <c>NSWindow.hasShadow</c> on macOS so transparent frameless flyout windows
+    /// render only their unclipped Skia shadow without stacking a duplicate AppKit window shadow.
+    /// </summary>
+    public static void SetWindowHasShadow(Window window, bool hasShadow)
+    {
+        if (!OperatingSystem.IsMacOS())
+            return;
+
+        try
+        {
+            var platformHandle = window.TryGetPlatformHandle();
+            if (platformHandle is not { HandleDescriptor: "NSWindow" } || platformHandle.Handle == nint.Zero)
+                return;
+
+            objc_msgSend_Void_Byte(
+                platformHandle.Handle,
+                sel_registerName("setHasShadow:"),
+                hasShadow ? (byte)1 : (byte)0);
+        }
+        catch
+        {
+            // Safe no-op if native handle is unavailable.
         }
     }
 

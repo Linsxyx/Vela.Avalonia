@@ -50,15 +50,18 @@
           </Button>
 
           <Popup x:Name="PART_Popup"
+                 WindowManagerAddShadowHint="False"
                  PlacementTarget="{Binding ElementName=PART_Trigger}"
                  Placement="BottomEdgeAlignedLeft"
-                 VerticalOffset="4"
+                 HorizontalOffset="-20"
+                 VerticalOffset="-10"
                  IsLightDismissEnabled="True">
             <controls:VelaPopupSurface x:Name="PART_PopupSurface"
+                                       Margin="20,14,20,26"
                                        Background="{DynamicResource VelaSurfaceRaisedBrush}"
                                        BorderBrush="{DynamicResource VelaBorderBrush}"
                                        BorderThickness="1"
-                                       BoxShadow="{DynamicResource VelaShadowFloating}"
+                                       BoxShadow="{DynamicResource VelaShadowPopup}"
                                        CornerRadius="10"
                                        Padding="4"
                                        MinWidth="{TemplateBinding MinMenuWidth}">

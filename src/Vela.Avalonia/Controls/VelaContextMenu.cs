@@ -209,13 +209,23 @@ public class VelaContextMenu : StyledElement
 
         AttachTargetDetachWatch(target);
 
-        _popup.PlacementTarget = target;
-        _popup.Placement = showAtPointer
+        var effectivePlacement = showAtPointer
             ? PlacementMode.Pointer
             : (Placement == PlacementMode.Pointer ? PlacementMode.BottomEdgeAlignedLeft : Placement);
+        var requestedVerticalOffset = showAtPointer
+            ? VerticalOffset
+            : (VerticalOffset == 0.0 ? 4.0 : VerticalOffset);
+        var (compensatedX, compensatedY) = VelaPopupSurface.ComputeShadowCompensatedOffsets(
+            effectivePlacement,
+            _surface.Margin,
+            HorizontalOffset,
+            requestedVerticalOffset);
+
+        _popup.PlacementTarget = target;
+        _popup.Placement = effectivePlacement;
         _popup.PlacementGravity = showAtPointer ? PopupGravity.BottomRight : PopupGravity.BottomRight;
-        _popup.HorizontalOffset = HorizontalOffset;
-        _popup.VerticalOffset = showAtPointer ? VerticalOffset : (VerticalOffset == 0.0 ? 4.0 : VerticalOffset);
+        _popup.HorizontalOffset = compensatedX;
+        _popup.VerticalOffset = compensatedY;
 
         _surface.EnterOffsetX = 0.0;
         _surface.EnterOffsetY = showAtPointer ? -3.0 : -5.0;
@@ -398,11 +408,17 @@ public class VelaContextMenu : StyledElement
         if (_popup is null || _surface is null)
             return;
 
+        var (compensatedX, compensatedY) = VelaPopupSurface.ComputeShadowCompensatedOffsets(
+            PlacementMode.RightEdgeAlignedTop,
+            _surface.Margin,
+            10.0,
+            -5.0);
+
         _popup.IsLightDismissEnabled = false;
         _popup.PlacementTarget = anchorRow;
         _popup.Placement = PlacementMode.RightEdgeAlignedTop;
-        _popup.HorizontalOffset = 4.0;
-        _popup.VerticalOffset = -5.0;
+        _popup.HorizontalOffset = compensatedX;
+        _popup.VerticalOffset = compensatedY;
 
         _surface.EnterOffsetX = -4.0;
         _surface.EnterOffsetY = 0.0;
@@ -540,7 +556,7 @@ public class VelaContextMenu : StyledElement
 
             _surface = new VelaPopupSurface
             {
-                Margin = new Thickness(6, 4, 6, 14),
+                Margin = VelaPopupSurface.DefaultShadowMargin,
                 MinWidth = MenuMinWidth,
                 Padding = new Thickness(5),
                 CornerRadius = new CornerRadius(14),
@@ -550,7 +566,7 @@ public class VelaContextMenu : StyledElement
             };
             _surface[!Border.BackgroundProperty] = VelaResourceBinding.Create("VelaSurfaceRaisedBrush");
             _surface[!Border.BorderBrushProperty] = VelaResourceBinding.Create("VelaBorderBrush");
-            _surface[!Border.BoxShadowProperty] = VelaResourceBinding.Create("VelaShadowFloating");
+            _surface[!Border.BoxShadowProperty] = VelaResourceBinding.Create("VelaShadowPopup");
             _surface.KeyDown += OnSurfaceKeyDown;
 
             _highlight[!Border.BackgroundProperty] = VelaResourceBinding.Create("VelaSurfaceMutedBrush");

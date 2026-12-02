@@ -82,18 +82,19 @@
             <Popup x:Name="PART_Popup"
                    WindowManagerAddShadowHint="False"
                    IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
-                   MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
                    PlacementTarget="PART_Anchor"
                    Placement="BottomEdgeAlignedLeft"
-                   VerticalOffset="6"
+                   HorizontalOffset="-20"
+                   VerticalOffset="-8"
                    IsLightDismissEnabled="True">
-              <controls:VelaPopupSurface Margin="6,2,6,14"
+              <controls:VelaPopupSurface Margin="20,14,20,26"
+                                         MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
                                          Padding="5"
                                          CornerRadius="14"
                                          BorderThickness="1"
                                          Background="{DynamicResource VelaSurfaceRaisedBrush}"
                                          BorderBrush="{DynamicResource VelaBorderBrush}"
-                                         BoxShadow="{DynamicResource VelaShadowFloating}">
+                                         BoxShadow="{DynamicResource VelaShadowPopup}">
                 <StackPanel>
                   <ListBox x:Name="PART_ListBox"
                            MaxHeight="240"

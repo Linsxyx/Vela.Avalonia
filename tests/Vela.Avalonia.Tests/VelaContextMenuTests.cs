@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Vela.Avalonia.Controls;
@@ -57,5 +58,34 @@ public class VelaContextMenuTests
 
         Assert.Equal(-1, VelaContextMenu.ComputeNextFocusableIndex(flags, -1, Key.Down));
         Assert.Equal(-1, VelaContextMenu.ComputeNextFocusableIndex(flags, 0, Key.Home));
+    }
+
+    [Theory]
+    [InlineData(PlacementMode.Pointer, 0, 0, -20, -14)]
+    [InlineData(PlacementMode.BottomEdgeAlignedLeft, 0, 6, -20, -8)]
+    [InlineData(PlacementMode.BottomEdgeAlignedRight, 0, 6, 20, -8)]
+    [InlineData(PlacementMode.Bottom, 0, 6, 0, -8)]
+    [InlineData(PlacementMode.Top, 0, -6, 0, 20)]
+    [InlineData(PlacementMode.TopEdgeAlignedLeft, 0, -6, -20, 20)]
+    [InlineData(PlacementMode.TopEdgeAlignedRight, 0, -6, 20, 20)]
+    [InlineData(PlacementMode.RightEdgeAlignedTop, 10, -5, -10, -19)]
+    [InlineData(PlacementMode.LeftEdgeAlignedTop, -4, 0, 16, -14)]
+    [InlineData(PlacementMode.Right, 4, 0, -16, 6)]
+    [InlineData(PlacementMode.Left, -4, 0, 16, 6)]
+    public void ComputeShadowCompensatedOffsets_AlignsVisibleCardAcrossPlacements(
+        PlacementMode placement,
+        double requestedX,
+        double requestedY,
+        double expectedX,
+        double expectedY)
+    {
+        var (actualX, actualY) = VelaPopupSurface.ComputeShadowCompensatedOffsets(
+            placement,
+            VelaPopupSurface.DefaultShadowMargin,
+            requestedX,
+            requestedY);
+
+        Assert.Equal(expectedX, actualX, precision: 6);
+        Assert.Equal(expectedY, actualY, precision: 6);
     }
 }
