@@ -15,6 +15,30 @@
         </StackPanel>
       </Grid>
 
+      <!-- 0. Morphing Collection Showcase -->
+      <Border Classes="card">
+        <StackPanel Spacing="18">
+          <StackPanel Spacing="6">
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <TextBlock Text="{DynamicResource StrMorphCollectionTitle}"
+                         FontSize="22"
+                         FontWeight="SemiBold"
+                         Foreground="{DynamicResource VelaForegroundBrush}"
+                         VerticalAlignment="Center" />
+              <vela:VelaBadge Tone="Accent" Size="Small" IsPill="True" Content="5 Layouts · 3D Spring Morph" />
+            </StackPanel>
+            <TextBlock Text="{DynamicResource StrMorphCollectionDesc}"
+                       FontSize="13"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource VelaTextSecondaryBrush}" />
+          </StackPanel>
+
+          <vela:VelaMorphCollection ItemsSource="{Binding CollectionItems}"
+                                    LayoutMode="{Binding CollectionLayoutMode, Mode=TwoWay}"
+                                    StageHeight="556" />
+        </StackPanel>
+      </Border>
+
       <!-- 1. Glass Menu Card -->
       <Border Classes="card">
         <StackPanel Spacing="18">

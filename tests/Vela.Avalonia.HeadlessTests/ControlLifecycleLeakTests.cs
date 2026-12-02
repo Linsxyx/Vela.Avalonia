@@ -48,6 +48,7 @@ public class ControlLifecycleLeakTests
         nameof(VelaLiquidGlass),
         nameof(VelaListBox),
         nameof(VelaMenuBar),
+        nameof(VelaMorphCollection),
         nameof(VelaNavigationView),
         nameof(VelaPageDeck),
         nameof(VelaPagination),
@@ -140,6 +141,16 @@ public class ControlLifecycleLeakTests
         nameof(VelaLiquidGlass) => new VelaLiquidGlass { Width = 240, Height = 120, Content = new TextBlock { Text = "Optical" } },
         nameof(VelaListBox) => new VelaListBox { ItemsSource = new[] { "A", "B", "C" } },
         nameof(VelaMenuBar) => new VelaMenuBar(),
+        nameof(VelaMorphCollection) => new VelaMorphCollection
+        {
+            StageHeight = 320,
+            ItemsSource = new[]
+            {
+                new VelaMorphItem { Title = "Tray", Subtitle = "Stone", MetaText = "$96", Kind = VelaMorphArtworkKind.Typographic },
+                new VelaMorphItem { Title = "Emma", Subtitle = "Ceramicist", MetaText = "2 pieces", Kind = VelaMorphArtworkKind.MeshGradient, AspectRatio = 0.75 },
+                new VelaMorphItem { Title = "Lamp", Subtitle = "Glass", MetaText = "$248", Kind = VelaMorphArtworkKind.EditorialScene, SceneKey = "OpalLamp", AspectRatio = 0.7 },
+            },
+        },
         nameof(VelaNavigationView) => new VelaNavigationView(),
         nameof(VelaPageDeck) => new VelaPageDeck(),
         nameof(VelaPagination) => new VelaPagination { TotalPages = 10, CurrentPage = 2 },

@@ -434,4 +434,6 @@
   <x:String x:Key="StrGlassMenuDesc">A glass trigger that morphs into its menu, with a gliding highlight and in-place submenu drill-in.</x:String>
   <x:String x:Key="StrGlassMenuHint">Click outside or press Esc to collapse · ↑/↓ to glide · → to enter submenu.</x:String>
   <x:String x:Key="StrToggleMenu">Toggle Menu</x:String>
+  <x:String x:Key="StrMorphCollectionTitle">One collection, five ways to browse</x:String>
+  <x:String x:Key="StrMorphCollectionDesc">The Kiln &amp; Loom autumn edit: 14 pieces from 10 makers. Switch the view and every card travels to its new place.</x:String>
 </ResourceDictionary>

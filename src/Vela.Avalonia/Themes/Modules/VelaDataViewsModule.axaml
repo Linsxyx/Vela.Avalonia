@@ -7,5 +7,6 @@
     <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaDataGrid.axaml" />
     <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaTreeTable.axaml" />
     <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaDragList.axaml" />
+    <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaMorphCollection.axaml" />
   </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>
