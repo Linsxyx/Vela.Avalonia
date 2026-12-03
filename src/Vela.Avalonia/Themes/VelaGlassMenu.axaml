@@ -88,6 +88,7 @@
                 <!-- Expanded menu -->
                 <Grid x:Name="PART_MenuLayer"
                       Margin="6"
+                      Background="Transparent"
                       Opacity="0"
                       IsVisible="False"
                       IsHitTestVisible="False">

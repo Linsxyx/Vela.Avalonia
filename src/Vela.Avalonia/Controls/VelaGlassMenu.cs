@@ -464,7 +464,7 @@ public class VelaGlassMenu : TemplatedControl, IVelaBackdropCacheOwner
         if (IsOpen)
         {
             _focusedRowIndex = -1;
-            HideHighlight();
+            HideHighlight(resetPlacement: false);
         }
     }
 
@@ -863,9 +863,10 @@ public class VelaGlassMenu : TemplatedControl, IVelaBackdropCacheOwner
             _runner.Wake();
     }
 
-    private void HideHighlight()
+    private void HideHighlight(bool resetPlacement = true)
     {
-        _highlightPlaced = false;
+        if (resetPlacement)
+            _highlightPlaced = false;
 
         if (VelaMotionOptions.ReducedMotion)
         {
