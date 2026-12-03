@@ -25,9 +25,24 @@ public class VelaBarChart : Control
     public static readonly StyledProperty<string> ValueSuffixProperty =
         AvaloniaProperty.Register<VelaBarChart, string>(nameof(ValueSuffix), string.Empty);
 
+    /// <summary>Only every N-th X axis label is drawn (index % N == 0); the hovered bar's label is always drawn. Clamped to at least 1.</summary>
+    public static readonly StyledProperty<int> LabelStrideProperty =
+        AvaloniaProperty.Register<VelaBarChart, int>(nameof(LabelStride), 1, coerce: (_, v) => Math.Max(1, v));
+
+    /// <summary>Formats the hover pill value. When null, uses "{ValuePrefix}{compact value}{ValueSuffix}".</summary>
+    public static readonly StyledProperty<Func<double, string>?> ValueFormatterProperty =
+        AvaloniaProperty.Register<VelaBarChart, Func<double, string>?>(nameof(ValueFormatter));
+
+    /// <summary>Formats the Y axis tick labels. When null, uses "{ValuePrefix}{compact value}".</summary>
+    public static readonly StyledProperty<Func<double, string>?> AxisLabelFormatterProperty =
+        AvaloniaProperty.Register<VelaBarChart, Func<double, string>?>(nameof(AxisLabelFormatter));
+
     public IReadOnlyList<VelaBarDatum>? Data { get => GetValue(DataProperty); set => SetValue(DataProperty, value); }
     public string ValuePrefix { get => GetValue(ValuePrefixProperty); set => SetValue(ValuePrefixProperty, value); }
     public string ValueSuffix { get => GetValue(ValueSuffixProperty); set => SetValue(ValueSuffixProperty, value); }
+    public int LabelStride { get => GetValue(LabelStrideProperty); set => SetValue(LabelStrideProperty, Math.Max(1, value)); }
+    public Func<double, string>? ValueFormatter { get => GetValue(ValueFormatterProperty); set => SetValue(ValueFormatterProperty, value); }
+    public Func<double, string>? AxisLabelFormatter { get => GetValue(AxisLabelFormatterProperty); set => SetValue(AxisLabelFormatterProperty, value); }
 
     private readonly List<SpringChannel> _heights = new();
     private readonly SpringChannel _maxYSpring = new(100.0, VelaMotionTokens.Springs.ChartSettle);
@@ -39,7 +54,7 @@ public class VelaBarChart : Control
 
     static VelaBarChart()
     {
-        AffectsRender<VelaBarChart>(ValuePrefixProperty, ValueSuffixProperty);
+        AffectsRender<VelaBarChart>(ValuePrefixProperty, ValueSuffixProperty, LabelStrideProperty, ValueFormatterProperty, AxisLabelFormatterProperty);
         DataProperty.Changed.AddClassHandler<VelaBarChart>((c, _) => c.OnDataChanged());
     }
 
@@ -165,13 +180,14 @@ public class VelaBarChart : Control
             var ratio = i / 4.0;
             var y = plot.Bottom - ratio * plot.Height;
             context.DrawLine(gridPen, new Point(plot.Left, y), new Point(plot.Right, y));
-            var ft = ChartPalette.MakeText($"{ValuePrefix}{ChartPalette.FormatCompact(maxY * ratio)}", 11, mutedBrush);
+            var ft = ChartPalette.MakeText(FormatAxisLabel(AxisLabelFormatter, ValuePrefix, maxY * ratio), 11, mutedBrush);
             context.DrawText(ft, new Point(plot.Left - ft.Width - 8, y - ft.Height / 2.0));
         }
 
         var slotW = plot.Width / items.Count;
         var barW = Math.Clamp(slotW * 0.56, 8.0, 44.0);
         var accent = ChartPalette.ResolveSeriesColor(this, 0);
+        var labelStride = LabelStride;
 
         _barRects.Clear();
         for (var i = 0; i < items.Count; i++)
@@ -188,16 +204,19 @@ public class VelaBarChart : Control
             var brush = new SolidColorBrush(color, dimmed ? 0.32 : 1.0);
             context.DrawRectangle(brush, null, new RoundedRect(barRect, 6, 6, 2, 2));
 
-            var labelFt = ChartPalette.MakeText(items[i].Label, 11.5, _hoveredIndex == i ? fgBrush : mutedBrush,
-                _hoveredIndex == i ? FontWeight.SemiBold : FontWeight.Normal);
-            context.DrawText(labelFt, new Point(barRect.Center.X - labelFt.Width / 2.0, plot.Bottom + 7));
+            if (ShouldDrawLabel(i, labelStride, _hoveredIndex))
+            {
+                var labelFt = ChartPalette.MakeText(items[i].Label, 11.5, _hoveredIndex == i ? fgBrush : mutedBrush,
+                    _hoveredIndex == i ? FontWeight.SemiBold : FontWeight.Normal);
+                context.DrawText(labelFt, new Point(barRect.Center.X - labelFt.Width / 2.0, plot.Bottom + 7));
+            }
         }
 
         // Floating pill above hovered bar
         if (_hoveredIndex >= 0 && _hoveredIndex < items.Count && _hoveredIndex < _barRects.Count)
         {
             var bar = _barRects[_hoveredIndex];
-            var text = $"{ValuePrefix}{ChartPalette.FormatCompact(items[_hoveredIndex].Value)}{ValueSuffix}";
+            var text = FormatValue(ValueFormatter, ValuePrefix, ValueSuffix, items[_hoveredIndex].Value);
             var ft = ChartPalette.MakeText(text, 11.5, bgBrush, FontWeight.SemiBold);
             var pillW = ft.Width + 16;
             var pillH = 22.0;
@@ -207,4 +226,16 @@ public class VelaBarChart : Control
             context.DrawText(ft, new Point(px + 8, py + (pillH - ft.Height) / 2.0));
         }
     }
+
+    /// <summary>X axis label visibility: every <paramref name="stride"/>-th label, plus the hovered bar's label.</summary>
+    internal static bool ShouldDrawLabel(int index, int stride, int hoveredIndex)
+        => index == hoveredIndex || index % Math.Max(1, stride) == 0;
+
+    /// <summary>Hover pill text: custom formatter when provided, otherwise prefix + compact value + suffix.</summary>
+    internal static string FormatValue(Func<double, string>? formatter, string? prefix, string? suffix, double value)
+        => formatter?.Invoke(value) ?? $"{prefix}{ChartPalette.FormatCompact(value)}{suffix}";
+
+    /// <summary>Y axis tick text: custom formatter when provided, otherwise prefix + compact value.</summary>
+    internal static string FormatAxisLabel(Func<double, string>? formatter, string? prefix, double value)
+        => formatter?.Invoke(value) ?? $"{prefix}{ChartPalette.FormatCompact(value)}";
 }

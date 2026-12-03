@@ -115,6 +115,27 @@
           </ScrollViewer>
         </StackPanel>
       </Border>
+
+      <!-- 5. Localized configuration (Monday-first heatmap + 24h bar chart with label stride) -->
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="cardTitle" Text="中文配置 · 周一开头热力图 / 24 小时分布" />
+          <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <charts:VelaActivityHeatmap Entries="{Binding HeatmapEntries}"
+                                        Weeks="36"
+                                        FirstDayOfWeek="Monday"
+                                        DayLabels="{Binding ZhHeatmapDayLabels}"
+                                        MonthLabelFormatter="{Binding ZhHeatmapMonthFormatter}"
+                                        TooltipFormatter="{Binding ZhHeatmapTooltipFormatter}"
+                                        HoverHintText="悬停任意方块查看当日播放次数" />
+          </ScrollViewer>
+          <charts:VelaBarChart Height="212"
+                               LabelStride="3"
+                               Data="{Binding HourlyBarData}"
+                               ValueFormatter="{Binding ZhPlayCountFormatter}"
+                               AxisLabelFormatter="{Binding ZhAxisFormatter}" />
+        </StackPanel>
+      </Border>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

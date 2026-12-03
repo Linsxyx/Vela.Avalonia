@@ -48,6 +48,17 @@ public partial class ChartsViewModel : ViewModelBase
 
     public IReadOnlyList<VelaHeatmapEntry> HeatmapEntries { get; }
 
+    // Chinese configuration sample: Monday-first rows, localized month/tooltip text and an hourly bar chart.
+    public IReadOnlyList<string> ZhHeatmapDayLabels { get; } = ["周一", "", "周三", "", "周五", "", "周日"];
+    public Func<DateTime, string> ZhHeatmapMonthFormatter { get; } = d => $"{d.Month}月";
+    public Func<DateTime, int, string> ZhHeatmapTooltipFormatter { get; } = (d, n) => $"{d:yyyy年M月d日} · 播放 {n} 首";
+    public Func<double, string> ZhPlayCountFormatter { get; } = v => $"{v:0} 首";
+    public Func<double, string> ZhAxisFormatter { get; } = v => $"{v:0}";
+
+    public IReadOnlyList<VelaBarDatum> HourlyBarData { get; } = Enumerable.Range(0, 24)
+        .Select(h => new VelaBarDatum($"{h}时", Math.Round(6 + 18 * Math.Exp(-Math.Pow((h - 21) / 3.2, 2)) + 9 * Math.Exp(-Math.Pow((h - 12) / 2.5, 2)))))
+        .ToArray();
+
     public ChartsViewModel()
     {
         RefreshAllCharts();
