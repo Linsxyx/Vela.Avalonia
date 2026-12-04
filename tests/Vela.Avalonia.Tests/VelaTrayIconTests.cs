@@ -1,5 +1,7 @@
 using System.Buffers.Binary;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Text;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls;
@@ -535,9 +537,15 @@ public class VelaTrayIconTests
     {
         var expectedNotifySize = nint.Size == 8 ? 976 : 956;
         var expectedWndClassSize = nint.Size == 8 ? 80 : 48;
+        var expectedTipOffset = nint.Size == 8 ? 40 : 24;
+        var expectedStateOffset = expectedTipOffset + 128 * sizeof(ushort);
 
         Assert.Equal(expectedNotifySize, Unsafe.SizeOf<VelaWindowsTrayIcon.NOTIFYICONDATAW>());
+        Assert.Equal(expectedNotifySize, Marshal.SizeOf<VelaWindowsTrayIcon.NOTIFYICONDATAW>());
+        Assert.Equal(expectedTipOffset, (int)Marshal.OffsetOf<VelaWindowsTrayIcon.NOTIFYICONDATAW>(nameof(VelaWindowsTrayIcon.NOTIFYICONDATAW.szTip)));
+        Assert.Equal(expectedStateOffset, (int)Marshal.OffsetOf<VelaWindowsTrayIcon.NOTIFYICONDATAW>(nameof(VelaWindowsTrayIcon.NOTIFYICONDATAW.dwState)));
         Assert.Equal(expectedWndClassSize, Unsafe.SizeOf<VelaWindowsTrayIcon.WNDCLASSEXW>());
+        Assert.Equal(expectedWndClassSize, Marshal.SizeOf<VelaWindowsTrayIcon.WNDCLASSEXW>());
     }
 
     [Fact]
@@ -592,20 +600,48 @@ public class VelaTrayIconTests
     [Fact]
     public void WindowsTrayIcon_WriteFixedTip_TruncatesAndNullTerminatesAt127Chars()
     {
-        var tip = new VelaWindowsTrayIcon.FixedChar128();
+        var tip = new VelaWindowsTrayIcon.FixedWChar128();
         var longText = new string('A', 200);
         VelaWindowsTrayIcon.WriteFixedTip(ref tip, longText);
 
-        ReadOnlySpan<char> span = tip;
+        ReadOnlySpan<char> span = MemoryMarshal.Cast<ushort, char>((ReadOnlySpan<ushort>)tip);
         Assert.Equal(128, span.Length);
         Assert.Equal('A', span[0]);
         Assert.Equal('A', span[126]);
         Assert.Equal('\0', span[127]);
 
         VelaWindowsTrayIcon.WriteFixedTip(ref tip, "KA Music");
-        span = tip;
+        span = MemoryMarshal.Cast<ushort, char>((ReadOnlySpan<ushort>)tip);
         Assert.Equal("KA Music", span[..8].ToString());
         Assert.Equal('\0', span[8]);
+    }
+
+    [Fact]
+    public void WindowsTrayIcon_NotifyIconData_MarshalsUnicodeTipAsUtf16Le()
+    {
+        const string expectedTip = "正在播放: ろうそく - CIEL · KA Music";
+        var nid = new VelaWindowsTrayIcon.NOTIFYICONDATAW
+        {
+            cbSize = (uint)Unsafe.SizeOf<VelaWindowsTrayIcon.NOTIFYICONDATAW>(),
+        };
+        VelaWindowsTrayIcon.WriteFixedTip(ref nid.szTip, expectedTip);
+
+        var size = Marshal.SizeOf<VelaWindowsTrayIcon.NOTIFYICONDATAW>();
+        var buffer = Marshal.AllocHGlobal(size);
+        try
+        {
+            Marshal.StructureToPtr(nid, buffer, fDeleteOld: false);
+            var bytes = new byte[size];
+            Marshal.Copy(buffer, bytes, 0, size);
+
+            var tipOffset = (int)Marshal.OffsetOf<VelaWindowsTrayIcon.NOTIFYICONDATAW>(nameof(VelaWindowsTrayIcon.NOTIFYICONDATAW.szTip));
+            var decoded = Encoding.Unicode.GetString(bytes, tipOffset, 128 * sizeof(ushort)).TrimEnd('\0');
+            Assert.Equal(expectedTip, decoded);
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(buffer);
+        }
     }
 
     private static bool HasColorInRect(SKBitmap bmp, int x0, int y0, int x1, int y1, SKColor target, int tolerance)

@@ -453,9 +453,9 @@ internal sealed class VelaWindowsTrayIcon : IDisposable
         return data;
     }
 
-    internal static void WriteFixedTip(ref FixedChar128 dest, string? text)
+    internal static void WriteFixedTip(ref FixedWChar128 dest, string? text)
     {
-        Span<char> span = dest;
+        Span<char> span = MemoryMarshal.Cast<ushort, char>((Span<ushort>)dest);
         span.Clear();
         if (string.IsNullOrEmpty(text))
             return;
@@ -468,22 +468,24 @@ internal sealed class VelaWindowsTrayIcon : IDisposable
     [UnmanagedFunctionPointer(CallingConvention.Winapi)]
     private delegate nint WndProcDelegate(nint hWnd, uint msg, nuint wParam, nint lParam);
 
+    // Use ushort (UTF-16 code units) rather than char so inline buffers are unconditionally blittable
+    // for P/Invoke and NativeAOT regardless of StructLayout CharSet.
     [InlineArray(128)]
-    internal struct FixedChar128
+    internal struct FixedWChar128
     {
-        private char _element0;
+        private ushort _element0;
     }
 
     [InlineArray(256)]
-    internal struct FixedChar256
+    internal struct FixedWChar256
     {
-        private char _element0;
+        private ushort _element0;
     }
 
     [InlineArray(64)]
-    internal struct FixedChar64
+    internal struct FixedWChar64
     {
-        private char _element0;
+        private ushort _element0;
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -512,12 +514,12 @@ internal sealed class VelaWindowsTrayIcon : IDisposable
         public uint uFlags;
         public uint uCallbackMessage;
         public nint hIcon;
-        public FixedChar128 szTip;
+        public FixedWChar128 szTip;
         public uint dwState;
         public uint dwStateMask;
-        public FixedChar256 szInfo;
+        public FixedWChar256 szInfo;
         public uint uTimeoutOrVersion;
-        public FixedChar64 szInfoTitle;
+        public FixedWChar64 szInfoTitle;
         public uint dwInfoFlags;
         public Guid guidItem;
         public nint hBalloonIcon;
@@ -572,7 +574,7 @@ internal sealed class VelaWindowsTrayIcon : IDisposable
     [DllImport("user32.dll")]
     private static extern int DestroyIcon(nint hIcon);
 
-    [DllImport("shell32.dll")]
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool Shell_NotifyIconW(uint dwMessage, ref NOTIFYICONDATAW lpdata);
 }
