@@ -150,7 +150,19 @@ public class VelaContextMenu : StyledElement
 
     private void OnItemsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
-        if (e.OldItems is not null)
+        // Transient submenus borrow items owned logically by their parent VelaMenuItem.
+        if (_parentMenu is not null)
+            return;
+
+        if (e.Action == NotifyCollectionChangedAction.Reset)
+        {
+            for (var i = LogicalChildren.Count - 1; i >= 0; i--)
+            {
+                if (LogicalChildren[i] is VelaMenuItem existing && !Items.Contains(existing))
+                    LogicalChildren.RemoveAt(i);
+            }
+        }
+        else if (e.OldItems is not null)
         {
             foreach (VelaMenuItem oldItem in e.OldItems)
                 LogicalChildren.Remove(oldItem);
@@ -365,9 +377,9 @@ public class VelaContextMenu : StyledElement
         var submenu = _activeSubmenu;
         _activeSubmenu = null;
         _activeSubmenuAnchor = null;
-        submenu._parentMenu = null;
         submenu.Close();
         submenu.Items.Clear();
+        submenu._parentMenu = null;
     }
 
     private void OpenSubmenu(VelaMenuItem parentItem, Border anchorRow)

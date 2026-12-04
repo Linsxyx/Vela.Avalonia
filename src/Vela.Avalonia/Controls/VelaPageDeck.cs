@@ -147,6 +147,18 @@ public sealed class VelaPageDeck : Panel
         var cacheHit = false;
         PageSlot? targetSlot = null;
 
+        // Deactivate outgoing page first when in None mode so a factory returning a
+        // reused Control instance can safely re-attach it to this deck without colliding
+        // with the outgoing slot's parent.
+        var previous = _activeSlot;
+        if (previous is not null && mode == VelaPageCacheMode.None)
+        {
+            NotifyLifecycle(previous.Visual, entering: false);
+            EvictSlot(previous);
+            _activeSlot = null;
+            previous = null;
+        }
+
         if (mode != VelaPageCacheMode.None && _slots.TryGetValue(key, out var existing))
         {
             targetSlot = existing;
@@ -158,6 +170,24 @@ public sealed class VelaPageDeck : Panel
             if (raw is not null)
             {
                 var visual = WrapAsControl(raw);
+                if (visual.Parent is Panel oldPanel && ReferenceEquals(oldPanel, this))
+                {
+                    var owningSlot = _slots.Values.FirstOrDefault(s => ReferenceEquals(s.Visual, visual));
+                    if (owningSlot is not null)
+                    {
+                        if (ReferenceEquals(owningSlot, previous))
+                        {
+                            NotifyLifecycle(previous.Visual, entering: false);
+                            previous = null;
+                            _activeSlot = null;
+                        }
+                        EvictSlot(owningSlot);
+                    }
+                    else
+                    {
+                        oldPanel.Children.Remove(visual);
+                    }
+                }
                 targetSlot = new PageSlot
                 {
                     Key = key,
@@ -168,20 +198,12 @@ public sealed class VelaPageDeck : Panel
             }
         }
 
-        // Deactivate outgoing page
-        var previous = _activeSlot;
+        // Deactivate outgoing page (KeepAlive / Lru modes)
         if (previous is not null)
         {
             NotifyLifecycle(previous.Visual, entering: false);
-            if (mode == VelaPageCacheMode.None)
-            {
-                EvictSlot(previous);
-            }
-            else
-            {
-                VelaBackdropCacheHelper.SuspendSubtree(previous.Visual);
-                previous.Visual.IsVisible = false;
-            }
+            VelaBackdropCacheHelper.SuspendSubtree(previous.Visual);
+            previous.Visual.IsVisible = false;
         }
 
         // Activate incoming page

@@ -56,6 +56,7 @@ public class VelaTagInput : TemplatedControl
 
         if (_shell is not null)
             _shell.PointerPressed -= OnShellPointerPressed;
+        _wrapHost?.Children.Clear();
 
         _wrapHost = e.NameScope.Find<WrapPanel>("PART_WrapHost");
         _shell = e.NameScope.Find<Border>("PART_Shell");
@@ -142,6 +143,8 @@ public class VelaTagInput : TemplatedControl
 
         if (_entryBox is not null)
         {
+            if (_entryBox.Parent is Panel oldPanel)
+                oldPanel.Children.Remove(_entryBox);
             _entryBox.PlaceholderText = Tags.Count == 0 ? PlaceholderText : "Add more...";
             _wrapHost.Children.Add(_entryBox);
         }

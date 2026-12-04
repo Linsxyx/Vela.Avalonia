@@ -45,6 +45,7 @@ public class VelaSettingsGroup : TemplatedControl
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
+        _rowsHost?.Children.Clear();
         _rowsHost = e.NameScope.Find<StackPanel>("PART_RowsHost");
         RebuildRows();
     }
@@ -72,7 +73,10 @@ public class VelaSettingsGroup : TemplatedControl
                 });
             }
 
-            _rowsHost.Children.Add(Items[i]);
+            var item = Items[i];
+            if (item.Parent is Panel oldPanel)
+                oldPanel.Children.Remove(item);
+            _rowsHost.Children.Add(item);
         }
     }
 }

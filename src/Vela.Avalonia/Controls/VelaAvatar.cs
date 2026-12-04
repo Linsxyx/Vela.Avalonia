@@ -352,6 +352,7 @@ public class VelaAvatarGroup : TemplatedControl
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
+        ClearHostChildren();
         _host = e.NameScope.Find<StackPanel>("PART_Host");
         Rebuild();
     }
@@ -361,7 +362,7 @@ public class VelaAvatarGroup : TemplatedControl
         Rebuild();
     }
 
-    private void Rebuild()
+    private void ClearHostChildren()
     {
         if (_host is null)
             return;
@@ -372,6 +373,14 @@ public class VelaAvatarGroup : TemplatedControl
                 b.Child = null;
         }
         _host.Children.Clear();
+    }
+
+    private void Rebuild()
+    {
+        if (_host is null)
+            return;
+
+        ClearHostChildren();
 
         var limit = Math.Max(1, MaxVisible);
         var visibleCount = Math.Min(Items.Count, limit);
@@ -380,6 +389,10 @@ public class VelaAvatarGroup : TemplatedControl
         for (var i = 0; i < visibleCount; i++)
         {
             var avatar = Items[i];
+            if (avatar.Parent is Decorator oldDecorator)
+                oldDecorator.Child = null;
+            else if (avatar.Parent is Panel oldPanel)
+                oldPanel.Children.Remove(avatar);
             avatar.Size = Size;
 
             var ring = new Border

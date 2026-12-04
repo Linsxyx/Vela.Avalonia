@@ -201,6 +201,7 @@ public class VelaTrayIcon : StyledElement, IDisposable
     private VelaWindowsTrayIcon? _windowsTray;
     private VelaTrayFlyoutWindow? _flyoutWindow;
     private readonly List<Bitmap> _nativeMenuIconBitmaps = new();
+    private readonly List<VelaMenuItem> _trackedMenuItems = new();
     private long _lastFlyoutDismissTicks;
     private bool _allowRealClose;
     private bool _isDisposed;
@@ -1074,12 +1075,26 @@ public class VelaTrayIcon : StyledElement, IDisposable
 
     private void OnMenuItemsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
-        if (e.OldItems is not null)
+        if (e.Action == NotifyCollectionChangedAction.Reset)
+        {
+            for (var i = _trackedMenuItems.Count - 1; i >= 0; i--)
+            {
+                var tracked = _trackedMenuItems[i];
+                if (!MenuItems.Contains(tracked))
+                {
+                    tracked.PropertyChanged -= OnMenuItemPropertyChanged;
+                    LogicalChildren.Remove(tracked);
+                    _trackedMenuItems.RemoveAt(i);
+                }
+            }
+        }
+        else if (e.OldItems is not null)
         {
             foreach (VelaMenuItem oldItem in e.OldItems)
             {
                 oldItem.PropertyChanged -= OnMenuItemPropertyChanged;
                 LogicalChildren.Remove(oldItem);
+                _trackedMenuItems.Remove(oldItem);
             }
         }
         if (e.NewItems is not null)
@@ -1087,6 +1102,8 @@ public class VelaTrayIcon : StyledElement, IDisposable
             foreach (VelaMenuItem newItem in e.NewItems)
             {
                 newItem.PropertyChanged += OnMenuItemPropertyChanged;
+                if (!_trackedMenuItems.Contains(newItem))
+                    _trackedMenuItems.Add(newItem);
                 if (!LogicalChildren.Contains(newItem))
                     LogicalChildren.Add(newItem);
             }

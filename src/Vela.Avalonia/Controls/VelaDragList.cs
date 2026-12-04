@@ -410,7 +410,18 @@ public class VelaDragList : TemplatedControl
     {
         base.OnApplyTemplate(e);
         if (_itemsPanel is not null)
+        {
             _itemsPanel.LayoutUpdated -= OnItemsPanelLayoutUpdated;
+            foreach (var existing in _containers)
+            {
+                existing.ResetFlipOffset();
+                existing.Owner = null;
+                if (!ReferenceEquals(existing, existing.ItemData))
+                    existing.Content = null;
+            }
+            _containers.Clear();
+            _itemsPanel.Children.Clear();
+        }
 
         _itemsPanel = e.NameScope.Find<StackPanel>("PART_ItemsPanel");
         if (_itemsPanel is not null)
@@ -750,6 +761,8 @@ public class VelaDragList : TemplatedControl
         {
             existing.ResetFlipOffset();
             existing.Owner = null;
+            if (!ReferenceEquals(existing, existing.ItemData))
+                existing.Content = null;
         }
         _containers.Clear();
         _itemsPanel.Children.Clear();
@@ -775,6 +788,8 @@ public class VelaDragList : TemplatedControl
     {
         if (item is VelaDragItem existing)
         {
+            if (existing.Parent is Panel oldPanel)
+                oldPanel.Children.Remove(existing);
             existing.Owner = this;
             existing.ItemData = item;
             return existing;

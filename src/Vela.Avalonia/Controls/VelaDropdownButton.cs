@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls;
@@ -72,7 +73,15 @@ public class VelaMenuItem : StyledElement
     {
         Items.CollectionChanged += (_, e) =>
         {
-            if (e.OldItems is not null)
+            if (e.Action == NotifyCollectionChangedAction.Reset)
+            {
+                for (var i = LogicalChildren.Count - 1; i >= 0; i--)
+                {
+                    if (LogicalChildren[i] is VelaMenuItem existing && !Items.Contains(existing))
+                        LogicalChildren.RemoveAt(i);
+                }
+            }
+            else if (e.OldItems is not null)
             {
                 foreach (VelaMenuItem oldItem in e.OldItems)
                     LogicalChildren.Remove(oldItem);

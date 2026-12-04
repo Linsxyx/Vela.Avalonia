@@ -90,6 +90,15 @@ public class VelaToastHost : Panel
 
     public IDisposable ShowWithHandle(VelaToastOptions options)
     {
+        if (options.Content is not null)
+        {
+            foreach (var child in _stack.Children)
+            {
+                if (child is ToastCard existing && existing.IsDismissing && ReferenceEquals(existing.CustomContent, options.Content))
+                    existing.DetachCustomContent();
+            }
+        }
+
         var card = new ToastCard(options, OnCardDismissed);
         _activeToasts.Add(card);
         _stack.Children.Add(card);
@@ -119,6 +128,8 @@ public class VelaToastHost : Panel
 
     private void OnCardDismissed(ToastCard card)
     {
+        card.DetachCustomContent();
+        card.Child = null;
         _activeToasts.Remove(card);
         _stack.Children.Remove(card);
     }
@@ -133,7 +144,12 @@ public class VelaToastHost : Panel
         private readonly ScaleTransform _scaleTransform = new(0.96, 0.96);
         private readonly DispatcherTimer? _timer;
         private readonly Action<ToastCard> _onRemoved;
+        private StackPanel? _customContentHost;
+        private Control? _customContent;
         private bool _dismissing;
+
+        internal bool IsDismissing => _dismissing;
+        internal Control? CustomContent => _customContent;
 
         public ToastCard(VelaToastOptions options, Action<ToastCard> onRemoved)
         {
@@ -196,6 +212,16 @@ public class VelaToastHost : Panel
             base.OnDetachedFromVisualTree(e);
             _timer?.Stop();
             _runner.Stop();
+            if (_dismissing)
+                DetachCustomContent();
+        }
+
+        public void DetachCustomContent()
+        {
+            if (_customContentHost is not null && _customContent is not null)
+                _customContentHost.Children.Remove(_customContent);
+            _customContentHost = null;
+            _customContent = null;
         }
 
         protected override void OnPointerEntered(PointerEventArgs e)
@@ -306,6 +332,8 @@ public class VelaToastHost : Panel
             if (options.Content is not null)
             {
                 textStack.Children.Add(options.Content);
+                _customContentHost = textStack;
+                _customContent = options.Content;
             }
 
             Grid.SetColumn(textStack, 1);

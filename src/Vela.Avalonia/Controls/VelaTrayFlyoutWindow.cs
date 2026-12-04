@@ -174,10 +174,32 @@ internal sealed class VelaTrayFlyoutWindow : Window
             VelaBackdropCacheHelper.Release(_surface);
             VelaBackdropCacheHelper.SuspendSubtree(_surface);
         }
-        if (_headerPresenter is not null) _headerPresenter.Content = null;
-        if (_popoverPresenter is not null) _popoverPresenter.Content = null;
-        if (_footerPresenter is not null) _footerPresenter.Content = null;
+        if (_headerPresenter is not null)
+        {
+            _headerPresenter.Content = null;
+            _headerPresenter = null;
+        }
+        if (_popoverPresenter is not null)
+        {
+            _popoverPresenter.Content = null;
+            _popoverPresenter = null;
+        }
+        if (_footerPresenter is not null)
+        {
+            _footerPresenter.Content = null;
+            _footerPresenter = null;
+        }
         if (_menuTrack is not null) _menuTrack.PointerExited -= OnMenuPointerExited;
+        if (_surface is not null)
+        {
+            if (_surface.Child is ContentControl cc)
+                cc.Content = null;
+            else if (_surface.Child is Decorator dec)
+                dec.Child = null;
+            _surface.Child = null;
+            _surface = null;
+        }
+        Content = null;
         _menuTrack = null;
         _highlight = null;
         _hlTranslate = null;

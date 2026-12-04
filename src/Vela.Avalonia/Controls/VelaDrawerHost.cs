@@ -55,6 +55,10 @@ public class VelaDrawerHost : ContentControl
     private double _currentWidth = 390.0;
     private Action? _onClosed;
     private readonly List<IDisposable> _sheetBindings = new();
+    private Border? _hostedBodyBorder;
+    private ScrollViewer? _hostedBodyScroll;
+    private Panel? _hostedHeaderActionHost;
+    private Control? _hostedHeaderAction;
 
     public bool IsDrawerOpen => _isOpen;
 
@@ -177,6 +181,7 @@ public class VelaDrawerHost : ContentControl
         _sheet.Width = opts.Width;
         _sheet.HorizontalAlignment = opts.Side == VelaDrawerSide.Left ? HorizontalAlignment.Left : HorizontalAlignment.Right;
         ClearSheetBindings();
+        DetachHostedSheetContent();
         var chrome = BuildDrawerChrome(body, opts);
 
         if (opts.Material == VelaSurfaceMaterial.GlassCard)
@@ -343,6 +348,8 @@ public class VelaDrawerHost : ContentControl
                 opts.HeaderAction.VerticalAlignment = VerticalAlignment.Center;
                 Grid.SetColumn(opts.HeaderAction, 1);
                 headerGrid.Children.Add(opts.HeaderAction);
+                _hostedHeaderActionHost = headerGrid;
+                _hostedHeaderAction = opts.HeaderAction;
             }
 
             var closeBtn = new Button
@@ -379,19 +386,23 @@ public class VelaDrawerHost : ContentControl
 
         if (opts.WrapInScrollViewer)
         {
-            dock.Children.Add(new ScrollViewer
+            var bodyScroll = new ScrollViewer
             {
                 Padding = opts.BodyPadding ?? new Thickness(20, 18),
                 Content = body,
-            });
+            };
+            _hostedBodyScroll = bodyScroll;
+            dock.Children.Add(bodyScroll);
         }
         else
         {
-            dock.Children.Add(new Border
+            var bodyBorder = new Border
             {
                 Padding = opts.BodyPadding ?? new Thickness(0),
                 Child = body,
-            });
+            };
+            _hostedBodyBorder = bodyBorder;
+            dock.Children.Add(bodyBorder);
         }
 
         return dock;
@@ -431,11 +442,39 @@ public class VelaDrawerHost : ContentControl
         if (_overlayLayer is not null)
             _overlayLayer.IsVisible = false;
         ClearSheetBindings();
-        if (_sheet is not null)
+        DetachHostedSheetContent();
+    }
+
+    private void DetachHostedSheetContent()
+    {
+        if (_hostedHeaderActionHost is not null && _hostedHeaderAction is not null)
+            _hostedHeaderActionHost.Children.Remove(_hostedHeaderAction);
+        _hostedHeaderActionHost = null;
+        _hostedHeaderAction = null;
+
+        if (_hostedBodyBorder is not null)
+        {
+            _hostedBodyBorder.Child = null;
+            _hostedBodyBorder = null;
+        }
+
+        if (_hostedBodyScroll is not null)
+        {
+            if (_hostedBodyScroll.Presenter is ContentPresenter cp)
+                cp.Content = null;
+            _hostedBodyScroll.Content = null;
+            _hostedBodyScroll = null;
+        }
+
+        if (_sheet is not null && _sheet.Child is not null)
         {
             if (_sheet.Child is Border frostedBorder)
                 VelaBackdropCacheHelper.Release(frostedBorder);
             VelaBackdropCacheHelper.SuspendSubtree(_sheet.Child);
+            if (_sheet.Child is ContentControl cc)
+                cc.Content = null;
+            else if (_sheet.Child is Decorator dec)
+                dec.Child = null;
             _sheet.Child = null;
         }
     }

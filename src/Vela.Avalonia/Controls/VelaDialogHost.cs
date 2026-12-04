@@ -172,6 +172,11 @@ public class VelaDialogHost : ContentControl
     private bool _closeOnBackdropClick = true;
     private double _scrimTargetOpacity = 1.0;
     private Action<object?>? _pendingResolve;
+    private Border? _hostedBodyBorder;
+    private Panel? _hostedBodyPanel;
+    private Control? _hostedBody;
+    private Panel? _hostedConfirmBodyPanel;
+    private Control? _hostedConfirmBody;
 
     public bool IsDialogOpen => _isOpen;
 
@@ -333,7 +338,10 @@ public class VelaDialogHost : ContentControl
 
         var bodyStack = new StackPanel { Spacing = 18 };
         if (options.Body is not null)
+        {
+            DetachHostedDialogContent();
             bodyStack.Children.Add(options.Body);
+        }
 
         var footer = new StackPanel
         {
@@ -362,7 +370,9 @@ public class VelaDialogHost : ContentControl
                 IconBackground = options.IconBackground,
                 GlassBlurRadius = options.GlassBlurRadius,
             },
-            result => tcs.TrySetResult(result is bool b && b));
+            result => tcs.TrySetResult(result is bool b && b),
+            options.Body is not null ? bodyStack : null,
+            options.Body);
 
         return tcs.Task;
     }
@@ -424,11 +434,18 @@ public class VelaDialogHost : ContentControl
     internal static VelaDialogStyle ResolveStyle(VelaDialogStyle? optionStyle, VelaDialogStyle hostDefault)
         => optionStyle ?? hostDefault;
 
-    private void OpenCore(Control body, VelaDialogOptions options, Action<object?> onResolve)
+    private void OpenCore(
+        Control body,
+        VelaDialogOptions options,
+        Action<object?> onResolve,
+        Panel? extraHostedPanel = null,
+        Control? extraHostedControl = null)
     {
         EnsureOverlayInitialized();
         if (_overlayLayer is null || _cardShell is null || _dialogContainer is null)
         {
+            if (extraHostedPanel is not null && extraHostedControl is not null)
+                extraHostedPanel.Children.Remove(extraHostedControl);
             onResolve(null);
             return;
         }
@@ -438,6 +455,11 @@ public class VelaDialogHost : ContentControl
         _pendingResolve = onResolve;
         _closeOnBackdropClick = options.CloseOnBackdropClick;
         _isOpen = true;
+
+        DisposeShellBindings();
+        DetachHostedDialogContent();
+        _hostedConfirmBodyPanel = extraHostedPanel;
+        _hostedConfirmBody = extraHostedControl;
 
         var material = ResolveMaterial(options.Material, DefaultMaterial);
         var style = ResolveStyle(options.Style, DefaultStyle);
@@ -682,11 +704,13 @@ public class VelaDialogHost : ContentControl
             });
         }
 
-        root.Children.Add(new Border
+        var bodyBorder = new Border
         {
             Padding = new Thickness(22, 18, 22, 20),
             Child = body,
-        });
+        };
+        _hostedBodyBorder = bodyBorder;
+        root.Children.Add(bodyBorder);
 
         return root;
     }
@@ -745,6 +769,8 @@ public class VelaDialogHost : ContentControl
         }
 
         contentStack.Children.Add(body);
+        _hostedBodyPanel = contentStack;
+        _hostedBody = body;
         panel.Children.Add(contentStack);
 
         if (options.ShowCloseButton)
@@ -959,17 +985,43 @@ public class VelaDialogHost : ContentControl
     {
         if (_overlayLayer is not null)
             _overlayLayer.IsVisible = false;
-        if (_cardShell is not null)
-        {
-            if (_cardShell.Child is Border frostedBorder)
-                VelaBackdropCacheHelper.Release(frostedBorder);
-            VelaBackdropCacheHelper.SuspendSubtree(_cardShell.Child);
-            _cardShell.Child = null;
-        }
+        DisposeShellBindings();
+        DetachHostedDialogContent();
         if (_floatingEmblemHost is not null)
         {
             _floatingEmblemHost.Content = null;
             _floatingEmblemHost.IsVisible = false;
+        }
+    }
+
+    private void DetachHostedDialogContent()
+    {
+        if (_hostedConfirmBodyPanel is not null && _hostedConfirmBody is not null)
+            _hostedConfirmBodyPanel.Children.Remove(_hostedConfirmBody);
+        _hostedConfirmBodyPanel = null;
+        _hostedConfirmBody = null;
+
+        if (_hostedBodyBorder is not null)
+        {
+            _hostedBodyBorder.Child = null;
+            _hostedBodyBorder = null;
+        }
+
+        if (_hostedBodyPanel is not null && _hostedBody is not null)
+            _hostedBodyPanel.Children.Remove(_hostedBody);
+        _hostedBodyPanel = null;
+        _hostedBody = null;
+
+        if (_cardShell is not null && _cardShell.Child is not null)
+        {
+            if (_cardShell.Child is Border frostedBorder)
+                VelaBackdropCacheHelper.Release(frostedBorder);
+            VelaBackdropCacheHelper.SuspendSubtree(_cardShell.Child);
+            if (_cardShell.Child is ContentControl cc)
+                cc.Content = null;
+            else if (_cardShell.Child is Decorator dec)
+                dec.Child = null;
+            _cardShell.Child = null;
         }
     }
 }
