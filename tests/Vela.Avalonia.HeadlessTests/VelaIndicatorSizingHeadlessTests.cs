@@ -59,17 +59,16 @@ public class VelaIndicatorSizingHeadlessTests
     }
 
     [AvaloniaFact]
-    public void VelaTabs_IndicatorGetsExpectedWidth_InPillAndUnderlineVariants()
+    public void NativeTabControl_IndicatorGetsExpectedWidth_InPillAndUnderlineVariants()
     {
         var previousReducedMotion = VelaMotionOptions.ReducedMotion;
         VelaMotionOptions.ReducedMotion = true;
-        var tabs = new VelaTabs
+        var tabs = new TabControl
         {
-            Variant = VelaTabsVariant.Pill,
             ItemsSource = new[]
             {
-                new VelaTabItem { Header = "Overview", PageContent = new TextBlock { Text = "A" } },
-                new VelaTabItem { Header = "Settings", PageContent = new TextBlock { Text = "B" } },
+                new TabItem { Header = "Overview", Content = new TextBlock { Text = "A" } },
+                new TabItem { Header = "Settings", Content = new TextBlock { Text = "B" } },
             },
             SelectedIndex = 0,
         };
@@ -89,14 +88,14 @@ public class VelaIndicatorSizingHeadlessTests
             Assert.False(double.IsNaN(indicator!.Width), "Pill PART_Indicator.Width should not remain NaN.");
             Assert.InRange(Math.Abs(indicator.Width - firstTab!.Bounds.Width), 0.0, 0.5);
 
-            tabs.Variant = VelaTabsVariant.Underline;
+            tabs.Classes.Add("underline");
+            tabs.SelectedIndex = 1;
             HeadlessLeakVerifier.FlushLayoutAndRender(window);
 
-            Assert.InRange(Math.Abs(indicator.Width - 1.0), 0.0, 1e-3);
-            var group = Assert.IsType<TransformGroup>(indicator.RenderTransform);
-            var scale = group.Children.OfType<ScaleTransform>().FirstOrDefault();
-            Assert.NotNull(scale);
-            Assert.InRange(Math.Abs(scale!.ScaleX - firstTab.Bounds.Width), 0.0, 0.5);
+            var secondTab = tabs.ContainerFromIndex(1);
+            Assert.NotNull(secondTab);
+            Assert.InRange(Math.Abs(indicator.Width - secondTab!.Bounds.Width), 0.0, 0.5);
+            Assert.Equal(2.0, indicator.Height, 1);
         }
         finally
         {

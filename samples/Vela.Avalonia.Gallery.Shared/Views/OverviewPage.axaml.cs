@@ -90,12 +90,12 @@ public partial class OverviewPage : UserControl
             vm.Overview.NotifyRowInspected(row);
     }
 
-    private void OnQuickJumpInvoked(object? sender, VelaDataItemEventArgs e)
+    private void OnQuickJumpInvoked(object? sender, global::Avalonia.Input.TappedEventArgs e)
     {
-        if (DataContext is not MainViewModel vm)
+        if (DataContext is not MainViewModel vm || sender is not ListBox lb)
             return;
 
-        var tag = (e.Item as VelaListBoxItem)?.Tag as string;
+        var tag = (lb.SelectedItem as ListBoxItem)?.Tag as string;
         if (string.IsNullOrEmpty(tag))
             return;
 

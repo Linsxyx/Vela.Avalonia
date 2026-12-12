@@ -5,6 +5,7 @@ using Avalonia.Media;
 using Avalonia.Styling;
 using Vela.Avalonia.Controls;
 using Vela.Avalonia.Gallery.Localization;
+using Vela.Avalonia.Primitives;
 using Vela.Avalonia.Tokens;
 
 namespace Vela.Avalonia.Gallery.Services;
@@ -63,22 +64,26 @@ public sealed class GalleryShellService : IGalleryShellService
             return null;
 
         var loc = Loc.Instance;
-        var nameInput = new VelaInput
+        var nameInput = new TextBox
         {
-            Label = loc.Get("StrProjectName"),
             PlaceholderText = "Vela Desktop Studio",
-            IsClearable = true,
         };
+        VelaAssist.SetLabel(nameInput, loc.Get("StrProjectName"));
+        VelaAssist.SetIsClearable(nameInput, true);
 
-        var cancelBtn = new VelaButton { Variant = VelaButtonVariant.Secondary, Size = VelaControlSize.Small, Content = loc.Get("StrCancel") };
-        var createBtn = new VelaButton { Variant = VelaButtonVariant.Primary, Size = VelaControlSize.Small, Content = loc.Get("StrCreate") };
+        var cancelBtn = new Button { Content = loc.Get("StrCancel") };
+        cancelBtn.Classes.Add("secondary");
+        cancelBtn.Classes.Add("sm");
+        var createBtn = new Button { Content = loc.Get("StrCreate") };
+        createBtn.Classes.Add("primary");
+        createBtn.Classes.Add("sm");
 
         cancelBtn.Click += (_, _) => _dialogHost.Close(null);
         createBtn.Click += (_, _) =>
         {
             if (string.IsNullOrWhiteSpace(nameInput.Text))
             {
-                nameInput.ErrorMessage = loc.Get("StrProjectRequired");
+                VelaAssist.SetErrorMessage(nameInput, loc.Get("StrProjectRequired"));
                 return;
             }
             _dialogHost.Close(nameInput.Text.Trim());

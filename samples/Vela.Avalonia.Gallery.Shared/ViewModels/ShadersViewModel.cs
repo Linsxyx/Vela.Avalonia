@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using Vela.Avalonia.Controls;
 using Vela.Avalonia.Gallery.Localization;
 using Vela.Avalonia.Gallery.Services;
+using Vela.Avalonia.Tokens;
 
 namespace Vela.Avalonia.Gallery.ViewModels;
 

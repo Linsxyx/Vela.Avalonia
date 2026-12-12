@@ -2,8 +2,8 @@
   <PropertyGroup>
     <PackageId>Vela.Avalonia</PackageId>
     <Authors>Vela.Avalonia Contributors</Authors>
-    <Description>Motion-first, performance-engineered Avalonia 12 UI component library with analytical spring physics, OKLCH design tokens, SkSL ambient shaders, optical Liquid Glass surfaces, and an App Rail navigation shell.</Description>
-    <PackageTags>avalonia;avaloniaui;ui;controls;theme;spring;motion;liquid-glass;shaders;net10</PackageTags>
+    <Description>Standalone Avalonia 12 UI theme and core desktop controls with native ControlThemes, design tokens, and reusable spring motion primitives.</Description>
+    <PackageTags>avalonia;avaloniaui;ui;controls;theme;motion;net10</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>vela-icon.png</PackageIcon>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
@@ -24,6 +24,5 @@
 
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
-    <PackageReference Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
   </ItemGroup>
 </Project>

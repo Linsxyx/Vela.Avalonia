@@ -56,11 +56,10 @@ public partial class LayoutViewModel : ViewModelBase
     public partial string DockStatus { get; set; } = string.Empty;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(TabsVariant))]
+    [NotifyPropertyChangedFor(nameof(IsTabsUnderline))]
     public partial int TabsVariantIndex { get; set; }
 
-    public VelaTabsVariant TabsVariant =>
-        TabsVariantIndex == 1 ? VelaTabsVariant.Underline : VelaTabsVariant.Pill;
+    public bool IsTabsUnderline => TabsVariantIndex == 1;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(StepperOrientation))]

@@ -13,7 +13,7 @@
         <StackPanel Spacing="18" ClipToBounds="False">
           <Grid ColumnDefinitions="*,Auto">
             <TextBlock Classes="cardTitle" Text="VelaLiquidGlass" VerticalAlignment="Center" />
-            <vela:VelaSwitch Grid.Column="1"
+            <ToggleSwitch Grid.Column="1"
                              Content="{DynamicResource StrSdfRefraction}"
                              IsChecked="{Binding EnableRefraction, Mode=TwoWay}" />
           </Grid>
@@ -166,12 +166,11 @@
           </Border>
 
           <WrapPanel Orientation="Horizontal" ItemSpacing="16" LineSpacing="10">
-            <vela:VelaSwitch Content="{DynamicResource StrAnimate}" IsChecked="{Binding AnimateShader, Mode=TwoWay}" />
+            <ToggleSwitch Content="{DynamicResource StrAnimate}" IsChecked="{Binding AnimateShader, Mode=TwoWay}" />
             <vela:VelaColorPicker Label="{DynamicResource StrTint}"
                                   SelectedColor="{Binding PickerTintColor, Mode=TwoWay}"
                                   ShowAlpha="False" />
-            <vela:VelaButton Variant="Ghost"
-                             Size="Small"
+            <Button Classes="ghost sm"
                              Content="{DynamicResource StrSyncThemeAccent}"
                              Command="{Binding SyncShaderToThemeCommand}" />
           </WrapPanel>
@@ -184,7 +183,7 @@
           <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
             <TextBlock Classes="cardTitle" Text="VelaGlassCard" VerticalAlignment="Center" />
             <WrapPanel Grid.Column="1" Orientation="Horizontal" ItemSpacing="10" LineSpacing="8" VerticalAlignment="Center">
-              <vela:VelaSwitch Content="{DynamicResource StrBackdropBlur}" IsChecked="{Binding GlassCardBlurEnabled, Mode=TwoWay}" VerticalAlignment="Center" />
+              <ToggleSwitch Content="{DynamicResource StrBackdropBlur}" IsChecked="{Binding GlassCardBlurEnabled, Mode=TwoWay}" VerticalAlignment="Center" />
               <vela:VelaSegmentedControl SelectedIndex="{Binding GlassCardTintIndex, Mode=TwoWay}">
                 <vela:VelaSegmentedItem Content="{DynamicResource StrNone}" />
                 <vela:VelaSegmentedItem Content="{DynamicResource StrStandard}" />

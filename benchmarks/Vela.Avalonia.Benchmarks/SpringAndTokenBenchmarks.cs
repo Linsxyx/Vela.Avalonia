@@ -1,6 +1,7 @@
 using BenchmarkDotNet.Attributes;
 using Vela.Avalonia.Controls;
 using Vela.Avalonia.Motion;
+using Vela.Avalonia.Primitives;
 using Vela.Avalonia.Tokens;
 
 namespace Vela.Avalonia.Benchmarks;

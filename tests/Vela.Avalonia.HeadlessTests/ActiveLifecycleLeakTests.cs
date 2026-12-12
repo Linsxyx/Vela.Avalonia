@@ -391,8 +391,8 @@ public class ActiveLifecycleLeakTests
                 {
                     Children =
                     {
-                        new VelaButton { Content = "Action" },
-                        new VelaInput { Text = "Probe" },
+                        new Button { Content = "Action" },
+                        new TextBox { Text = "Probe" },
                     },
                 },
             },

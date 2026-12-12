@@ -4,13 +4,59 @@
   <Styles.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
-        <!-- Foundation: always loaded (icons, design/color tokens, bare primitives, scrollbar, tooltip) -->
+        <!-- Foundation: icons, design/color tokens, primitives -->
         <ResourceInclude Source="avares://Vela.Avalonia/Icons/VelaIcons.axaml" />
         <ResourceInclude Source="avares://Vela.Avalonia/Tokens/VelaDesignTokens.axaml" />
         <ResourceInclude Source="avares://Vela.Avalonia/Tokens/VelaColorTokens.axaml" />
         <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaPrimitives.axaml" />
         <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaScrollBar.axaml" />
         <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaToolTip.axaml" />
+
+        <!-- Native Avalonia ControlThemes (standalone, no FluentTheme required) -->
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/Native/BasicControls.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/Native/Button.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/Native/TextBox.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/Native/CheckBox.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/Native/ToggleSwitch.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/Native/ComboBox.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/Native/ListBox.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/Native/TabControl.axaml" />
+
+        <!-- Core composite controls -->
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaBadge.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaMenu.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaPopover.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaProgress.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaSkeleton.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaAlert.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaAvatar.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaEmptyState.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaCopyButton.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaSplitButton.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaBusyOverlay.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaBackgroundLayer.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaWindow.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaStatusBar.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaToolBar.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaMenuBar.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaNavigationView.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaBreadcrumb.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaPagination.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaStepper.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaDockBar.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaFloatingBar.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaSettingsGroup.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaAccordion.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaResizablePanels.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaMetricCard.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaComboBox.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaSegmentedControl.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaElasticSlider.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaRulerSlider.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaScrubInput.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaTagInput.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaDatePicker.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaColorPicker.axaml" />
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Styles.Resources>

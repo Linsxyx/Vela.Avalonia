@@ -9,16 +9,10 @@
     <Setter Property="Template">
       <ControlTemplate>
         <Panel>
-          <!-- Liquid Glass mode -->
-          <controls:VelaLiquidGlass CornerRadius="16"
-                                    Padding="4"
-                                    BlurRadius="{TemplateBinding GlassBlurRadius}"
-                                    BevelWidth="14"
-                                    Refraction="0.7"
-                                    Dispersion="0.4"
-                                    Specular="0.85"
-                                    IsVisible="{TemplateBinding UseLiquidGlass}"
-                                    IsHitTestVisible="False" />
+          <!-- Liquid Glass mode (supplied by Vela.Avalonia.Glass when loaded, otherwise native frosted fallback) -->
+          <ContentControl x:Name="PART_GlassHost"
+                          IsVisible="{TemplateBinding UseLiquidGlass}"
+                          IsHitTestVisible="False" />
 
           <!-- Solid raised surface mode -->
           <Border CornerRadius="16"

@@ -510,9 +510,9 @@ public class MemoryStabilityAndPerformanceTests
                     Spacing = 8,
                     Children =
                     {
-                        new VelaButton { Content = "Primary" },
-                        new VelaInput { Width = 160, Text = "Search..." },
-                        new VelaSwitch { IsChecked = true },
+                        new Button { Content = "Primary" },
+                        new TextBox { Width = 160, Text = "Search..." },
+                        new ToggleSwitch { IsChecked = true },
                         new VelaBadge { Content = "Beta" },
                         new VelaAvatar { Initials = "VL" },
                     },

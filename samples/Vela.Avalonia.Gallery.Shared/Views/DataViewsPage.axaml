@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vela="using:Vela.Avalonia.Controls"
+             xmlns:primitives="using:Vela.Avalonia.Primitives"
              xmlns:vm="using:Vela.Avalonia.Gallery.ViewModels"
              x:Class="Vela.Avalonia.Gallery.Views.DataViewsPage"
              x:DataType="vm:DataViewsViewModel">
@@ -35,66 +36,66 @@
           <WrapPanel Orientation="Horizontal" ItemSpacing="18" LineSpacing="8">
             <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
               <TextBlock Classes="fieldLabel" Text="{DynamicResource StrListBoxIndicator}" VerticalAlignment="Center" />
-              <vela:VelaSwitch IsChecked="{Binding ListBoxShowIndicator, Mode=TwoWay}" />
+              <ToggleSwitch IsChecked="{Binding ListBoxShowIndicator, Mode=TwoWay}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
               <TextBlock Classes="fieldLabel" Text="{DynamicResource StrListBoxCheckmarks}" VerticalAlignment="Center" />
-              <vela:VelaSwitch IsChecked="{Binding ListBoxShowCheckmarks, Mode=TwoWay}" />
+              <ToggleSwitch IsChecked="{Binding ListBoxShowCheckmarks, Mode=TwoWay}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
               <TextBlock Classes="fieldLabel" Text="{DynamicResource StrListBoxDividers}" VerticalAlignment="Center" />
-              <vela:VelaSwitch IsChecked="{Binding ListBoxShowDividers, Mode=TwoWay}" />
+              <ToggleSwitch IsChecked="{Binding ListBoxShowDividers, Mode=TwoWay}" />
             </StackPanel>
           </WrapPanel>
 
           <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
-            <vela:VelaListBox x:Name="WorkspaceListBox"
+            <ListBox x:Name="WorkspaceListBox"
                               Height="260"
                               SelectedIndex="0"
-                              Variant="{Binding ListBoxVariant}"
-                              Density="{Binding ListBoxDensity}"
-                              ShowSelectionIndicator="{Binding ListBoxShowIndicator}"
-                              ShowCheckmarks="{Binding ListBoxShowCheckmarks}"
-                              ShowDividers="{Binding ListBoxShowDividers}"
-                              Header="{DynamicResource StrListBoxWorkspaceHeader}"
+                              primitives:VelaListAssist.Variant="{Binding ListBoxVariant}"
+                              primitives:VelaListAssist.Density="{Binding ListBoxDensity}"
+                              primitives:VelaListAssist.ShowSelectionIndicator="{Binding ListBoxShowIndicator}"
+                              primitives:VelaListAssist.ShowCheckmarks="{Binding ListBoxShowCheckmarks}"
+                              primitives:VelaListAssist.ShowDividers="{Binding ListBoxShowDividers}"
+                              primitives:VelaListAssist.Header="{DynamicResource StrListBoxWorkspaceHeader}"
                               SelectionChanged="OnListBoxStateChanged"
-                              ItemInvoked="OnListBoxItemInvoked">
-              <vela:VelaListBoxItem Content="Vela Studio"
-                                    Description="Motion-first Avalonia 12 component library"
-                                    Icon="{DynamicResource VelaIconSparkles}"
-                                    Badge="v0.1.0" />
-              <vela:VelaListBoxItem Content="Design Tokens"
-                                    Description="OKLCH neutral &amp; accent color palettes"
-                                    Icon="{DynamicResource VelaIconPalette}"
-                                    Badge="8 accents" />
-              <vela:VelaListBoxItem Content="Shader Lab"
-                                    Description="SkSL Liquid Glass &amp; ambient backdrops"
-                                    Icon="{DynamicResource VelaIconLayers}"
-                                    Badge="GPU" />
-              <vela:VelaListBoxItem Content="Data Views"
-                                    Description="Virtualized ListBox, TreeView &amp; DataGrid"
-                                    Icon="{DynamicResource VelaIconTable}"
-                                    Badge="AOT" />
-              <vela:VelaListBoxItem Content="Legacy Archive"
-                                    Description="Read-only deprecated workspace"
-                                    Icon="{DynamicResource VelaIconFolder}"
+                              DoubleTapped="OnListBoxItemInvoked">
+              <ListBoxItem Content="Vela Studio"
+                                    primitives:VelaAssist.Description="Motion-first Avalonia 12 component library"
+                                    primitives:VelaAssist.Icon="{DynamicResource VelaIconSparkles}"
+                                    primitives:VelaAssist.Badge="v0.1.0" />
+              <ListBoxItem Content="Design Tokens"
+                                    primitives:VelaAssist.Description="OKLCH neutral &amp; accent color palettes"
+                                    primitives:VelaAssist.Icon="{DynamicResource VelaIconPalette}"
+                                    primitives:VelaAssist.Badge="8 accents" />
+              <ListBoxItem Content="Shader Lab"
+                                    primitives:VelaAssist.Description="SkSL Liquid Glass &amp; ambient backdrops"
+                                    primitives:VelaAssist.Icon="{DynamicResource VelaIconLayers}"
+                                    primitives:VelaAssist.Badge="GPU" />
+              <ListBoxItem Content="Data Views"
+                                    primitives:VelaAssist.Description="Virtualized ListBox, TreeView &amp; DataGrid"
+                                    primitives:VelaAssist.Icon="{DynamicResource VelaIconTable}"
+                                    primitives:VelaAssist.Badge="AOT" />
+              <ListBoxItem Content="Legacy Archive"
+                                    primitives:VelaAssist.Description="Read-only deprecated workspace"
+                                    primitives:VelaAssist.Icon="{DynamicResource VelaIconFolder}"
                                     IsEnabled="False" />
-            </vela:VelaListBox>
+            </ListBox>
 
-            <vela:VelaListBox x:Name="ChannelsListBox"
+            <ListBox x:Name="ChannelsListBox"
                               Grid.Column="1"
                               Height="260"
                               ItemsSource="{Binding ReleaseChannels}"
                               SelectionMode="Multiple,Toggle"
-                              Variant="{Binding ListBoxVariant}"
-                              Density="{Binding ListBoxDensity}"
-                              ShowSelectionIndicator="{Binding ListBoxShowIndicator}"
-                              ShowCheckmarks="True"
-                              ShowDividers="{Binding ListBoxShowDividers}"
-                              Header="{DynamicResource StrListBoxMultiHeader}"
-                              EmptyContent="{DynamicResource StrEmptySearchTitle}"
+                              primitives:VelaListAssist.Variant="{Binding ListBoxVariant}"
+                              primitives:VelaListAssist.Density="{Binding ListBoxDensity}"
+                              primitives:VelaListAssist.ShowSelectionIndicator="{Binding ListBoxShowIndicator}"
+                              primitives:VelaListAssist.ShowCheckmarks="True"
+                              primitives:VelaListAssist.ShowDividers="{Binding ListBoxShowDividers}"
+                              primitives:VelaListAssist.Header="{DynamicResource StrListBoxMultiHeader}"
+                              primitives:VelaListAssist.EmptyContent="{DynamicResource StrEmptySearchTitle}"
                               SelectionChanged="OnListBoxStateChanged"
-                              ItemInvoked="OnListBoxItemInvoked" />
+                              DoubleTapped="OnListBoxItemInvoked" />
           </Grid>
         </StackPanel>
       </Border>
@@ -109,24 +110,23 @@
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-              <vela:VelaButton Variant="Secondary" Size="Small" Content="{DynamicResource StrExpandAll}" Click="OnTreeExpandAll" />
-              <vela:VelaButton Variant="Secondary" Size="Small" Content="{DynamicResource StrCollapseAll}" Click="OnTreeCollapseAll" />
+              <Button Classes="secondary sm" Content="{DynamicResource StrExpandAll}" Click="OnTreeExpandAll" />
+              <Button Classes="secondary sm" Content="{DynamicResource StrCollapseAll}" Click="OnTreeCollapseAll" />
             </StackPanel>
           </Grid>
 
           <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
-            <vela:VelaInput PlaceholderText="{DynamicResource StrFilterTreePlaceholder}"
-                            LeadingIcon="{DynamicResource VelaIconSearch}"
+            <TextBox Classes="sm" PlaceholderText="{DynamicResource StrFilterTreePlaceholder}"
+                            primitives:VelaAssist.LeadingIcon="{DynamicResource VelaIconSearch}"
                             Text="{Binding TreeFilter, Mode=TwoWay}"
-                            Size="Small"
-                            IsClearable="True" />
+                            primitives:VelaAssist.IsClearable="True" />
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
               <TextBlock Classes="fieldLabel" Text="{DynamicResource StrGuideLines}" VerticalAlignment="Center" />
-              <vela:VelaSwitch IsChecked="{Binding TreeShowGuides, Mode=TwoWay}" />
+              <ToggleSwitch IsChecked="{Binding TreeShowGuides, Mode=TwoWay}" />
             </StackPanel>
             <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
               <TextBlock Classes="fieldLabel" Text="{DynamicResource StrCheckBoxes}" VerticalAlignment="Center" />
-              <vela:VelaSwitch IsChecked="{Binding TreeShowCheckBoxes, Mode=TwoWay}" />
+              <ToggleSwitch IsChecked="{Binding TreeShowCheckBoxes, Mode=TwoWay}" />
             </StackPanel>
           </Grid>
 
@@ -162,22 +162,21 @@
           </Grid>
 
           <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="14">
-            <vela:VelaInput PlaceholderText="{DynamicResource StrFilterServicesPlaceholder}"
-                            LeadingIcon="{DynamicResource VelaIconSearch}"
+            <TextBox Classes="sm" PlaceholderText="{DynamicResource StrFilterServicesPlaceholder}"
+                            primitives:VelaAssist.LeadingIcon="{DynamicResource VelaIconSearch}"
                             Text="{Binding GridSearchText, Mode=TwoWay}"
-                            Size="Small"
-                            IsClearable="True" />
+                            primitives:VelaAssist.IsClearable="True" />
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
               <TextBlock Classes="fieldLabel" Text="{DynamicResource StrCheckBoxes}" VerticalAlignment="Center" />
-              <vela:VelaSwitch IsChecked="{Binding GridShowCheckBoxes, Mode=TwoWay}" />
+              <ToggleSwitch IsChecked="{Binding GridShowCheckBoxes, Mode=TwoWay}" />
             </StackPanel>
             <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
               <TextBlock Classes="fieldLabel" Text="{DynamicResource StrStriped}" VerticalAlignment="Center" />
-              <vela:VelaSwitch IsChecked="{Binding GridAlternatingRows, Mode=TwoWay}" />
+              <ToggleSwitch IsChecked="{Binding GridAlternatingRows, Mode=TwoWay}" />
             </StackPanel>
             <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
               <TextBlock Classes="fieldLabel" Text="{DynamicResource StrGridLines}" VerticalAlignment="Center" />
-              <vela:VelaSwitch IsChecked="{Binding GridVerticalLines, Mode=TwoWay}" />
+              <ToggleSwitch IsChecked="{Binding GridVerticalLines, Mode=TwoWay}" />
             </StackPanel>
           </Grid>
 
@@ -197,7 +196,7 @@
             <vela:VelaDataGrid.FooterContent>
               <Grid ColumnDefinitions="*,Auto">
                 <TextBlock Classes="statusText" Text="{Binding GridSummaryText}" VerticalAlignment="Center" />
-                <vela:VelaButton Grid.Column="1" Variant="Ghost" Size="Small" Content="{DynamicResource StrClearSort}" Click="OnGridClearSort" />
+                <Button Classes="ghost sm" Grid.Column="1" Content="{DynamicResource StrClearSort}" Click="OnGridClearSort" />
               </Grid>
             </vela:VelaDataGrid.FooterContent>
           </vela:VelaDataGrid>
@@ -214,24 +213,23 @@
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-              <vela:VelaButton Variant="Secondary" Size="Small" Content="{DynamicResource StrExpandAll}" Click="OnTreeTableExpandAll" />
-              <vela:VelaButton Variant="Secondary" Size="Small" Content="{DynamicResource StrCollapseAll}" Click="OnTreeTableCollapseAll" />
+              <Button Classes="secondary sm" Content="{DynamicResource StrExpandAll}" Click="OnTreeTableExpandAll" />
+              <Button Classes="secondary sm" Content="{DynamicResource StrCollapseAll}" Click="OnTreeTableCollapseAll" />
             </StackPanel>
           </Grid>
 
           <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
-            <vela:VelaInput PlaceholderText="{DynamicResource StrFilterModulesPlaceholder}"
-                            LeadingIcon="{DynamicResource VelaIconSearch}"
+            <TextBox Classes="sm" PlaceholderText="{DynamicResource StrFilterModulesPlaceholder}"
+                            primitives:VelaAssist.LeadingIcon="{DynamicResource VelaIconSearch}"
                             Text="{Binding TreeTableSearchText, Mode=TwoWay}"
-                            Size="Small"
-                            IsClearable="True" />
+                            primitives:VelaAssist.IsClearable="True" />
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
               <TextBlock Classes="fieldLabel" Text="{DynamicResource StrGuideLines}" VerticalAlignment="Center" />
-              <vela:VelaSwitch IsChecked="{Binding TreeTableShowGuides, Mode=TwoWay}" />
+              <ToggleSwitch IsChecked="{Binding TreeTableShowGuides, Mode=TwoWay}" />
             </StackPanel>
             <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
               <TextBlock Classes="fieldLabel" Text="{DynamicResource StrCheckBoxes}" VerticalAlignment="Center" />
-              <vela:VelaSwitch IsChecked="{Binding TreeTableShowCheckBoxes, Mode=TwoWay}" />
+              <ToggleSwitch IsChecked="{Binding TreeTableShowCheckBoxes, Mode=TwoWay}" />
             </StackPanel>
           </Grid>
 
@@ -250,7 +248,7 @@
             <vela:VelaTreeTable.FooterContent>
               <Grid ColumnDefinitions="*,Auto">
                 <TextBlock Classes="statusText" Text="{Binding TreeTableSummaryText}" VerticalAlignment="Center" />
-                <vela:VelaButton Grid.Column="1" Variant="Ghost" Size="Small" Content="{DynamicResource StrClearSort}" Click="OnTreeTableClearSort" />
+                <Button Classes="ghost sm" Grid.Column="1" Content="{DynamicResource StrClearSort}" Click="OnTreeTableClearSort" />
               </Grid>
             </vela:VelaTreeTable.FooterContent>
           </vela:VelaTreeTable>

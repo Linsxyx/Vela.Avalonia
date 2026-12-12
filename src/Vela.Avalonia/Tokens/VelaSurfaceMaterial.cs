@@ -1,22 +1,87 @@
 namespace Vela.Avalonia.Tokens;
 
 /// <summary>
-/// Unified surface material mode supported across Vela overlay controls (Dialog, Drawer, Popover, CommandPalette).
+/// Unified surface material mode supported across Vela overlay and chrome controls.
 /// </summary>
 public enum VelaSurfaceMaterial
 {
     /// <summary>Clean opaque surface (highest legibility &amp; performance, default).</summary>
     Solid,
 
-    /// <summary>Translucent frosted surface backed by Avalonia 12.2 native GPU BackdropEffect blur.</summary>
+    /// <summary>Translucent frosted surface backed by Avalonia native GPU BackdropEffect blur.</summary>
     Frosted,
 
-    /// <summary>Full optical Liquid Glass surface with SkSL SDF bevel refraction, dispersion, and specular rim.</summary>
+    /// <summary>Full optical Liquid Glass surface with SkSL SDF bevel refraction, dispersion, and specular rim (requires Vela.Avalonia.Glass).</summary>
     LiquidGlass,
 
-    /// <summary>
-    /// SukiUI-inspired deep frosted glass card with high-radius retained GPU blur,
-    /// high-contrast milky/cool-slate tint veil, and aspect-compensated diagonal luminous rim border.
-    /// </summary>
+    /// <summary>Deep frosted glass card with high-radius GPU blur and luminous rim border (requires Vela.Avalonia.Glass).</summary>
     GlassCard,
+}
+
+/// <summary>
+/// Contrast tint strength applied on frosted glass surfaces.
+/// </summary>
+public enum VelaGlassTintLevel
+{
+    /// <summary>Pure backdrop blur with only the translucent sheen and luminous rim.</summary>
+    None,
+
+    /// <summary>Balanced frosted veil suitable for general cards and floating panels.</summary>
+    Standard,
+
+    /// <summary>Higher-contrast smoky/milky veil tuned for crisp typography in modal dialogs.</summary>
+    HighContrast,
+}
+
+/// <summary>
+/// Built-in SkSL ambient shader presets supported by VelaShaderBackground.
+/// </summary>
+public enum VelaShaderBackgroundPreset
+{
+    Mesh,
+    Aurora,
+    Silk,
+    Gradient,
+    Glow,
+}
+
+/// <summary>
+/// Standardized control sizing preset across Vela controls and native ControlThemes.
+/// </summary>
+public enum VelaControlSize
+{
+    Small,
+    Medium,
+    Large,
+}
+
+/// <summary>
+/// Vertical density preset controlling row height and padding across lists and data views.
+/// </summary>
+public enum VelaDataDensity
+{
+    Compact,
+    Standard,
+    Comfortable,
+}
+
+/// <summary>
+/// Visual emphasis variant for buttons and action controls.
+/// </summary>
+public enum VelaButtonVariant
+{
+    Primary,
+    Secondary,
+    Ghost,
+    Danger,
+}
+
+/// <summary>
+/// Visual surface style for <see cref="Avalonia.Controls.ListBox"/> when styled with Vela.
+/// </summary>
+public enum VelaListBoxVariant
+{
+    Card,
+    Plain,
+    Inset,
 }

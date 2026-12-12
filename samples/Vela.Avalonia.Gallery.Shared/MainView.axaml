@@ -166,7 +166,7 @@
                                Foreground="{DynamicResource VelaTextMutedBrush}"
                                TextTrimming="CharacterEllipsis" />
                   </StackPanel>
-                  <vela:VelaSwitch Grid.Column="2"
+                  <ToggleSwitch Grid.Column="2"
                                    VerticalAlignment="Center"
                                    ToolTip.Tip="{DynamicResource StrDarkModeTip}"
                                    IsChecked="{Binding IsDarkMode, Mode=TwoWay}" />

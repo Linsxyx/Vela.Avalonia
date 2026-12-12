@@ -1,6 +1,9 @@
 using Avalonia;
+using Avalonia.Controls;
 using SkiaSharp;
 using Vela.Avalonia.Controls;
+using Vela.Avalonia.Gallery.Showcase;
+using Vela.Avalonia.Primitives;
 using Vela.Avalonia.Tokens;
 using Xunit;
 
@@ -193,58 +196,42 @@ public class VelaControlsLogicTests
     }
 
     [Fact]
-    public void VelaListBox_UpdatesVariantDensityEmptyAndItemOwnerPseudoClasses()
+    public void VelaListAssist_UpdatesVariantDensityEmptyAndItemClasses()
     {
-        var list = new VelaListBox();
+        var list = new ListBox();
+        VelaListAssist.SetEmptyContent(list, "Empty");
 
-        // Defaults: Card + Standard + Empty + ShowSelectionIndicator=true
-        Assert.Equal(VelaListBoxVariant.Card, list.Variant);
-        Assert.Equal(VelaDataDensity.Standard, list.Density);
-        Assert.True(list.ShowSelectionIndicator);
-        Assert.False(list.ShowCheckmarks);
-        Assert.False(list.ShowDividers);
-        Assert.Contains(":card", list.Classes);
-        Assert.Contains(":standard", list.Classes);
-        Assert.Contains(":empty", list.Classes);
+        Assert.Equal(VelaListBoxVariant.Card, VelaListAssist.GetVariant(list));
+        Assert.Equal(VelaDataDensity.Standard, VelaListAssist.GetDensity(list));
+        Assert.True(VelaListAssist.GetShowSelectionIndicator(list));
+        Assert.False(VelaListAssist.GetShowCheckmarks(list));
+        Assert.False(VelaListAssist.GetShowDividers(list));
+        Assert.Contains("card", list.Classes);
+        Assert.True(VelaListAssist.GetIsEmpty(list));
 
-        var itemA = new VelaListBoxItem { Content = "Alpha", Description = "First" };
-        var itemB = new VelaListBoxItem { Content = "Beta", Badge = "NEW" };
+        var itemA = new ListBoxItem { Content = "Alpha" };
+        VelaAssist.SetDescription(itemA, "First");
+        var itemB = new ListBoxItem { Content = "Beta" };
+        VelaAssist.SetBadge(itemB, "NEW");
         list.ItemsSource = new[] { itemA, itemB };
 
         Assert.Equal(2, list.ItemCount);
-        Assert.DoesNotContain(":empty", list.Classes);
+        Assert.False(VelaListAssist.GetIsEmpty(list));
 
-        list.Variant = VelaListBoxVariant.Inset;
-        list.Density = VelaDataDensity.Compact;
-        list.ShowCheckmarks = true;
-        list.ShowDividers = true;
+        VelaListAssist.SetVariant(list, VelaListBoxVariant.Inset);
+        VelaListAssist.SetDensity(list, VelaDataDensity.Compact);
+        VelaListAssist.SetShowCheckmarks(list, true);
+        VelaListAssist.SetShowDividers(list, true);
 
-        Assert.Contains(":inset", list.Classes);
-        Assert.DoesNotContain(":card", list.Classes);
-        Assert.Contains(":compact", list.Classes);
+        Assert.Contains("inset", list.Classes);
+        Assert.DoesNotContain("card", list.Classes);
+        Assert.Contains("compact", list.Classes);
+        Assert.Contains("checkmark", list.Classes);
+        Assert.Contains("divider", list.Classes);
 
-        // Verify item-level owner state synchronization directly
-        itemA.SyncOwnerState(list.Variant, list.Density, list.ShowSelectionIndicator, list.ShowCheckmarks, showDivider: true);
-        Assert.Contains(":inset", itemA.Classes);
-        Assert.Contains(":compact", itemA.Classes);
-        Assert.Contains(":selection-indicator", itemA.Classes);
-        Assert.Contains(":checkmark", itemA.Classes);
-        Assert.Contains(":divider", itemA.Classes);
-
-        itemA.ClearOwnerState();
-        Assert.DoesNotContain(":inset", itemA.Classes);
-        Assert.DoesNotContain(":divider", itemA.Classes);
-
-        // Verify ItemInvoked event
-        object? invoked = null;
-        list.ItemInvoked += (_, e) => invoked = e.Item;
-        list.RaiseItemInvoked(itemB);
-        Assert.Same(itemB, invoked);
-
-        // Clearing items restores :empty state
-        list.ItemsSource = Array.Empty<VelaListBoxItem>();
+        list.ItemsSource = Array.Empty<ListBoxItem>();
         Assert.Equal(0, list.ItemCount);
-        Assert.Contains(":empty", list.Classes);
+        Assert.True(VelaListAssist.GetIsEmpty(list));
     }
 
     [Fact]

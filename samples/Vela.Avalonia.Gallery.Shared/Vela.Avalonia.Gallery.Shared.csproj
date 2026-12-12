@@ -5,14 +5,21 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Vela.Avalonia.Tests" />
+    <InternalsVisibleTo Include="Vela.Avalonia.HeadlessTests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Vela.Avalonia\Vela.Avalonia.csproj" />
+    <ProjectReference Include="..\..\src\Vela.Avalonia.Data\Vela.Avalonia.Data.csproj" />
+    <ProjectReference Include="..\..\src\Vela.Avalonia.Glass\Vela.Avalonia.Glass.csproj" />
+    <ProjectReference Include="..\..\src\Vela.Avalonia.Desktop\Vela.Avalonia.Desktop.csproj" />
     <ProjectReference Include="..\..\src\Vela.Avalonia.Charts\Vela.Avalonia.Charts.csproj" />
   </ItemGroup>
 

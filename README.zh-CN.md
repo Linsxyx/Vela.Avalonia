@@ -49,53 +49,60 @@ dotnet run --project samples/Vela.Avalonia.Gallery
 ### 1. 安装
 
 ```bash
+# 核心包（零 Avalonia.Skia 依赖，独立运行无需 FluentTheme）
 dotnet add package Vela.Avalonia
-dotnet add package Avalonia.Themes.Fluent --version 12.2.0
 
-# 可选：图表
-dotnet add package Vela.Avalonia.Charts
+# 按需安装扩展包
+dotnet add package Vela.Avalonia.Data     # DataGrid / TreeView / TreeTable / DragList
+dotnet add package Vela.Avalonia.Glass    # LiquidGlass / GlassCard / GlassMenu / SkSL Shaders
+dotnet add package Vela.Avalonia.Desktop  # 系统托盘与 Win32/macOS 桌面集成
+dotnet add package Vela.Avalonia.Charts   # 6 种图表组件
 ```
 
 ### 2. 注册主题
 
-在 `App.axaml` 中，将 `VelaTheme` 放在 `FluentTheme` 后面。把 `MyApp` 替换为应用的命名空间。
+在 `App.axaml` 中直接注册 `VelaTheme`（不再需要前置 `FluentTheme`），并按需追加可选扩展包主题：
 
 ```xml
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vela="using:Vela.Avalonia"
+             xmlns:velaData="using:Vela.Avalonia.Data"
+             xmlns:velaGlass="using:Vela.Avalonia.Glass"
              x:Class="MyApp.App"
              RequestedThemeVariant="Default">
   <Application.Styles>
-    <FluentTheme />
     <vela:VelaTheme Accent="Violet" />
+    <!-- 可选包主题 -->
+    <velaData:VelaDataTheme />
+    <velaGlass:VelaGlassTheme />
   </Application.Styles>
 </Application>
 ```
 
 ### 3. 使用控件
 
-普通 Avalonia `Window` 即可使用这些控件。例如，将下面内容放入 `MainWindow.axaml`，保留你应用原有的 `x:Class`：
+基础控件直接使用 Avalonia 原生控件（`Button`、`TextBox`、`ToggleSwitch`、`CheckBox`、`ComboBox`、`ListBox`、`TabControl`），搭配 `Classes` 与 `VelaAssist` 附加属性即可生效：
 
 ```xml
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vela="using:Vela.Avalonia.Controls"
+        xmlns:vela="https://github.com/linsxyx/vela"
         x:Class="MyApp.MainWindow"
-        Title="我的 Vela 应用" Width="480" Height="360"
-        Background="{DynamicResource VelaBackgroundBrush}">
+        Title="我的 Vela 应用" Width="480" Height="360">
   <StackPanel Margin="32" Spacing="20">
     <TextBlock Text="开始你的工作空间。"
-               FontSize="24" FontWeight="SemiBold"
-               Foreground="{DynamicResource VelaForegroundBrush}" />
-    <vela:VelaInput Label="工作空间名称" PlaceholderText="我的工作空间" />
-    <vela:VelaSwitch Content="开启通知" IsChecked="True" />
-    <vela:VelaButton Content="创建工作空间" Variant="Primary" />
+               FontSize="24" FontWeight="SemiBold" />
+    <TextBox vela:VelaAssist.Label="工作空间名称"
+             PlaceholderText="我的工作空间"
+             vela:VelaAssist.IsClearable="True" />
+    <ToggleSwitch Content="开启通知" IsChecked="True" />
+    <Button Classes="primary" Content="创建工作空间" />
   </StackPanel>
 </Window>
 ```
 
-这个示例展示控件的外观与交互；请将按钮的 `Command` 接到自己的业务逻辑。`VelaWindow` 是可选的窗口外壳，使用其他控件时不要求替换现有窗口。
+v0.1 到 v0.2 的破坏性迁移对照见 **[迁移指南](docs/MIGRATION.md)**。
 
 ## 按场景选择组件
 

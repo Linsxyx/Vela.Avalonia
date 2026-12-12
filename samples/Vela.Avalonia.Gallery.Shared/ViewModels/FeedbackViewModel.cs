@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using Vela.Avalonia.Controls;
 using Vela.Avalonia.Gallery.Localization;
 using Vela.Avalonia.Gallery.Services;
+using Vela.Avalonia.Primitives;
 using Vela.Avalonia.Tokens;
 
 namespace Vela.Avalonia.Gallery.ViewModels;
@@ -122,12 +123,12 @@ public partial class FeedbackViewModel : ViewModelBase
         var loc = Loc.Instance;
         var isLeft = string.Equals(side, "left", StringComparison.OrdinalIgnoreCase);
         var mat = SelectedMaterial;
-        var closeBtn = new VelaButton
+        var closeBtn = new Button
         {
-            Variant = VelaButtonVariant.Primary,
-            Size = VelaControlSize.Small,
             Content = isLeft ? loc.Pick("Close", "关闭") : loc.Pick("Apply & Close", "应用并关闭"),
         };
+        closeBtn.Classes.Add("primary");
+        closeBtn.Classes.Add("sm");
         closeBtn.Click += (_, _) =>
         {
             _shell.CloseDrawer();
@@ -140,8 +141,8 @@ public partial class FeedbackViewModel : ViewModelBase
             Spacing = 14,
             Children =
             {
-                new VelaInput { Label = loc.Pick("Title", "标题"), Text = "VelaDrawerHost", IsClearable = true },
-                new VelaCheckBox { Content = loc.Pick("Close on backdrop click", "点击遮罩关闭"), IsChecked = true },
+                CreateDrawerTitleInput(loc),
+                new CheckBox { Content = loc.Pick("Close on backdrop click", "点击遮罩关闭"), IsChecked = true },
                 new VelaBadge { Tone = VelaBadgeTone.Accent, IsPill = true, Content = mat.ToString() },
                 closeBtn,
             },
@@ -155,6 +156,14 @@ public partial class FeedbackViewModel : ViewModelBase
             Width = isLeft ? 340 : 380,
             Material = mat,
         });
+    }
+
+    private static TextBox CreateDrawerTitleInput(Loc loc)
+    {
+        var box = new TextBox { Text = "VelaDrawerHost" };
+        VelaAssist.SetLabel(box, loc.Pick("Title", "标题"));
+        VelaAssist.SetIsClearable(box, true);
+        return box;
     }
 
     [RelayCommand]

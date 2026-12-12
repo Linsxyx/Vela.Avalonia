@@ -193,12 +193,12 @@ public partial class DataViewsPage : UserControl
 
     private void OnListBoxStateChanged(object? sender, SelectionChangedEventArgs e) => SyncStatuses();
 
-    private void OnListBoxItemInvoked(object? sender, VelaDataItemEventArgs e)
+    private void OnListBoxItemInvoked(object? sender, global::Avalonia.Input.TappedEventArgs e)
     {
-        if (DataContext is DataViewsViewModel vm)
+        if (DataContext is DataViewsViewModel vm && sender is ListBox lb && lb.SelectedItem is not null)
         {
-            var label = (e.Item as VelaListBoxItem)?.Content?.ToString() ?? e.Item.ToString() ?? string.Empty;
-            vm.NotifyItemInvoked("VelaListBox", label);
+            var label = (lb.SelectedItem as ListBoxItem)?.Content?.ToString() ?? lb.SelectedItem.ToString() ?? string.Empty;
+            vm.NotifyItemInvoked("ListBox", label);
         }
     }
 

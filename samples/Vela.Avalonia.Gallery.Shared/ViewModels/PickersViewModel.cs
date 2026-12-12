@@ -29,11 +29,10 @@ public partial class PickersViewModel : ViewModelBase
     public partial int SelectedRegionIndex { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RadioCardsLayout))]
+    [NotifyPropertyChangedFor(nameof(IsRadioCardsListLayout))]
     public partial int RadioLayoutIndex { get; set; }
 
-    public VelaRadioCardsLayout RadioCardsLayout =>
-        RadioLayoutIndex == 1 ? VelaRadioCardsLayout.List : VelaRadioCardsLayout.Grid;
+    public bool IsRadioCardsListLayout => RadioLayoutIndex == 1;
 
     [ObservableProperty]
     public partial int SelectedPlanCardIndex { get; set; } = 1;

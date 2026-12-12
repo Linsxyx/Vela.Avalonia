@@ -23,5 +23,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Vela.Avalonia\Vela.Avalonia.csproj" />
+    <PackageReference Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
   </ItemGroup>
 </Project>

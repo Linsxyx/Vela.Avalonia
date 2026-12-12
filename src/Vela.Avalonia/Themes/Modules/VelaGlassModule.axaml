@@ -1,9 +1,0 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    x:Class="Vela.Avalonia.VelaGlassModule">
-  <ResourceDictionary.MergedDictionaries>
-    <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaLiquidGlass.axaml" />
-    <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaGlassCard.axaml" />
-    <ResourceInclude Source="avares://Vela.Avalonia/Themes/VelaGlassMenu.axaml" />
-  </ResourceDictionary.MergedDictionaries>
-</ResourceDictionary>

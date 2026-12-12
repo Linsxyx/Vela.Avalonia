@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vela="using:Vela.Avalonia.Controls"
+             xmlns:primitives="using:Vela.Avalonia.Primitives"
              xmlns:vm="using:Vela.Avalonia.Gallery.ViewModels"
              x:Class="Vela.Avalonia.Gallery.Views.LayoutPage"
              x:DataType="vm:LayoutViewModel">
@@ -56,9 +57,9 @@
 
           <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="10">
             <TextBlock Classes="statusText" Text="{Binding DockStatus}" VerticalAlignment="Center" />
-            <vela:VelaSwitch Grid.Column="1" Content="{DynamicResource StrShadow}" IsChecked="{Binding DockShowShadow, Mode=TwoWay}" VerticalAlignment="Center" />
-            <vela:VelaButton Grid.Column="2" Variant="Secondary" Size="Small" Content="{DynamicResource StrAddBadge}" Command="{Binding IncrementDockBadgeCommand}" />
-            <vela:VelaButton Grid.Column="3" Variant="Ghost" Size="Small" Content="{DynamicResource StrClear}" Command="{Binding ClearDockBadgeCommand}" />
+            <ToggleSwitch Grid.Column="1" Content="{DynamicResource StrShadow}" IsChecked="{Binding DockShowShadow, Mode=TwoWay}" VerticalAlignment="Center" />
+            <Button Classes="secondary sm" Grid.Column="2" Content="{DynamicResource StrAddBadge}" Command="{Binding IncrementDockBadgeCommand}" />
+            <Button Classes="ghost sm" Grid.Column="3" Content="{DynamicResource StrClear}" Command="{Binding ClearDockBadgeCommand}" />
           </Grid>
         </StackPanel>
       </Border>
@@ -74,29 +75,23 @@
             </vela:VelaSegmentedControl>
           </Grid>
 
-          <vela:VelaTabs Variant="{Binding TabsVariant}" SelectedIndex="0">
-            <vela:VelaTabItem Header="{DynamicResource StrNavOverview}" Icon="{DynamicResource VelaIconHome}">
-              <vela:VelaTabItem.PageContent>
+          <TabControl Classes.underline="{Binding IsTabsUnderline}" SelectedIndex="0">
+            <TabItem Header="{DynamicResource StrNavOverview}" primitives:VelaAssist.Icon="{DynamicResource VelaIconHome}">
                 <Border Background="{DynamicResource VelaSurfaceMutedBrush}" CornerRadius="10" Padding="14">
                   <TextBlock Text="{DynamicResource StrTabOverviewBody}" FontSize="13" Foreground="{DynamicResource VelaTextSecondaryBrush}" />
                 </Border>
-              </vela:VelaTabItem.PageContent>
-            </vela:VelaTabItem>
-            <vela:VelaTabItem Header="{DynamicResource StrTabActivity}" Icon="{DynamicResource VelaIconBell}" Badge="12">
-              <vela:VelaTabItem.PageContent>
+            </TabItem>
+            <TabItem Header="{DynamicResource StrTabActivity}" primitives:VelaAssist.Icon="{DynamicResource VelaIconBell}" primitives:VelaAssist.Badge="12">
                 <Border Background="{DynamicResource VelaSurfaceMutedBrush}" CornerRadius="10" Padding="14">
-                  <vela:VelaCheckBox Content="{DynamicResource StrTabActivityCheck}" IsChecked="False" />
+                  <CheckBox Content="{DynamicResource StrTabActivityCheck}" IsChecked="False" />
                 </Border>
-              </vela:VelaTabItem.PageContent>
-            </vela:VelaTabItem>
-            <vela:VelaTabItem Header="{DynamicResource StrTabSettings}" Icon="{DynamicResource VelaIconSliders}">
-              <vela:VelaTabItem.PageContent>
+            </TabItem>
+            <TabItem Header="{DynamicResource StrTabSettings}" primitives:VelaAssist.Icon="{DynamicResource VelaIconSliders}">
                 <Border Background="{DynamicResource VelaSurfaceMutedBrush}" CornerRadius="10" Padding="14">
                   <TextBlock Text="{DynamicResource StrTabSettingsBody}" FontSize="13" Foreground="{DynamicResource VelaTextSecondaryBrush}" />
                 </Border>
-              </vela:VelaTabItem.PageContent>
-            </vela:VelaTabItem>
-          </vela:VelaTabs>
+            </TabItem>
+          </TabControl>
         </StackPanel>
       </Border>
 
@@ -122,10 +117,10 @@
           </vela:VelaStepper>
 
           <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
-            <vela:VelaButton Variant="Secondary" Size="Small" Content="{DynamicResource StrPrevious}" Command="{Binding PreviousStepCommand}" />
-            <vela:VelaButton Variant="Primary" Size="Small" Content="{DynamicResource StrNext}" Command="{Binding NextStepCommand}" />
-            <vela:VelaButton Variant="Ghost" Size="Small" Content="{DynamicResource StrToggleError}" Command="{Binding ToggleStepErrorCommand}" />
-            <vela:VelaButton Variant="Ghost" Size="Small" Content="{DynamicResource StrCompleteAll}" Command="{Binding CompleteAllStepsCommand}" />
+            <Button Classes="secondary sm" Content="{DynamicResource StrPrevious}" Command="{Binding PreviousStepCommand}" />
+            <Button Classes="primary sm" Content="{DynamicResource StrNext}" Command="{Binding NextStepCommand}" />
+            <Button Classes="ghost sm" Content="{DynamicResource StrToggleError}" Command="{Binding ToggleStepErrorCommand}" />
+            <Button Classes="ghost sm" Content="{DynamicResource StrCompleteAll}" Command="{Binding CompleteAllStepsCommand}" />
           </WrapPanel>
         </StackPanel>
       </Border>
@@ -137,7 +132,7 @@
             <StackPanel Spacing="10">
               <Grid ColumnDefinitions="*,Auto">
                 <TextBlock Classes="cardTitle" Text="VelaBreadcrumb" VerticalAlignment="Center" />
-                <vela:VelaButton Grid.Column="1" Variant="Secondary" Size="Small" Content="{DynamicResource StrDrill}" Command="{Binding DrillBreadcrumbCommand}" />
+                <Button Classes="secondary sm" Grid.Column="1" Content="{DynamicResource StrDrill}" Command="{Binding DrillBreadcrumbCommand}" />
               </Grid>
 
               <Border Background="{DynamicResource VelaSurfaceMutedBrush}"
@@ -196,7 +191,7 @@
           <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
             <TextBlock Classes="cardTitle" Text="VelaResizablePanels" VerticalAlignment="Center" />
             <TextBlock Grid.Column="1" Classes="statusText" Text="{Binding SplitSharesText}" VerticalAlignment="Center" />
-            <vela:VelaButton Grid.Column="2" Variant="Secondary" Size="Small" Content="{DynamicResource StrReset}" Command="{Binding ResetSplitCommand}" />
+            <Button Classes="secondary sm" Grid.Column="2" Content="{DynamicResource StrReset}" Command="{Binding ResetSplitCommand}" />
           </Grid>
 
           <vela:VelaResizablePanels x:Name="DemoSplitPanels"

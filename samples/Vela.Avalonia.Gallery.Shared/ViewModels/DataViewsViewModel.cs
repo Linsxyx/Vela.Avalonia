@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Vela.Avalonia.Controls;
 using Vela.Avalonia.Gallery.Localization;
 using Vela.Avalonia.Gallery.Services;
+using Vela.Avalonia.Tokens;
 
 namespace Vela.Avalonia.Gallery.ViewModels;
 
@@ -276,7 +277,7 @@ public partial class DataViewsViewModel : ViewModelBase
 
     public void UpdateListBoxStatus(object? selectedPrimary, int multiSelectedCount)
     {
-        var label = (selectedPrimary as VelaListBoxItem)?.Content?.ToString()
+        var label = (selectedPrimary as global::Avalonia.Controls.ListBoxItem)?.Content?.ToString()
                     ?? selectedPrimary?.ToString()
                     ?? Loc.Instance.Pick("None", "无");
         ListBoxStatusText = Loc.Instance.IsChinese

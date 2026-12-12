@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Vela.Avalonia.Controls;
 using Vela.Avalonia.Gallery.Localization;
+using Vela.Avalonia.Gallery.Showcase;
 
 namespace Vela.Avalonia.Gallery.Views;
 

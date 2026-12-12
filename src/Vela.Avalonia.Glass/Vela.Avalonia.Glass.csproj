@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>Vela.Avalonia.Glass</PackageId>
+    <Authors>Vela.Avalonia Contributors</Authors>
+    <Description>Optional Skia-backed optical glass surfaces (LiquidGlass, GlassCard, GlassMenu) and SkSL ambient shaders for Vela.Avalonia.</Description>
+    <PackageTags>avalonia;avaloniaui;glass;shader;sksl;skia;vela;net10</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>vela-icon.png</PackageIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Vela.Avalonia.Tests" />
+    <InternalsVisibleTo Include="Vela.Avalonia.HeadlessTests" />
+    <InternalsVisibleTo Include="Vela.Avalonia.Benchmarks" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
+    <None Include="..\..\assets\branding\vela-icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vela.Avalonia\Vela.Avalonia.csproj" />
+    <PackageReference Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+</Project>

@@ -3,6 +3,8 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Vela.Avalonia.Controls;
 using Vela.Avalonia.Gallery.Localization;
+using Vela.Avalonia.Gallery.Showcase;
+using Vela.Avalonia.Tokens;
 
 namespace Vela.Avalonia.Gallery.ViewModels;
 

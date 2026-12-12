@@ -49,53 +49,60 @@ Use an Avalonia **12.2** application targeting **.NET 10**. Keep the Avalonia pa
 ### 1. Install
 
 ```bash
+# Core package (zero Avalonia.Skia dependency, standalone without FluentTheme)
 dotnet add package Vela.Avalonia
-dotnet add package Avalonia.Themes.Fluent --version 12.2.0
 
-# Optional: charts
-dotnet add package Vela.Avalonia.Charts
+# Optional domain packages
+dotnet add package Vela.Avalonia.Data     # DataGrid, TreeView, TreeTable, DragList
+dotnet add package Vela.Avalonia.Glass    # LiquidGlass, GlassCard, GlassMenu, SkSL Shaders
+dotnet add package Vela.Avalonia.Desktop  # System tray & Win32/macOS desktop integration
+dotnet add package Vela.Avalonia.Charts   # 6 vector charts
 ```
 
 ### 2. Add the theme
 
-In `App.axaml`, place `VelaTheme` after `FluentTheme`. Replace `MyApp` with your application's namespace.
+Register `VelaTheme` directly in `App.axaml` (`FluentTheme` is no longer required), then append optional package themes as needed:
 
 ```xml
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vela="using:Vela.Avalonia"
+             xmlns:velaData="using:Vela.Avalonia.Data"
+             xmlns:velaGlass="using:Vela.Avalonia.Glass"
              x:Class="MyApp.App"
              RequestedThemeVariant="Default">
   <Application.Styles>
-    <FluentTheme />
     <vela:VelaTheme Accent="Violet" />
+    <!-- Optional package themes -->
+    <velaData:VelaDataTheme />
+    <velaGlass:VelaGlassTheme />
   </Application.Styles>
 </Application>
 ```
 
 ### 3. Use the controls
 
-A regular Avalonia `Window` works. For example, use this as `MainWindow.axaml`, keeping your app's existing `x:Class`:
+Standard Avalonia controls (`Button`, `TextBox`, `ToggleSwitch`, `CheckBox`, `ComboBox`, `ListBox`, `TabControl`) are styled natively with `Classes` and `VelaAssist` attached properties:
 
 ```xml
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vela="using:Vela.Avalonia.Controls"
+        xmlns:vela="https://github.com/linsxyx/vela"
         x:Class="MyApp.MainWindow"
-        Title="My Vela app" Width="480" Height="360"
-        Background="{DynamicResource VelaBackgroundBrush}">
+        Title="My Vela app" Width="480" Height="360">
   <StackPanel Margin="32" Spacing="20">
     <TextBlock Text="Make yourself at home."
-               FontSize="24" FontWeight="SemiBold"
-               Foreground="{DynamicResource VelaForegroundBrush}" />
-    <vela:VelaInput Label="Workspace name" PlaceholderText="My workspace" />
-    <vela:VelaSwitch Content="Enable notifications" IsChecked="True" />
-    <vela:VelaButton Content="Create workspace" Variant="Primary" />
+               FontSize="24" FontWeight="SemiBold" />
+    <TextBox vela:VelaAssist.Label="Workspace name"
+             PlaceholderText="My workspace"
+             vela:VelaAssist.IsClearable="True" />
+    <ToggleSwitch Content="Enable notifications" IsChecked="True" />
+    <Button Classes="primary" Content="Create workspace" />
   </StackPanel>
 </Window>
 ```
 
-The example demonstrates appearance and interaction; connect the button's `Command` to your application logic. `VelaWindow` is an optional window shell, not a prerequisite for the controls.
+See **[Migration Guide](docs/MIGRATION.md)** for v0.1 → v0.2 breaking changes.
 
 ## Choose your components
 

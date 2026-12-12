@@ -1,4 +1,5 @@
 using Vela.Avalonia.Controls;
+using Vela.Avalonia.Gallery.Showcase;
 using Xunit;
 
 namespace Vela.Avalonia.Tests;

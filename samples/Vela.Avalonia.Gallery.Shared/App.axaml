@@ -1,11 +1,16 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vela="using:Vela.Avalonia"
+             xmlns:velaData="using:Vela.Avalonia.Data"
+             xmlns:velaGlass="using:Vela.Avalonia.Glass"
+             xmlns:showcase="using:Vela.Avalonia.Gallery.Showcase"
              x:Class="Vela.Avalonia.Gallery.App"
              RequestedThemeVariant="Light">
   <Application.Styles>
-    <FluentTheme />
     <vela:VelaTheme Accent="Violet" />
+    <velaData:VelaDataTheme />
+    <velaGlass:VelaGlassTheme />
+    <showcase:ShowcaseThemes />
     <StyleInclude Source="avares://Vela.Avalonia.Gallery.Shared/Styles/GalleryStyles.axaml" />
   </Application.Styles>
 </Application>

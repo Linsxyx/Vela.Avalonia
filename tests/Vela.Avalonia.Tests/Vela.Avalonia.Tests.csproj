@@ -16,6 +16,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Vela.Avalonia\Vela.Avalonia.csproj" />
+    <ProjectReference Include="..\..\src\Vela.Avalonia.Data\Vela.Avalonia.Data.csproj" />
+    <ProjectReference Include="..\..\src\Vela.Avalonia.Glass\Vela.Avalonia.Glass.csproj" />
+    <ProjectReference Include="..\..\src\Vela.Avalonia.Desktop\Vela.Avalonia.Desktop.csproj" />
     <ProjectReference Include="..\..\src\Vela.Avalonia.Charts\Vela.Avalonia.Charts.csproj" />
     <ProjectReference Include="..\..\samples\Vela.Avalonia.Gallery.Shared\Vela.Avalonia.Gallery.Shared.csproj" />
   </ItemGroup>

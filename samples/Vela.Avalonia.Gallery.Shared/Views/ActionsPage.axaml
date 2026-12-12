@@ -1,6 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vela="using:Vela.Avalonia.Controls"
+             xmlns:primitives="using:Vela.Avalonia.Primitives"
+             xmlns:showcase="using:Vela.Avalonia.Gallery.Showcase"
              xmlns:vm="using:Vela.Avalonia.Gallery.ViewModels"
              x:Class="Vela.Avalonia.Gallery.Views.ActionsPage"
              x:DataType="vm:ActionsViewModel">
@@ -15,20 +17,20 @@
             <TextBlock Classes="cardTitle" Text="VelaButton" />
 
             <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
-              <vela:VelaButton Variant="Primary" Content="{DynamicResource StrPrimary}" />
-              <vela:VelaButton Variant="Secondary" Content="{DynamicResource StrSecondary}" />
-              <vela:VelaButton Variant="Ghost" Content="{DynamicResource StrGhost}" />
-              <vela:VelaButton Variant="Danger" Content="{DynamicResource StrDanger}" />
-              <vela:VelaButton Variant="Secondary" Content="{DynamicResource StrDisabled}" IsEnabled="False" />
+              <Button Classes="primary" Content="{DynamicResource StrPrimary}" />
+              <Button Classes="secondary" Content="{DynamicResource StrSecondary}" />
+              <Button Classes="ghost" Content="{DynamicResource StrGhost}" />
+              <Button Classes="danger" Content="{DynamicResource StrDanger}" />
+              <Button Classes="secondary" Content="{DynamicResource StrDisabled}" IsEnabled="False" />
             </WrapPanel>
 
             <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
-              <vela:VelaButton Variant="Primary"
-                               IsLoading="{Binding IsSaving}"
+              <Button Classes="primary"
+                               primitives:VelaAssist.IsLoading="{Binding IsSaving}"
                                Content="{Binding SaveButtonText}"
                                Command="{Binding SaveChangesCommand}" />
-              <vela:VelaButton Variant="Secondary" Size="Small" Content="{DynamicResource StrSmall}" />
-              <vela:VelaButton Variant="Secondary" Size="Large" Content="{DynamicResource StrLarge}" />
+              <Button Classes="secondary sm" Content="{DynamicResource StrSmall}" />
+              <Button Classes="secondary lg" Content="{DynamicResource StrLarge}" />
             </WrapPanel>
           </StackPanel>
         </Border>
@@ -95,7 +97,7 @@
             <TextBlock Classes="cardTitle" Text="VelaConfirmMorph" />
 
             <StackPanel Spacing="10">
-              <vela:VelaConfirmMorph IdleText="{DynamicResource StrDeleteBranch}"
+              <showcase:VelaConfirmMorph IdleText="{DynamicResource StrDeleteBranch}"
                                      Icon="{DynamicResource VelaIconTrash}"
                                      PromptText="{DynamicResource StrDeleteBranchPrompt}"
                                      ConfirmText="{DynamicResource StrDelete}"
@@ -106,7 +108,7 @@
                                      Confirmed="OnBranchDeleted"
                                      Undone="OnBranchRestored" />
 
-              <vela:VelaConfirmMorph IdleText="{DynamicResource StrPurgeCache}"
+              <showcase:VelaConfirmMorph IdleText="{DynamicResource StrPurgeCache}"
                                      PromptText="{DynamicResource StrPurgePrompt}"
                                      ConfirmText="{DynamicResource StrPurge}"
                                      CancelText="{DynamicResource StrCancel}"
@@ -121,22 +123,20 @@
           <StackPanel Spacing="12">
             <Grid ColumnDefinitions="*,Auto">
               <TextBlock Classes="cardTitle" Text="VelaHoldToConfirm" VerticalAlignment="Center" />
-              <vela:VelaButton Grid.Column="1"
-                               Variant="Ghost"
-                               Size="Small"
+              <Button Classes="ghost sm" Grid.Column="1"
                                Content="{DynamicResource StrReset}"
                                Command="{Binding ResetAllHoldCommand}" />
             </Grid>
 
             <StackPanel Spacing="8">
-              <vela:VelaHoldToConfirm x:Name="HoldDangerBtn"
+              <showcase:VelaHoldToConfirm x:Name="HoldDangerBtn"
                                       Tone="Danger"
                                       Label="{DynamicResource StrHoldPurge}"
                                       ConfirmedLabel="{DynamicResource StrPurged}"
                                       DurationMs="1000"
                                       HoldChanged="OnHoldChanged"
                                       Confirmed="OnHoldPurgeConfirmed" />
-              <vela:VelaHoldToConfirm x:Name="HoldAccentBtn"
+              <showcase:VelaHoldToConfirm x:Name="HoldAccentBtn"
                                       Tone="Accent"
                                       Icon="{DynamicResource VelaIconRocket}"
                                       Label="{DynamicResource StrHoldPublish}"
@@ -144,7 +144,7 @@
                                       DurationMs="1100"
                                       HoldChanged="OnHoldChanged"
                                       Confirmed="OnHoldPublishConfirmed" />
-              <vela:VelaHoldToConfirm x:Name="HoldNeutralBtn"
+              <showcase:VelaHoldToConfirm x:Name="HoldNeutralBtn"
                                       Tone="Neutral"
                                       Icon="{DynamicResource VelaIconShield}"
                                       Label="{DynamicResource StrHoldSeal}"
@@ -196,7 +196,7 @@
           <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
             <TextBlock Classes="cardTitle" Text="VelaToolBar" VerticalAlignment="Center" />
             <WrapPanel Grid.Column="1" Orientation="Horizontal" ItemSpacing="10" LineSpacing="8" VerticalAlignment="Center">
-              <vela:VelaSwitch Content="{DynamicResource StrCompact}" IsChecked="{Binding ToolBarCompact, Mode=TwoWay}" VerticalAlignment="Center" />
+              <ToggleSwitch Content="{DynamicResource StrCompact}" IsChecked="{Binding ToolBarCompact, Mode=TwoWay}" VerticalAlignment="Center" />
               <vela:VelaSegmentedControl SelectedIndex="{Binding ToolBarVariantIndex, Mode=TwoWay}">
                 <vela:VelaSegmentedItem Content="{DynamicResource StrStandard}" />
                 <vela:VelaSegmentedItem Content="{DynamicResource StrFloating}" />

@@ -5,6 +5,8 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using SkiaSharp;
 using Vela.Avalonia.Controls;
+using Vela.Avalonia.Data;
+using Vela.Avalonia.Glass;
 using Vela.Avalonia.Tokens;
 using Xunit;
 
@@ -34,43 +36,40 @@ public class VelaShellAndModulesTests
     }
 
     [Fact]
-    public void VelaTheme_LoadsOnlyRequestedModules_DuringInit_AndSupportsRuntimeToggle()
+    public void VelaTheme_ProvidesStandaloneNativeAndCoreThemes_WithoutDataOrGlass()
     {
-        var theme = new VelaTheme();
-        theme.BeginInit();
-        theme.Accent = VelaAccent.Blue;
-        theme.Modules = VelaThemeModules.Core | VelaThemeModules.Shell;
-        theme.EndInit();
+        var theme = new VelaTheme { Accent = VelaAccent.Blue };
 
-        Assert.Equal(VelaThemeModules.Core | VelaThemeModules.Shell, theme.LoadedModules);
-        Assert.True(HasResourceKey(theme.Resources, typeof(VelaButton)));
+        Assert.True(HasResourceKey(theme.Resources, typeof(Button)));
+        Assert.True(HasResourceKey(theme.Resources, typeof(TextBox)));
+        Assert.True(HasResourceKey(theme.Resources, typeof(CheckBox)));
+        Assert.True(HasResourceKey(theme.Resources, typeof(ToggleSwitch)));
+        Assert.True(HasResourceKey(theme.Resources, typeof(ComboBox)));
+        Assert.True(HasResourceKey(theme.Resources, typeof(ListBox)));
+        Assert.True(HasResourceKey(theme.Resources, typeof(TabControl)));
+        Assert.True(HasResourceKey(theme.Resources, typeof(VelaWindow)));
         Assert.True(HasResourceKey(theme.Resources, typeof(VelaStatusBar)));
         Assert.True(HasResourceKey(theme.Resources, typeof(VelaToolBar)));
         Assert.True(HasResourceKey(theme.Resources, typeof(VelaMenuBar)));
+
+        // Optional packages are decoupled from core VelaTheme
         Assert.False(HasResourceKey(theme.Resources, typeof(VelaDataGrid)));
         Assert.False(HasResourceKey(theme.Resources, typeof(VelaGlassCard)));
-
-        theme.EnableModules(VelaThemeModules.DataViews);
-        Assert.True((theme.LoadedModules & VelaThemeModules.DataViews) == VelaThemeModules.DataViews);
-        Assert.True(HasResourceKey(theme.Resources, typeof(VelaDataGrid)));
-
-        theme.DisableModules(VelaThemeModules.Shell);
-        Assert.False((theme.LoadedModules & VelaThemeModules.Shell) == VelaThemeModules.Shell);
-        Assert.False(HasResourceKey(theme.Resources, typeof(VelaStatusBar)));
     }
 
     [Fact]
-    public void VelaTheme_DefaultsToAllModules_WhenEnsureModulesLoadedCalled()
+    public void OptionalPackageThemes_LoadDataAndGlassControlThemesIndependently()
     {
-        var theme = new VelaTheme();
-        theme.EnsureModulesLoaded();
+        var dataTheme = new VelaDataTheme();
+        Assert.True(HasResourceKey(dataTheme.Resources, typeof(VelaDataGrid)));
+        Assert.True(HasResourceKey(dataTheme.Resources, typeof(VelaTreeView)));
+        Assert.True(HasResourceKey(dataTheme.Resources, typeof(VelaTreeTable)));
+        Assert.True(HasResourceKey(dataTheme.Resources, typeof(VelaDragList)));
 
-        Assert.Equal(VelaThemeModules.All, theme.LoadedModules);
-        Assert.True(HasResourceKey(theme.Resources, typeof(VelaButton)));
-        Assert.True(HasResourceKey(theme.Resources, typeof(VelaWindow)));
-        Assert.True(HasResourceKey(theme.Resources, typeof(VelaSelect)));
-        Assert.True(HasResourceKey(theme.Resources, typeof(VelaDataGrid)));
-        Assert.True(HasResourceKey(theme.Resources, typeof(VelaGlassCard)));
+        var glassTheme = new VelaGlassTheme();
+        Assert.True(HasResourceKey(glassTheme.Resources, typeof(VelaLiquidGlass)));
+        Assert.True(HasResourceKey(glassTheme.Resources, typeof(VelaGlassCard)));
+        Assert.True(HasResourceKey(glassTheme.Resources, typeof(VelaGlassMenu)));
     }
 
     [Fact]

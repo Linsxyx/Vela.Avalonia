@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vela="using:Vela.Avalonia.Controls"
+             xmlns:primitives="using:Vela.Avalonia.Primitives"
              xmlns:vm="using:Vela.Avalonia.Gallery.ViewModels"
              x:Class="Vela.Avalonia.Gallery.Views.PickersPage"
              x:DataType="vm:PickersViewModel">
@@ -19,21 +20,21 @@
             </vela:VelaSegmentedControl>
           </Grid>
 
-          <vela:VelaRadioCards Layout="{Binding RadioCardsLayout}"
+          <ListBox Theme="{StaticResource VelaRadioCardsListBoxTheme}" Classes.list="{Binding IsRadioCardsListLayout}"
                                SelectedIndex="{Binding SelectedPlanCardIndex, Mode=TwoWay}">
-            <vela:VelaRadioCardItem Header="{DynamicResource StrPlanStarter}"
-                                    Description="{DynamicResource StrPlanStarterDesc}"
-                                    Meta="$0 / mo"
-                                    Icon="{DynamicResource VelaIconHome}" />
-            <vela:VelaRadioCardItem Header="{DynamicResource StrPlanPro}"
-                                    Description="{DynamicResource StrPlanProDesc}"
-                                    Meta="$24 / mo"
-                                    Icon="{DynamicResource VelaIconSparkles}" />
-            <vela:VelaRadioCardItem Header="{DynamicResource StrPlanEnterprise}"
-                                    Description="{DynamicResource StrPlanEnterpriseDesc}"
-                                    Meta="$89 / mo"
-                                    Icon="{DynamicResource VelaIconLayers}" />
-          </vela:VelaRadioCards>
+            <ListBoxItem Content="{DynamicResource StrPlanStarter}"
+                                    primitives:VelaAssist.Description="{DynamicResource StrPlanStarterDesc}"
+                                    primitives:VelaAssist.Meta="$0 / mo"
+                                    primitives:VelaAssist.Icon="{DynamicResource VelaIconHome}" />
+            <ListBoxItem Content="{DynamicResource StrPlanPro}"
+                                    primitives:VelaAssist.Description="{DynamicResource StrPlanProDesc}"
+                                    primitives:VelaAssist.Meta="$24 / mo"
+                                    primitives:VelaAssist.Icon="{DynamicResource VelaIconSparkles}" />
+            <ListBoxItem Content="{DynamicResource StrPlanEnterprise}"
+                                    primitives:VelaAssist.Description="{DynamicResource StrPlanEnterpriseDesc}"
+                                    primitives:VelaAssist.Meta="$89 / mo"
+                                    primitives:VelaAssist.Icon="{DynamicResource VelaIconLayers}" />
+          </ListBox>
         </StackPanel>
       </Border>
 
@@ -43,14 +44,14 @@
           <StackPanel Spacing="14">
             <TextBlock Classes="cardTitle" Text="VelaSelect, VelaComboBox &amp; VelaDatePicker" />
 
-            <vela:VelaSelect Label="{DynamicResource StrRegion}"
+            <ComboBox primitives:VelaAssist.Label="{DynamicResource StrRegion}"
                              PlaceholderText="{DynamicResource StrChooseRegion}"
                              SelectedIndex="{Binding SelectedRegionIndex, Mode=TwoWay}">
               <x:String>Tokyo (ap-northeast-1)</x:String>
               <x:String>Singapore (ap-southeast-1)</x:String>
               <x:String>Oregon (us-west-2)</x:String>
               <x:String>Frankfurt (eu-central-1)</x:String>
-            </vela:VelaSelect>
+            </ComboBox>
 
             <vela:VelaComboBox Label="{DynamicResource StrFramework}"
                                PlaceholderText="{DynamicResource StrFilterFrameworks}"
@@ -89,14 +90,13 @@
 
               <vela:VelaPopover IsOpen="{Binding IsPopoverOpen, Mode=TwoWay}"
                                 Placement="BottomEdgeAlignedLeft">
-                <vela:VelaButton Variant="Secondary" Size="Small" Content="{DynamicResource StrOpenPopover}" />
+                <Button Classes="secondary sm" Content="{DynamicResource StrOpenPopover}" />
                 <vela:VelaPopover.PopoverContent>
                   <StackPanel Spacing="10" Width="220">
                     <TextBlock Text="{DynamicResource StrDisplay}" FontSize="13.5" FontWeight="SemiBold" />
-                    <vela:VelaCheckBox Content="{DynamicResource StrPerformanceBar}" IsChecked="True" />
-                    <vela:VelaCheckBox Content="{DynamicResource StrSnapDetents}" IsChecked="True" />
-                    <vela:VelaButton Variant="Primary"
-                                     Size="Small"
+                    <CheckBox Content="{DynamicResource StrPerformanceBar}" IsChecked="True" />
+                    <CheckBox Content="{DynamicResource StrSnapDetents}" IsChecked="True" />
+                    <Button Classes="primary sm"
                                      HorizontalAlignment="Right"
                                      Content="{DynamicResource StrDone}"
                                      Command="{Binding ClosePopoverCommand}" />
@@ -131,9 +131,7 @@
                            FontWeight="Medium"
                            Foreground="{DynamicResource VelaTextSecondaryBrush}"
                            VerticalAlignment="Center" />
-                <vela:VelaButton Grid.Column="1"
-                                 Variant="Ghost"
-                                 Size="Small"
+                <Button Classes="ghost sm" Grid.Column="1"
                                  Content="{DynamicResource StrOpenContextMenu}"
                                  Click="OnOpenContextMenuClick" />
               </Grid>
@@ -148,7 +146,7 @@
           <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
             <TextBlock Classes="cardTitle" Text="VelaMenuBar" VerticalAlignment="Center" />
             <WrapPanel Grid.Column="1" Orientation="Horizontal" ItemSpacing="10" LineSpacing="8" VerticalAlignment="Center">
-              <vela:VelaSwitch Content="{DynamicResource StrCompact}" IsChecked="{Binding MenuBarCompact, Mode=TwoWay}" VerticalAlignment="Center" />
+              <ToggleSwitch Content="{DynamicResource StrCompact}" IsChecked="{Binding MenuBarCompact, Mode=TwoWay}" VerticalAlignment="Center" />
               <vela:VelaSegmentedControl SelectedIndex="{Binding MenuBarMaterialIndex, Mode=TwoWay}">
                 <vela:VelaSegmentedItem Content="{DynamicResource StrSolid}" />
                 <vela:VelaSegmentedItem Content="{DynamicResource StrFrosted}" />

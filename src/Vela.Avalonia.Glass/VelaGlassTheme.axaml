@@ -1,0 +1,13 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Vela.Avalonia.Glass.VelaGlassTheme">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Vela.Avalonia.Glass/Themes/VelaLiquidGlass.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia.Glass/Themes/VelaGlassCard.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia.Glass/Themes/VelaGlassMenu.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+</Styles>

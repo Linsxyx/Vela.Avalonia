@@ -1,6 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vela="using:Vela.Avalonia.Controls"
+             xmlns:primitives="using:Vela.Avalonia.Primitives"
+             xmlns:showcase="using:Vela.Avalonia.Gallery.Showcase"
              xmlns:charts="using:Vela.Avalonia.Charts"
              xmlns:vm="using:Vela.Avalonia.Gallery.ViewModels"
              x:Class="Vela.Avalonia.Gallery.Views.OverviewPage"
@@ -59,12 +61,10 @@
               </StackPanel>
 
               <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8" Margin="0,2,0,0">
-                <vela:VelaButton Variant="Primary"
-                                 Size="Small"
+                <Button Classes="primary sm"
                                  Content="{DynamicResource StrCmdPaletteBtn}"
                                  Command="{Binding OpenCommandPaletteCommand}" />
-                <vela:VelaButton Variant="Secondary"
-                                 Size="Small"
+                <Button Classes="secondary sm"
                                  Content="{DynamicResource StrShellSettings}"
                                  Command="{Binding OpenShellSettingsCommand}" />
                 <vela:VelaCopyButton CopyText="dotnet add package Vela.Avalonia"
@@ -86,9 +86,7 @@
                   <TextBlock Classes="cardTitle"
                              Text="{DynamicResource StrOverviewThemeStudio}"
                              VerticalAlignment="Center" />
-                  <vela:VelaButton Grid.Column="1"
-                                   Variant="Secondary"
-                                   Size="Small"
+                  <Button Classes="secondary sm" Grid.Column="1"
                                    Content="{DynamicResource StrOverviewSimulate}"
                                    Command="{Binding Overview.SimulateLivePulseCommand}" />
                 </Grid>
@@ -122,7 +120,7 @@
                 <Border Height="1" Background="{DynamicResource VelaBorderSubtleBrush}" />
 
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
-                  <vela:VelaSwitch Content="{DynamicResource StrDarkMode}"
+                  <ToggleSwitch Content="{DynamicResource StrDarkMode}"
                                    IsChecked="{Binding IsDarkMode, Mode=TwoWay}"
                                    VerticalAlignment="Center" />
                   <vela:VelaSegmentedControl Grid.Column="1"
@@ -244,18 +242,17 @@
                               Content="{Binding Overview.CanaryBadgeText}" />
             </Grid>
 
-            <vela:VelaInput Label="{DynamicResource StrOverviewReleaseTag}"
+            <TextBox Classes="sm" primitives:VelaAssist.Label="{DynamicResource StrOverviewReleaseTag}"
                             Text="{Binding Overview.ReleaseTag, Mode=TwoWay}"
-                            Size="Small"
-                            IsClearable="True" />
+                            primitives:VelaAssist.IsClearable="True" />
 
-            <vela:VelaSelect Label="{DynamicResource StrRegion}"
+            <ComboBox primitives:VelaAssist.Label="{DynamicResource StrRegion}"
                              SelectedIndex="{Binding Overview.SelectedRegionIndex, Mode=TwoWay}">
               <x:String>Tokyo (ap-northeast-1)</x:String>
               <x:String>Singapore (ap-southeast-1)</x:String>
               <x:String>Oregon (us-west-2)</x:String>
               <x:String>Frankfurt (eu-central-1)</x:String>
-            </vela:VelaSelect>
+            </ComboBox>
 
             <vela:VelaElasticSlider Label="{DynamicResource StrOverviewCanary}"
                                     Minimum="5"
@@ -265,13 +262,13 @@
                                     ValueSuffix="%" />
 
             <WrapPanel Orientation="Horizontal" ItemSpacing="14" LineSpacing="8">
-              <vela:VelaSwitch Content="{DynamicResource StrOverviewAutoRollback}"
+              <ToggleSwitch Content="{DynamicResource StrOverviewAutoRollback}"
                                IsChecked="{Binding Overview.AutoRollback, Mode=TwoWay}" />
-              <vela:VelaSwitch Content="{DynamicResource StrOverviewEdgeWarmup}"
+              <ToggleSwitch Content="{DynamicResource StrOverviewEdgeWarmup}"
                                IsChecked="{Binding Overview.EdgeWarmup, Mode=TwoWay}" />
             </WrapPanel>
 
-            <vela:VelaHoldToConfirm x:Name="QuickDeployHold"
+            <showcase:VelaHoldToConfirm x:Name="QuickDeployHold"
                                     Tone="Accent"
                                     Icon="{DynamicResource VelaIconRocket}"
                                     Label="{DynamicResource StrOverviewHoldDeploy}"
@@ -297,13 +294,12 @@
                                 Content="{Binding Overview.ActiveServicesCountText}" />
               </StackPanel>
 
-              <vela:VelaInput Grid.Column="1"
+              <TextBox Classes="sm" Grid.Column="1"
                               Width="210"
-                              Size="Small"
                               PlaceholderText="{DynamicResource StrFilterServicesPlaceholder}"
-                              LeadingIcon="{DynamicResource VelaIconSearch}"
+                              primitives:VelaAssist.LeadingIcon="{DynamicResource VelaIconSearch}"
                               Text="{Binding Overview.DeploymentSearchText, Mode=TwoWay}"
-                              IsClearable="True" />
+                              primitives:VelaAssist.IsClearable="True" />
             </Grid>
 
             <vela:VelaDataGrid x:Name="DeploymentsGrid"
@@ -320,9 +316,7 @@
                   <TextBlock Classes="statusText"
                              Text="{DynamicResource StrOverviewGridHint}"
                              VerticalAlignment="Center" />
-                  <vela:VelaButton Grid.Column="1"
-                                   Variant="Ghost"
-                                   Size="Small"
+                  <Button Classes="ghost sm" Grid.Column="1"
                                    Content="{DynamicResource StrOverviewOpenDataViews}"
                                    Command="{Binding Overview.NavigateToCommand}"
                                    CommandParameter="dataviews" />
@@ -361,9 +355,7 @@
               <TextBlock Classes="cardTitle"
                          Text="{DynamicResource StrOverviewClusterHealth}"
                          VerticalAlignment="Center" />
-              <vela:VelaButton Grid.Column="1"
-                               Variant="Secondary"
-                               Size="Small"
+              <Button Classes="secondary sm" Grid.Column="1"
                                Content="{DynamicResource StrRandomize}"
                                Command="{Binding Overview.RandomizeGaugesCommand}" />
             </Grid>
@@ -411,33 +403,33 @@
               </vela:VelaAvatarGroup>
             </Grid>
 
-            <vela:VelaListBox x:Name="QuickJumpList"
-                              Variant="Inset"
-                              Density="Compact"
-                              ShowSelectionIndicator="False"
-                              ShowDividers="True"
-                              ItemInvoked="OnQuickJumpInvoked">
-              <vela:VelaListBoxItem Tag="charts"
+            <ListBox x:Name="QuickJumpList"
+                              primitives:VelaListAssist.Variant="Inset"
+                              primitives:VelaListAssist.Density="Compact"
+                              primitives:VelaListAssist.ShowSelectionIndicator="False"
+                              primitives:VelaListAssist.ShowDividers="True"
+                              DoubleTapped="OnQuickJumpInvoked">
+              <ListBoxItem Tag="charts"
                                     Content="{DynamicResource StrNavCharts}"
-                                    Description="{DynamicResource StrOverviewJumpChartsDesc}"
-                                    Icon="{DynamicResource VelaIconChart}"
-                                    Badge="6" />
-              <vela:VelaListBoxItem Tag="shaders"
+                                    primitives:VelaAssist.Description="{DynamicResource StrOverviewJumpChartsDesc}"
+                                    primitives:VelaAssist.Icon="{DynamicResource VelaIconChart}"
+                                    primitives:VelaAssist.Badge="6" />
+              <ListBoxItem Tag="shaders"
                                     Content="{DynamicResource StrNavShaders}"
-                                    Description="{DynamicResource StrOverviewJumpShadersDesc}"
-                                    Icon="{DynamicResource VelaIconSparkles}"
-                                    Badge="GPU" />
-              <vela:VelaListBoxItem Tag="dataviews"
+                                    primitives:VelaAssist.Description="{DynamicResource StrOverviewJumpShadersDesc}"
+                                    primitives:VelaAssist.Icon="{DynamicResource VelaIconSparkles}"
+                                    primitives:VelaAssist.Badge="GPU" />
+              <ListBoxItem Tag="dataviews"
                                     Content="{DynamicResource StrNavDataViews}"
-                                    Description="{DynamicResource StrOverviewJumpDataDesc}"
-                                    Icon="{DynamicResource VelaIconTable}"
-                                    Badge="AOT" />
-              <vela:VelaListBoxItem Tag="drawer"
+                                    primitives:VelaAssist.Description="{DynamicResource StrOverviewJumpDataDesc}"
+                                    primitives:VelaAssist.Icon="{DynamicResource VelaIconTable}"
+                                    primitives:VelaAssist.Badge="AOT" />
+              <ListBoxItem Tag="drawer"
                                     Content="{DynamicResource StrShellSettings}"
-                                    Description="{DynamicResource StrOverviewJumpShellDesc}"
-                                    Icon="{DynamicResource VelaIconSettings}"
-                                    Badge="Drawer" />
-            </vela:VelaListBox>
+                                    primitives:VelaAssist.Description="{DynamicResource StrOverviewJumpShellDesc}"
+                                    primitives:VelaAssist.Icon="{DynamicResource VelaIconSettings}"
+                                    primitives:VelaAssist.Badge="Drawer" />
+            </ListBox>
           </StackPanel>
         </Border>
       </Grid>

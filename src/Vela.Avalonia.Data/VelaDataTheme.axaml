@@ -1,0 +1,14 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Vela.Avalonia.Data.VelaDataTheme">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Vela.Avalonia.Data/Themes/VelaTreeView.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia.Data/Themes/VelaDataGrid.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia.Data/Themes/VelaTreeTable.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia.Data/Themes/VelaDragList.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+</Styles>

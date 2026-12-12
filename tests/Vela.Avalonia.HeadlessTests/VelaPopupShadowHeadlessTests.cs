@@ -15,13 +15,13 @@ namespace Vela.Avalonia.HeadlessTests;
 public class VelaPopupShadowHeadlessTests
 {
     [AvaloniaFact]
-    public void VelaSelect_UsesUnclippedPopupShadowAndPreservesTriggerWidth()
+    public void NativeComboBox_UsesUnclippedPopupShadowAndPreservesTriggerWidth()
     {
         var previousReducedMotion = VelaMotionOptions.ReducedMotion;
         VelaMotionOptions.ReducedMotion = true;
         try
         {
-            var select = new VelaSelect
+            var select = new ComboBox
             {
                 Width = 180,
                 ItemsSource = new[] { "Auto", "100%", "125%", "150%" },

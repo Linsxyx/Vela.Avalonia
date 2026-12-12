@@ -8,6 +8,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Vela.Avalonia.Controls;
+using Vela.Avalonia.Tokens;
 using Vela.Avalonia.HeadlessTests.Infrastructure;
 using Xunit;
 

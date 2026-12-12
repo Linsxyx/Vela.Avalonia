@@ -2,6 +2,8 @@ using System.Collections.Specialized;
 using Avalonia.Controls;
 using Avalonia.Styling;
 using Vela.Avalonia.Controls;
+using Vela.Avalonia.Glass;
+using Vela.Avalonia.Primitives;
 using Vela.Avalonia.Tokens;
 using Xunit;
 
@@ -98,21 +100,17 @@ public class VelaPerformanceAndLeakTests
     }
 
     [Fact]
-    public void VelaTheme_ResolvesControlThemesAndAccentSwitching_AcrossAllModules()
+    public void VelaTheme_ResolvesControlThemesAndAccentSwitching_AcrossPackages()
     {
-        var theme = new VelaTheme();
-        theme.BeginInit();
-        theme.Accent = VelaAccent.Violet;
-        theme.Modules = VelaThemeModules.All;
-        theme.EndInit();
+        var theme = new VelaTheme { Accent = VelaAccent.Violet };
+        var glassTheme = new VelaGlassTheme();
 
-        Assert.Equal(VelaThemeModules.All, theme.LoadedModules);
         Assert.True(theme.Resources.TryGetResource(typeof(VelaBadge), ThemeVariant.Light, out var badgeTheme));
         Assert.IsType<ControlTheme>(badgeTheme);
-        Assert.True(theme.Resources.TryGetResource(typeof(VelaInput), ThemeVariant.Light, out var inputTheme));
+        Assert.True(theme.Resources.TryGetResource(typeof(TextBox), ThemeVariant.Light, out var inputTheme));
         Assert.IsType<ControlTheme>(inputTheme);
-        Assert.True(theme.Resources.TryGetResource(typeof(VelaGlassCard), ThemeVariant.Light, out var glassTheme));
-        Assert.IsType<ControlTheme>(glassTheme);
+        Assert.True(glassTheme.Resources.TryGetResource(typeof(VelaGlassCard), ThemeVariant.Light, out var glassCardTheme));
+        Assert.IsType<ControlTheme>(glassCardTheme);
 
         // Switching accent should update in-place without throwing
         theme.Accent = VelaAccent.Coral;

@@ -68,9 +68,7 @@
           <StackPanel Spacing="14">
             <Grid ColumnDefinitions="*,Auto">
               <TextBlock Classes="cardTitle" Text="VelaGauge" VerticalAlignment="Center" />
-              <vela:VelaButton Grid.Column="1"
-                               Variant="Secondary"
-                               Size="Small"
+              <Button Classes="secondary sm" Grid.Column="1"
                                Content="{DynamicResource StrRandomize}"
                                Command="{Binding RandomizeGaugesCommand}" />
             </Grid>

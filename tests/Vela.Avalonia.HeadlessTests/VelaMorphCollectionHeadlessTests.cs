@@ -4,6 +4,7 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Vela.Avalonia.Controls;
+using Vela.Avalonia.Gallery.Showcase;
 using Vela.Avalonia.Motion;
 using Xunit;
 

@@ -26,14 +26,9 @@
                         CornerRadius="999"
                         IsHitTestVisible="False" />
 
-                <!-- Optional GPU SDF Optical Refraction Lens -->
-                <controls:VelaLiquidGlassLens x:Name="PART_TabsLens"
-                                              CornerRadius="999"
-                                              BevelWidth="14"
-                                              Refraction="0.72"
-                                              Dispersion="0.52"
-                                              Specular="0.88"
-                                              IsVisible="False" />
+                <!-- Optional GPU SDF Optical Refraction Lens (supplied by Vela.Avalonia.Glass when loaded) -->
+                <ContentControl x:Name="PART_TabsLensHost"
+                                IsHitTestVisible="False" />
 
                 <!-- Surface Tint -->
                 <Border x:Name="PART_TabsSurface"
@@ -89,13 +84,8 @@
                         CornerRadius="999"
                         IsHitTestVisible="False" />
 
-                <controls:VelaLiquidGlassLens x:Name="PART_SearchLens"
-                                              CornerRadius="999"
-                                              BevelWidth="14"
-                                              Refraction="0.72"
-                                              Dispersion="0.52"
-                                              Specular="0.88"
-                                              IsVisible="False" />
+                <ContentControl x:Name="PART_SearchLensHost"
+                                IsHitTestVisible="False" />
 
                 <Border x:Name="PART_SearchSurface"
                         CornerRadius="999"

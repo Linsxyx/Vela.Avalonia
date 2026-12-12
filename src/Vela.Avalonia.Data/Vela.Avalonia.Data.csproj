@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>Vela.Avalonia.Data</PackageId>
+    <Authors>Vela.Avalonia Contributors</Authors>
+    <Description>Data view controls (DataGrid, TreeView, TreeTable, DragList) for Vela.Avalonia.</Description>
+    <PackageTags>avalonia;avaloniaui;datagrid;treeview;treetable;vela;net10</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>vela-icon.png</PackageIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Vela.Avalonia.Tests" />
+    <InternalsVisibleTo Include="Vela.Avalonia.HeadlessTests" />
+    <InternalsVisibleTo Include="Vela.Avalonia.Benchmarks" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
+    <None Include="..\..\assets\branding\vela-icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vela.Avalonia\Vela.Avalonia.csproj" />
+  </ItemGroup>
+</Project>

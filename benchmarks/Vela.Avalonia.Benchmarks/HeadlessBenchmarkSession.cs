@@ -1,7 +1,8 @@
 using Avalonia;
 using Avalonia.Headless;
 using Avalonia.Styling;
-using Avalonia.Themes.Fluent;
+using Vela.Avalonia.Data;
+using Vela.Avalonia.Glass;
 using Vela.Avalonia.Tokens;
 
 namespace Vela.Avalonia.Benchmarks;
@@ -13,12 +14,10 @@ public sealed class BenchmarkApp : Application
     public override void Initialize()
     {
         RequestedThemeVariant = ThemeVariant.Light;
-        Styles.Add(new FluentTheme());
-        Theme.BeginInit();
         Theme.Accent = VelaAccent.Violet;
-        Theme.Modules = VelaThemeModules.All;
-        Theme.EndInit();
         Styles.Add(Theme);
+        Styles.Add(new VelaDataTheme());
+        Styles.Add(new VelaGlassTheme());
     }
 }
 

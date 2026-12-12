@@ -82,7 +82,7 @@ public class ThemeAndRenderingBenchmarks
             var denseStrip = new WrapPanel();
             for (var i = 0; i < 40; i++)
             {
-                denseStrip.Children.Add(new VelaButton { Content = $"Btn {i}" });
+                denseStrip.Children.Add(new Button { Content = $"Btn {i}" });
                 denseStrip.Children.Add(new VelaBadge { Content = $"B{i}" });
             }
 

@@ -48,8 +48,8 @@
       </StackPanel>
 
       <WrapPanel Orientation="Horizontal" ItemSpacing="16" LineSpacing="10">
-        <vela:VelaSwitch Content="{DynamicResource StrDarkMode}" IsChecked="{Binding IsDarkMode, Mode=TwoWay}" />
-        <vela:VelaSwitch Content="{DynamicResource StrReducedMotion}" IsChecked="{Binding ReducedMotion, Mode=TwoWay}" />
+        <ToggleSwitch Content="{DynamicResource StrDarkMode}" IsChecked="{Binding IsDarkMode, Mode=TwoWay}" />
+        <ToggleSwitch Content="{DynamicResource StrReducedMotion}" IsChecked="{Binding ReducedMotion, Mode=TwoWay}" />
       </WrapPanel>
     </StackPanel>
 
@@ -77,9 +77,9 @@
       </StackPanel>
 
       <WrapPanel Orientation="Horizontal" ItemSpacing="16" LineSpacing="10">
-        <vela:VelaSwitch Content="{DynamicResource StrExpanded}" IsChecked="{Binding IsPaneOpen, Mode=TwoWay}" />
-        <vela:VelaSwitch Content="{DynamicResource StrTopBar}" IsChecked="{Binding ShowTopBar, Mode=TwoWay}" />
-        <vela:VelaSwitch Content="{DynamicResource StrSidebarFilter}" IsChecked="{Binding IsSearchVisible, Mode=TwoWay}" />
+        <ToggleSwitch Content="{DynamicResource StrExpanded}" IsChecked="{Binding IsPaneOpen, Mode=TwoWay}" />
+        <ToggleSwitch Content="{DynamicResource StrTopBar}" IsChecked="{Binding ShowTopBar, Mode=TwoWay}" />
+        <ToggleSwitch Content="{DynamicResource StrSidebarFilter}" IsChecked="{Binding IsSearchVisible, Mode=TwoWay}" />
       </WrapPanel>
     </StackPanel>
 
@@ -106,16 +106,14 @@
         </vela:VelaSegmentedControl>
       </StackPanel>
 
-      <vela:VelaSwitch Content="{DynamicResource StrPaletteLiquidGlass}"
+      <ToggleSwitch Content="{DynamicResource StrPaletteLiquidGlass}"
                        IsChecked="{Binding CommandPaletteGlass, Mode=TwoWay}" />
 
       <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
-        <vela:VelaButton Variant="Secondary"
-                         Size="Small"
+        <Button Classes="secondary sm"
                          Content="{DynamicResource StrClearCache}"
                          Command="{Binding ClearPageCacheCommand}" />
-        <vela:VelaButton Variant="Ghost"
-                         Size="Small"
+        <Button Classes="ghost sm"
                          Content="{DynamicResource StrCmdPaletteBtn}"
                          Command="{Binding OpenCommandPaletteCommand}" />
       </StackPanel>

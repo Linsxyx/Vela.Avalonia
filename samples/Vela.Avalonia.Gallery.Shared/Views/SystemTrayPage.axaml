@@ -61,9 +61,9 @@
 
           <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
             <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
-              <vela:VelaButton Variant="Primary" Size="Small" Content="{DynamicResource StrOpenFlyout}" Command="{Binding OpenFlyoutCommand}" />
-              <vela:VelaButton Variant="Secondary" Size="Small" Content="{DynamicResource StrHide3s}" Command="{Binding HideWindowBrieflyCommand}" />
-              <vela:VelaButton Variant="Ghost" Size="Small" Content="{DynamicResource StrToggleVisible}" Command="{Binding ToggleTrayVisibleCommand}" />
+              <Button Classes="primary sm" Content="{DynamicResource StrOpenFlyout}" Command="{Binding OpenFlyoutCommand}" />
+              <Button Classes="secondary sm" Content="{DynamicResource StrHide3s}" Command="{Binding HideWindowBrieflyCommand}" />
+              <Button Classes="ghost sm" Content="{DynamicResource StrToggleVisible}" Command="{Binding ToggleTrayVisibleCommand}" />
             </WrapPanel>
             <TextBlock Grid.Column="1" Classes="statusText" Text="{Binding StatusText}" VerticalAlignment="Center" />
           </Grid>
@@ -127,7 +127,7 @@
 
             <StackPanel Grid.Row="2" Grid.Column="1" Spacing="6" ClipToBounds="False">
               <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
-                <vela:VelaSwitch IsChecked="{Binding ShowProgressRing, Mode=TwoWay}" />
+                <ToggleSwitch IsChecked="{Binding ShowProgressRing, Mode=TwoWay}" />
                 <TextBlock Grid.Column="1" Classes="fieldLabel" Text="{DynamicResource StrProgressRing}" VerticalAlignment="Center" />
                 <TextBlock Grid.Column="2" Text="{Binding ProgressLabel}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
               </Grid>
@@ -176,9 +176,9 @@
           </Grid>
 
           <WrapPanel Orientation="Horizontal" ItemSpacing="20" LineSpacing="10">
-            <vela:VelaSwitch Content="{DynamicResource StrCloseToTray}" IsChecked="{Binding CloseToTray, Mode=TwoWay}" />
-            <vela:VelaSwitch Content="{DynamicResource StrMinimizeToTray}" IsChecked="{Binding MinimizeToTray, Mode=TwoWay}" />
-            <vela:VelaSwitch Content="{DynamicResource StrIconPlate}" IsChecked="{Binding ShowIconPlate, Mode=TwoWay}" />
+            <ToggleSwitch Content="{DynamicResource StrCloseToTray}" IsChecked="{Binding CloseToTray, Mode=TwoWay}" />
+            <ToggleSwitch Content="{DynamicResource StrMinimizeToTray}" IsChecked="{Binding MinimizeToTray, Mode=TwoWay}" />
+            <ToggleSwitch Content="{DynamicResource StrIconPlate}" IsChecked="{Binding ShowIconPlate, Mode=TwoWay}" />
           </WrapPanel>
         </StackPanel>
       </Border>

@@ -1,6 +1,9 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Vela.Avalonia/Vela.Avalonia.csproj" />
+    <Project Path="src/Vela.Avalonia.Data/Vela.Avalonia.Data.csproj" />
+    <Project Path="src/Vela.Avalonia.Glass/Vela.Avalonia.Glass.csproj" />
+    <Project Path="src/Vela.Avalonia.Desktop/Vela.Avalonia.Desktop.csproj" />
     <Project Path="src/Vela.Avalonia.Charts/Vela.Avalonia.Charts.csproj" />
   </Folder>
   <Folder Name="/samples/">

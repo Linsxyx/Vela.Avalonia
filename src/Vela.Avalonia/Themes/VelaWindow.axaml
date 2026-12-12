@@ -62,21 +62,12 @@
                   Background="{TemplateBinding Background}"
                   CornerRadius="{TemplateBinding EffectiveRootCornerRadius}"
                   ClipToBounds="True">
-            <VisualLayerManager>
+            <VisualLayerManager Name="PART_VisualLayerManager" EnableOverlayLayer="True">
               <Panel>
-                <!-- Built-in Material Shader Background (activated via BackgroundMaterial="Shader") -->
-                <controls:VelaShaderBackground x:Name="PART_MaterialShader"
-                                               Preset="{TemplateBinding BackgroundPreset}"
-                                               ShaderCode="{TemplateBinding BackgroundShaderCode}"
-                                               ShaderFile="{TemplateBinding BackgroundShaderFile}"
-                                               IsAnimated="{TemplateBinding BackgroundAnimated}"
-                                               Intensity="{TemplateBinding BackgroundIntensity}"
-                                               Speed="{TemplateBinding BackgroundSpeed}"
-                                               TransitionDuration="{TemplateBinding BackgroundTransitionDuration}"
-                                               ForceSoftwareRendering="{TemplateBinding BackgroundForceSoftwareRendering}"
-                                               Opacity="{TemplateBinding BackgroundContentOpacity}"
-                                               IsHitTestVisible="False"
-                                               IsVisible="{TemplateBinding IsShaderBackgroundActive}" />
+                <!-- Built-in Material Shader Background (activated via BackgroundMaterial="Shader" when Vela.Avalonia.Glass is loaded) -->
+                <ContentControl x:Name="PART_MaterialShaderHost"
+                                IsHitTestVisible="False"
+                                IsVisible="{TemplateBinding IsShaderBackgroundActive}" />
 
                 <!-- Replaceable Full-Window Background Layer (Shader, Wallpaper, Gradient, Custom) -->
                 <ContentPresenter x:Name="PART_BackgroundHost"

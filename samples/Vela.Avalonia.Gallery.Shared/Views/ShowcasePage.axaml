@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vela="using:Vela.Avalonia.Controls"
+             xmlns:showcase="using:Vela.Avalonia.Gallery.Showcase"
              xmlns:vm="using:Vela.Avalonia.Gallery.ViewModels"
              x:Class="Vela.Avalonia.Gallery.Views.ShowcasePage"
              x:DataType="vm:ShowcaseViewModel">
@@ -33,7 +34,7 @@
                        Foreground="{DynamicResource VelaTextSecondaryBrush}" />
           </StackPanel>
 
-          <vela:VelaMorphCollection ItemsSource="{Binding CollectionItems}"
+          <showcase:VelaMorphCollection ItemsSource="{Binding CollectionItems}"
                                     LayoutMode="{Binding CollectionLayoutMode, Mode=TwoWay}"
                                     StageHeight="556" />
         </StackPanel>
@@ -55,8 +56,7 @@
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
-              <vela:VelaButton Variant="Secondary"
-                               Size="Small"
+              <Button Classes="secondary sm"
                                Content="{DynamicResource StrToggleMenu}"
                                Click="OnToggleGlassMenuClick" />
             </StackPanel>
@@ -249,24 +249,20 @@
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
-              <vela:VelaButton x:Name="PlayPauseBtn"
-                               Variant="Secondary"
-                               Size="Small"
+              <Button Classes="secondary sm" x:Name="PlayPauseBtn"
                                Content="{DynamicResource StrPause}"
                                Click="OnPlayPauseClick" />
-              <vela:VelaButton Variant="Secondary"
-                               Size="Small"
+              <Button Classes="secondary sm"
                                Content="{DynamicResource StrRestart}"
                                Click="OnRestartClick" />
-              <vela:VelaButton Variant="Ghost"
-                               Size="Small"
+              <Button Classes="ghost sm"
                                Content="{DynamicResource StrStepNext}"
                                Click="OnStepNextClick" />
             </StackPanel>
           </Grid>
 
           <!-- The Payment Flow Control -->
-          <vela:VelaPaymentFlow x:Name="PaymentFlowControl"
+          <showcase:VelaPaymentFlow x:Name="PaymentFlowControl"
                                 Amount="{Binding PaymentAmount}"
                                 InitialBalance="{Binding InitialBalance}"
                                 IsLooping="{Binding IsLooping}"
@@ -305,7 +301,7 @@
                          FontSize="12"
                          Foreground="{DynamicResource VelaTextMutedBrush}"
                          VerticalAlignment="Center" />
-              <vela:VelaSwitch IsChecked="{Binding IsLooping, Mode=TwoWay}" />
+              <ToggleSwitch IsChecked="{Binding IsLooping, Mode=TwoWay}" />
             </StackPanel>
           </Grid>
 
