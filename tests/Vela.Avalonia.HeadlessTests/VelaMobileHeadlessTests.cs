@@ -2,6 +2,7 @@ using System.Runtime.InteropServices;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
@@ -953,8 +954,10 @@ public class VelaMobileHeadlessTests
         Assert.Equal(0, translation.X);
     }
 
-    [AvaloniaFact]
-    public void TouchPull_RefreshesOnlyAtTopOfScrollViewer()
+    [AvaloniaTheory]
+    [InlineData(0)]
+    [InlineData(0.5)]
+    public void TouchPull_RefreshesOnlyAtTopOfScrollViewer(double topOffset)
     {
         var command = new TestCommand();
         var scroll = new ScrollViewer { Content = new Border { Height = 1500, Background = Brushes.Transparent } };
@@ -964,10 +967,140 @@ public class VelaMobileHeadlessTests
         preview.Layout();
         preview.TouchDrag(new Point(100, 40), new Point(100, 160));
         Assert.Equal(0, command.Calls);
-        scroll.Offset = default;
+        scroll.Offset = new Vector(0, topOffset);
         preview.Layout();
+        Assert.Equal(topOffset, scroll.Offset.Y);
+        preview.TouchDrag(new Point(100, 40), new Point(100, 160), () =>
+        {
+            var translation = Assert.IsType<TranslateTransform>(refresh.Presenter!.RenderTransform);
+            Assert.True(translation.Y >= refresh.RefreshThreshold);
+            Assert.Equal(0, command.Calls);
+        });
+        Assert.True(refresh.IsRefreshing);
+        Assert.Equal(1, command.Calls);
+    }
+
+    [AvaloniaTheory]
+    [InlineData(0.51)]
+    [InlineData(300)]
+    [InlineData(900)]
+    public void TouchPull_LeavesScrolledContentInControl(double offset)
+    {
+        var command = new TestCommand();
+        var scroll = new ScrollViewer { Content = new Border { Height = 1500, Background = Brushes.Transparent } };
+        var refresh = new VelaPullToRefresh { Content = scroll, RefreshCommand = command };
+        using var preview = new Preview(refresh);
+        scroll.Offset = new Vector(0, offset);
+        preview.Layout();
+        Assert.Equal(offset, scroll.Offset.Y);
+        preview.TouchDrag(new Point(100, 40), new Point(100, 160), () => AssertNoPull(refresh));
+        Assert.True(scroll.Offset.Y < offset);
+        AssertNoPull(refresh);
+        Assert.Equal(0, command.Calls);
+    }
+
+    [AvaloniaFact]
+    public void TouchPull_ReachingTopRequiresANewPressToRefresh()
+    {
+        var command = new TestCommand();
+        var scroll = new ScrollViewer { Content = new Border { Height = 1500, Background = Brushes.Transparent } };
+        var refresh = new VelaPullToRefresh { Content = scroll, RefreshCommand = command };
+        using var preview = new Preview(refresh);
+        var window = Assert.IsType<Window>(TopLevel.GetTopLevel(refresh));
+        scroll.Offset = new Vector(0, 40);
+        preview.Layout();
+        Assert.Equal(40, scroll.Offset.Y);
+        using (var finger = window.TouchBegin(new Point(100, 40)))
+        {
+            window.TouchMove(finger, new Point(100, 110));
+            preview.Layout();
+            Assert.Equal(0, scroll.Offset.Y);
+            window.TouchMove(finger, new Point(100, 230));
+            preview.Layout();
+            AssertNoPull(refresh);
+            window.TouchEnd(finger, new Point(100, 230));
+        }
+        preview.Layout();
+        AssertNoPull(refresh);
+        Assert.Equal(0, command.Calls);
+
         preview.TouchDrag(new Point(100, 40), new Point(100, 160));
         Assert.Equal(1, command.Calls);
+    }
+
+    [AvaloniaTheory]
+    [InlineData(false, 40, 0)]
+    [InlineData(true, 40, 0)]
+    [InlineData(true, 0, 40)]
+    public void PullToRefresh_ChecksViewerAtPressAndBeforeCapture(bool onOverlay, double initialOffset, double currentOffset)
+    {
+        var command = new TestCommand();
+        var scroll = new ScrollViewer { Content = new Border { Height = 1500, Background = Brushes.Transparent } };
+        var shelf = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Disabled };
+        var overlay = new Border { Background = Brushes.Transparent, IsVisible = onOverlay };
+        var refresh = new VelaPullToRefresh
+        {
+            Content = new Grid { Children = { shelf, scroll, overlay } }, RefreshCommand = command,
+        };
+        using var preview = new Preview(refresh);
+        var window = Assert.IsType<Window>(TopLevel.GetTopLevel(refresh));
+        IPointer? pointer = null;
+        refresh.AddHandler(InputElement.PointerPressedEvent, (_, e) => pointer = e.Pointer, RoutingStrategies.Tunnel);
+        scroll.Offset = new Vector(0, initialOffset);
+        preview.Layout();
+        Assert.Equal(initialOffset, scroll.Offset.Y);
+
+        // Move the viewport independently so the scroll recognizer cannot consume the next move.
+        window.MouseDown(new Point(100, 40), MouseButton.Left);
+        if (initialOffset > 0)
+            window.MouseMove(new Point(100, 80), RawInputModifiers.LeftMouseButton);
+        scroll.Offset = new Vector(0, currentOffset);
+        preview.Layout();
+        Assert.Equal(currentOffset, scroll.Offset.Y);
+        window.MouseMove(new Point(100, 200), RawInputModifiers.LeftMouseButton);
+        Assert.NotNull(pointer);
+        Assert.NotSame(refresh, pointer.Captured);
+        AssertNoPull(refresh);
+        window.MouseUp(new Point(100, 200), MouseButton.Left);
+        Assert.Equal(0, command.Calls);
+    }
+
+    [AvaloniaTheory]
+    [InlineData(40, 130)]
+    [InlineData(220, 160)]
+    public void TouchPull_IgnoresHorizontalAndDownwardDragsOnAShelf(double x, double y)
+    {
+        var command = new TestCommand();
+        var shelf = new ScrollViewer
+        {
+            Height = 200, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            Content = new Border { Width = 900, Background = Brushes.Transparent },
+        };
+        var scroll = new ScrollViewer { Content = new StackPanel { Children = { shelf, new Border { Height = 1500 } } } };
+        var refresh = new VelaPullToRefresh { Content = scroll, RefreshCommand = command };
+        using var preview = new Preview(refresh);
+        preview.TouchDrag(new Point(220, 40), new Point(x, y), () => AssertNoPull(refresh));
+        if (x < 220)
+            Assert.True(shelf.Offset.X > 0);
+        AssertNoPull(refresh);
+        Assert.Equal(0, command.Calls);
+    }
+
+    [AvaloniaFact]
+    public void TouchPull_WithoutACommandDoesNotMoveContent()
+    {
+        var refresh = new VelaPullToRefresh { Content = new Border { Background = Brushes.Transparent } };
+        using var preview = new Preview(refresh);
+        preview.TouchDrag(new Point(100, 40), new Point(100, 160), () => AssertNoPull(refresh));
+        AssertNoPull(refresh);
+    }
+
+    private static void AssertNoPull(VelaPullToRefresh refresh)
+    {
+        Assert.Equal(0, Assert.IsType<TranslateTransform>(refresh.Presenter!.RenderTransform).Y);
+        Assert.False(Part<VelaSpinnerRing>(refresh, "PART_Spinner").IsActive);
+        Assert.False(refresh.IsRefreshing);
     }
 
     [AvaloniaFact]

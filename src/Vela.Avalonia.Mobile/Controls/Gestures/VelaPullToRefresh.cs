@@ -3,14 +3,17 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.VisualTree;
 using Vela.Avalonia.Mobile;
 
 namespace Vela.Avalonia.Controls;
 
 /// <summary>
-/// Pull down at the top of a scrollable view to refresh. The command starts once
-/// on release. Set <see cref="IsRefreshing"/> to false when the operation finishes.
+/// Start a downward pull at the top of the view to run <see cref="RefreshCommand"/>
+/// once on release. Set <see cref="IsRefreshing"/> to false when the operation finishes.
 /// </summary>
 public class VelaPullToRefresh : ContentControl
 {
@@ -31,11 +34,13 @@ public class VelaPullToRefresh : ContentControl
     private readonly MobileSpring _offset;
     private readonly TranslateTransform _translate = new();
     private VelaSpinnerRing? _spinner;
+    private bool _startedAtTop;
 
     public VelaPullToRefresh()
     {
         _offset = new MobileSpring(this, ApplyOffset);
-        _ = new MobileDrag(this, false, (_, _, distance) => !IsRefreshing && distance > 0, Pull, Release);
+        AddHandler(PointerPressedEvent, OnPress, RoutingStrategies.Tunnel);
+        _ = new MobileDrag(this, false, BeginDrag, Pull, Release);
     }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
@@ -54,6 +59,38 @@ public class VelaPullToRefresh : ContentControl
             Settle();
     }
 
+    private void OnPress(object? sender, PointerPressedEventArgs e)
+    {
+        // MobileDrag allows sheets to take over mid-scroll. Refresh requires a fresh press at the top.
+        if (e.Pointer.IsPrimary && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+            _startedAtTop = CanPullFrom(e.Source as Visual);
+    }
+
+    private bool BeginDrag(Point origin, Visual? source, double distance) =>
+        _startedAtTop && distance > 0 && CanPullFrom(source);
+
+    private bool CanPullFrom(Visual? source)
+    {
+        if (IsRefreshing || RefreshCommand is null)
+            return false;
+
+        ScrollViewer? viewer = null;
+        for (var visual = source; visual is not null && visual != this; visual = visual.GetVisualParent())
+        {
+            if (visual is not ScrollViewer scroll)
+                continue;
+            // A horizontal shelf owns gestures that start inside it, even at the top of the page.
+            if (scroll.VerticalScrollBarVisibility == ScrollBarVisibility.Disabled)
+                return false;
+            viewer ??= scroll;
+        }
+
+        // A header or overlay may receive the press outside the main viewer.
+        viewer ??= this.GetVisualDescendants().OfType<ScrollViewer>().FirstOrDefault(
+            scroll => scroll.IsEffectivelyVisible && scroll.VerticalScrollBarVisibility != ScrollBarVisibility.Disabled);
+        return viewer is null || viewer.Offset.Y <= 0.5;
+    }
+
     private void Pull(double distance)
     {
         if (!IsRefreshing)
@@ -63,10 +100,10 @@ public class VelaPullToRefresh : ContentControl
     private void Release(double velocity, bool cancelled)
     {
         var command = RefreshCommand;
-        if (!cancelled && !IsRefreshing && _offset.Value >= RefreshThreshold && command?.CanExecute(null) != false)
+        if (!cancelled && !IsRefreshing && _offset.Value >= RefreshThreshold && command?.CanExecute(null) == true)
         {
             SetCurrentValue(IsRefreshingProperty, true);
-            command?.Execute(null);
+            command.Execute(null);
         }
         else
             Settle();
