@@ -17,7 +17,7 @@
   </LinearGradientBrush>
   <x:Double x:Key="VelaMobileTouchTargetMin">44</x:Double>
   <x:Double x:Key="VelaMobileTabBarHeight">60</x:Double>
-  <x:Double x:Key="VelaMobileNavBarHeight">52</x:Double>
+  <x:Double x:Key="VelaMobileNavBarHeight">44</x:Double>
   <x:Double x:Key="VelaMobileMiniSheetHeight">64</x:Double>
   <x:Double x:Key="VelaMobileSheetHandleWidth">36</x:Double>
   <x:Double x:Key="VelaMobileSheetHandleHeight">4</x:Double>

@@ -34,7 +34,7 @@
           <Border x:Name="PART_Surface" IsHitTestVisible="False" />
           <controls:VelaSafeArea x:Name="PART_SafeArea" Edges="Top">
             <Grid RowDefinitions="Auto,Auto">
-              <Grid Margin="8,0" MinHeight="{DynamicResource VelaMobileNavBarHeight}">
+              <Grid x:Name="PART_PrimaryRow" Margin="8,0" MinHeight="{DynamicResource VelaMobileNavBarHeight}">
                 <StackPanel x:Name="PART_InlineTitle" VerticalAlignment="Center" IsHitTestVisible="False">
                   <TextBlock Text="{TemplateBinding Title}" FontSize="17" FontWeight="SemiBold"
                              TextAlignment="Center" TextTrimming="CharacterEllipsis" />
@@ -67,9 +67,9 @@
                   </Grid>
                 </Grid>
               </Grid>
-              <Grid Grid.Row="1" ClipToBounds="True" IsHitTestVisible="False">
+              <Grid x:Name="PART_LargeTitleHost" Grid.Row="1" ClipToBounds="True" IsHitTestVisible="False">
                 <Border x:Name="PART_LargeTitle" Padding="16,0">
-                  <TextBlock Text="{TemplateBinding Title}" FontSize="32" FontWeight="Bold" VerticalAlignment="Bottom"
+                  <TextBlock Text="{TemplateBinding Title}" FontSize="32" FontWeight="Bold" VerticalAlignment="Center"
                              TextTrimming="CharacterEllipsis" />
                 </Border>
               </Grid>

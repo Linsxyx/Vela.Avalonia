@@ -211,6 +211,99 @@ public class VelaMobileHeadlessTests
     }
 
     [AvaloniaFact]
+    public void LargeTitle_SharesRootRowWithTrailingActionWithoutReflowOnScroll()
+    {
+        var command = new TestCommand();
+        var action = new Button { Width = 44, Height = 44, Command = command };
+        var bar = new CountingNavigationBar
+        {
+            Title = "A long library title that must be trimmed", DisplayMode = VelaNavigationBarDisplayMode.LargeTitle,
+            TrailingContent = action, UseGlassChrome = true, SurfaceMaterial = VelaSurfaceMaterial.LiquidGlass,
+        };
+        VelaSafeArea.SetSimulatedInsets(bar, new Thickness(0, 20, 0, 0));
+        using var preview = new Preview(bar);
+        var large = Part<Border>(bar, "PART_LargeTitle");
+        var inline = Part<StackPanel>(bar, "PART_InlineTitle");
+        var surface = Part<Border>(bar, "PART_Surface");
+        var offset = Assert.IsType<TranslateTransform>(large.RenderTransform);
+        Assert.False(bar.CollapseLayoutHeight);
+        Assert.Equal(68, bar.Bounds.Height);
+        Assert.Equal(48, large.Bounds.Height);
+        Assert.Equal(16, large.Child!.TranslatePoint(default, bar)!.Value.X);
+        Assert.Equal(44, action.Bounds.Height);
+        var centerY = action.TranslatePoint(new Rect(action.Bounds.Size).Center, bar)!.Value.Y;
+        Assert.Equal(44, centerY);
+        Assert.Equal(centerY, large.TranslatePoint(new Rect(large.Bounds.Size).Center, bar)!.Value.Y);
+        Assert.Equal(bar.Bounds.Width - action.Bounds.Width - 12, large.Bounds.Width);
+        action.Content = "切换模式";
+        action.Width = 116;
+        preview.Layout();
+        Assert.Equal(bar.Bounds.Width - action.Bounds.Width - 12, large.Bounds.Width);
+        Assert.True(large.TranslatePoint(new Point(large.Bounds.Width, 0), bar)!.Value.X <
+                    action.TranslatePoint(default, bar)!.Value.X);
+        preview.Click(action);
+        Assert.Equal(1, command.Calls);
+
+        var layout = (bar.Measures, bar.Arranges);
+        foreach (var p in new[] { 0, 0.25, 0.5, 0.75, 1, 0 })
+        {
+            bar.ScrollOffset = bar.CollapseDistance * p;
+            preview.Layout();
+            Assert.Equal(p, bar.CollapseProgress);
+            Assert.Equal(68, bar.Bounds.Height);
+            Assert.Equal(layout, (bar.Measures, bar.Arranges));
+            Assert.Equal(-48 * (1 - large.Opacity), offset.Y, 5);
+            Assert.Equal(p > 0.25, surface.IsVisible);
+            if (surface.IsVisible)
+                Assert.Equal(bar.Bounds.Size, surface.Bounds.Size);
+            if (p is 0 or 1)
+                Assert.Equal((1 - p, p, p), (large.Opacity, inline.Opacity, surface.Opacity));
+        }
+    }
+
+    [AvaloniaFact]
+    public void LargeTitle_MovesBelowBackOrLeadingContentAndReturnsToPrimaryRow()
+    {
+        var bar = new VelaNavigationBar
+        {
+            Title = "Library", DisplayMode = VelaNavigationBarDisplayMode.LargeTitle,
+            TrailingContent = new Button { Width = 100, Height = 44 },
+        };
+        using var preview = new Preview(bar);
+        var large = Part<Border>(bar, "PART_LargeTitle");
+        var width = large.Bounds.Width;
+        bar.ShowBackButton = true;
+        preview.Layout();
+        AssertStacked(Part<Button>(bar, "PART_Back"));
+        bar.ShowBackButton = false;
+        preview.Layout();
+        Assert.Equal(48, bar.Bounds.Height);
+        Assert.Equal(width, large.Bounds.Width);
+        var leading = new Button { Width = 80, Height = 44 };
+        bar.LeadingContent = leading;
+        preview.Layout();
+        AssertStacked(leading);
+        bar.LeadingContent = null;
+        preview.Layout();
+        Assert.Equal(48, bar.Bounds.Height);
+        Assert.Equal(width, large.Bounds.Width);
+        bar.DisplayMode = VelaNavigationBarDisplayMode.Inline;
+        preview.Layout();
+        Assert.Equal(44, bar.Bounds.Height);
+        Assert.False(large.IsVisible);
+
+        void AssertStacked(Button action)
+        {
+            Assert.Equal(84, bar.Bounds.Height);
+            Assert.Equal(40, large.Bounds.Height);
+            Assert.Equal(bar.Bounds.Width, large.Bounds.Width);
+            Assert.Equal(44, action.Bounds.Height);
+            Assert.Equal(action.TranslatePoint(new Point(0, action.Bounds.Height), bar)!.Value.Y,
+                large.TranslatePoint(default, bar)!.Value.Y);
+        }
+    }
+
+    [AvaloniaFact]
     public void LargeTitle_OverlaysContentWithoutRemeasuringOrArrangingTheHeader()
     {
         var bar = new CountingNavigationBar
@@ -229,7 +322,7 @@ public class VelaMobileHeadlessTests
         var glass = Assert.IsType<VelaLiquidGlass>(surface.Child);
         Assert.False(glass.IsEffectivelyVisible);
         Assert.False(bar.CollapseLayoutHeight);
-        Assert.Equal(120, bar.Bounds.Height);
+        Assert.Equal(104, bar.Bounds.Height);
         foreach (var name in new[] { "PART_BackGlass", "PART_LeadingGlass", "PART_TrailingGlass" })
         {
             var action = Part<Border>(bar, name);
@@ -246,23 +339,23 @@ public class VelaMobileHeadlessTests
             bar.ScrollOffset = y;
             preview.Layout();
             var p = Math.Min(1, y / 48);
-            Assert.Equal(120, bar.Bounds.Height);
-            Assert.Equal(48, large.Bounds.Height);
-            Assert.Equal(-48 * (1 - large.Opacity), offset.Y, 5);
+            Assert.Equal(104, bar.Bounds.Height);
+            Assert.Equal(40, large.Bounds.Height);
+            Assert.Equal(-40 * (1 - large.Opacity), offset.Y, 5);
             Assert.Equal(6 * (1 - inline.Opacity), Assert.IsType<TranslateTransform>(inline.RenderTransform).Y, 5);
             Assert.Equal(p > 0.25, surface.IsVisible);
             Assert.Same(glass, surface.Child);
             Assert.True(glass.EnableRefraction);
             if (surface.IsVisible)
-                Assert.Equal(72, surface.Bounds.Height);
+                Assert.Equal(64, surface.Bounds.Height);
             Assert.Equal(layout, (bar.Measures, bar.Arranges));
         }
 
         bar.ScrollOffset = 100;
         bar.DisplayMode = VelaNavigationBarDisplayMode.Inline;
         preview.Layout();
-        Assert.Equal(72, bar.Bounds.Height);
-        Assert.Equal(72, surface.Bounds.Height);
+        Assert.Equal(64, bar.Bounds.Height);
+        Assert.Equal(64, surface.Bounds.Height);
         Assert.False(large.IsVisible);
     }
 
@@ -298,30 +391,32 @@ public class VelaMobileHeadlessTests
         Assert.Equal((0d, 1d, 1d, 0d), (large.Opacity, inline.Opacity, surface.Opacity, settle.Y));
     }
 
-    [AvaloniaFact]
-    public void LargeTitle_TradesHeightAndOpacityWithInlineChrome()
+    [AvaloniaTheory]
+    [InlineData(false, 48, 46)]
+    [InlineData(true, 84, 64)]
+    public void LargeTitle_TradesHeightAndOpacityWithInlineChrome(bool showBack, double expanded, double halfway)
     {
         var bar = new VelaNavigationBar
         {
             Title = "Library", DisplayMode = VelaNavigationBarDisplayMode.LargeTitle,
-            CollapseLayoutHeight = true, ShowBackButton = true, UseGlassChrome = true, TrailingContent = new Button { Width = 44 },
+            CollapseLayoutHeight = true, ShowBackButton = showBack, UseGlassChrome = true, TrailingContent = new Button { Width = 44 },
         };
         using var preview = new Preview(bar);
         var large = Part<Border>(bar, "PART_LargeTitle");
         var inline = Part<StackPanel>(bar, "PART_InlineTitle");
-        Assert.Equal(100, bar.Bounds.Height);
+        Assert.Equal(expanded, bar.Bounds.Height);
         Assert.Equal(0, inline.Opacity);
         Assert.False(Part<Border>(bar, "PART_Surface").IsVisible);
         bar.ScrollOffset = 24;
         preview.Layout();
-        Assert.Equal(76, bar.Bounds.Height);
+        Assert.Equal(halfway, bar.Bounds.Height);
         Assert.InRange(large.Opacity, 0.13, 0.14);
         Assert.Equal(0, inline.Opacity);
         Assert.InRange(Part<Border>(bar, "PART_Surface").Opacity, 0.32, 0.34);
         bar.ScrollOffset = 100;
         preview.Layout();
         Assert.False(large.IsVisible);
-        Assert.Equal(52, bar.Bounds.Height);
+        Assert.Equal(44, bar.Bounds.Height);
         Assert.Equal(1, inline.Opacity);
     }
 
@@ -627,10 +722,16 @@ public class VelaMobileHeadlessTests
         Assert.Equal(0, stack.DetailProgress);
     }
 
-    [AvaloniaFact]
-    public void NavigationStack_SwipeDrivesTabsAndComposesHeaderMotionWithCollapse()
+    [AvaloniaTheory]
+    [InlineData(false, 48)]
+    [InlineData(true, 40)]
+    public void NavigationStack_SwipeDrivesTabsAndComposesHeaderMotionWithCollapse(bool hasLeading, double titleHeight)
     {
-        var root = new VelaNavigationBar { DisplayMode = VelaNavigationBarDisplayMode.LargeTitle };
+        var root = new VelaNavigationBar
+        {
+            DisplayMode = VelaNavigationBarDisplayMode.LargeTitle,
+            LeadingContent = hasLeading ? new Button { Width = 44, Height = 44 } : null,
+        };
         var stack = new VelaNavigationStack { RootContent = root };
         var tabs = new VelaBottomTabBar
         {
@@ -669,8 +770,11 @@ public class VelaMobileHeadlessTests
             Assert.Equal(0.5, Part<Border>(detail, "PART_BackGlass").Opacity);
             var large = Part<Border>(root, "PART_LargeTitle");
             Assert.InRange(large.Opacity, 0.6, 0.7);
-            Assert.Equal(-6, Assert.IsType<TranslateTransform>(large.RenderTransform).X);
+            var offset = Assert.IsType<TranslateTransform>(large.RenderTransform);
+            Assert.Equal(-6, offset.X);
             root.ScrollOffset = 24;
+            Assert.Equal(-6, offset.X);
+            Assert.InRange(offset.Y, -titleHeight, -titleHeight / 2);
             Assert.InRange(large.Opacity, 0.08, 0.1);
             Assert.Equal(0, Part<StackPanel>(root, "PART_InlineTitle").Opacity);
         });
@@ -691,7 +795,7 @@ public class VelaMobileHeadlessTests
         VelaSafeArea.SetSimulatedInsets(stack, new Thickness(0, 30, 0, 0));
         stack.Push(bar);
         preview.Layout();
-        Assert.Equal(82, bar.Bounds.Height);
+        Assert.Equal(74, bar.Bounds.Height);
         preview.Drag(new Point(120, 200), new Point(300, 200));
         Assert.Equal(2, stack.Depth);
         preview.Drag(new Point(5, 200), new Point(250, 200));

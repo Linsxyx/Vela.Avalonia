@@ -31,7 +31,7 @@ public class VelaMobileTests
     [Theory]
     [InlineData("VelaMobileTouchTargetMin", 44)]
     [InlineData("VelaMobileTabBarHeight", 60)]
-    [InlineData("VelaMobileNavBarHeight", 52)]
+    [InlineData("VelaMobileNavBarHeight", 44)]
     [InlineData("VelaMobileMiniSheetHeight", 64)]
     [InlineData("VelaMobileSheetHandleWidth", 36)]
     [InlineData("VelaMobileSheetHandleHeight", 4)]

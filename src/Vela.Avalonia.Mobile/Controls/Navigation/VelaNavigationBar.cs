@@ -22,7 +22,8 @@ public enum VelaNavigationBarDisplayMode
 /// </summary>
 public class VelaNavigationBar : TemplatedControl
 {
-    private const double LargeTitleHeight = 48;
+    private const double SharedTitleHeight = 48;
+    private const double LargeTitleHeight = 40;
 
     public static readonly StyledProperty<string?> TitleProperty =
         AvaloniaProperty.Register<VelaNavigationBar, string?>(nameof(Title));
@@ -55,7 +56,7 @@ public class VelaNavigationBar : TemplatedControl
         AvaloniaProperty.Register<VelaNavigationBar, double>(nameof(ScrollOffset), validate: double.IsFinite);
 
     public static readonly StyledProperty<double> CollapseDistanceProperty =
-        AvaloniaProperty.Register<VelaNavigationBar, double>(nameof(CollapseDistance), LargeTitleHeight,
+        AvaloniaProperty.Register<VelaNavigationBar, double>(nameof(CollapseDistance), 48,
             validate: value => double.IsFinite(value) && value > 0);
 
     public static readonly StyledProperty<bool> CollapseLayoutHeightProperty =
@@ -93,6 +94,8 @@ public class VelaNavigationBar : TemplatedControl
     private Border? _backGlass;
     private Border? _surface;
     private VelaSafeArea? _safeArea;
+    private Control? _primaryRow;
+    private Control? _largeHost;
     private Control? _large;
     private Control? _inline;
     private Control? _leading;
@@ -132,6 +135,8 @@ public class VelaNavigationBar : TemplatedControl
             _back.Click += OnBackClick;
         _surface = e.NameScope.Find<Border>("PART_Surface");
         _safeArea = e.NameScope.Find<VelaSafeArea>("PART_SafeArea");
+        _primaryRow = e.NameScope.Find<Control>("PART_PrimaryRow");
+        _largeHost = e.NameScope.Find<Control>("PART_LargeTitleHost");
         _large = e.NameScope.Find<Control>("PART_LargeTitle");
         if (_large is not null)
             _large.RenderTransform = _largeOffset;
@@ -153,7 +158,8 @@ public class VelaNavigationBar : TemplatedControl
         base.OnPropertyChanged(change);
         if (change.Property == ApplyTopSafeAreaProperty || change.Property == SurfaceMaterialProperty)
             UpdateChrome();
-        else if (change.Property == DisplayModeProperty || change.Property == CollapseLayoutHeightProperty)
+        else if (change.Property == DisplayModeProperty || change.Property == CollapseLayoutHeightProperty ||
+                 change.Property == ShowBackButtonProperty || change.Property == LeadingContentProperty)
             UpdateCollapse(force: true);
         else if (change.Property == ScrollOffsetProperty || change.Property == CollapseDistanceProperty)
             UpdateCollapse();
@@ -166,12 +172,19 @@ public class VelaNavigationBar : TemplatedControl
         MobileChrome.ApplySurface(_surface, SurfaceMaterial, reduceBlur: MobileChrome.IsMobile);
     }
 
-    private void OnActionsChanged(object? sender, SizeChangedEventArgs e)
+    private bool SharesPrimaryRow => DisplayMode == VelaNavigationBarDisplayMode.LargeTitle &&
+        !ShowBackButton && LeadingContent is null;
+
+    private void OnActionsChanged(object? sender, SizeChangedEventArgs e) => UpdateTitleInsets();
+
+    private void UpdateTitleInsets()
     {
-        if (_inline is null)
-            return;
-        var inset = Math.Max(_leading?.Bounds.Width ?? 0, _trailing?.Bounds.Width ?? 0) + 6;
-        _inline.Margin = new Thickness(inset, 0);
+        var trailingWidth = _trailing?.Bounds.Width ?? 0;
+        if (_inline is not null)
+            _inline.Margin = new Thickness(Math.Max(_leading?.Bounds.Width ?? 0, trailingWidth) + 6, 0);
+        // Clip the moving title outside the trailing action even during a horizontal page slide.
+        if (_largeHost is not null)
+            _largeHost.Margin = SharesPrimaryRow ? new Thickness(0, 0, trailingWidth + 12, 0) : default;
     }
 
     private void UpdateCollapse(bool force = false)
@@ -190,15 +203,22 @@ public class VelaNavigationBar : TemplatedControl
             return;
 
         var overlay = largeTitle && !CollapseLayoutHeight;
-        // Only the inline row and safe area need a backdrop in overlay mode.
+        var shared = SharesPrimaryRow;
+        var height = shared ? SharedTitleHeight : LargeTitleHeight;
         if (force)
-            _surface.Margin = overlay ? new Thickness(0, 0, 0, LargeTitleHeight) : default;
+        {
+            if (_largeHost is not null)
+                Grid.SetRow(_largeHost, shared ? 0 : 1);
+            UpdateTitleInsets();
+            _surface.Margin = overlay && !shared ? new Thickness(0, 0, 0, LargeTitleHeight) : default;
+        }
         if (force || !overlay)
         {
-            _large.Height = overlay ? LargeTitleHeight : LargeTitleHeight * (1 - p);
+            var collapsedHeight = shared ? _primaryRow?.MinHeight ?? 0 : 0;
+            _large.Height = overlay ? height : height + (collapsedHeight - height) * p;
             _large.IsVisible = overlay || p < 1;
         }
-        _largeOffset.Y = overlay ? -LargeTitleHeight * SmoothStep(0, 0.65, p) : 0;
+        _largeOffset.Y = overlay || shared ? -height * SmoothStep(0, 0.65, p) : 0;
         if (_surface.IsVisible != showSurface)
             _surface.IsVisible = showSurface;
         _surface.Opacity = SmoothStep(0.25, 0.9, p);
