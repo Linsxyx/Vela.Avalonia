@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls;
@@ -70,6 +71,88 @@ public class VelaMobileHeadlessTests
     }
 
     [AvaloniaFact]
+    public void ScrollChrome_ReportsSubpixelOffsetsOnlyInTheTrackedWindow()
+    {
+        var viewer = new ScrollViewer { Content = new Border { Height = 1500 } };
+        VelaMobileChrome.SetTrackScroll(viewer, true);
+        using var first = new Preview(viewer);
+        var other = new Grid();
+        using var second = new Preview(other);
+        var state = VelaGlassInteractionState.For(TopLevel.GetTopLevel(viewer)!);
+        var otherState = VelaGlassInteractionState.For(TopLevel.GetTopLevel(other)!);
+        state.SuspendRefractionOnScroll = true;
+        viewer.Offset = new Vector(0, 0.25);
+        Assert.Equal(0, VelaMobileChrome.GetScrollOffset(viewer));
+        Assert.True(state.IsRefractionSuspended);
+        Assert.False(otherState.IsScrolling);
+        Assert.False(otherState.SuspendRefractionOnScroll);
+        state.SuspendRefractionOnScroll = false;
+        Assert.False(state.IsRefractionSuspended);
+        Assert.True(state.IsScrolling);
+    }
+
+    [AvaloniaFact]
+    public async Task ScrollChrome_SuspendsOnlyRefractionAndRestoresStationaryLensesOnIdle()
+    {
+        var viewer = new ScrollViewer { Content = new Border { Height = 1500 } };
+        VelaMobileChrome.SetTrackScroll(viewer, true);
+        var glass = new VelaLiquidGlass { Height = 64, VerticalAlignment = VerticalAlignment.Bottom };
+        // A full lens bends the white area into the black stripe. The specular-only
+        // pass leaves the stripe black except for a bright highlight at its lip.
+        var content = new Grid
+        {
+            Children =
+            {
+                viewer, glass,
+                new Border { Height = 64, VerticalAlignment = VerticalAlignment.Top, Background = Brushes.White },
+                new Border { Height = 6, VerticalAlignment = VerticalAlignment.Top, Background = Brushes.Black },
+                new VelaLiquidGlassLens { Height = 64, VerticalAlignment = VerticalAlignment.Top, Refraction = 1 },
+            },
+        };
+        using var preview = new Preview(content);
+        var window = Assert.IsType<Window>(TopLevel.GetTopLevel(viewer));
+        var state = VelaGlassInteractionState.For(window);
+        var backdrop = Part<Border>(glass, "PART_BackdropHost");
+        var blur = Assert.IsType<BlurEffect>(backdrop.BackdropEffect);
+        Assert.False(state.IsScrolling);
+        Assert.False(state.SuspendRefractionOnScroll);
+        viewer.Offset = new Vector(0, 12);
+        Assert.True(state.IsScrolling);
+        Assert.False(state.IsRefractionSuspended);
+        Assert.True(Sample().Stripe > 200);
+
+        state.SuspendRefractionOnScroll = true;
+        viewer.Offset = new Vector(0, 24);
+        Assert.True(state.IsRefractionSuspended);
+        var scrolling = Sample();
+        Assert.InRange(scrolling.Stripe, 0, 20);
+        Assert.True(scrolling.Lip > scrolling.Stripe + 20);
+        Assert.Same(blur, backdrop.BackdropEffect);
+        Assert.NotNull(backdrop.BackdropEffectCache);
+
+        var idle = new TaskCompletionSource<long>(TaskCreationOptions.RunContinuationsAsynchronously);
+        state.Changed += (_, _) =>
+        {
+            if (!state.IsScrolling)
+                idle.TrySetResult(Environment.TickCount64);
+        };
+        var lastOffsetAt = Environment.TickCount64;
+        viewer.Offset = new Vector(0, 36);
+        var idleAt = await idle.Task.WaitAsync(TimeSpan.FromSeconds(3), TestContext.Current.CancellationToken);
+        Assert.True(idleAt - lastOffsetAt >= 140);
+        Assert.False(state.IsRefractionSuspended);
+        Assert.True(Sample().Stripe > 200);
+
+        (int Lip, int Stripe) Sample()
+        {
+            using var frame = window.CaptureRenderedFrame()!;
+            using var pixels = frame.Lock();
+            int Green(int y) => (Marshal.ReadInt32(pixels.Address, pixels.RowBytes * y + 160 * 4) >> 8) & 255;
+            return (Green(0), Green(3));
+        }
+    }
+
+    [AvaloniaFact]
     public void LargeTitle_OverlaysContentWithoutRemeasuringOrArrangingTheHeader()
     {
         var bar = new CountingNavigationBar
@@ -99,17 +182,16 @@ public class VelaMobileHeadlessTests
         }
 
         var layout = (bar.Measures, bar.Arranges);
-        foreach (var y in new[] { 0.48, 0.49, 12, 24, 47, 48, 100, 200, 0 })
+        foreach (var y in new[] { 0.48, 12, 12.01, 24, 47, 48, 100, 200, 0 })
         {
             bar.ScrollOffset = y;
             preview.Layout();
             var p = Math.Min(1, y / 48);
             Assert.Equal(120, bar.Bounds.Height);
             Assert.Equal(48, large.Bounds.Height);
-            Assert.Equal(-48 * p, offset.Y, 5);
-            Assert.Equal(1 - p, large.Opacity, 5);
-            Assert.Equal(p, inline.Opacity, 5);
-            Assert.Equal(p > 0.01, surface.IsVisible);
+            Assert.Equal(-48 * (1 - large.Opacity), offset.Y, 5);
+            Assert.Equal(6 * (1 - inline.Opacity), Assert.IsType<TranslateTransform>(inline.RenderTransform).Y, 5);
+            Assert.Equal(p > 0.25, surface.IsVisible);
             if (surface.IsVisible)
                 Assert.Equal(72, surface.Bounds.Height);
             Assert.Equal(layout, (bar.Measures, bar.Arranges));
@@ -121,6 +203,38 @@ public class VelaMobileHeadlessTests
         Assert.Equal(72, bar.Bounds.Height);
         Assert.Equal(72, surface.Bounds.Height);
         Assert.False(large.IsVisible);
+    }
+
+    [AvaloniaFact]
+    public void LargeTitle_EasesEachPhaseWithoutOverlappingAtMidpoint()
+    {
+        var bar = new VelaNavigationBar { DisplayMode = VelaNavigationBarDisplayMode.LargeTitle, CollapseDistance = 100 };
+        using var preview = new Preview(bar);
+        var large = Part<Border>(bar, "PART_LargeTitle");
+        var inline = Part<StackPanel>(bar, "PART_InlineTitle");
+        var surface = Part<Border>(bar, "PART_Surface");
+        var settle = Assert.IsType<TranslateTransform>(inline.RenderTransform);
+        Assert.Equal((1d, 0d, 0d, 6d), (large.Opacity, inline.Opacity, surface.Opacity, settle.Y));
+        bar.ScrollOffset = 25;
+        Assert.Equal(0, surface.Opacity);
+        bar.ScrollOffset = 32.5;
+        Assert.Equal(0.5, large.Opacity, 6);
+        bar.ScrollOffset = 50;
+        Assert.InRange(large.Opacity, 0.13, 0.14);
+        Assert.Equal(0, inline.Opacity);
+        bar.ScrollOffset = 55;
+        Assert.Equal(0, inline.Opacity);
+        bar.ScrollOffset = 57.5;
+        Assert.Equal(0.5, surface.Opacity, 6);
+        bar.ScrollOffset = 65;
+        Assert.Equal(0, large.Opacity);
+        bar.ScrollOffset = 77.5;
+        Assert.Equal(0.5, inline.Opacity, 6);
+        Assert.Equal(3, settle.Y, 6);
+        bar.ScrollOffset = 90;
+        Assert.Equal(1, surface.Opacity);
+        bar.ScrollOffset = 100;
+        Assert.Equal((0d, 1d, 1d, 0d), (large.Opacity, inline.Opacity, surface.Opacity, settle.Y));
     }
 
     [AvaloniaFact]
@@ -140,9 +254,9 @@ public class VelaMobileHeadlessTests
         bar.ScrollOffset = 24;
         preview.Layout();
         Assert.Equal(76, bar.Bounds.Height);
-        Assert.Equal(0.5, large.Opacity);
-        Assert.Equal(0.5, inline.Opacity);
-        Assert.Equal(0.5, Part<Border>(bar, "PART_Surface").Opacity);
+        Assert.InRange(large.Opacity, 0.13, 0.14);
+        Assert.Equal(0, inline.Opacity);
+        Assert.InRange(Part<Border>(bar, "PART_Surface").Opacity, 0.32, 0.34);
         bar.ScrollOffset = 100;
         preview.Layout();
         Assert.False(large.IsVisible);
@@ -384,6 +498,123 @@ public class VelaMobileHeadlessTests
         Assert.Equal(1, popped);
         Assert.Null(detail.GetVisualParent());
         Assert.Same(root, stack.CurrentContent);
+    }
+
+    [AvaloniaFact]
+    public void NavigationStack_StagesFirstLayoutAndReversesWithoutJumping()
+    {
+        var root = new VelaNavigationBar { Title = "Library" };
+        var stack = new VelaNavigationStack { RootContent = root };
+        var bar = new VelaNavigationBar { Title = "Track", ShowBackButton = true };
+        var detail = new Grid { Children = { bar } };
+        using var preview = new Preview(stack, reducedMotion: false);
+        var front = Assert.IsType<TranslateTransform>(Part<Border>(stack, "PART_Front").RenderTransform);
+        stack.Push(detail);
+        Assert.True(stack.CanGoBack);
+        Assert.Equal(0, stack.DetailProgress);
+        Assert.Equal(320, front.X);
+        stack.UpdateLayout();
+        Assert.Equal(320, detail.Bounds.Width);
+        Assert.Equal(0, stack.DetailProgress);
+        var title = Part<StackPanel>(bar, "PART_InlineTitle");
+        var glide = Assert.IsType<TranslateTransform>(title.RenderTransform);
+        var back = Part<Button>(bar, "PART_Back");
+        Assert.Equal((24d, 0d, 0d), (glide.X, title.Opacity, back.Opacity));
+
+        preview.Layout();
+        var progress = stack.DetailProgress;
+        Assert.InRange(progress, 0.00001, 0.99999);
+        Assert.Equal(320 * (1 - progress), front.X, 5);
+        Assert.Equal(24 * (1 - progress), glide.X, 5);
+        Assert.Equal(progress, title.Opacity, 5);
+        Assert.Equal(progress, back.Opacity, 5);
+        Assert.True(stack.Pop());
+        Assert.Equal(progress, stack.DetailProgress);
+        VelaMotionOptions.ReducedMotion = true;
+        preview.Layout();
+        Assert.Equal(0, stack.DetailProgress);
+        Assert.Equal(1, Part<StackPanel>(root, "PART_InlineTitle").Opacity);
+
+        stack.Push(detail);
+        Assert.Equal(1, stack.DetailProgress);
+        VelaMotionOptions.ReducedMotion = false;
+        Assert.True(stack.Pop());
+        Assert.False(stack.CanGoBack);
+        Assert.Equal(1, stack.DetailProgress);
+        preview.Layout();
+        Assert.InRange(stack.DetailProgress, 0.00001, 0.99999);
+        VelaMotionOptions.ReducedMotion = true;
+        preview.Layout();
+        Assert.Equal(0, stack.DetailProgress);
+    }
+
+    [AvaloniaFact]
+    public void NavigationStack_PopBeforeLayoutCancelsPendingPush()
+    {
+        var root = new Border();
+        var stack = new VelaNavigationStack { RootContent = root };
+        using var preview = new Preview(stack, reducedMotion: false);
+        stack.Push(new Border());
+        Assert.True(stack.Pop());
+        preview.Layout();
+        Assert.Same(root, Part<Border>(stack, "PART_Front").Child);
+        Assert.False(Part<Border>(stack, "PART_Under").IsVisible);
+        Assert.Equal(0, stack.DetailProgress);
+    }
+
+    [AvaloniaFact]
+    public void NavigationStack_SwipeDrivesTabsAndComposesHeaderMotionWithCollapse()
+    {
+        var root = new VelaNavigationBar { DisplayMode = VelaNavigationBarDisplayMode.LargeTitle };
+        var stack = new VelaNavigationStack { RootContent = root };
+        var tabs = new VelaBottomTabBar
+        {
+            [!VelaBottomTabBar.HideProgressProperty] = stack[!VelaNavigationStack.DetailProgressProperty],
+        };
+        using var preview = new Preview(new Grid { Children = { stack, tabs } });
+        var detail = new VelaNavigationBar { ShowBackButton = true, UseGlassChrome = true };
+        stack.Push(detail);
+        stack.Push(new Border());
+        preview.Layout();
+        Assert.Equal(1, tabs.HideProgress);
+        preview.TouchDrag(new Point(8, 200), new Point(168, 200), () =>
+        {
+            Assert.Equal(1, stack.DetailProgress);
+            Assert.Equal(1, tabs.HideProgress);
+        });
+        Assert.Equal(2, stack.Depth);
+
+        preview.TouchDrag(new Point(8, 200), new Point(88, 200), () =>
+        {
+            Assert.Equal(0.75, stack.DetailProgress);
+            stack.IsSwipeBackEnabled = false;
+        });
+        Assert.Equal(2, stack.Depth);
+        Assert.Equal(1, tabs.HideProgress);
+        stack.IsSwipeBackEnabled = true;
+        var title = Part<StackPanel>(detail, "PART_InlineTitle");
+        var glide = Assert.IsType<TranslateTransform>(title.RenderTransform);
+        preview.TouchDrag(new Point(8, 200), new Point(168, 200), () =>
+        {
+            Assert.Equal(0.5, stack.DetailProgress);
+            Assert.Equal(0.5, tabs.HideProgress);
+            Assert.Equal(0.5, title.Opacity);
+            Assert.Equal(12, glide.X);
+            Assert.Equal(0.5, Part<Button>(detail, "PART_Back").Opacity);
+            Assert.Equal(0.5, Part<Border>(detail, "PART_BackGlass").Opacity);
+            var large = Part<Border>(root, "PART_LargeTitle");
+            Assert.InRange(large.Opacity, 0.6, 0.7);
+            Assert.Equal(-6, Assert.IsType<TranslateTransform>(large.RenderTransform).X);
+            root.ScrollOffset = 24;
+            Assert.InRange(large.Opacity, 0.08, 0.1);
+            Assert.Equal(0, Part<StackPanel>(root, "PART_InlineTitle").Opacity);
+        });
+        Assert.Equal(1, stack.Depth);
+        Assert.Equal(0, tabs.HideProgress);
+        Assert.Equal(0, stack.DetailProgress);
+        Assert.Equal(0, glide.X);
+        Assert.Equal(1, title.Opacity);
+        Assert.InRange(Part<Border>(root, "PART_LargeTitle").Opacity, 0.13, 0.14);
     }
 
     [AvaloniaFact]

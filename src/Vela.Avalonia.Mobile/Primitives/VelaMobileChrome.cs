@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.VisualTree;
+using Vela.Avalonia.Primitives;
 
 namespace Vela.Avalonia.Controls;
 
@@ -102,6 +103,7 @@ public static class VelaMobileChrome
         private readonly Control _host;
         private readonly VelaMobileScrollTracker _tracker = new();
         private ScrollViewer? _viewer;
+        private VelaGlassInteractionState? _interaction;
 
         public Subscription(Control host)
         {
@@ -133,6 +135,8 @@ public static class VelaMobileChrome
                 return;
             }
 
+            if (TopLevel.GetTopLevel(_host) is { } top)
+                _interaction = VelaGlassInteractionState.For(top);
             _viewer.PropertyChanged += OnViewerChanged;
             if (_viewer != _host)
                 _viewer.DetachedFromVisualTree += OnViewerDetached;
@@ -160,12 +164,16 @@ public static class VelaMobileChrome
             _viewer.PropertyChanged -= OnViewerChanged;
             _viewer.DetachedFromVisualTree -= OnViewerDetached;
             _viewer = null;
+            _interaction = null;
         }
 
         private void OnViewerChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
         {
             if (e.Property == ScrollViewer.OffsetProperty)
+            {
+                _interaction?.ReportScroll();
                 Publish();
+            }
         }
 
         private void Publish()

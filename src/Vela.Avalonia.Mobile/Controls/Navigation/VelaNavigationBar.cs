@@ -90,6 +90,7 @@ public class VelaNavigationBar : TemplatedControl
     public VelaSurfaceMaterial SurfaceMaterial { get => GetValue(SurfaceMaterialProperty); set => SetValue(SurfaceMaterialProperty, value); }
 
     private Button? _back;
+    private Border? _backGlass;
     private Border? _surface;
     private VelaSafeArea? _safeArea;
     private Control? _large;
@@ -97,7 +98,24 @@ public class VelaNavigationBar : TemplatedControl
     private Control? _leading;
     private Control? _trailing;
     private readonly TranslateTransform _largeOffset = new();
+    private readonly TranslateTransform _inlineOffset = new();
+    private VelaNavigationStack? _stack;
+    private double _slideOpacity = 1;
     private double _collapseProgress = 1;
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        _stack = this.FindAncestorOfType<VelaNavigationStack>();
+        _stack?.RegisterBar(this);
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        _stack?.UnregisterBar(this);
+        _stack = null;
+        base.OnDetachedFromVisualTree(e);
+    }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
@@ -109,6 +127,7 @@ public class VelaNavigationBar : TemplatedControl
         if (_trailing is not null)
             _trailing.SizeChanged -= OnActionsChanged;
         _back = e.NameScope.Find<Button>("PART_Back");
+        _backGlass = e.NameScope.Find<Border>("PART_BackGlass");
         if (_back is not null)
             _back.Click += OnBackClick;
         _surface = e.NameScope.Find<Border>("PART_Surface");
@@ -117,6 +136,8 @@ public class VelaNavigationBar : TemplatedControl
         if (_large is not null)
             _large.RenderTransform = _largeOffset;
         _inline = e.NameScope.Find<Control>("PART_InlineTitle");
+        if (_inline is not null)
+            _inline.RenderTransform = _inlineOffset;
         _leading = e.NameScope.Find<Control>("PART_Leading");
         _trailing = e.NameScope.Find<Control>("PART_Trailing");
         if (_leading is not null)
@@ -159,13 +180,14 @@ public class VelaNavigationBar : TemplatedControl
     {
         var largeTitle = DisplayMode == VelaNavigationBarDisplayMode.LargeTitle;
         var p = largeTitle ? Math.Clamp(ScrollOffset / CollapseDistance, 0, 1) : 1;
-        var showSurface = p > 0.01;
+        var showSurface = p > 0.25;
         // Never skip an endpoint or a visibility transition, even for very small offsets.
         if (!force && (p == _collapseProgress || (p is > 0 and < 1 && Math.Abs(p - _collapseProgress) < 0.0005 &&
-            showSurface == (_collapseProgress > 0.01))))
+            showSurface == (_collapseProgress > 0.25))))
             return;
 
         SetAndRaise(CollapseProgressProperty, ref _collapseProgress, p);
+        UpdateTitles();
         if (_large is null || _inline is null || _surface is null)
             return;
 
@@ -178,11 +200,39 @@ public class VelaNavigationBar : TemplatedControl
             _large.Height = overlay ? LargeTitleHeight : LargeTitleHeight * (1 - p);
             _large.IsVisible = overlay || p < 1;
         }
-        _largeOffset.Y = overlay ? -LargeTitleHeight * p : 0;
+        _largeOffset.Y = overlay ? -LargeTitleHeight * SmoothStep(0, 0.65, p) : 0;
         if (_surface.IsVisible != showSurface)
             _surface.IsVisible = showSurface;
-        _large.Opacity = 1 - p;
-        _inline.Opacity = _surface.Opacity = p;
+        _surface.Opacity = SmoothStep(0.25, 0.9, p);
+    }
+
+    internal void ApplySlide(double progress, bool under)
+    {
+        _inlineOffset.X = _largeOffset.X = under ? -12 * (1 - progress) : 24 * progress;
+        _slideOpacity = under ? 0.35 + 0.65 * progress : 1 - progress;
+        UpdateTitles();
+    }
+
+    private void UpdateTitles()
+    {
+        if (_large is not null)
+            _large.Opacity = (1 - SmoothStep(0, 0.65, CollapseProgress)) * _slideOpacity;
+        if (_inline is not null)
+        {
+            var reveal = SmoothStep(0.55, 1, CollapseProgress);
+            _inlineOffset.Y = 6 * (1 - reveal);
+            _inline.Opacity = reveal * _slideOpacity;
+        }
+        if (_back is not null)
+            _back.Opacity = _slideOpacity;
+        if (_backGlass is not null)
+            _backGlass.Opacity = _slideOpacity;
+    }
+
+    private static double SmoothStep(double from, double to, double progress)
+    {
+        var t = Math.Clamp((progress - from) / (to - from), 0, 1);
+        return t * t * (3 - 2 * t);
     }
 
     private void OnBackClick(object? sender, RoutedEventArgs e)

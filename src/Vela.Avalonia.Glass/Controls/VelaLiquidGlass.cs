@@ -6,6 +6,7 @@ using Avalonia.Rendering.SceneGraph;
 using Avalonia.Skia;
 using Avalonia.Styling;
 using SkiaSharp;
+using Vela.Avalonia.Primitives;
 
 namespace Vela.Avalonia.Controls;
 
@@ -17,6 +18,8 @@ namespace Vela.Avalonia.Controls;
 public sealed class VelaLiquidGlassLens : Control
 {
     internal const double MinOpacity = 0.01;
+    private VelaGlassInteractionState? _interaction;
+    private bool _rimOnly;
 
     public static readonly StyledProperty<CornerRadius> CornerRadiusProperty =
         Border.CornerRadiusProperty.AddOwner<VelaLiquidGlassLens>();
@@ -59,6 +62,36 @@ public sealed class VelaLiquidGlassLens : Control
         IsHitTestVisible = false;
     }
 
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        if (TopLevel.GetTopLevel(this) is { } top)
+        {
+            _interaction = VelaGlassInteractionState.For(top);
+            _interaction.Changed += OnInteractionChanged;
+            OnInteractionChanged(this, EventArgs.Empty);
+        }
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        if (_interaction is not null)
+            _interaction.Changed -= OnInteractionChanged;
+        _interaction = null;
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    private void OnInteractionChanged(object? sender, EventArgs e)
+    {
+        var rimOnly = _interaction?.IsRefractionSuspended == true;
+        if (_rimOnly == rimOnly)
+            return;
+        _rimOnly = rimOnly;
+        // Replace the retained draw operation at both edges of a scroll, even if the
+        // lens itself is stationary and only the content behind it has changed.
+        InvalidateVisual();
+    }
+
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
@@ -81,7 +114,8 @@ public sealed class VelaLiquidGlassLens : Control
             (float)Math.Clamp(Refraction, 0.0, 1.5),
             (float)Math.Clamp(Dispersion, 0.0, 1.5),
             (float)Math.Clamp(Specular, 0.0, 1.5),
-            isDark));
+            isDark,
+            _rimOnly));
     }
 
     internal static SKRectI ComputeSnapshotRegion(SKRect deviceRect, SKRectI deviceClipBounds)
@@ -140,7 +174,8 @@ public sealed class VelaLiquidGlassLens : Control
 
     private sealed class LiquidGlassDrawOp : ICustomDrawOperation
     {
-        private static readonly SKRuntimeEffect? ShaderEffect = CompileShader();
+        private static readonly SKRuntimeEffect? ShaderEffect = CompileShader(rimOnly: false);
+        private static readonly SKRuntimeEffect? RimEffect = CompileShader(rimOnly: true);
         private static readonly SKSamplingOptions LinearSampling = new(SKFilterMode.Linear, SKMipmapMode.None);
 
         [ThreadStatic] private static float[]? t_radii;
@@ -153,6 +188,7 @@ public sealed class VelaLiquidGlassLens : Control
         private readonly float _dispersion;
         private readonly float _specular;
         private readonly bool _isDark;
+        private readonly bool _rimOnly;
 
         public Rect Bounds => _bounds;
 
@@ -163,7 +199,8 @@ public sealed class VelaLiquidGlassLens : Control
             float refraction,
             float dispersion,
             float specular,
-            bool isDark)
+            bool isDark,
+            bool rimOnly)
         {
             _bounds = bounds;
             _corners = corners;
@@ -172,6 +209,7 @@ public sealed class VelaLiquidGlassLens : Control
             _dispersion = dispersion;
             _specular = specular;
             _isDark = isDark;
+            _rimOnly = rimOnly;
         }
 
         public bool HitTest(Point p) => false;
@@ -184,7 +222,8 @@ public sealed class VelaLiquidGlassLens : Control
             MathF.Abs(_refraction - op._refraction) < 0.01f &&
             MathF.Abs(_dispersion - op._dispersion) < 0.01f &&
             MathF.Abs(_specular - op._specular) < 0.01f &&
-            _isDark == op._isDark;
+            _isDark == op._isDark &&
+            _rimOnly == op._rimOnly;
 
         public void Dispose()
         {
@@ -192,7 +231,8 @@ public sealed class VelaLiquidGlassLens : Control
 
         public void Render(ImmediateDrawingContext context)
         {
-            if (ShaderEffect is null)
+            var effect = _rimOnly ? RimEffect : ShaderEffect;
+            if (effect is null)
                 return;
 
             if (context.TryGetFeature<ISkiaSharpApiLeaseFeature>() is not { } skiaFeature)
@@ -237,28 +277,20 @@ public sealed class VelaLiquidGlassLens : Control
             if (IsInsideFlatInterior(localClip, w, h, radii, effectiveBevel))
                 return;
 
-            using var snapshot = surface.Snapshot(region);
-            if (snapshot is null)
-                return;
-
-            var snapshotToLocal = deviceToLocal.PreConcat(SKMatrix.CreateTranslation(region.Left, region.Top));
-            using var sceneShader = snapshot.ToShader(SKShaderTileMode.Clamp, SKShaderTileMode.Clamp, LinearSampling, snapshotToLocal);
-
-            using var uniforms = new SKRuntimeEffectUniforms(ShaderEffect)
+            using var uniforms = new SKRuntimeEffectUniforms(effect)
             {
                 ["uHalfSize"] = new SKPoint(w * 0.5f, h * 0.5f),
                 ["uRadii"] = radii,
                 ["uBevel"] = effectiveBevel,
-                ["uRefraction"] = _refraction,
-                ["uDispersion"] = _dispersion,
                 ["uSpecular"] = _specular,
                 ["uDark"] = _isDark ? 1.0f : 0.0f,
             };
 
-            using var children = new SKRuntimeEffectChildren(ShaderEffect)
-            {
-                ["uScene"] = sceneShader,
-            };
+            using var lensShader = _rimOnly
+                ? effect.ToShader(uniforms)
+                : CreateRefractionShader(effect, uniforms, surface, region, deviceToLocal);
+            if (lensShader is null)
+                return;
 
             var skRadii = t_skRadii ??= new SKPoint[4];
             skRadii[0] = new SKPoint(radii[0], radii[0]);
@@ -266,7 +298,6 @@ public sealed class VelaLiquidGlassLens : Control
             skRadii[2] = new SKPoint(radii[2], radii[2]);
             skRadii[3] = new SKPoint(radii[3], radii[3]);
 
-            using var lensShader = ShaderEffect.ToShader(uniforms, children);
             using var rrect = new SKRoundRect();
             rrect.SetRectRadii(localRect, skRadii);
 
@@ -301,15 +332,52 @@ public sealed class VelaLiquidGlassLens : Control
             canvas.Restore();
         }
 
-        private static SKRuntimeEffect? CompileShader()
+        private SKShader? CreateRefractionShader(SKRuntimeEffect effect, SKRuntimeEffectUniforms uniforms,
+            SKSurface surface, SKRectI region, SKMatrix deviceToLocal)
         {
-            const string sksl = """
+            using var snapshot = surface.Snapshot(region);
+            if (snapshot is null)
+                return null;
+
+            var snapshotToLocal = deviceToLocal.PreConcat(SKMatrix.CreateTranslation(region.Left, region.Top));
+            using var sceneShader = snapshot.ToShader(SKShaderTileMode.Clamp, SKShaderTileMode.Clamp, LinearSampling, snapshotToLocal);
+            using var children = new SKRuntimeEffectChildren(effect) { ["uScene"] = sceneShader };
+            uniforms["uRefraction"] = _refraction;
+            uniforms["uDispersion"] = _dispersion;
+            return effect.ToShader(uniforms, children);
+        }
+
+        private static SKRuntimeEffect? CompileShader(bool rimOnly)
+        {
+            // The scrolling variant has no scene input. It composites the same directional
+            // Fresnel highlight over the native blurred backdrop without any texture reads.
+            const string sceneInputs = """
                 uniform shader uScene;
+                uniform float uRefraction;
+                uniform float uDispersion;
+                """;
+            const string refract = """
+                float2 normP = p / max(uHalfSize, float2(1.0));
+                float cornerBoost = 1.0 + 0.28 * abs(normP.x * normP.y);
+                float bendMag = uBevel * domeSlope * uRefraction * 1.45 * cornerBoost;
+                float2 refractedPos = fragCoord - n * bendMag;
+
+                // Subtle RGB chromatic dispersion along the refraction normal
+                float dispMag = uBevel * domeSlope * uDispersion * 0.26 * cornerBoost;
+                half4 cG = uScene.eval(refractedPos);
+                half4 cR = uScene.eval(refractedPos - n * dispMag);
+                half4 cB = uScene.eval(refractedPos + n * dispMag);
+                half3 rgb = half3(cR.r, cG.g, cB.b);
+                half alpha = max(cG.a, max(cR.a, cB.a));
+                half3 outRgb = clamp(rgb * (1.0 - innerShade) + half3(highlight), half3(0.0), half3(1.0));
+                return half4(outRgb, max(alpha, half(clamp(highlight, 0.0, 1.0))));
+                """;
+            const string rim = "return half4(half3(highlight), half(clamp(highlight + innerShade, 0.0, 1.0)));";
+            var sksl = $$"""
+                {{(rimOnly ? "" : sceneInputs)}}
                 uniform float2 uHalfSize;
                 uniform float4 uRadii;
                 uniform float uBevel;
-                uniform float uRefraction;
-                uniform float uDispersion;
                 uniform float uSpecular;
                 uniform float uDark;
 
@@ -338,7 +406,7 @@ public sealed class VelaLiquidGlassLens : Control
 
                     // Flat optical interior: sample directly with subtle glass clarity
                     if (edgeDist >= uBevel) {
-                        return uScene.eval(fragCoord);
+                        return {{(rimOnly ? "half4(0.0)" : "uScene.eval(fragCoord)")}};
                     }
 
                     float2 n = sdNormal(p, uHalfSize, uRadii);
@@ -347,21 +415,6 @@ public sealed class VelaLiquidGlassLens : Control
                     // Convex glass bezel curvature (steep at lip, smoothly tangent to flat interior)
                     float invU = 1.0 - u;
                     float domeSlope = invU * invU * (0.75 + 0.25 * invU);
-
-                    // Corner amplification mimics thicker optical curvature at rounded corners
-                    float2 normP = p / max(uHalfSize, float2(1.0));
-                    float cornerBoost = 1.0 + 0.28 * abs(normP.x * normP.y);
-
-                    float bendMag = uBevel * domeSlope * uRefraction * 1.45 * cornerBoost;
-                    float2 refractedPos = fragCoord - n * bendMag;
-
-                    // Subtle RGB chromatic dispersion along the refraction normal
-                    float dispMag = uBevel * domeSlope * uDispersion * 0.26 * cornerBoost;
-                    half4 cG = uScene.eval(refractedPos);
-                    half4 cR = uScene.eval(refractedPos - n * dispMag);
-                    half4 cB = uScene.eval(refractedPos + n * dispMag);
-                    half3 rgb = half3(cR.r, cG.g, cB.b);
-                    half alpha = max(cG.a, max(cR.a, cB.a));
 
                     // Fresnel-style directional specular catchlight along the glass lip
                     float2 keyLight = normalize(float2(-0.55, -0.835));
@@ -375,8 +428,7 @@ public sealed class VelaLiquidGlassLens : Control
                                     + 0.05 * domeSlope * rimGlow) * specBoost;
                     float innerShade = 0.07 * domeSlope * backBounce * uSpecular;
 
-                    half3 outRgb = clamp(rgb * (1.0 - innerShade) + half3(highlight), half3(0.0), half3(1.0));
-                    return half4(outRgb, max(alpha, half(clamp(highlight, 0.0, 1.0))));
+                    {{(rimOnly ? rim : refract)}}
                 }
                 """;
 

@@ -204,10 +204,14 @@ public class VelaMobileTests
         var stack = new VelaNavigationStack { RootContent = root };
         Assert.False(stack.Pop());
         Assert.Equal(1, stack.Depth);
+        Assert.Equal(0, stack.DetailProgress);
         stack.Push(middle);
+        Assert.Equal(1, stack.DetailProgress);
         stack.Push("detail");
         Assert.Equal(3, stack.Depth);
+        Assert.Equal(1, stack.DetailProgress);
         Assert.True(stack.PopToRoot());
+        Assert.Equal(0, stack.DetailProgress);
         Assert.Same(root, stack.CurrentContent);
         Assert.Equal(2, root.Entered);
         Assert.Equal(1, middle.Entered);
@@ -216,6 +220,27 @@ public class VelaMobileTests
         stack.RootContent = null;
         Assert.Null(stack.CurrentContent);
         Assert.Equal(0, stack.Depth);
+        Assert.Equal(0, stack.DetailProgress);
+    }
+
+    [Fact]
+    public void DetailProgress_OnlyChangesWhenCrossingTheRootOffTree()
+    {
+        var stack = new VelaNavigationStack();
+        var changes = new List<double>();
+        stack.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == VelaNavigationStack.DetailProgressProperty)
+                changes.Add(stack.DetailProgress);
+        };
+        stack.Push("root");
+        stack.Push("album");
+        stack.Push("track");
+        Assert.True(stack.Pop());
+        Assert.Equal(1, stack.DetailProgress);
+        Assert.True(stack.Pop());
+        Assert.Equal(0, stack.DetailProgress);
+        Assert.Equal([1d, 0d], changes);
     }
 
     [Theory]
