@@ -163,9 +163,7 @@ public class VelaNavigationBar : TemplatedControl
     {
         if (_safeArea is not null)
             _safeArea.Edges = ApplyTopSafeArea ? VelaSafeAreaEdges.Top : VelaSafeAreaEdges.None;
-        var material = MobileChrome.IsMobile && SurfaceMaterial == VelaSurfaceMaterial.LiquidGlass
-            ? VelaSurfaceMaterial.Frosted : SurfaceMaterial;
-        MobileChrome.ApplySurface(_surface, material, reduceBlur: MobileChrome.IsMobile);
+        MobileChrome.ApplySurface(_surface, SurfaceMaterial, reduceBlur: MobileChrome.IsMobile);
     }
 
     private void OnActionsChanged(object? sender, SizeChangedEventArgs e)

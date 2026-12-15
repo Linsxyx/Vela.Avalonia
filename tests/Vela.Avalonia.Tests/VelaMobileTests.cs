@@ -152,6 +152,16 @@ public class VelaMobileTests
     }
 
     [Fact]
+    public void MobileLens_KeepsTheBezelWithoutSamplingEvenAtMaximumOpticalStrength()
+    {
+        var mobile = new VelaLiquidGlassLens(isMobile: true) { Refraction = 1.5, Dispersion = 1.5 };
+        Assert.True(mobile.EnableRefraction);
+        Assert.True(mobile.Specular > 0);
+        Assert.True(mobile.IsRimOnly);
+        Assert.False(new VelaLiquidGlassLens(isMobile: false).IsRimOnly);
+    }
+
+    [Fact]
     public void FloatingChrome_ResolvesOffTreeAndKeepsDockedDefaults()
     {
         var tabs = new VelaBottomTabBar { IsMinimized = true };

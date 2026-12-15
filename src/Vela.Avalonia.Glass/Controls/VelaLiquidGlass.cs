@@ -14,12 +14,17 @@ namespace Vela.Avalonia.Controls;
 /// Clean-room MIT GPU optical refraction layer for <see cref="VelaLiquidGlass"/>.
 /// Uses a rounded-box signed distance field (SDF) convex lens profile in SkSL to bend
 /// the underlying scene along the glass bezel with chromatic dispersion and Fresnel specular rim lighting.
+/// Android and iOS draw only the specular rim, without sampling the scene.
 /// </summary>
 public sealed class VelaLiquidGlassLens : Control
 {
     internal const double MinOpacity = 0.01;
+    private static readonly bool IsMobilePlatform = OperatingSystem.IsAndroid() || OperatingSystem.IsIOS();
+    private readonly bool _isMobile;
     private VelaGlassInteractionState? _interaction;
-    private bool _rimOnly;
+    private bool _suspended;
+
+    internal bool IsRimOnly => _isMobile || _suspended;
 
     public static readonly StyledProperty<CornerRadius> CornerRadiusProperty =
         Border.CornerRadiusProperty.AddOwner<VelaLiquidGlassLens>();
@@ -57,15 +62,21 @@ public sealed class VelaLiquidGlassLens : Control
             EnableRefractionProperty);
     }
 
-    public VelaLiquidGlassLens()
+    public VelaLiquidGlassLens() : this(IsMobilePlatform)
     {
+    }
+
+    internal VelaLiquidGlassLens(bool isMobile)
+    {
+        _isMobile = isMobile;
         IsHitTestVisible = false;
     }
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
-        if (TopLevel.GetTopLevel(this) is { } top)
+        // Mobile always uses the same snapshot-free bezel, including standalone scrub lenses.
+        if (!_isMobile && TopLevel.GetTopLevel(this) is { } top)
         {
             _interaction = VelaGlassInteractionState.For(top);
             _interaction.Changed += OnInteractionChanged;
@@ -83,10 +94,10 @@ public sealed class VelaLiquidGlassLens : Control
 
     private void OnInteractionChanged(object? sender, EventArgs e)
     {
-        var rimOnly = _interaction?.IsRefractionSuspended == true;
-        if (_rimOnly == rimOnly)
+        var suspended = _interaction?.IsRefractionSuspended == true;
+        if (_suspended == suspended)
             return;
-        _rimOnly = rimOnly;
+        _suspended = suspended;
         // Replace the retained draw operation at both edges of a scroll, even if the
         // lens itself is stationary and only the content behind it has changed.
         InvalidateVisual();
@@ -115,7 +126,7 @@ public sealed class VelaLiquidGlassLens : Control
             (float)Math.Clamp(Dispersion, 0.0, 1.5),
             (float)Math.Clamp(Specular, 0.0, 1.5),
             isDark,
-            _rimOnly));
+            IsRimOnly));
     }
 
     internal static SKRectI ComputeSnapshotRegion(SKRect deviceRect, SKRectI deviceClipBounds)
@@ -174,7 +185,7 @@ public sealed class VelaLiquidGlassLens : Control
 
     private sealed class LiquidGlassDrawOp : ICustomDrawOperation
     {
-        private static readonly SKRuntimeEffect? ShaderEffect = CompileShader(rimOnly: false);
+        private static readonly SKRuntimeEffect? ShaderEffect = IsMobilePlatform ? null : CompileShader(rimOnly: false);
         private static readonly SKRuntimeEffect? RimEffect = CompileShader(rimOnly: true);
         private static readonly SKSamplingOptions LinearSampling = new(SKFilterMode.Linear, SKMipmapMode.None);
 
@@ -349,7 +360,7 @@ public sealed class VelaLiquidGlassLens : Control
 
         private static SKRuntimeEffect? CompileShader(bool rimOnly)
         {
-            // The scrolling variant has no scene input. It composites the same directional
+            // The rim-only variant has no scene input. It composites the same directional
             // Fresnel highlight over the native blurred backdrop without any texture reads.
             const string sceneInputs = """
                 uniform shader uScene;

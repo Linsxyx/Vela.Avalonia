@@ -93,8 +93,32 @@ public class VelaMobileHeadlessTests
     }
 
     [AvaloniaFact]
-    public async Task ScrollChrome_SuspendsOnlyRefractionAndRestoresStationaryLensesOnIdle()
+    public async Task ScrollChrome_OptOutCancelsIdleNotificationsButPreservesRecentScrollActivity()
     {
+        var viewer = new ScrollViewer { Content = new Border { Height = 1500 } };
+        VelaMobileChrome.SetTrackScroll(viewer, true);
+        using var preview = new Preview(viewer);
+        var state = VelaGlassInteractionState.For(TopLevel.GetTopLevel(viewer)!);
+        var changes = new List<bool>();
+        state.Changed += (_, _) => changes.Add(state.IsRefractionSuspended);
+
+        viewer.Offset = new Vector(0, 1);
+        Assert.True(state.IsScrolling);
+        Assert.Empty(changes);
+        state.SuspendRefractionOnScroll = true;
+        Assert.True(state.IsRefractionSuspended);
+        state.SuspendRefractionOnScroll = false;
+        Assert.True(state.IsScrolling);
+        viewer.Offset = new Vector(0, 100);
+        await Task.Delay(200, TestContext.Current.CancellationToken);
+        Assert.False(state.IsScrolling);
+        Assert.Equal([true, false], changes);
+    }
+
+    [AvaloniaFact]
+    public async Task ScrollChrome_OnlyDesktopOptInChangesTheBezelBetweenScrollAndIdle()
+    {
+        const int width = 160, height = 64;
         var viewer = new ScrollViewer { Content = new Border { Height = 1500 } };
         VelaMobileChrome.SetTrackScroll(viewer, true);
         var glass = new VelaLiquidGlass { Height = 64, VerticalAlignment = VerticalAlignment.Bottom };
@@ -105,9 +129,18 @@ public class VelaMobileHeadlessTests
             Children =
             {
                 viewer, glass,
-                new Border { Height = 64, VerticalAlignment = VerticalAlignment.Top, Background = Brushes.White },
+                new Border { Height = height, VerticalAlignment = VerticalAlignment.Top, Background = Brushes.White },
                 new Border { Height = 6, VerticalAlignment = VerticalAlignment.Top, Background = Brushes.Black },
-                new VelaLiquidGlassLens { Height = 64, VerticalAlignment = VerticalAlignment.Top, Refraction = 1 },
+                new VelaLiquidGlassLens(isMobile: true)
+                {
+                    Width = width, Height = height, CornerRadius = new CornerRadius(24), HorizontalAlignment = HorizontalAlignment.Left,
+                    VerticalAlignment = VerticalAlignment.Top, Refraction = 1,
+                },
+                new VelaLiquidGlassLens
+                {
+                    Width = width, Height = height, CornerRadius = new CornerRadius(24), HorizontalAlignment = HorizontalAlignment.Right,
+                    VerticalAlignment = VerticalAlignment.Top, Refraction = 1,
+                },
             },
         };
         using var preview = new Preview(content);
@@ -117,17 +150,23 @@ public class VelaMobileHeadlessTests
         var blur = Assert.IsType<BlurEffect>(backdrop.BackdropEffect);
         Assert.False(state.IsScrolling);
         Assert.False(state.SuspendRefractionOnScroll);
-        viewer.Offset = new Vector(0, 12);
-        Assert.True(state.IsScrolling);
-        Assert.False(state.IsRefractionSuspended);
-        Assert.True(Sample().Stripe > 200);
+        var mobile = ReadLens(0);
+        Assert.InRange(Green(mobile, 3), 0, 20);
+        Assert.True(Green(mobile, 0) > Green(mobile, 3) + 20);
+        foreach (var offset in new[] { 0.25, 0.5, 120, 300 })
+        {
+            viewer.Offset = new Vector(0, offset);
+            Assert.True(state.IsScrolling);
+            Assert.False(state.IsRefractionSuspended);
+            Assert.Equal(mobile, ReadLens(0));
+            Assert.True(Green(ReadLens(width), 3) > 200);
+        }
 
         state.SuspendRefractionOnScroll = true;
         viewer.Offset = new Vector(0, 24);
         Assert.True(state.IsRefractionSuspended);
-        var scrolling = Sample();
-        Assert.InRange(scrolling.Stripe, 0, 20);
-        Assert.True(scrolling.Lip > scrolling.Stripe + 20);
+        Assert.Equal(mobile, ReadLens(0));
+        Assert.Equal(mobile, ReadLens(width));
         Assert.Same(blur, backdrop.BackdropEffect);
         Assert.NotNull(backdrop.BackdropEffectCache);
 
@@ -142,14 +181,19 @@ public class VelaMobileHeadlessTests
         var idleAt = await idle.Task.WaitAsync(TimeSpan.FromSeconds(3), TestContext.Current.CancellationToken);
         Assert.True(idleAt - lastOffsetAt >= 140);
         Assert.False(state.IsRefractionSuspended);
-        Assert.True(Sample().Stripe > 200);
+        Assert.Equal(mobile, ReadLens(0));
+        Assert.True(Green(ReadLens(width), 3) > 200);
 
-        (int Lip, int Stripe) Sample()
+        static int Green(int[] lens, int y) => (lens[y * width + width / 2] >> 8) & 255;
+
+        int[] ReadLens(int x)
         {
             using var frame = window.CaptureRenderedFrame()!;
             using var pixels = frame.Lock();
-            int Green(int y) => (Marshal.ReadInt32(pixels.Address, pixels.RowBytes * y + 160 * 4) >> 8) & 255;
-            return (Green(0), Green(3));
+            var lens = new int[width * height];
+            for (var y = 0; y < height; y++)
+                Marshal.Copy(pixels.Address + pixels.RowBytes * y + x * sizeof(int), lens, y * width, width);
+            return lens;
         }
     }
 
@@ -302,7 +346,7 @@ public class VelaMobileHeadlessTests
     }
 
     [AvaloniaFact]
-    public void MobileBlur_CapsFrostedFallbackAndKeepsOpticalRefractionOnFloatingChrome()
+    public void MobileBlur_CapsFrostedFallbackAndKeepsGlassTintAndBezel()
     {
         var surface = new Border();
         MobileChrome.ApplySurface(surface, VelaSurfaceMaterial.Frosted, reduceBlur: true);
@@ -311,7 +355,11 @@ public class VelaMobileHeadlessTests
         MobileChrome.ApplySurface(surface, VelaSurfaceMaterial.LiquidGlass, reduceBlur: true);
         var glass = Assert.IsType<VelaLiquidGlass>(surface.Child);
         Assert.Equal(6, glass.BlurRadius);
-        Assert.True(glass.EnableRefraction);
+        using var preview = new Preview(surface);
+        Assert.NotNull(glass.GlassTint);
+        var backdrop = Part<Border>(glass, "PART_BackdropHost");
+        Assert.Equal(6, Assert.IsType<BlurEffect>(backdrop.BackdropEffect).Radius);
+        Assert.True(Assert.IsType<VelaLiquidGlassLens>(backdrop.Child).Specular > 0);
     }
 
     [AvaloniaFact]

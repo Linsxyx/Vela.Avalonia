@@ -11,16 +11,16 @@ public sealed class VelaGlassInteractionState
 {
     private const int IdleMilliseconds = 140;
     private static readonly ConditionalWeakTable<TopLevel, VelaGlassInteractionState> States = new();
-    private readonly DispatcherTimer _idle = new();
+    private DispatcherTimer? _idle;
     private long _idleAt;
-    private bool _suspendOnScroll = OperatingSystem.IsAndroid() || OperatingSystem.IsIOS();
+    private bool _suspendOnScroll;
 
-    private VelaGlassInteractionState() => _idle.Tick += OnIdle;
+    private VelaGlassInteractionState() { }
 
     public static VelaGlassInteractionState For(TopLevel topLevel) =>
         States.GetValue(topLevel, static _ => new VelaGlassInteractionState());
 
-    /// <summary>Enabled by default on Android and iOS. Desktop hosts can opt in per window.</summary>
+    /// <summary>Opt in per window to suspend desktop refraction during tracked scrolling.</summary>
     public bool SuspendRefractionOnScroll
     {
         get => _suspendOnScroll;
@@ -29,12 +29,24 @@ public sealed class VelaGlassInteractionState
             if (_suspendOnScroll == value)
                 return;
             _suspendOnScroll = value;
+            if (value)
+            {
+                var remaining = _idleAt - Environment.TickCount64;
+                if (remaining > 0)
+                    StartIdleTimer(remaining);
+            }
+            else
+                _idle?.Stop();
             Changed?.Invoke(this, EventArgs.Empty);
         }
     }
 
-    public bool IsScrolling { get; private set; }
-    public bool IsRefractionSuspended => IsScrolling && SuspendRefractionOnScroll;
+    // Preserve recent scroll activity for callers (including a mid-scroll opt-in)
+    // without scheduling an idle callback when there is no refraction to restore.
+    public bool IsScrolling => IsRefractionSuspended || Environment.TickCount64 < _idleAt;
+    public bool IsRefractionSuspended => _idle?.IsEnabled == true;
+
+    /// <summary>Raised when the suspension setting or active suspension changes.</summary>
     public event EventHandler? Changed;
 
     /// <summary>Report an offset change. All viewers share the same idle deadline.</summary>
@@ -42,17 +54,29 @@ public sealed class VelaGlassInteractionState
     {
         // Only move the deadline on the hot path, without re-queuing a timer every frame.
         _idleAt = Environment.TickCount64 + IdleMilliseconds;
-        if (IsScrolling)
+        if (!SuspendRefractionOnScroll || IsRefractionSuspended)
             return;
 
-        IsScrolling = true;
-        _idle.Interval = TimeSpan.FromMilliseconds(IdleMilliseconds);
-        _idle.Start();
+        StartIdleTimer(IdleMilliseconds);
         Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void StartIdleTimer(long milliseconds)
+    {
+        if (_idle is null)
+        {
+            _idle = new DispatcherTimer();
+            _idle.Tick += OnIdle;
+        }
+        _idle.Interval = TimeSpan.FromMilliseconds(milliseconds);
+        _idle.Start();
     }
 
     private void OnIdle(object? sender, EventArgs e)
     {
+        if (_idle is not { IsEnabled: true })
+            return;
+
         var remaining = _idleAt - Environment.TickCount64;
         if (remaining > 0)
         {
@@ -61,7 +85,6 @@ public sealed class VelaGlassInteractionState
         }
 
         _idle.Stop();
-        IsScrolling = false;
         Changed?.Invoke(this, EventArgs.Empty);
     }
 }

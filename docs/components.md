@@ -85,9 +85,9 @@ To hide the tabs on detail pages, bind `HideProgress="{Binding #Navigation.Detai
 
 若要在详情页隐藏标签栏，可设置 `HideProgress="{Binding #Navigation.DetailProgress}"`。该值在根页为 0，在详情页为 1，侧滑返回时随手指位置变化。若展开播放器也需要隐藏标签栏，取 `DetailProgress` 和 `ExpansionProgress` 中较大的值。
 
-On Android and iOS, tracked scrolling temporarily suspends Liquid Glass refraction in the same window. Blur and rim lighting stay active. Refraction returns after 140 ms of inactivity. Desktop previews can opt in with `Vela.Avalonia.Primitives.VelaGlassInteractionState.For(topLevel).SuspendRefractionOnScroll = true`.
+On Android and iOS, Liquid Glass keeps the same blur, tint and specular rim while scrolling and at rest. The lens never samples the scene for refraction. Desktop windows keep optical refraction by default. Set `Vela.Avalonia.Primitives.VelaGlassInteractionState.For(topLevel).SuspendRefractionOnScroll = true` to pause desktop refraction during tracked scrolling and restore it after 140 ms of inactivity.
 
-在 Android 和 iOS 上，启用滚动跟踪后，滚动时会暂停同一窗口中的液态玻璃折射，保留模糊和边缘高光。停止滚动 140 毫秒后恢复折射。桌面预览可通过 `Vela.Avalonia.Primitives.VelaGlassInteractionState.For(topLevel).SuspendRefractionOnScroll = true` 启用此行为。
+在 Android 和 iOS 上，液态玻璃在滚动和静止时始终保留相同的模糊、底色和边缘高光，不采样背景做折射。桌面窗口默认保留光学折射。设置 `Vela.Avalonia.Primitives.VelaGlassInteractionState.For(topLevel).SuspendRefractionOnScroll = true` 后，桌面窗口会在跟踪到滚动时暂停折射，停止滚动 140 毫秒后恢复。
 
 By default, a large title slides and fades while the header keeps its expanded height. Place the bar named `Header` over the scroll viewer in the same grid cell with `ZIndex="1"`. Start the scrolling content with `<Border Height="{Binding #Header.Bounds.Height}" />` to reserve space including the top inset. For a separate auto-sized row that needs to shrink, set `CollapseLayoutHeight="True"`.
 
