@@ -24,7 +24,7 @@
   <x:String x:Key="StrNavShaders">Shaders &amp; Glass</x:String>
   <x:String x:Key="StrNavCharts">Charts</x:String>
   <x:String x:Key="StrNavMobile">Mobile</x:String>
-  <x:String x:Key="StrMobileHint">Pull to refresh, swipe a track to save it, or drag the mini player up.</x:String>
+  <x:String x:Key="StrMobileHint">Scroll down to minimize the tabs. Tap the round tab to reopen them, or drag the mini player up to expand the artwork.</x:String>
   <x:String x:Key="StrMobileQueue">Up next</x:String>
   <x:String x:Key="StrMobileSaved">Favorites</x:String>
   <x:String x:Key="StrMobileSave">Save</x:String>

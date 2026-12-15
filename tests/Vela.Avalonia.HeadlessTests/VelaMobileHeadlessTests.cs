@@ -5,11 +5,13 @@ using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using Vela.Avalonia.Controls;
 using Vela.Avalonia.Gallery.Views;
 using Vela.Avalonia.HeadlessTests.Infrastructure;
+using Vela.Avalonia.Mobile;
 using Vela.Avalonia.Motion;
 using Vela.Avalonia.Primitives;
 using Vela.Avalonia.Tokens;
@@ -19,6 +21,156 @@ namespace Vela.Avalonia.HeadlessTests;
 
 public class VelaMobileHeadlessTests
 {
+    [AvaloniaFact]
+    public void Spring_InjectsReleaseVelocityAndRetainsMomentumWhenRetargeted()
+    {
+        var owner = new Border();
+        using var preview = new Preview(owner, reducedMotion: false);
+        var spring = new MobileSpring(owner, _ => { });
+        spring.Jump(0.25);
+        spring.Animate(1, 2.5);
+        Assert.Equal(2.5, spring.Velocity);
+        preview.Layout();
+        Assert.True(spring.Value > 0.25);
+        var velocity = spring.Velocity;
+        Assert.True(velocity > 0);
+        spring.Animate(0);
+        Assert.Equal(velocity, spring.Velocity);
+        spring.Jump(0);
+        Assert.Equal(0, spring.Velocity);
+    }
+
+    [AvaloniaFact]
+    public void ScrollChrome_DiscoversListViewerAndStopsTrackingOnDetach()
+    {
+        var host = new Grid();
+        var list = new ListBox { ItemsSource = Enumerable.Range(0, 100).ToArray() };
+        VelaMobileChrome.SetTrackScroll(list, true);
+        host.Children.Add(list);
+        using var preview = new Preview(host);
+        var viewer = list.FindDescendantOfType<ScrollViewer>()!;
+        viewer.Offset = new Vector(0, 100);
+        preview.Layout();
+        Assert.True(VelaMobileChrome.GetIsMinimized(list));
+        Assert.Equal(viewer.Offset.Y, VelaMobileChrome.GetScrollOffset(list));
+        viewer.Offset = new Vector(0, 93);
+        Assert.True(VelaMobileChrome.GetIsMinimized(list));
+        Assert.Equal(VelaMobileScrollDirection.Up, VelaMobileChrome.GetScrollDirection(list));
+        viewer.Offset = new Vector(0, 60);
+        Assert.False(VelaMobileChrome.GetIsMinimized(list));
+        host.Children.Remove(list);
+        viewer.Offset = default;
+        Assert.Equal(60, VelaMobileChrome.GetScrollOffset(list));
+        host.Children.Add(list);
+        preview.Layout();
+        Assert.Equal(viewer.Offset.Y, VelaMobileChrome.GetScrollOffset(list));
+        VelaMobileChrome.SetTrackScroll(list, false);
+        viewer.Offset = new Vector(0, 110);
+        Assert.Equal(0, VelaMobileChrome.GetScrollOffset(list));
+    }
+
+    [AvaloniaFact]
+    public void LargeTitle_TradesHeightAndOpacityWithInlineChrome()
+    {
+        var bar = new VelaNavigationBar
+        {
+            Title = "Library", DisplayMode = VelaNavigationBarDisplayMode.LargeTitle,
+            ShowBackButton = true, UseGlassChrome = true, TrailingContent = new Button { Width = 44 },
+        };
+        using var preview = new Preview(bar);
+        var large = Part<Border>(bar, "PART_LargeTitle");
+        var inline = Part<StackPanel>(bar, "PART_InlineTitle");
+        Assert.Equal(100, bar.Bounds.Height);
+        Assert.Equal(0, inline.Opacity);
+        Assert.IsType<VelaLiquidGlass>(Part<Border>(bar, "PART_BackGlass").Child);
+        Assert.IsType<VelaLiquidGlass>(Part<Border>(bar, "PART_TrailingGlass").Child);
+        bar.ScrollOffset = 24;
+        preview.Layout();
+        Assert.Equal(76, bar.Bounds.Height);
+        Assert.Equal(0.5, large.Opacity);
+        Assert.Equal(0.5, inline.Opacity);
+        Assert.Equal(0.5, Part<Border>(bar, "PART_Surface").Opacity);
+        bar.ScrollOffset = 100;
+        preview.Layout();
+        Assert.False(large.IsVisible);
+        Assert.Equal(52, bar.Bounds.Height);
+        Assert.Equal(1, inline.Opacity);
+    }
+
+    [AvaloniaFact]
+    public void FloatingTabs_ScrubUnderFingerMinimizeAndReopenBesideAnIndependentOrb()
+    {
+        var clicks = 0;
+        var action = new Button { Width = 56, Height = 56 };
+        action.Click += (_, _) => clicks++;
+        var tabs = new VelaBottomTabBar
+        {
+            Variant = VelaBottomTabBarVariant.Floating, SurfaceMaterial = VelaSurfaceMaterial.LiquidGlass,
+            TrailingOrbContent = action,
+            Items = { new VelaBottomTabItem { Header = "A" }, new VelaBottomTabItem { Header = "B" },
+                new VelaBottomTabItem { Header = "C", Icon = Geometry.Parse("M0 0L10 0L10 10Z") } },
+        };
+        using var preview = new Preview(tabs);
+        var surface = Part<Border>(tabs, "PART_Surface");
+        var glass = Assert.IsType<VelaLiquidGlass>(surface.Child);
+        Assert.Equal(new CornerRadius(31), glass.CornerRadius);
+        Assert.Equal(232, surface.Bounds.Width);
+        var orb = Part<Grid>(tabs, "PART_TrailingOrb");
+        Assert.Equal(new Size(56, 56), orb.Bounds.Size);
+        Assert.IsType<VelaLiquidGlass>(Part<Border>(tabs, "PART_OrbSurface").Child);
+        var indicator = Part<Border>(tabs, "PART_Indicator");
+        var lens = Part<Border>(tabs, "PART_Lens");
+        preview.TouchDrag(new Point(45, 555), new Point(186, 555), () =>
+        {
+            Assert.Equal(2, tabs.SelectedIndex);
+            Assert.Equal(1.07, Assert.IsType<ScaleTransform>(lens.RenderTransform).ScaleX);
+            Assert.Equal(174, Assert.IsType<TranslateTransform>(indicator.RenderTransform).X + indicator.Width / 2, 1);
+            Assert.True(lens.Child!.IsVisible);
+        });
+        Assert.Same(tabs.Items[2], tabs.SelectedItem);
+        Assert.Equal(1, Assert.IsType<ScaleTransform>(lens.RenderTransform).ScaleX);
+        Assert.Equal(232 * 2.5 / 3, Assert.IsType<TranslateTransform>(indicator.RenderTransform).X + indicator.Width / 2, 1);
+        tabs.IsMinimized = true;
+        preview.Layout();
+        Assert.Equal(1, tabs.MinimizeProgress);
+        Assert.Equal(new Size(56, 56), surface.Bounds.Size);
+        Assert.Same(glass, surface.Child);
+        Assert.Equal(new CornerRadius(28), glass.CornerRadius);
+        Assert.Equal(0, Part<Control>(tabs.Items[0], "PART_Item").Opacity);
+        Assert.Equal(0, Part<Control>(tabs.Items[2], "PART_Label").Opacity);
+        var icon = Part<PathIcon>(tabs.Items[2], "PART_Icon");
+        var center = icon.TranslatePoint(new Point(10, 10), surface)!.Value;
+        Assert.InRange(center.X, 27, 29);
+        Assert.InRange(center.Y, 27, 29);
+        preview.Click(action);
+        Assert.Equal(1, clicks);
+        Assert.True(tabs.IsMinimized);
+        preview.Click(surface);
+        Assert.False(tabs.IsMinimized);
+        Assert.Equal(0, tabs.MinimizeProgress);
+        Assert.Equal(2, tabs.SelectedIndex);
+        tabs.IsTrailingOrbVisible = false;
+        preview.Layout();
+        Assert.False(orb.IsVisible);
+        Assert.Equal(296, surface.Bounds.Width);
+    }
+
+    [AvaloniaFact]
+    public void FloatingTabs_MinimizeProgressSpringsAndReverses()
+    {
+        var tabs = new VelaBottomTabBar { Variant = VelaBottomTabBarVariant.Floating, Items = { new VelaBottomTabItem() } };
+        using var preview = new Preview(tabs, reducedMotion: false);
+        tabs.IsMinimized = true;
+        preview.Layout();
+        Assert.InRange(tabs.MinimizeProgress, 0.00001, 0.99999);
+        var width = Part<Grid>(tabs, "PART_Pill").Width;
+        Assert.Equal(double.Lerp(296, 56, tabs.MinimizeProgress), width, 5);
+        tabs.IsMinimized = false;
+        VelaMotionOptions.ReducedMotion = true;
+        preview.Layout();
+        Assert.Equal(0, tabs.MinimizeProgress);
+    }
+
     [AvaloniaFact]
     public void SafeArea_InheritsPreviewInsetsAndTracksKeyboardChanges()
     {
@@ -213,6 +365,146 @@ public class VelaMobileHeadlessTests
     }
 
     [AvaloniaFact]
+    public void ExpandableSheet_DocksThenExpandsFromTheSameBottomRow()
+    {
+        var player = new VelaExpandableSheet
+        {
+            IsFloatingCollapsed = true, BottomOffset = 84, CollapsedHeight = 56, MinimizedTrailingOffset = 76,
+            SurfaceMaterial = VelaSurfaceMaterial.Frosted, CollapsedContent = "Mini", ExpandedContent = "Full",
+        };
+        using var preview = new Preview(player);
+        var sheet = Part<Border>(player, "PART_Sheet");
+        var surface = Part<Border>(player, "PART_Surface");
+        var fallback = Assert.IsType<Border>(surface.Child);
+        Assert.Equal(new Rect(12, 460, 296, 56), sheet.Bounds);
+        player.MinimizeProgress = 0.5;
+        preview.Layout();
+        Assert.Equal(new Thickness(44, 0, 44, 48), sheet.Margin);
+        player.MinimizeProgress = 1;
+        preview.Layout();
+        Assert.Equal(new Rect(76, 532, 168, 56), sheet.Bounds);
+        preview.TouchDrag(new Point(160, 552), new Point(160, 286), () =>
+        {
+            Assert.Equal(0.5, player.ExpansionProgress);
+            Assert.Equal(new Thickness(38, 0, 38, 6), sheet.Margin);
+            Assert.Equal(new CornerRadius(36, 36, 0, 0), sheet.CornerRadius);
+            Assert.Same(fallback, surface.Child);
+            Assert.Equal(sheet.CornerRadius, fallback.CornerRadius);
+            Assert.Equal(sheet.CornerRadius, Assert.IsType<Border>(fallback.Child).CornerRadius);
+            Assert.InRange(surface.Opacity, 0.01, 0.99);
+        });
+        Assert.Equal(new Rect(0, 0, 320, 600), sheet.Bounds);
+        Assert.Equal(default, sheet.CornerRadius);
+        Assert.Equal(0, surface.Opacity);
+        player.Collapse();
+        preview.Layout();
+        Assert.Equal(new Rect(76, 532, 168, 56), sheet.Bounds);
+        preview.TouchDrag(new Point(160, 548), new Point(160, 590), () =>
+        {
+            Assert.Equal(0, player.ExpansionProgress);
+            Assert.InRange(sheet.RenderTransform!.Value.M32, 1, 24);
+        });
+        Assert.Equal(0, sheet.RenderTransform!.Value.M32);
+    }
+
+    [AvaloniaFact]
+    public void ExpandableSheet_InterpolatesMeasuredArtworkAndRestoresBackdropAndAnchors()
+    {
+        var clip = new RectangleGeometry(new Rect(0, 0, 300, 500));
+        var original = new TranslateTransform(1, 0);
+        var backdrop = new Border { RenderTransform = original, Clip = clip };
+        var mini = new Border
+        {
+            Width = 40, Height = 40, Margin = new Thickness(8, 0, 0, 0), HorizontalAlignment = HorizontalAlignment.Left,
+            Opacity = 0.8,
+        };
+        var cover = new Border { Width = 200, Height = 200 };
+        VelaExpandableSheet.SetIsSharedAnchor(mini, true);
+        VelaExpandableSheet.SetIsSharedAnchor(cover, true);
+        var player = new VelaExpandableSheet
+        {
+            IsFloatingCollapsed = true, BottomOffset = 80, BackdropTarget = backdrop,
+            CollapsedContent = new Grid { Children = { mini } }, ExpandedContent = new Grid { Children = { cover } },
+            SharedElementContent = new Border { Background = Brushes.Red },
+            SurfaceMaterial = VelaSurfaceMaterial.LiquidGlass,
+        };
+        var root = new Grid { Children = { backdrop, player } };
+        using var preview = new Preview(root);
+        var artwork = Part<Border>(player, "PART_SharedElement");
+        var scrim = Part<Border>(player, "PART_Scrim");
+        var glass = Assert.IsType<VelaLiquidGlass>(Part<Border>(player, "PART_Surface").Child);
+        Assert.False(artwork.IsVisible);
+        Assert.Same(original, backdrop.RenderTransform);
+        preview.TouchDrag(new Point(150, 500), new Point(150, 272), () =>
+        {
+            Assert.Equal(0.5, player.ExpansionProgress);
+            Assert.Equal(new CornerRadius(36, 36, 0, 0), glass.CornerRadius);
+            Assert.True(artwork.IsVisible);
+            Assert.Equal(new Rect(40, 334, 120, 120), artwork.Bounds);
+            Assert.Equal(new CornerRadius(19.5), artwork.CornerRadius);
+            Assert.Equal(0, mini.Opacity);
+            Assert.Equal(0, cover.Opacity);
+            Assert.Equal(0.97, backdrop.RenderTransform!.Value.M11, 5);
+            Assert.Equal(5, backdrop.RenderTransform.Value.M32, 5);
+            Assert.Equal(13, Assert.IsType<RectangleGeometry>(backdrop.Clip).RadiusX);
+            Assert.Equal(0.09, scrim.Opacity, 5);
+        });
+        Assert.True(player.IsExpanded);
+        Assert.False(artwork.IsVisible);
+        Assert.Equal(0.8, mini.Opacity);
+        Assert.Equal(1, cover.Opacity);
+        Assert.Equal(0.94, backdrop.RenderTransform!.Value.M11, 5);
+        player.Collapse();
+        Assert.Same(original, backdrop.RenderTransform);
+        Assert.Same(clip, backdrop.Clip);
+        Assert.Equal(0, scrim.Opacity);
+        player.Expand();
+        player.IsSheetVisible = false;
+        Assert.Same(original, backdrop.RenderTransform);
+        player.IsSheetVisible = true;
+        Assert.NotSame(original, backdrop.RenderTransform);
+        root.Children.Remove(player);
+        Assert.Same(original, backdrop.RenderTransform);
+        Assert.Same(clip, backdrop.Clip);
+    }
+
+    [AvaloniaFact]
+    public void ExpandableSheet_LeavesScrolledContentInControlUntilItReachesTheTop()
+    {
+        var scroll = new ScrollViewer { Content = new Border { Height = 2000, Background = Brushes.Transparent } };
+        var player = new VelaExpandableSheet { IsExpanded = true, ExpandedContent = scroll };
+        using var preview = new Preview(player);
+        scroll.Offset = new Vector(0, 800);
+        preview.Layout();
+        preview.TouchDrag(new Point(150, 90), new Point(150, 430));
+        Assert.True(player.IsExpanded);
+        scroll.Offset = default;
+        preview.Layout();
+        preview.TouchDrag(new Point(150, 90), new Point(150, 430));
+        Assert.False(player.IsExpanded);
+    }
+
+    [AvaloniaFact]
+    public void NavigationStack_DragsWithParallaxDimAndTemporaryEdgeShadow()
+    {
+        var stack = new VelaNavigationStack { RootContent = new Border() };
+        using var preview = new Preview(stack);
+        stack.Push(new Border());
+        preview.Layout();
+        var front = Part<Border>(stack, "PART_Front");
+        var under = Part<Border>(stack, "PART_Under");
+        preview.TouchDrag(new Point(8, 200), new Point(168, 200), () =>
+        {
+            Assert.Equal(160, Assert.IsType<TranslateTransform>(front.RenderTransform).X);
+            Assert.Equal(-44.8, Assert.IsType<TranslateTransform>(under.RenderTransform).X, 5);
+            Assert.Equal(0.09, Part<Border>(stack, "PART_Dim").Opacity, 5);
+            Assert.Equal(1, front.BoxShadow.Count);
+        });
+        Assert.False(under.IsVisible);
+        Assert.Equal(0, front.BoxShadow.Count);
+    }
+
+    [AvaloniaFact]
     public void ExpandableSheet_TapsDragsAndBackPrioritizeTheFrontmostLayer()
     {
         var sheet = new VelaExpandableSheet { CollapsedContent = "Mini", ExpandedContent = "Now playing", BottomOffset = 60 };
@@ -349,7 +641,7 @@ public class VelaMobileHeadlessTests
         player.Expand();
         preview.Layout();
         Assert.InRange(player.ExpansionProgress, 0.00001, 0.99999);
-        Assert.InRange(Part<Border>(stack, "PART_Dim").Opacity, 0.00001, 0.16);
+        Assert.InRange(Part<Border>(stack, "PART_Dim").Opacity, 0.00001, 0.18);
         Assert.NotNull(root.GetVisualParent());
 
         player.Collapse();
@@ -371,7 +663,22 @@ public class VelaMobileHeadlessTests
         var player = Part<VelaExpandableSheet>(page, "Player");
         var tabs = Part<VelaBottomTabBar>(page, "Tabs");
         var track = Part<VelaSwipeActionItem>(page, "Track");
-        Assert.Equal(72, tabs.Bounds.Height);
+        Assert.Equal(VelaBottomTabBarVariant.Floating, tabs.Variant);
+        Assert.Equal(80, tabs.Bounds.Height);
+        var scroll = Part<ScrollViewer>(page, "QueueScroll");
+        var header = stack.GetVisualDescendants().OfType<VelaNavigationBar>().Single();
+        scroll.Offset = new Vector(0, 120);
+        preview.Layout();
+        Assert.Equal(1, header.CollapseProgress);
+        Assert.True(tabs.IsMinimized);
+        Assert.Equal(1, player.MinimizeProgress);
+        Assert.Equal(new Thickness(76, 0, 76, 12), Part<Border>(player, "PART_Sheet").Margin);
+        preview.Click(Part<Border>(tabs, "PART_Surface"));
+        Assert.False(tabs.IsMinimized);
+        Assert.False(VelaMobileChrome.GetIsMinimized(scroll));
+        scroll.Offset = default;
+        preview.Layout();
+        Assert.Equal(0, header.CollapseProgress);
         preview.Click(track);
         Assert.True(stack.CanGoBack);
         Assert.True(preview.Back());
@@ -435,10 +742,15 @@ public class VelaMobileHeadlessTests
             Layout();
         }
 
-        public void TouchDrag(Point start, Point end)
+        public void TouchDrag(Point start, Point end, Action? duringDrag = null)
         {
             using var finger = _window.TouchBegin(start);
             _window.TouchMove(finger, end);
+            if (duringDrag is not null)
+            {
+                Layout();
+                duringDrag();
+            }
             _window.TouchEnd(finger, end);
             Layout();
         }

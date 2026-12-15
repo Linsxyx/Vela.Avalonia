@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Vela.Avalonia.Controls;
 using Vela.Avalonia.Primitives;
@@ -30,6 +31,30 @@ internal static class MobileChrome
                 CornerRadius = radius,
                 ShadowResourceKey = "VelaShadowResting",
             }, null);
+        // The registry's fallback normally looks up the optional Glass theme's tint.
+        if (backdrop.Child is Border { Child: Border frost })
+            frost[!Border.BackgroundProperty] = VelaResourceBinding.Create("VelaMobileFrostedTintBrush");
+    }
+
+    // Both optical providers are templated controls. The fallback has an outer
+    // shadow host and an inner blur border. Keep them alive throughout a morph.
+    public static void SetRadius(Border? backdrop, CornerRadius radius)
+    {
+        if (backdrop is null || backdrop.CornerRadius == radius)
+            return;
+
+        backdrop.CornerRadius = radius;
+        switch (backdrop.Child)
+        {
+            case TemplatedControl surface:
+                surface.CornerRadius = radius;
+                break;
+            case Border border:
+                border.CornerRadius = radius;
+                if (border.Child is Border inner)
+                    inner.CornerRadius = radius;
+                break;
+        }
     }
 }
 

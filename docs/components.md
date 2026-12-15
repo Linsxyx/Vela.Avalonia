@@ -69,6 +69,22 @@ Add `Vela.Avalonia.Mobile` and register `VelaMobileTheme` after `VelaTheme`. The
 | `VelaBottomSheetHost`, `VelaActionSheet`, `VelaExpandableSheet` | Modal actions and a persistent mini player / 模态操作与常驻迷你播放器 |
 | `VelaPullToRefresh`, `VelaSwipeActionItem` | Pull to refresh and reveal row actions / 下拉刷新与侧滑操作 |
 
+### Floating tabs and mini player · 浮动标签与迷你播放器
+
+Set `vela:VelaMobileChrome.TrackScroll="True"` on a `ScrollViewer` or `ListBox` named `Queue`. With `xmlns:vela="using:Vela.Avalonia.Controls"`, the following bindings keep the header, dock and player in sync.
+
+在名为 `Queue` 的 `ScrollViewer` 或 `ListBox` 上设置 `vela:VelaMobileChrome.TrackScroll="True"`。使用 `xmlns:vela="using:Vela.Avalonia.Controls"`，通过以下绑定联动标题、标签栏与播放器。
+
+| Control | Configuration / 配置 |
+| --- | --- |
+| `VelaNavigationBar` | `DisplayMode="LargeTitle" UseGlassChrome="True" ScrollOffset="{Binding #Queue.(vela:VelaMobileChrome.ScrollOffset)}"` |
+| `VelaBottomTabBar` | `x:Name="Tabs" Variant="Floating" SurfaceMaterial="LiquidGlass" IsMinimized="{Binding #Queue.(vela:VelaMobileChrome.IsMinimized), Mode=TwoWay}" HideProgress="{Binding #Player.ExpansionProgress}"` |
+| `VelaExpandableSheet` | `x:Name="Player" IsFloatingCollapsed="True" CollapsedHeight="56" BottomOffset="84" MinimizeProgress="{Binding #Tabs.MinimizeProgress}" BackdropTarget="{Binding #Navigation}"` |
+
+Place the player over a sibling named `Navigation`. Add the bottom safe inset to both player offsets if the tabs apply it. Reserve `MinimizedTrailingOffset="76"` for a trailing orb, or use `12` for a trailing gap. Mark each resting cover with `vela:VelaExpandableSheet.IsSharedAnchor="True"` and supply a separate stretchable copy as `SharedElementContent`. The player measures both covers and draws the copy only while moving between them. Liquid Glass uses the optional Glass provider and falls back to tinted frosted chrome.
+
+播放器与背景容器 `Navigation` 同级，置于其上方。若标签栏应用底部安全区，播放器的 `BottomOffset` 和 `MinimizedBottomOffset` 也应加上该安全区高度。右侧有独立圆形按钮时设置 `MinimizedTrailingOffset="76"`，仅留边距时可设为 `12`。用 `vela:VelaExpandableSheet.IsSharedAnchor="True"` 标记两端的封面，再用独立、可缩放的副本设置 `SharedElementContent`。过渡时播放器按两端实测位置绘制副本。未注册 Glass 提供程序时，液态玻璃会回退到带底色的磨砂效果。
+
 ## Charts · 图表
 
 Install **[`Vela.Avalonia.Charts`](https://www.nuget.org/packages/Vela.Avalonia.Charts)** for `VelaLineChart`, `VelaBarChart`, `VelaDonutChart`, `VelaSparkline`, `VelaGauge`, and `VelaActivityHeatmap`.

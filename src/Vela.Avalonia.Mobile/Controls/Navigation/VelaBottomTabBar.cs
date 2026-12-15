@@ -4,11 +4,14 @@ using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Metadata;
+using Avalonia.VisualTree;
 using Vela.Avalonia.Mobile;
 using Vela.Avalonia.Motion;
+using Vela.Avalonia.Primitives;
 using Vela.Avalonia.Tokens;
 
 namespace Vela.Avalonia.Controls;
@@ -49,6 +52,12 @@ public class VelaBottomTabItem : Button
 
     private Geometry? _effectiveIcon;
     private bool _isSelected;
+    private Control? _item;
+    private Control? _icon;
+    private Control? _label;
+    private Control? _badge;
+    private readonly TranslateTransform _iconOffset = new();
+    private double _minimize;
 
     public bool IsSelected
     {
@@ -70,7 +79,42 @@ public class VelaBottomTabItem : Button
             UpdateIcon();
     }
 
-    private void UpdateIcon() => SetAndRaise(EffectiveIconProperty, ref _effectiveIcon, IsSelected ? SelectedIcon ?? Icon : Icon);
+    protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
+    {
+        base.OnApplyTemplate(e);
+        _item = e.NameScope.Find<Control>("PART_Item");
+        _label = e.NameScope.Find<Control>("PART_Label");
+        _badge = e.NameScope.Find<Control>("PART_Badge");
+        _icon = e.NameScope.Find<Control>("PART_Icon");
+        if (_icon is not null)
+            _icon.RenderTransform = _iconOffset;
+        ApplyMinimize(_minimize);
+    }
+
+    private void UpdateIcon()
+    {
+        SetAndRaise(EffectiveIconProperty, ref _effectiveIcon, IsSelected ? SelectedIcon ?? Icon : Icon);
+        ApplyMinimize(_minimize);
+    }
+
+    internal double IconCenterX(Visual track) =>
+        _icon is { IsVisible: true } && _icon.TranslatePoint(new Rect(_icon.Bounds.Size).Center, track) is { } center
+            ? center.X : Bounds.Center.X;
+
+    internal void ApplyMinimize(double progress)
+    {
+        _minimize = progress;
+        var fade = Math.Max(0, 1 - progress * 1.8);
+        if (_item is not null)
+            _item.Opacity = IsSelected ? 1 : fade;
+        if (_label is not null)
+        {
+            _label.Opacity = EffectiveIcon is null ? 1 : fade;
+            _iconOffset.Y = progress * (_label.Bounds.Height * 0.5 + 1);
+        }
+        if (_badge is not null)
+            _badge.Opacity = fade;
+    }
 }
 
 /// <summary>
@@ -99,6 +143,23 @@ public class VelaBottomTabBar : TemplatedControl
     public static readonly StyledProperty<bool> ApplyBottomSafeAreaProperty =
         AvaloniaProperty.Register<VelaBottomTabBar, bool>(nameof(ApplyBottomSafeArea), true);
 
+    public static readonly StyledProperty<bool> IsMinimizedProperty =
+        AvaloniaProperty.Register<VelaBottomTabBar, bool>(nameof(IsMinimized), defaultBindingMode: BindingMode.TwoWay);
+
+    public static readonly DirectProperty<VelaBottomTabBar, double> MinimizeProgressProperty =
+        AvaloniaProperty.RegisterDirect<VelaBottomTabBar, double>(nameof(MinimizeProgress), bar => bar.MinimizeProgress);
+
+    public static readonly StyledProperty<object?> TrailingOrbContentProperty =
+        AvaloniaProperty.Register<VelaBottomTabBar, object?>(nameof(TrailingOrbContent));
+
+    public static readonly StyledProperty<bool> IsTrailingOrbVisibleProperty =
+        AvaloniaProperty.Register<VelaBottomTabBar, bool>(nameof(IsTrailingOrbVisible), true);
+
+    public bool IsMinimized { get => GetValue(IsMinimizedProperty); set => SetValue(IsMinimizedProperty, value); }
+    public double MinimizeProgress => _minimizeProgress;
+    public object? TrailingOrbContent { get => GetValue(TrailingOrbContentProperty); set => SetValue(TrailingOrbContentProperty, value); }
+    public bool IsTrailingOrbVisible { get => GetValue(IsTrailingOrbVisibleProperty); set => SetValue(IsTrailingOrbVisibleProperty, value); }
+
     public VelaBottomTabBarVariant Variant { get => GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
     public VelaSurfaceMaterial SurfaceMaterial { get => GetValue(SurfaceMaterialProperty); set => SetValue(SurfaceMaterialProperty, value); }
     public int SelectedIndex { get => GetValue(SelectedIndexProperty); set => SetValue(SelectedIndexProperty, value); }
@@ -110,7 +171,25 @@ public class VelaBottomTabBar : TemplatedControl
     public ObservableCollection<VelaBottomTabItem> Items { get; } = new();
 
     private readonly SpringGlideTrack _indicator;
+    private readonly MobileSpring _minimize;
+    private readonly MobileSpring _bloom;
+    private readonly MobileDrag _scrub;
+    private readonly ScaleTransform _scale = new(1, 1);
+    private readonly TranslateTransform _trackOffset = new();
     private readonly TranslateTransform _translate = new();
+    private Control? _row;
+    private Control? _pill;
+    private Control? _track;
+    private Control? _orb;
+    private Button? _expand;
+    private Border? _orbSurface;
+    private Border? _clip;
+    private Border? _rim;
+    private Border? _lens;
+    private double _minimizeProgress;
+    private double _scrubStart;
+    private VelaBottomTabItem? _priorSelection;
+    private bool _scrubbing;
     private Panel? _items;
     private Border? _surface;
     private VelaSafeArea? _safeArea;
@@ -119,7 +198,10 @@ public class VelaBottomTabBar : TemplatedControl
 
     public VelaBottomTabBar()
     {
-        _indicator = new SpringGlideTrack(this);
+        _indicator = new SpringGlideTrack(this, VelaMotionTokens.Springs.Snappy);
+        _minimize = new MobileSpring(this, ApplyMinimize);
+        _bloom = new MobileSpring(this, value => _scale.ScaleX = _scale.ScaleY = 1 + 0.07 * value);
+        _scrub = new MobileDrag(this, true, BeginScrub, Scrub, EndScrub);
         Items.CollectionChanged += (_, _) => RebuildItems();
         AddHandler(Button.ClickEvent, OnItemClick);
     }
@@ -127,6 +209,10 @@ public class VelaBottomTabBar : TemplatedControl
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
+        if (_row is not null)
+            _row.SizeChanged -= OnRowSizeChanged;
+        if (_expand is not null)
+            _expand.Click -= Expand;
         if (_items is not null)
         {
             _items.SizeChanged -= OnItemsSizeChanged;
@@ -137,6 +223,23 @@ public class VelaBottomTabBar : TemplatedControl
         if (_root is not null)
             _root.RenderTransform = _translate;
         _surface = e.NameScope.Find<Border>("PART_Surface");
+        _row = e.NameScope.Find<Control>("PART_Row");
+        _pill = e.NameScope.Find<Control>("PART_Pill");
+        _track = e.NameScope.Find<Control>("PART_Track");
+        _clip = e.NameScope.Find<Border>("PART_Clip");
+        _rim = e.NameScope.Find<Border>("PART_Rim");
+        _orb = e.NameScope.Find<Control>("PART_TrailingOrb");
+        _orbSurface = e.NameScope.Find<Border>("PART_OrbSurface");
+        _expand = e.NameScope.Find<Button>("PART_Expand");
+        _lens = e.NameScope.Find<Border>("PART_Lens");
+        if (_row is not null)
+            _row.SizeChanged += OnRowSizeChanged;
+        if (_track is not null)
+            _track.RenderTransform = _trackOffset;
+        if (_expand is not null)
+            _expand.Click += Expand;
+        if (_lens is not null)
+            _lens.RenderTransform = _scale;
         _safeArea = e.NameScope.Find<VelaSafeArea>("PART_SafeArea");
         _items = e.NameScope.Find<Panel>("PART_Items");
         if (_items is not null)
@@ -163,9 +266,22 @@ public class VelaBottomTabBar : TemplatedControl
     {
         base.OnPropertyChanged(change);
         if (change.Property == HideProgressProperty || change.Property == BoundsProperty)
+        {
             UpdateTranslation();
+            if (HideProgress > 0)
+                _scrub.Cancel();
+            if (change.Property == BoundsProperty)
+                UpdateLayoutParts();
+        }
         else if (change.Property == VariantProperty || change.Property == SurfaceMaterialProperty || change.Property == ApplyBottomSafeAreaProperty)
             UpdateChrome();
+        else if (change.Property == TrailingOrbContentProperty || change.Property == IsTrailingOrbVisibleProperty)
+            UpdateLayoutParts();
+        else if (change.Property == IsMinimizedProperty)
+        {
+            _scrub.Cancel();
+            _minimize.Animate(IsMinimized && Variant == VelaBottomTabBarVariant.Floating ? 1 : 0);
+        }
         else if (!_syncing && change.Property == SelectedIndexProperty)
             Select(SelectedIndex, true);
         else if (!_syncing && change.Property == SelectedItemProperty)
@@ -185,7 +301,106 @@ public class VelaBottomTabBar : TemplatedControl
         PseudoClasses.Set(":floating", floating);
         if (_safeArea is not null)
             _safeArea.Edges = ApplyBottomSafeArea ? VelaSafeAreaEdges.Bottom : VelaSafeAreaEdges.None;
-        MobileChrome.ApplySurface(_surface, SurfaceMaterial, floating ? new CornerRadius(30) : default);
+        MobileChrome.ApplySurface(_surface, SurfaceMaterial, floating ? new CornerRadius(31) : default);
+        MobileChrome.ApplySurface(_orbSurface, SurfaceMaterial, new CornerRadius(28));
+        if (_lens is not null)
+        {
+            _lens.Child = SurfaceMaterial == VelaSurfaceMaterial.LiquidGlass
+                ? VelaSurfaceRegistry.CreateLens(new VelaLensRequest { CornerRadius = new CornerRadius(24) }) : null;
+            if (_lens.Child is { } lens)
+                lens.IsVisible = _scrubbing;
+        }
+        if (_rim is not null)
+            _rim.IsVisible = floating;
+        if (!floating)
+            _minimize.Jump(0);
+        else if (IsMinimized && _minimize.Target != 1)
+            _minimize.Animate(1);
+        UpdateLayoutParts();
+    }
+
+    private void Expand(object? sender, RoutedEventArgs e) => SetCurrentValue(IsMinimizedProperty, false);
+
+    private void OnRowSizeChanged(object? sender, SizeChangedEventArgs e) => UpdateLayoutParts();
+
+    private void ApplyMinimize(double value)
+    {
+        SetAndRaise(MinimizeProgressProperty, ref _minimizeProgress, Math.Clamp(value, 0, 1));
+        UpdateLayoutParts();
+    }
+
+    private void UpdateLayoutParts()
+    {
+        if (_row is null || _pill is null || _track is null || _orb is null || _clip is null || _rim is null)
+            return;
+
+        var floating = Variant == VelaBottomTabBarVariant.Floating;
+        var p = MinimizeProgress;
+        _orb.IsVisible = floating && IsTrailingOrbVisible && TrailingOrbContent is not null;
+        var width = Math.Max(0, _row.Bounds.Width - (_orb.IsVisible ? 64 : 0));
+        var height = double.Lerp(_row.Bounds.Height, 56, p);
+        _orb.Margin = new Thickness(0, 0, 0, Math.Max(0, (height - 56) / 2));
+        _pill.Width = double.Lerp(width, Math.Min(width, 56), p);
+        _pill.Height = height;
+        _clip.CornerRadius = _rim.CornerRadius = floating ? new CornerRadius(height / 2) : default;
+        MobileChrome.SetRadius(_surface, _clip.CornerRadius);
+        if (_surface is not null)
+            _surface.Margin = new Thickness(0, 0, 0, floating ? 0 : -(_safeArea?.Padding.Bottom ?? 0));
+
+        // Keep the full track laid out at its original width. Only its window
+        // shrinks, bringing the selected glyph to the center of the orb.
+        _track.Width = width;
+        _track.Height = height;
+        _trackOffset.X = p > 0 && SelectedItem is not null ? p * (28 - SelectedItem.IconCenterX(_track)) : 0;
+        _track.IsHitTestVisible = p < 0.5;
+        KeyboardNavigation.SetTabNavigation(_track, p < 0.5 ? KeyboardNavigationMode.Continue : KeyboardNavigationMode.None);
+        if (_expand is not null)
+            _expand.IsVisible = p >= 0.5;
+        if (_lens is not null)
+            _lens.Opacity = 1 - p;
+        foreach (var tab in Items)
+            tab.ApplyMinimize(p);
+    }
+
+    private bool BeginScrub(Point origin, Visual? source, double distance)
+    {
+        if (_items is null || Items.Count < 2 || HideProgress > 0 || MinimizeProgress > 0 || _items.Bounds.Width <= 0 ||
+            this.TranslatePoint(origin, _items) is not { } point || !new Rect(_items.Bounds.Size).Contains(point))
+            return false;
+        _scrubbing = true;
+        _scrubStart = point.X;
+        _priorSelection = SelectedItem;
+        if (_lens?.Child is { } lens)
+            lens.IsVisible = true;
+        _bloom.Animate(1);
+        return true;
+    }
+
+    private void Scrub(double distance)
+    {
+        if (_items is null || Items.Count == 0)
+            return;
+        var cell = _items.Bounds.Width / Items.Count;
+        var width = Math.Min(72, cell - 8);
+        if (width <= 0)
+            return;
+        var x = Math.Clamp(_scrubStart + distance, width / 2, _items.Bounds.Width - width / 2);
+        var item = Items[(int)(x / cell)];
+        if (item.IsEffectivelyEnabled)
+            SetCurrentValue(SelectedItemProperty, item);
+        _indicator.MoveTo(new Rect(x - width / 2, 0, width, 48), false);
+    }
+
+    private void EndScrub(double velocity, bool cancelled)
+    {
+        if (cancelled && (_priorSelection is null || Items.Contains(_priorSelection)))
+            SetCurrentValue(SelectedItemProperty, _priorSelection);
+        _priorSelection = null;
+        _scrubbing = false;
+        if (_lens?.Child is { } lens)
+            lens.IsVisible = false;
+        _bloom.Animate(0);
+        UpdateIndicator(true);
     }
 
     private void RebuildItems()
@@ -233,10 +448,16 @@ public class VelaBottomTabBar : TemplatedControl
         {
             _syncing = false;
         }
-        UpdateIndicator(animate);
+        UpdateLayoutParts();
+        if (!_scrubbing)
+            UpdateIndicator(animate);
     }
 
-    private void OnItemsSizeChanged(object? sender, SizeChangedEventArgs e) => UpdateIndicator(false);
+    private void OnItemsSizeChanged(object? sender, SizeChangedEventArgs e)
+    {
+        UpdateLayoutParts();
+        UpdateIndicator(false);
+    }
 
     private void UpdateIndicator(bool animate)
     {

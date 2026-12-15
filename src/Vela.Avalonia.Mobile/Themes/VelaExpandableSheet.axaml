@@ -7,19 +7,36 @@
     <Setter Property="Template">
       <ControlTemplate>
         <Grid IsVisible="{TemplateBinding IsSheetVisible}">
-          <Border x:Name="PART_Sheet" VerticalAlignment="Bottom" Background="Transparent" ClipToBounds="True">
+          <Border x:Name="PART_Scrim" Background="Black" Opacity="0" IsHitTestVisible="False" />
+          <Border x:Name="PART_Sheet" VerticalAlignment="Bottom" Background="Transparent" ClipToBounds="True"
+                  RenderTransformOrigin="50%,100%">
             <Grid>
               <Border x:Name="PART_Surface" IsHitTestVisible="False" />
-              <ContentPresenter x:Name="PART_Expanded" Content="{TemplateBinding ExpandedContent}"
-                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
-              <ContentPresenter x:Name="PART_Collapsed" Background="Transparent"
-                                Height="{TemplateBinding CollapsedHeight}" VerticalAlignment="Top"
-                                Content="{TemplateBinding CollapsedContent}"
-                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+              <Border x:Name="PART_Fill" Background="{DynamicResource VelaSurfaceRaisedBrush}" IsHitTestVisible="False" />
+              <!-- Keep each layout at its endpoint size while the card clips and reveals it. -->
+              <Canvas>
+                <ContentPresenter x:Name="PART_Expanded" Content="{TemplateBinding ExpandedContent}"
+                                  HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+                <ContentPresenter x:Name="PART_Collapsed" Background="Transparent"
+                                  Height="{TemplateBinding CollapsedHeight}" Content="{TemplateBinding CollapsedContent}"
+                                  HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+              </Canvas>
             </Grid>
           </Border>
+          <Canvas IsHitTestVisible="False">
+            <Border x:Name="PART_SharedElement" IsVisible="False" ClipToBounds="True">
+              <ContentPresenter Content="{TemplateBinding SharedElementContent}"
+                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+            </Border>
+          </Canvas>
         </Grid>
       </ControlTemplate>
     </Setter>
+    <Style Selector="^:floating">
+      <Setter Property="CollapsedHorizontalMargin" Value="12" />
+    </Style>
+    <Style Selector="^:floating /template/ Border#PART_Sheet">
+      <Setter Property="BoxShadow" Value="{DynamicResource VelaShadowRaised}" />
+    </Style>
   </ControlTheme>
 </ResourceDictionary>

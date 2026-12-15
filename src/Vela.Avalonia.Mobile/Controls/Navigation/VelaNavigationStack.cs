@@ -45,6 +45,10 @@ public class VelaNavigationStack : TemplatedControl
     private readonly MobileDrag _swipe;
     private readonly TranslateTransform _frontOffset = new();
     private readonly TranslateTransform _underOffset = new();
+    private static readonly BoxShadows EdgeShadow = new(new BoxShadow
+    {
+        OffsetX = -5, Blur = 18, Color = Color.FromArgb(38, 0, 0, 0),
+    });
     private Border? _front;
     private Border? _under;
     private Border? _dim;
@@ -196,6 +200,7 @@ public class VelaNavigationStack : TemplatedControl
         ClearLayers();
         _under.Child = Present(under);
         _under.IsVisible = _dim.IsVisible = under is not null;
+        _front.BoxShadow = under is null ? default : EdgeShadow;
         _front.Child = Present(front);
 
         static Control? Present(object? page) => page switch
@@ -210,9 +215,9 @@ public class VelaNavigationStack : TemplatedControl
     {
         var p = Math.Clamp(progress, 0, 1);
         _frontOffset.X = p * Bounds.Width;
-        _underOffset.X = (p - 1) * Bounds.Width * 0.24;
+        _underOffset.X = (p - 1) * Bounds.Width * 0.28;
         if (_dim is not null)
-            _dim.Opacity = 0.16 * (1 - p);
+            _dim.Opacity = 0.18 * (1 - p);
     }
 
     private void FinishTransition()
@@ -222,6 +227,7 @@ public class VelaNavigationStack : TemplatedControl
 
         _under.Child = null;
         _under.IsVisible = _dim.IsVisible = false;
+        _front.BoxShadow = default;
         if (!ReferenceEquals(_front.Child, CurrentContent) &&
             !(_front.Child is ContentPresenter presenter && ReferenceEquals(presenter.Content, CurrentContent)))
             ShowLayers(CurrentContent, null);

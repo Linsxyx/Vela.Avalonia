@@ -24,7 +24,7 @@
   <x:String x:Key="StrNavShaders">着色器与液态玻璃</x:String>
   <x:String x:Key="StrNavCharts">数据图表</x:String>
   <x:String x:Key="StrNavMobile">移动端</x:String>
-  <x:String x:Key="StrMobileHint">下拉刷新，横滑曲目可收藏，上滑迷你播放器可展开。</x:String>
+  <x:String x:Key="StrMobileHint">向下浏览歌单可收起标签栏。轻点圆形标签可重新展开，向上拖动迷你播放器可放大封面。</x:String>
   <x:String x:Key="StrMobileQueue">播放队列</x:String>
   <x:String x:Key="StrMobileSaved">我的收藏</x:String>
   <x:String x:Key="StrMobileSave">收藏</x:String>

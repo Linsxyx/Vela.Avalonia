@@ -7,15 +7,15 @@
     <Setter Property="Foreground" Value="{DynamicResource VelaTextSecondaryBrush}" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Grid Background="Transparent">
+        <Grid x:Name="PART_Item" Background="Transparent">
           <StackPanel Spacing="2" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <PathIcon Width="20" Height="20" Data="{TemplateBinding EffectiveIcon}"
+            <PathIcon x:Name="PART_Icon" Width="20" Height="20" Data="{TemplateBinding EffectiveIcon}"
                       IsVisible="{TemplateBinding EffectiveIcon, Converter={x:Static ObjectConverters.IsNotNull}}"
                       Foreground="{TemplateBinding Foreground}" />
-            <TextBlock Text="{TemplateBinding Header}" FontSize="12" FontWeight="Medium"
+            <TextBlock x:Name="PART_Label" Text="{TemplateBinding Header}" FontSize="12" FontWeight="Medium"
                        TextTrimming="CharacterEllipsis" Foreground="{TemplateBinding Foreground}" />
           </StackPanel>
-          <Border Background="{DynamicResource VelaDangerBrush}" CornerRadius="10"
+          <Border x:Name="PART_Badge" Background="{DynamicResource VelaDangerBrush}" CornerRadius="10"
                   HorizontalAlignment="Center" VerticalAlignment="Top" Margin="38,3,0,0" MinWidth="16" Padding="4,1"
                   IsVisible="{TemplateBinding Badge, Converter={x:Static ObjectConverters.IsNotNull}}">
             <ContentPresenter Content="{TemplateBinding Badge}" FontSize="10" Foreground="White"
@@ -38,23 +38,60 @@
     <Setter Property="Template">
       <ControlTemplate>
         <Grid x:Name="PART_Root">
-          <Border x:Name="PART_Surface" IsHitTestVisible="False" />
           <controls:VelaSafeArea x:Name="PART_SafeArea" Edges="Bottom">
-            <Grid Height="{DynamicResource VelaMobileTabBarHeight}">
-              <Border x:Name="PART_Indicator" HorizontalAlignment="Left" VerticalAlignment="Center"
-                      Height="48" CornerRadius="24" Background="{DynamicResource VelaAccentSubtleBrush}"
-                      IsHitTestVisible="False" />
-              <UniformGrid x:Name="PART_Items" Rows="1" />
+            <Grid x:Name="PART_Row">
+              <Grid x:Name="PART_Pill" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                <Border x:Name="PART_Surface" IsHitTestVisible="False" />
+                <Border x:Name="PART_Clip" ClipToBounds="True">
+                  <Canvas>
+                    <Grid x:Name="PART_Track">
+                      <Border x:Name="PART_Indicator" HorizontalAlignment="Left" VerticalAlignment="Center"
+                              Height="48" CornerRadius="24" IsHitTestVisible="False">
+                        <Border x:Name="PART_Lens" CornerRadius="24" Background="{DynamicResource VelaAccentSubtleBrush}" />
+                      </Border>
+                      <UniformGrid x:Name="PART_Items" Rows="1" />
+                    </Grid>
+                  </Canvas>
+                </Border>
+                <Border x:Name="PART_Rim" BorderBrush="{DynamicResource VelaMobileRimBrush}" BorderThickness="1"
+                        IsVisible="False" IsHitTestVisible="False" />
+                <Button x:Name="PART_Expand" IsVisible="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                        AutomationProperties.Name="{Binding SelectedItem.Header, RelativeSource={RelativeSource TemplatedParent}}">
+                  <Button.Template>
+                    <ControlTemplate>
+                      <Border Background="Transparent" CornerRadius="28" />
+                    </ControlTemplate>
+                  </Button.Template>
+                </Button>
+              </Grid>
+              <Grid x:Name="PART_TrailingOrb" Width="56" Height="56" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                <Border x:Name="PART_OrbSurface" CornerRadius="28" BoxShadow="{DynamicResource VelaShadowRaised}"
+                        IsHitTestVisible="False" />
+                <Border CornerRadius="28" Background="{DynamicResource VelaMobileChromeTintBrush}"
+                        BorderBrush="{DynamicResource VelaMobileRimBrush}" BorderThickness="1"
+                        IsHitTestVisible="False" />
+                <ContentPresenter Content="{TemplateBinding TrailingOrbContent}"
+                                  HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+              </Grid>
             </Grid>
           </controls:VelaSafeArea>
         </Grid>
       </ControlTemplate>
     </Setter>
+    <Style Selector="^ /template/ Grid#PART_Row">
+      <Setter Property="Height" Value="{DynamicResource VelaMobileTabBarHeight}" />
+    </Style>
     <Style Selector="^:floating /template/ Grid#PART_Root">
-      <Setter Property="Margin" Value="12,6,12,10" />
+      <Setter Property="Margin" Value="12,6,12,12" />
+    </Style>
+    <Style Selector="^:floating /template/ Grid#PART_Row">
+      <Setter Property="Height" Value="62" />
     </Style>
     <Style Selector="^:floating /template/ Border#PART_Surface">
       <Setter Property="BoxShadow" Value="{DynamicResource VelaShadowRaised}" />
+    </Style>
+    <Style Selector="^:floating /template/ Border#PART_Clip">
+      <Setter Property="Background" Value="{DynamicResource VelaMobileChromeTintBrush}" />
     </Style>
   </ControlTheme>
 </ResourceDictionary>

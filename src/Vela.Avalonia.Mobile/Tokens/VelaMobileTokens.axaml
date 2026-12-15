@@ -1,5 +1,20 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="VelaMobileFrostedTintBrush" Color="#C8FFFFFF" />
+      <SolidColorBrush x:Key="VelaMobileChromeTintBrush" Color="#80FFFFFF" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="VelaMobileFrostedTintBrush" Color="#C825252B" />
+      <SolidColorBrush x:Key="VelaMobileChromeTintBrush" Color="#8025252B" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+  <LinearGradientBrush x:Key="VelaMobileRimBrush" StartPoint="0%,0%" EndPoint="30%,100%">
+    <GradientStop Color="#A8FFFFFF" Offset="0" />
+    <GradientStop Color="#16FFFFFF" Offset="0.65" />
+    <GradientStop Color="#50FFFFFF" Offset="1" />
+  </LinearGradientBrush>
   <x:Double x:Key="VelaMobileTouchTargetMin">44</x:Double>
   <x:Double x:Key="VelaMobileTabBarHeight">60</x:Double>
   <x:Double x:Key="VelaMobileNavBarHeight">52</x:Double>

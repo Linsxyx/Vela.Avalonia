@@ -2,79 +2,148 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vela="using:Vela.Avalonia.Controls"
              x:Class="Vela.Avalonia.Gallery.Views.MobilePage">
+  <UserControl.Resources>
+    <ControlTheme x:Key="AlbumCover" TargetType="ContentControl">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="True">
+            <Border.Background>
+              <LinearGradientBrush StartPoint="10%,0%" EndPoint="75%,100%">
+                <GradientStop Color="#20194D" Offset="0" />
+                <GradientStop Color="#6C479E" Offset="0.45" />
+                <GradientStop Color="#EC746E" Offset="0.83" />
+                <GradientStop Color="#F7B77E" Offset="1" />
+              </LinearGradientBrush>
+            </Border.Background>
+            <Viewbox>
+              <Grid Width="200" Height="200">
+                <Ellipse Width="154" Height="154" Stroke="#64FFF5DF" StrokeThickness="1.5" />
+                <Ellipse Width="137" Height="137" Stroke="#80FFF5DF" StrokeThickness="1.5" />
+                <PathIcon Width="94" Height="94" Data="{DynamicResource VelaIconHelix}" Foreground="#FFF5DF" />
+              </Grid>
+            </Viewbox>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </UserControl.Resources>
   <ScrollViewer Classes="pageScroll">
     <StackPanel Classes="pageRoot">
       <TextBlock Classes="pageTitle" Text="{DynamicResource StrNavMobile}" />
       <TextBlock Text="{DynamicResource StrMobileHint}" TextWrapping="Wrap"
                  Foreground="{DynamicResource VelaTextSecondaryBrush}" />
-      <Border HorizontalAlignment="Center" Width="352" Height="540" CornerRadius="32" ClipToBounds="True"
-              BorderThickness="4" BorderBrush="{DynamicResource VelaBorderBrush}"
-              Background="{DynamicResource VelaSurfaceBrush}">
+      <Border MaxWidth="352" Height="540" CornerRadius="32" ClipToBounds="True"
+              BorderThickness="4" BorderBrush="{DynamicResource VelaBorderBrush}" Background="#16161C">
         <vela:VelaBottomSheetHost x:Name="Sheets" vela:VelaSafeArea.SimulatedInsets="0,16,0,12">
           <Grid>
-            <vela:VelaNavigationStack x:Name="Navigation" Margin="0,0,0,136">
+            <vela:VelaNavigationStack x:Name="Navigation">
               <Grid RowDefinitions="Auto,*">
-                <vela:VelaNavigationBar Title="{Binding #Tabs.SelectedItem.Header}">
+                <vela:VelaNavigationBar Title="{Binding #Tabs.SelectedItem.Header}" DisplayMode="LargeTitle"
+                                        UseGlassChrome="True" SurfaceMaterial="LiquidGlass"
+                                        ScrollOffset="{Binding #QueueScroll.(vela:VelaMobileChrome.ScrollOffset)}">
                   <vela:VelaNavigationBar.TrailingContent>
-                    <Button Theme="{DynamicResource VelaIconButtonTheme}" Width="44" Height="44"
+                    <Button Theme="{DynamicResource VelaIconButtonTheme}" Width="44" Height="44" CornerRadius="22"
                             AutomationProperties.Name="{DynamicResource StrMobileActions}" Click="OnActions">
                       <PathIcon Data="{DynamicResource VelaIconMoreHorizontal}" Width="20" Height="20" />
                     </Button>
                   </vela:VelaNavigationBar.TrailingContent>
                 </vela:VelaNavigationBar>
                 <vela:VelaPullToRefresh x:Name="Refresh" Grid.Row="1">
-                  <StackPanel Spacing="12" Margin="16,8">
-                    <Border Background="{DynamicResource VelaAccentSubtleBrush}" CornerRadius="20" Height="122">
-                      <PathIcon Width="60" Height="60" Data="{DynamicResource VelaIconHelix}"
-                                Foreground="{DynamicResource VelaAccentBrush}" />
-                    </Border>
-                    <vela:VelaSwipeActionItem x:Name="Track" LeadingActionContent="{DynamicResource StrMobileSave}"
-                                              TrailingActionContent="{DynamicResource StrMobileRemove}">
-                      <Button Theme="{DynamicResource VelaIconButtonTheme}" HorizontalAlignment="Stretch"
-                              HorizontalContentAlignment="Stretch" Height="60" Click="OnDetails">
-                        <Grid ColumnDefinitions="*,Auto" Margin="8,0">
-                          <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="Night Train" FontWeight="SemiBold" FontSize="16" />
-                            <TextBlock Text="Vela Sessions   ·   03:42" Classes="statusText" />
-                          </StackPanel>
-                          <PathIcon Grid.Column="1" Width="14" Height="14" Data="{DynamicResource VelaIconChevronRight}" />
-                        </Grid>
-                      </Button>
-                    </vela:VelaSwipeActionItem>
-                    <TextBlock x:Name="Empty" Text="{DynamicResource StrMobileEmpty}" IsVisible="False"
-                               Classes="statusText" HorizontalAlignment="Center" />
-                  </StackPanel>
+                  <ScrollViewer x:Name="QueueScroll" vela:VelaMobileChrome.TrackScroll="True"
+                                HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                    <ScrollViewer.OpacityMask>
+                      <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Color="Black" Offset="0.72" />
+                        <GradientStop Color="#66000000" Offset="0.9" />
+                        <GradientStop Color="Transparent" Offset="1" />
+                      </LinearGradientBrush>
+                    </ScrollViewer.OpacityMask>
+                    <StackPanel Spacing="6" Margin="16,8,16,158">
+                      <TextBox x:Name="Search" IsVisible="False" PlaceholderText="{DynamicResource StrSearch}" />
+                      <vela:VelaSwipeActionItem x:Name="Track" LeadingActionContent="{DynamicResource StrMobileSave}"
+                                                TrailingActionContent="{DynamicResource StrMobileRemove}">
+                        <Button Theme="{DynamicResource VelaIconButtonTheme}" HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch" Height="64" Click="OnDetails">
+                          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                            <ContentControl Theme="{StaticResource AlbumCover}" Width="44" Height="44" CornerRadius="10" />
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                              <TextBlock Text="Night Train" FontWeight="SemiBold" FontSize="16" />
+                              <TextBlock Text="Vela Sessions   ·   03:42" Classes="statusText" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <PathIcon Grid.Column="2" Width="14" Height="14" Data="{DynamicResource VelaIconChevronRight}" />
+                          </Grid>
+                        </Button>
+                      </vela:VelaSwipeActionItem>
+                      <ItemsControl x:Name="QueueTracks">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="x:String">
+                            <Button Theme="{DynamicResource VelaIconButtonTheme}" Height="60" Click="OnDetails"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                              <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                <Border Width="44" Height="44" CornerRadius="10" Background="{DynamicResource VelaAccentSubtleBrush}">
+                                  <PathIcon Width="22" Height="22" Data="{DynamicResource VelaIconHelix}"
+                                            Foreground="{DynamicResource VelaAccentBrush}" />
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                  <TextBlock Text="{Binding}" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
+                                  <TextBlock Text="Vela Sessions" Classes="statusText" />
+                                </StackPanel>
+                                <PathIcon Grid.Column="2" Width="14" Height="14" Data="{DynamicResource VelaIconChevronRight}" />
+                              </Grid>
+                            </Button>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                      <TextBlock x:Name="Empty" Text="{DynamicResource StrMobileEmpty}" IsVisible="False"
+                                 Classes="statusText" HorizontalAlignment="Center" />
+                    </StackPanel>
+                  </ScrollViewer>
                 </vela:VelaPullToRefresh>
               </Grid>
             </vela:VelaNavigationStack>
 
-            <vela:VelaBottomTabBar x:Name="Tabs" HideProgress="{Binding #Player.ExpansionProgress}">
+            <vela:VelaBottomTabBar x:Name="Tabs" Variant="Floating" SurfaceMaterial="LiquidGlass"
+                                   ApplyBottomSafeArea="False" HideProgress="{Binding #Player.ExpansionProgress}"
+                                   IsMinimized="{Binding #QueueScroll.(vela:VelaMobileChrome.IsMinimized), Mode=TwoWay}">
+              <vela:VelaBottomTabBar.TrailingOrbContent>
+                <Button Theme="{DynamicResource VelaIconButtonTheme}" Width="56" Height="56" CornerRadius="28"
+                        AutomationProperties.Name="{DynamicResource StrSearch}" Click="OnSearch">
+                  <PathIcon Width="22" Height="22" Data="{DynamicResource VelaIconSearch}" />
+                </Button>
+              </vela:VelaBottomTabBar.TrailingOrbContent>
               <vela:VelaBottomTabItem Header="{DynamicResource StrMobileQueue}" Icon="{DynamicResource VelaIconList}" />
               <vela:VelaBottomTabItem Header="{DynamicResource StrMobileSaved}" Icon="{DynamicResource VelaIconHeart}"
                                       SelectedIcon="{DynamicResource VelaIconHeartFilled}" />
             </vela:VelaBottomTabBar>
 
-            <vela:VelaExpandableSheet x:Name="Player" BottomOffset="72" SurfaceMaterial="Frosted">
+            <vela:VelaExpandableSheet x:Name="Player" BottomOffset="84" SurfaceMaterial="LiquidGlass"
+                                      IsFloatingCollapsed="True" CollapsedHeight="56" CollapsedCornerRadius="28"
+                                      MinimizeProgress="{Binding #Tabs.MinimizeProgress}" MinimizedTrailingOffset="76"
+                                      BackdropTarget="{Binding #Navigation}">
+              <vela:VelaExpandableSheet.SharedElementContent>
+                <ContentControl Theme="{StaticResource AlbumCover}" />
+              </vela:VelaExpandableSheet.SharedElementContent>
               <vela:VelaExpandableSheet.CollapsedContent>
-                <Grid ColumnDefinitions="Auto,*,Auto" Margin="18,0" ColumnSpacing="12">
-                  <PathIcon Width="24" Height="24" Data="{DynamicResource VelaIconHelix}"
-                            Foreground="{DynamicResource VelaAccentBrush}" />
+                <Grid ColumnDefinitions="Auto,*,Auto" Margin="9,0,14,0" ColumnSpacing="8">
+                  <ContentControl Theme="{StaticResource AlbumCover}" Width="38" Height="38" CornerRadius="11"
+                                  vela:VelaExpandableSheet.IsSharedAnchor="True" />
                   <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <TextBlock Classes="fieldLabel" Text="{DynamicResource StrMobileNowPlaying}" />
-                    <TextBlock Text="Night Train" FontWeight="SemiBold" />
+                    <TextBlock Text="Night Train" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="Vela Sessions" Classes="statusText" TextTrimming="CharacterEllipsis" />
                   </StackPanel>
-                  <PathIcon Grid.Column="2" Width="16" Height="16" Data="{DynamicResource VelaIconChevronUp}" />
+                  <PathIcon Grid.Column="2" Width="14" Height="14" Data="{DynamicResource VelaIconChevronUp}" />
                 </Grid>
               </vela:VelaExpandableSheet.CollapsedContent>
               <vela:VelaExpandableSheet.ExpandedContent>
                 <vela:VelaSafeArea>
-                  <StackPanel Spacing="22" VerticalAlignment="Center" HorizontalAlignment="Center">
+                  <StackPanel Spacing="20" VerticalAlignment="Center" HorizontalAlignment="Center">
                     <TextBlock Text="{DynamicResource StrMobileNowPlaying}" Classes="fieldLabel" HorizontalAlignment="Center" />
-                    <Border Width="218" Height="218" Background="{DynamicResource VelaAccentSubtleBrush}" CornerRadius="28">
-                      <PathIcon Width="126" Height="126" Data="{DynamicResource VelaIconHelix}"
-                                Foreground="{DynamicResource VelaAccentBrush}" />
-                    </Border>
-                    <TextBlock Text="Night Train" Classes="pageTitle" HorizontalAlignment="Center" />
+                    <ContentControl Theme="{StaticResource AlbumCover}" Width="218" Height="218" CornerRadius="28"
+                                    vela:VelaExpandableSheet.IsSharedAnchor="True" />
+                    <StackPanel Spacing="4">
+                      <TextBlock Text="Night Train" Classes="pageTitle" HorizontalAlignment="Center" />
+                      <TextBlock Text="Vela Sessions   ·   03:42" Classes="statusText" HorizontalAlignment="Center" />
+                    </StackPanel>
                     <Button Content="{DynamicResource StrMobileCollapse}" HorizontalAlignment="Center" Click="OnCollapse" />
                   </StackPanel>
                 </vela:VelaSafeArea>

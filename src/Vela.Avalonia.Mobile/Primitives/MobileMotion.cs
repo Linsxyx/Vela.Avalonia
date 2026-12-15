@@ -31,6 +31,7 @@ internal sealed class MobileSpring
 
     public double Value => _channel.Value;
     public double Target => _channel.Target;
+    public double Velocity => _channel.Velocity;
 
     public void Jump(double value)
     {
@@ -41,7 +42,9 @@ internal sealed class MobileSpring
 
     public void Animate(double target, double velocity = 0)
     {
-        _channel.SetTarget(target, initialVelocity: velocity);
+        // A programmatic reversal keeps the current momentum. Dragging calls Jump,
+        // so even a zero-speed handoff starts with the correct velocity.
+        _channel.SetTarget(target, initialVelocity: velocity == 0 && _channel.IsAnimating ? null : velocity);
         if (_channel.IsAnimating && TopLevel.GetTopLevel(_owner) is not null)
             _runner.Wake();
         else
@@ -64,6 +67,44 @@ internal sealed class MobileSpring
     }
 }
 
+/// <summary>Time-weighted pointer speed in DIPs per second, independent of the input sampling rate.</summary>
+internal struct MobileVelocity
+{
+    private ulong _timestamp;
+    private double _position;
+    private double _speed;
+    private bool _hasSpeed;
+
+    public void Reset(ulong timestamp)
+    {
+        this = default;
+        _timestamp = timestamp;
+    }
+
+    public void Sample(double position, ulong timestamp)
+    {
+        if (timestamp <= _timestamp)
+            return;
+
+        var elapsed = timestamp - _timestamp;
+        var speed = Math.Clamp((position - _position) * 1000 / elapsed, -4000, 4000);
+        _speed = _hasSpeed && elapsed < 100
+            ? double.Lerp(_speed, speed, 1 - Math.Exp(elapsed / -32.0))
+            : speed;
+        _hasSpeed = true;
+        _position = position;
+        _timestamp = timestamp;
+    }
+
+    public readonly double Release(ulong timestamp)
+    {
+        if (timestamp < _timestamp)
+            return 0;
+        // A held finger should never turn an earlier flick into a dismissal.
+        return _speed * Math.Clamp((100.0 - (timestamp - _timestamp)) / 68.0, 0, 1);
+    }
+}
+
 /// <summary>
 /// Defers capture until the pointer moves along the requested axis. All coordinates
 /// are relative to the stationary owner, even while its content is being translated.
@@ -81,9 +122,7 @@ internal sealed class MobileDrag
     private Visual? _source;
     private ScrollViewer? _scroll;
     private bool _dragging;
-    private ulong _timestamp;
-    private double _last;
-    private double _velocity;
+    private MobileVelocity _velocity;
 
     public MobileDrag(Control owner, bool horizontal, Func<Point, Visual?, double, bool> begin,
         Action<double> move, Action<double, bool> end)
@@ -127,7 +166,7 @@ internal sealed class MobileDrag
 
     private void Pressed(object? sender, PointerPressedEventArgs e)
     {
-        if (_dragging || !e.GetCurrentPoint(_owner).Properties.IsLeftButtonPressed)
+        if (_dragging || !e.Pointer.IsPrimary || !e.GetCurrentPoint(_owner).Properties.IsLeftButtonPressed)
             return;
 
         _pointer = e.Pointer;
@@ -145,8 +184,7 @@ internal sealed class MobileDrag
                 }
             }
         }
-        _last = _velocity = 0;
-        _timestamp = e.Timestamp;
+        _velocity.Reset(e.Timestamp);
     }
 
     private void Moved(object? sender, PointerEventArgs e)
@@ -178,7 +216,7 @@ internal sealed class MobileDrag
             if (_scroll is not null && (_scroll.Offset.Y > 0.5 || distance < 0))
             {
                 _origin = position;
-                _timestamp = e.Timestamp;
+                _velocity.Reset(e.Timestamp);
                 return;
             }
             if (!_begin(_origin, _source, distance))
@@ -192,12 +230,7 @@ internal sealed class MobileDrag
             _dragging = true;
         }
 
-        if (e.Timestamp > _timestamp)
-        {
-            _velocity = Math.Clamp((distance - _last) * 1000 / (e.Timestamp - _timestamp), -4000, 4000);
-            _timestamp = e.Timestamp;
-        }
-        _last = distance;
+        _velocity.Sample(distance, e.Timestamp);
         _move(distance);
         e.Handled = true;
     }
@@ -214,6 +247,6 @@ internal sealed class MobileDrag
 
         e.Pointer.Capture(null);
         e.Handled = true;
-        _end(e.Timestamp > _timestamp + 100 ? 0 : _velocity, false);
+        _end(_velocity.Release(e.Timestamp), false);
     }
 }

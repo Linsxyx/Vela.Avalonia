@@ -90,6 +90,90 @@ public class VelaMobileTests
     }
 
     [Fact]
+    public void ReleaseVelocity_FiltersJitterClampsFlicksAndExpiresAfterHolding()
+    {
+        var velocity = new MobileVelocity();
+        velocity.Reset(100);
+        velocity.Sample(16, 116);
+        Assert.Equal(1000, velocity.Release(116));
+        velocity.Sample(15, 120);
+        Assert.InRange(velocity.Release(120), 800, 900);
+        velocity.Sample(200, 120);
+        Assert.InRange(velocity.Release(120), 800, 900);
+        Assert.Equal(0, velocity.Release(220));
+        velocity.Reset(300);
+        velocity.Sample(-150, 301);
+        Assert.Equal(-4000, velocity.Release(301));
+    }
+
+    [Fact]
+    public void ScrollTracker_UsesExcursionsRatherThanIndividualSamples()
+    {
+        var tracker = new VelaMobileScrollTracker();
+        foreach (var offset in new[] { 0, 30, 28, 45, 46 })
+        {
+            tracker.Update(offset);
+            Assert.False(tracker.IsMinimized);
+        }
+        tracker.Update(52);
+        Assert.True(tracker.IsMinimized);
+        Assert.Equal(VelaMobileScrollDirection.Down, tracker.ScrollDirection);
+        foreach (var offset in new[] { 70, 67, 68, 53 })
+        {
+            tracker.Update(offset);
+            Assert.True(tracker.IsMinimized);
+        }
+        tracker.Update(50);
+        Assert.False(tracker.IsMinimized);
+        Assert.Equal(VelaMobileScrollDirection.Up, tracker.ScrollDirection);
+        tracker.Update(80);
+        Assert.False(tracker.IsMinimized);
+        tracker.Update(85);
+        Assert.True(tracker.IsMinimized);
+        tracker.Update(-2);
+        Assert.Equal(0, tracker.ScrollOffset);
+        Assert.False(tracker.IsMinimized);
+    }
+
+    [Fact]
+    public void FloatingChrome_ResolvesOffTreeAndKeepsDockedDefaults()
+    {
+        var tabs = new VelaBottomTabBar { IsMinimized = true };
+        Assert.Equal(0, tabs.MinimizeProgress);
+        tabs.Variant = VelaBottomTabBarVariant.Floating;
+        Assert.Equal(1, tabs.MinimizeProgress);
+        tabs.IsMinimized = false;
+        Assert.Equal(0, tabs.MinimizeProgress);
+        var sheet = new VelaExpandableSheet();
+        Assert.False(sheet.IsFloatingCollapsed);
+        Assert.Equal(0, sheet.CollapsedHorizontalMargin);
+        Assert.Equal(new CornerRadius(24), sheet.CollapsedCornerRadius);
+        Assert.Equal(default, sheet.ExpandedCornerRadius);
+        Assert.Equal(76, sheet.MinimizedLeadingOffset);
+        Assert.Equal(0, sheet.MinimizedTrailingOffset);
+        Assert.Equal(12, sheet.MinimizedBottomOffset);
+        sheet.MinimizeProgress = 2;
+        Assert.Equal(1, sheet.MinimizeProgress);
+        sheet.MinimizeProgress = -1;
+        Assert.Equal(0, sheet.MinimizeProgress);
+    }
+
+    [Fact]
+    public void LargeTitle_MapsScrollOffsetToClampedProgress()
+    {
+        var bar = new VelaNavigationBar { DisplayMode = VelaNavigationBarDisplayMode.LargeTitle };
+        Assert.Equal(0, bar.CollapseProgress);
+        bar.ScrollOffset = 24;
+        Assert.Equal(0.5, bar.CollapseProgress);
+        bar.CollapseDistance = 12;
+        Assert.Equal(1, bar.CollapseProgress);
+        bar.ScrollOffset = -42;
+        Assert.Equal(0, bar.CollapseProgress);
+        bar.DisplayMode = VelaNavigationBarDisplayMode.Inline;
+        Assert.Equal(1, bar.CollapseProgress);
+    }
+
+    [Fact]
     public void Stack_ReportsDepthAndRestoresRootWithoutIntermediateActivations()
     {
         var root = new Page();
