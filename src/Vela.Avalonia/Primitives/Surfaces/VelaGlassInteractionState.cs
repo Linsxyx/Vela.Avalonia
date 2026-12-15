@@ -20,7 +20,10 @@ public sealed class VelaGlassInteractionState
     public static VelaGlassInteractionState For(TopLevel topLevel) =>
         States.GetValue(topLevel, static _ => new VelaGlassInteractionState());
 
-    /// <summary>Opt in per window to suspend desktop refraction during tracked scrolling.</summary>
+    /// <summary>
+    /// Defaults to false on all platforms. Set to true to suspend refraction in this window
+    /// during tracked scrolling and restore it after 140 ms of inactivity.
+    /// </summary>
     public bool SuspendRefractionOnScroll
     {
         get => _suspendOnScroll;

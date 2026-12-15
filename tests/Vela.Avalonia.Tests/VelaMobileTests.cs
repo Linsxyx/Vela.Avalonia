@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Vela.Avalonia.Controls;
 using Vela.Avalonia.Mobile;
+using Vela.Avalonia.Primitives;
 using Xunit;
 
 namespace Vela.Avalonia.Tests;
@@ -152,13 +153,14 @@ public class VelaMobileTests
     }
 
     [Fact]
-    public void MobileLens_KeepsTheBezelWithoutSamplingEvenAtMaximumOpticalStrength()
+    public void MobileChrome_EnablesOpticalRefractionForGlassAndScrubLensesByDefault()
     {
-        var mobile = new VelaLiquidGlassLens(isMobile: true) { Refraction = 1.5, Dispersion = 1.5 };
-        Assert.True(mobile.EnableRefraction);
-        Assert.True(mobile.Specular > 0);
-        Assert.True(mobile.IsRimOnly);
-        Assert.False(new VelaLiquidGlassLens(isMobile: false).IsRimOnly);
+        var glass = new VelaLiquidGlass();
+        var lens = Assert.IsType<VelaLiquidGlassLens>(VelaGlassSurfaceProvider.Instance.CreateLens(new VelaLensRequest()));
+        Assert.True(glass.EnableRefraction);
+        Assert.True(glass.Refraction > 0 && glass.Dispersion > 0);
+        Assert.True(lens.EnableRefraction);
+        Assert.True(lens.Refraction > 0 && lens.Dispersion > 0);
     }
 
     [Fact]
