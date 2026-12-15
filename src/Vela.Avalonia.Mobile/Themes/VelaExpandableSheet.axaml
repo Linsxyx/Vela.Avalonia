@@ -8,23 +8,24 @@
       <ControlTemplate>
         <Grid IsVisible="{TemplateBinding IsSheetVisible}">
           <Border x:Name="PART_Scrim" Background="Black" Opacity="0" IsHitTestVisible="False" />
+          <!-- Both stops stay arranged. Only the compact layer ever contains optical glass. -->
+          <Border x:Name="PART_Fill" Background="{DynamicResource VelaSurfaceRaisedBrush}" IsHitTestVisible="False"
+                  CornerRadius="{TemplateBinding ExpandedCornerRadius}" RenderTransformOrigin="50%,0%" />
+          <ContentPresenter x:Name="PART_Expanded" Content="{TemplateBinding ExpandedContent}"
+                            Background="Transparent" RenderTransformOrigin="50%,0%" ClipToBounds="True"
+                            CornerRadius="{TemplateBinding ExpandedCornerRadius}"
+                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
           <Border x:Name="PART_Sheet" VerticalAlignment="Bottom" Background="Transparent" ClipToBounds="True"
-                  RenderTransformOrigin="50%,100%">
+                  Height="{TemplateBinding CollapsedHeight}" CornerRadius="{TemplateBinding CollapsedCornerRadius}">
             <Grid>
               <Border x:Name="PART_Surface" IsHitTestVisible="False" />
-              <Border x:Name="PART_Fill" Background="{DynamicResource VelaSurfaceRaisedBrush}" IsHitTestVisible="False" />
-              <!-- Keep each layout at its endpoint size while the card clips and reveals it. -->
-              <Canvas>
-                <ContentPresenter x:Name="PART_Expanded" Content="{TemplateBinding ExpandedContent}"
-                                  HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
-                <ContentPresenter x:Name="PART_Collapsed" Background="Transparent"
-                                  Height="{TemplateBinding CollapsedHeight}" Content="{TemplateBinding CollapsedContent}"
-                                  HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
-              </Canvas>
+              <Border x:Name="PART_Tint" Background="{DynamicResource VelaSurfaceRaisedBrush}" IsHitTestVisible="False" />
+              <ContentPresenter x:Name="PART_Collapsed" Background="Transparent" Content="{TemplateBinding CollapsedContent}"
+                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
             </Grid>
           </Border>
-          <Canvas IsHitTestVisible="False">
-            <Border x:Name="PART_SharedElement" IsVisible="False" ClipToBounds="True">
+          <Canvas IsHitTestVisible="False" KeyboardNavigation.TabNavigation="None">
+            <Border x:Name="PART_SharedElement" Opacity="0" ClipToBounds="True" RenderTransformOrigin="0%,0%">
               <ContentPresenter Content="{TemplateBinding SharedElementContent}"
                                 HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
             </Border>
@@ -32,6 +33,12 @@
         </Grid>
       </ControlTemplate>
     </Setter>
+    <Style Selector="^ /template/ Border#PART_Tint">
+      <Setter Property="Opacity" Value="0" />
+    </Style>
+    <Style Selector="^[SurfaceMaterial=LiquidGlass] /template/ Border#PART_Tint">
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
     <Style Selector="^:floating">
       <Setter Property="CollapsedHorizontalMargin" Value="12" />
     </Style>

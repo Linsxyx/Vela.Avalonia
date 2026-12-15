@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Media;
 using Avalonia.VisualTree;
+using Vela.Avalonia.Mobile;
 
 namespace Vela.Avalonia.Controls;
 
@@ -11,12 +12,13 @@ public partial class VelaExpandableSheet
     private Control? _backdrop;
     private readonly ScaleTransform _depth = new(1, 1);
     private readonly TranslateTransform _shift = new();
-    private readonly RectangleGeometry _corners = new();
     private IDisposable? _transformOverride;
-    private IDisposable? _clipOverride;
+    private readonly ScaleTransform _artworkScale = new(1, 1);
+    private readonly TranslateTransform _artworkOffset = new();
+    private Size _preparedSize;
     private bool _inFlight;
-    private Control? _from;
-    private Control? _to;
+    private Rect _start;
+    private Rect _end;
     private IDisposable? _hideFrom;
     private IDisposable? _hideTo;
 
@@ -39,99 +41,127 @@ public partial class VelaExpandableSheet
             group.Children.Add(_shift);
             // Disposable animation values preserve local values, styles and bindings.
             _transformOverride = target.SetValue(RenderTransformProperty, group, BindingPriority.Animation);
-            _clipOverride = target.SetValue(ClipProperty, _corners, BindingPriority.Animation);
-            target.SizeChanged += OnBackdropSizeChanged;
-            _corners.Rect = new Rect(target.Bounds.Size);
         }
 
         _depth.ScaleX = _depth.ScaleY = 1 - progress * BackdropScaleDepth;
         _shift.Y = 10 * progress;
-        _corners.RadiusX = _corners.RadiusY = progress * BackdropCornerRadius;
         if (_scrim is not null)
             _scrim.Opacity = progress * BackdropDimOpacity;
     }
 
-    private void OnBackdropSizeChanged(object? sender, SizeChangedEventArgs e) => _corners.Rect = new Rect(e.NewSize);
-
     private void ResetBackdrop()
     {
-        if (_backdrop is not null)
-            _backdrop.SizeChanged -= OnBackdropSizeChanged;
         _transformOverride?.Dispose();
-        _clipOverride?.Dispose();
-        _transformOverride = _clipOverride = null;
+        _transformOverride = null;
         _backdrop = null;
         if (_scrim is not null)
             _scrim.Opacity = 0;
     }
 
-    private void BeginFlight()
+    protected override Size ArrangeOverride(Size finalSize)
     {
+        var arranged = base.ArrangeOverride(finalSize);
+        // Pre-size the copy in its own canvas, after the real cover has been arranged.
+        // A host resize during a drag also moves the resting stops.
+        if (IsSheetVisible && _shared is not null && _expanded is not null && SharedElementContent is not null &&
+            finalSize != _preparedSize)
+        {
+            _preparedSize = finalSize;
+            EndFlight();
+            if (ExpansionProgress is > 0 and < 1)
+                UpdateFlight();
+            else if (FindAnchor(_expanded) is { } cover)
+                SizeArtwork(cover.Bounds.Size);
+        }
+        return arranged;
+    }
+
+    private void SizeArtwork(Size size)
+    {
+        if (_shared is null || size.Width <= 0 || size.Height <= 0)
+            return;
+        MobileChrome.SetWidth(_shared, size.Width);
+        MobileChrome.SetHeight(_shared, size.Height);
+    }
+
+    private void UpdateFlight()
+    {
+        var p = ExpansionProgress;
+        if (!_attached || !IsSheetVisible || SharedElementContent is null || _shared is null || p is 0 or 1)
+        {
+            EndFlight();
+            return;
+        }
         if (!_inFlight)
         {
             _inFlight = true;
-            LayoutUpdated += OnFlightLayout;
+            CaptureFlight();
         }
-        PositionArtwork();
-    }
-
-    private void OnFlightLayout(object? sender, EventArgs e) => PositionArtwork();
-
-    private void PositionArtwork()
-    {
-        if (_collapsed is null || _expanded is null || _shared is null)
+        if (_hideFrom is null)
             return;
 
-        var from = FindAnchor(_collapsed, _from);
-        var to = FindAnchor(_expanded, _to);
-        if (from != _from || to != _to)
-            RestoreAnchors();
+        _artworkScale.ScaleX = double.Lerp(_start.Width, _end.Width, p) / _end.Width;
+        _artworkScale.ScaleY = double.Lerp(_start.Height, _end.Height, p) / _end.Height;
+        _artworkOffset.X = double.Lerp(_start.X, _end.X, p);
+        _artworkOffset.Y = double.Lerp(_start.Y, _end.Y, p);
+    }
 
-        // Measure inside each stable content layout. Adding its *resting* origin
-        // avoids counting the moving card's own translation a second time.
-        if (from is null || to is null || from.Bounds.Width <= 0 || from.Bounds.Height <= 0 || to.Bounds.Width <= 0 || to.Bounds.Height <= 0 ||
-            from.TranslatePoint(default, _collapsed) is not { } start || to.TranslatePoint(default, _expanded) is not { } end)
+    private void CaptureFlight()
+    {
+        if (_collapsed is null || _expanded is null || _shared is null || _sheet is null ||
+            FindAnchor(_collapsed) is not { } from || FindAnchor(_expanded) is not { } to ||
+            from.Bounds.Width <= 0 || from.Bounds.Height <= 0 || to.Bounds.Width <= 0 || to.Bounds.Height <= 0 ||
+            from.TranslatePoint(default, _sheet) is not { } start || to.TranslatePoint(default, _expanded) is not { } end)
+            return;
+
+        // Translate within each stop so its moving render transform isn't counted twice.
+        _start = new Rect(start + (Vector)_sheet.Bounds.Position, from.Bounds.Size);
+        _end = new Rect(end, to.Bounds.Size);
+        SizeArtwork(_end.Size);
+        UpdateArtworkRadius();
+        _sheet.PropertyChanged += OnDockedBoundsChanged;
+        _hideFrom = from.SetValue(OpacityProperty, 0.0, BindingPriority.Animation);
+        _hideTo = to.SetValue(OpacityProperty, 0.0, BindingPriority.Animation);
+        _shared.Opacity = 1;
+    }
+
+    private void OnDockedBoundsChanged(object? sender, AvaloniaPropertyChangedEventArgs change)
+    {
+        // The tab bar can finish docking independently of the full-size host.
+        if (change.Property == BoundsProperty && _expanded?.Bounds.Size == _preparedSize)
         {
-            RestoreAnchors();
-            return;
+            EndFlight();
+            UpdateFlight();
         }
-
-        _from = from;
-        _to = to;
-        _hideFrom ??= from.SetValue(OpacityProperty, 0.0, BindingPriority.Animation);
-        _hideTo ??= to.SetValue(OpacityProperty, 0.0, BindingPriority.Animation);
-        var p = ExpansionProgress;
-        Canvas.SetLeft(_shared, double.Lerp(start.X + Leading, end.X, p));
-        Canvas.SetTop(_shared, double.Lerp(start.Y + Bounds.Height - EffectiveBottom - CollapsedHeight, end.Y, p));
-        _shared.Width = double.Lerp(from.Bounds.Width, to.Bounds.Width, p);
-        _shared.Height = double.Lerp(from.Bounds.Height, to.Bounds.Height, p);
-        _shared.CornerRadius = Interpolate(CollapsedSharedCornerRadius, ExpandedSharedCornerRadius, p);
-        _shared.IsVisible = true;
     }
 
-    private static Control? FindAnchor(Control presenter, Control? cached)
+    private void UpdateArtworkRadius()
     {
-        if (cached is not null && GetIsSharedAnchor(cached) && presenter.IsVisualAncestorOf(cached))
-            return cached;
-        return presenter.GetVisualDescendants().OfType<Control>().FirstOrDefault(GetIsSharedAnchor);
+        if (_shared is null)
+            return;
+        // Use one scaled clip, matching the interpolated radius halfway through the flight.
+        var scale = 1 / (1 + _start.Width / _end.Width);
+        var mini = CollapsedSharedCornerRadius;
+        var cover = ExpandedSharedCornerRadius;
+        _shared.CornerRadius = new CornerRadius(
+            (mini.TopLeft + cover.TopLeft) * scale, (mini.TopRight + cover.TopRight) * scale,
+            (mini.BottomRight + cover.BottomRight) * scale, (mini.BottomLeft + cover.BottomLeft) * scale);
     }
 
-    private void RestoreAnchors()
-    {
-        _hideFrom?.Dispose();
-        _hideTo?.Dispose();
-        _hideFrom = _hideTo = null;
-        _from = _to = null;
-        if (_shared is not null)
-            _shared.IsVisible = false;
-    }
+    private static Control? FindAnchor(Control presenter) =>
+        presenter.GetVisualDescendants().OfType<Control>().FirstOrDefault(GetIsSharedAnchor);
 
     private void EndFlight()
     {
         if (!_inFlight)
             return;
-        LayoutUpdated -= OnFlightLayout;
         _inFlight = false;
-        RestoreAnchors();
+        if (_sheet is not null)
+            _sheet.PropertyChanged -= OnDockedBoundsChanged;
+        _hideFrom?.Dispose();
+        _hideTo?.Dispose();
+        _hideFrom = _hideTo = null;
+        if (_shared is not null)
+            _shared.Opacity = 0;
     }
 }

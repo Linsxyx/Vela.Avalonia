@@ -900,6 +900,92 @@ public class VelaMobileHeadlessTests
     }
 
     [AvaloniaFact]
+    public void ExpandableSheet_ExpansionFramesDoNotReflowPlayerOrSharedArtwork()
+    {
+        var mini = new Border { Width = 40, Height = 40, HorizontalAlignment = HorizontalAlignment.Left };
+        var cover = new Border { Width = 200, Height = 200 };
+        VelaExpandableSheet.SetIsSharedAnchor(mini, true);
+        VelaExpandableSheet.SetIsSharedAnchor(cover, true);
+        var expanded = new CountingBorder { Child = cover };
+        var copy = new CountingBorder { Background = Brushes.Red };
+        var backdrop = new Border();
+        var player = new CountingExpandableSheet
+        {
+            IsFloatingCollapsed = true, BottomOffset = 84, CollapsedHeight = 56, BackdropTarget = backdrop,
+            SurfaceMaterial = VelaSurfaceMaterial.LiquidGlass, SharedElementContent = copy,
+            CollapsedContent = new Grid { Children = { mini } }, ExpandedContent = expanded,
+        };
+        using var preview = new Preview(new Grid { Children = { backdrop, player } });
+        var window = Assert.IsType<Window>(TopLevel.GetTopLevel(player));
+        var sheet = Part<Border>(player, "PART_Sheet");
+        var surface = Part<Border>(player, "PART_Surface");
+        var glass = Assert.IsType<VelaLiquidGlass>(surface.Child);
+        var presenter = Part<Control>(player, "PART_Expanded");
+        var fill = Part<Border>(player, "PART_Fill");
+        var artwork = Part<Border>(player, "PART_SharedElement");
+        var scrim = Part<Border>(player, "PART_Scrim");
+        Assert.Equal(new Size(320, 600), presenter.Bounds.Size);
+        Assert.Equal(cover.Bounds.Size, artwork.Bounds.Size);
+        Assert.Equal(0.5, Part<Border>(player, "PART_Tint").Opacity);
+        Assert.Equal(0, presenter.Opacity);
+        Assert.Same(presenter.RenderTransform, fill.RenderTransform);
+        Assert.True(glass.IsEffectivelyVisible);
+        var layout = Counts();
+        using var finger = window.TouchBegin(new Point(160, 490));
+        foreach (var p in new[] { 0.1, 0.3, 0.5, 0.7, 0.9, 1, 0.9, 0.7, 0.5, 0.3, 0.1, 0 })
+        {
+            window.TouchMove(finger, new Point(160, 490 - 460 * p));
+            Assert.True(sheet.IsMeasureValid && sheet.IsArrangeValid);
+            Assert.True(presenter.IsMeasureValid && presenter.IsArrangeValid);
+            Assert.True(artwork.IsMeasureValid && artwork.IsArrangeValid);
+            preview.Layout();
+            Assert.Equal(p, player.ExpansionProgress, 5);
+            Assert.Equal(layout, Counts());
+            Assert.Equal(new Rect(12, 460, 296, 56), sheet.Bounds);
+            Assert.Equal(56, glass.Bounds.Height);
+            Assert.Equal(p < 0.3, glass.IsEffectivelyVisible);
+            Assert.Equal(p < 0.3, sheet.IsHitTestVisible);
+            Assert.Equal(p >= 0.3, presenter.IsHitTestVisible);
+            Assert.Equal(p < 0.3 ? KeyboardNavigationMode.None : KeyboardNavigationMode.Continue,
+                KeyboardNavigation.GetTabNavigation(presenter));
+            Assert.Equal(p < 0.3 ? KeyboardNavigationMode.Continue : KeyboardNavigationMode.None,
+                KeyboardNavigation.GetTabNavigation(sheet));
+            if (p == 0.1)
+            {
+                Assert.InRange(sheet.Opacity, 0.01, 0.99);
+                Assert.InRange(sheet.RenderTransform!.Value.M32, -16, -0.01);
+            }
+            Assert.Equal(player.Bounds.Size, presenter.Bounds.Size);
+            Assert.Equal(460 * (1 - p), presenter.TranslatePoint(default, player)!.Value.Y, 5);
+            Assert.Equal(double.Lerp(0.96, 1, p), presenter.RenderTransform!.Value.M11, 5);
+            Assert.Equal(1 - Math.Pow(1 - p, 3), presenter.Opacity, 5);
+            Assert.Equal(1 - sheet.Opacity, fill.Opacity, 5);
+            Assert.Equal(1 - p * player.BackdropScaleDepth, backdrop.RenderTransform?.Value.M11 ?? 1, 5);
+            Assert.Equal(10 * p, backdrop.RenderTransform?.Value.M32 ?? 0, 5);
+            Assert.Null(backdrop.Clip);
+            Assert.Equal(p * player.BackdropDimOpacity, scrim.Opacity, 5);
+            if (p is > 0 and < 1)
+            {
+                Assert.Equal(1, artwork.Opacity);
+                var rect = RenderedBounds(artwork, player);
+                Assert.Equal(double.Lerp(12, 60, p), rect.X, 5);
+                Assert.Equal(double.Lerp(468, 200, p), rect.Y, 5);
+                Assert.Equal(double.Lerp(40, 200, p), rect.Width, 5);
+                Assert.Equal(rect.Width, rect.Height, 5);
+            }
+            else
+                Assert.Equal(0, artwork.Opacity);
+        }
+        window.TouchEnd(finger, new Point(160, 490));
+
+        (int, int, int, int, int, int) Counts() =>
+            (player.Measures, player.Arranges, expanded.Measures, expanded.Arranges, copy.Measures, copy.Arranges);
+    }
+
+    private static Rect RenderedBounds(Control control, Visual relativeTo) =>
+        new Rect(control.Bounds.Size).TransformToAABB(control.TransformToVisual(relativeTo)!.Value);
+
+    [AvaloniaFact]
     public void ExpandableSheet_DocksThenExpandsFromTheSameBottomRow()
     {
         var player = new VelaExpandableSheet
@@ -927,16 +1013,17 @@ public class VelaMobileHeadlessTests
         preview.TouchDrag(new Point(160, 552), new Point(160, 286), () =>
         {
             Assert.Equal(0.5, player.ExpansionProgress);
-            Assert.Equal(new Thickness(38, 0, 38, 6), sheet.Margin);
-            Assert.Equal(new CornerRadius(36, 36, 0, 0), sheet.CornerRadius);
+            Assert.Equal(new Rect(76, 532, 168, 56), sheet.Bounds);
+            Assert.Equal(player.CollapsedCornerRadius, sheet.CornerRadius);
+            Assert.Equal(266, expanded.TranslatePoint(default, player)!.Value.Y);
             Assert.Same(fallback, surface.Child);
             Assert.Equal(sheet.CornerRadius, fallback.CornerRadius);
             Assert.Equal(sheet.CornerRadius, Assert.IsType<Border>(fallback.Child).CornerRadius);
-            Assert.InRange(surface.Opacity, 0.01, 0.99);
+            Assert.False(surface.IsVisible);
+            Assert.Equal(0, sheet.Opacity);
         });
-        Assert.Equal(new Rect(0, 0, 320, 600), sheet.Bounds);
-        Assert.Equal(default, sheet.CornerRadius);
-        Assert.Equal(0, surface.Opacity);
+        Assert.Equal(new Rect(0, 0, 320, 600), RenderedBounds(expanded, player));
+        Assert.Equal(1, expanded.Opacity);
         Assert.False(surface.IsVisible);
         player.Collapse();
         preview.Layout();
@@ -976,26 +1063,37 @@ public class VelaMobileHeadlessTests
         var artwork = Part<Border>(player, "PART_SharedElement");
         var scrim = Part<Border>(player, "PART_Scrim");
         var glass = Assert.IsType<VelaLiquidGlass>(Part<Border>(player, "PART_Surface").Child);
-        Assert.False(artwork.IsVisible);
+        Assert.Equal(0, artwork.Opacity);
         Assert.Same(original, backdrop.RenderTransform);
         preview.TouchDrag(new Point(150, 500), new Point(150, 272), () =>
         {
             Assert.Equal(0.5, player.ExpansionProgress);
-            Assert.Equal(new CornerRadius(36, 36, 0, 0), glass.CornerRadius);
-            Assert.True(artwork.IsVisible);
-            Assert.Equal(new Rect(40, 334, 120, 120), artwork.Bounds);
-            Assert.Equal(new CornerRadius(19.5), artwork.CornerRadius);
+            Assert.Equal(player.CollapsedCornerRadius, glass.CornerRadius);
+            Assert.Equal(1, artwork.Opacity);
+            Assert.Equal(new Rect(40, 334, 120, 120), RenderedBounds(artwork, player));
+            Assert.Equal(19.5, artwork.CornerRadius.TopLeft * artwork.RenderTransform!.Value.M11, 5);
             Assert.Equal(0, mini.Opacity);
             Assert.Equal(0, cover.Opacity);
             Assert.Equal(0.97, backdrop.RenderTransform!.Value.M11, 5);
             Assert.Equal(5, backdrop.RenderTransform.Value.M32, 5);
-            Assert.Equal(13, Assert.IsType<RectangleGeometry>(backdrop.Clip).RadiusX);
+            Assert.Same(clip, backdrop.Clip);
+            Assert.Equal(0, clip.RadiusX);
             Assert.Equal(0.09, scrim.Opacity, 5);
+
+            player.Width = 280;
+            player.Height = 520;
+            preview.Layout();
+            Assert.Equal(new Rect(30, 274, 120, 120), RenderedBounds(artwork, player));
+            player.MinimizeProgress = 1;
+            preview.Layout();
+            Assert.Equal(new Rect(62, 308, 120, 120), RenderedBounds(artwork, player));
+            Assert.Equal(0, mini.Opacity);
+            Assert.Equal(0, cover.Opacity);
         });
         Assert.True(player.IsExpanded);
         Assert.False(Part<Border>(player, "PART_Surface").IsVisible);
         Assert.False(glass.IsEffectivelyVisible);
-        Assert.False(artwork.IsVisible);
+        Assert.Equal(0, artwork.Opacity);
         Assert.Equal(0.8, mini.Opacity);
         Assert.Equal(1, cover.Opacity);
         Assert.Equal(0.94, backdrop.RenderTransform!.Value.M11, 5);
@@ -1061,7 +1159,7 @@ public class VelaMobileHeadlessTests
         preview.Click(new Point(160, 510));
         Assert.True(sheet.IsExpanded);
         Assert.Equal(1, sheet.ExpansionProgress);
-        Assert.Equal(600, Part<Border>(sheet, "PART_Sheet").Bounds.Height);
+        Assert.Equal(sheet.Bounds.Size, RenderedBounds(Part<Control>(sheet, "PART_Expanded"), sheet).Size);
         host.Show(new Border { Height = 80 });
         Assert.True(preview.Back());
         Assert.False(host.IsSheetOpen);
@@ -1344,12 +1442,19 @@ public class VelaMobileHeadlessTests
         Assert.Equal(VelaBottomTabBarVariant.Floating, tabs.Variant);
         Assert.Equal(80, tabs.Bounds.Height);
         var scroll = Part<ScrollViewer>(page, "QueueScroll");
+        var surface = Part<Border>(player, "PART_Surface");
+        var glass = Assert.IsType<VelaLiquidGlass>(surface.Child);
+        Assert.True(glass.IsEffectivelyVisible && glass.EnableRefraction);
         var header = stack.GetVisualDescendants().OfType<VelaNavigationBar>().Single();
         scroll.Offset = new Vector(0, 120);
         preview.Layout();
         Assert.Equal(1, header.CollapseProgress);
         Assert.True(tabs.IsMinimized);
         Assert.Equal(1, player.MinimizeProgress);
+        Assert.Same(glass, surface.Child);
+        Assert.True(glass.IsEffectivelyVisible && glass.EnableRefraction);
+        Assert.Equal(1, surface.Opacity);
+        Assert.Equal(player.CollapsedHeight, glass.Bounds.Height);
         Assert.Equal(new Thickness(76, 0, 76, 12), Part<Border>(player, "PART_Sheet").Margin);
         preview.Click(Part<Border>(tabs, "PART_Surface"));
         Assert.False(tabs.IsMinimized);
@@ -1376,6 +1481,43 @@ public class VelaMobileHeadlessTests
     private sealed class CountingNavigationBar : VelaNavigationBar
     {
         protected override Type StyleKeyOverride => typeof(VelaNavigationBar);
+        public int Measures { get; private set; }
+        public int Arranges { get; private set; }
+
+        protected override Size MeasureOverride(Size availableSize)
+        {
+            Measures++;
+            return base.MeasureOverride(availableSize);
+        }
+
+        protected override Size ArrangeOverride(Size finalSize)
+        {
+            Arranges++;
+            return base.ArrangeOverride(finalSize);
+        }
+    }
+
+    private sealed class CountingExpandableSheet : VelaExpandableSheet
+    {
+        protected override Type StyleKeyOverride => typeof(VelaExpandableSheet);
+        public int Measures { get; private set; }
+        public int Arranges { get; private set; }
+
+        protected override Size MeasureOverride(Size availableSize)
+        {
+            Measures++;
+            return base.MeasureOverride(availableSize);
+        }
+
+        protected override Size ArrangeOverride(Size finalSize)
+        {
+            Arranges++;
+            return base.ArrangeOverride(finalSize);
+        }
+    }
+
+    private sealed class CountingBorder : Border
+    {
         public int Measures { get; private set; }
         public int Arranges { get; private set; }
 
