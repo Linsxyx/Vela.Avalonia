@@ -44,6 +44,7 @@ jobs:
           dotnet pack src/Vela.Avalonia.Glass/Vela.Avalonia.Glass.csproj -c Release --no-build -o ./artifacts
           dotnet pack src/Vela.Avalonia.Desktop/Vela.Avalonia.Desktop.csproj -c Release --no-build -o ./artifacts
           dotnet pack src/Vela.Avalonia.Charts/Vela.Avalonia.Charts.csproj -c Release --no-build -o ./artifacts
+          dotnet pack src/Vela.Avalonia.Mobile/Vela.Avalonia.Mobile.csproj -c Release --no-build -o ./artifacts
 
       - name: Upload NuGet Artifacts
         if: matrix.os == 'ubuntu-latest'

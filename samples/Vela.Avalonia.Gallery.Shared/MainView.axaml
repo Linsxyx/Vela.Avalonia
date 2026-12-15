@@ -234,6 +234,10 @@
                                 Category="Line Bar Donut Gauge Sparkline Heatmap 图表"
                                 Icon="{DynamicResource VelaIconChart}"
                                 Badge="6" />
+              <vela:VelaNavItem Tag="mobile"
+                                Header="{DynamicResource StrNavMobile}"
+                                Category="Mobile SafeArea BottomTabBar NavigationStack BottomSheet Swipe Refresh 移动端 手势 底部面板"
+                                Icon="{DynamicResource VelaIconLayers}" />
               <vela:VelaNavItem Tag="tray"
                                 Header="{DynamicResource StrNavTray}"
                                 Category="TrayIcon NativeMenu Flyout Popover Badge Progress 托盘"

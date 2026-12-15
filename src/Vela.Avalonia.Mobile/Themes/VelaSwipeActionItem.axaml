@@ -1,0 +1,29 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Vela.Avalonia.Controls">
+  <ControlTheme x:Key="{x:Type controls:VelaSwipeActionItem}" TargetType="controls:VelaSwipeActionItem">
+    <Setter Property="Background" Value="{DynamicResource VelaSurfaceBrush}" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="MinHeight" Value="{DynamicResource VelaMobileTouchTargetMin}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid>
+          <Button x:Name="PART_Leading" HorizontalAlignment="Left" VerticalAlignment="Stretch"
+                  Background="{DynamicResource VelaAccentSubtleBrush}" CornerRadius="0"
+                  Content="{TemplateBinding LeadingActionContent}" Command="{TemplateBinding LeadingCommand}"
+                  IsVisible="{TemplateBinding LeadingActionContent, Converter={x:Static ObjectConverters.IsNotNull}}"
+                  MinWidth="{TemplateBinding SwipeThreshold}" />
+          <Button x:Name="PART_Trailing" HorizontalAlignment="Right" VerticalAlignment="Stretch"
+                  Background="{DynamicResource VelaDangerSubtleBrush}" CornerRadius="0"
+                  Content="{TemplateBinding TrailingActionContent}" Command="{TemplateBinding TrailingCommand}"
+                  IsVisible="{TemplateBinding TrailingActionContent, Converter={x:Static ObjectConverters.IsNotNull}}"
+                  MinWidth="{TemplateBinding SwipeThreshold}" />
+          <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}" HorizontalContentAlignment="Stretch"
+                            VerticalContentAlignment="Stretch" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

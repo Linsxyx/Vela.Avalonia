@@ -57,6 +57,7 @@ dotnet add package Vela.Avalonia.Data     # DataGrid / TreeView / TreeTable / Dr
 dotnet add package Vela.Avalonia.Glass    # LiquidGlass / GlassCard / GlassMenu / SkSL Shaders
 dotnet add package Vela.Avalonia.Desktop  # 系统托盘与 Win32/macOS 桌面集成
 dotnet add package Vela.Avalonia.Charts   # 6 种图表组件
+dotnet add package Vela.Avalonia.Mobile   # 安全区、移动导航、底部面板和手势
 ```
 
 ### 2. 注册主题
@@ -69,6 +70,7 @@ dotnet add package Vela.Avalonia.Charts   # 6 种图表组件
              xmlns:vela="using:Vela.Avalonia"
              xmlns:velaData="using:Vela.Avalonia.Data"
              xmlns:velaGlass="using:Vela.Avalonia.Glass"
+             xmlns:velaMobile="using:Vela.Avalonia.Mobile"
              x:Class="MyApp.App"
              RequestedThemeVariant="Default">
   <Application.Styles>
@@ -76,6 +78,7 @@ dotnet add package Vela.Avalonia.Charts   # 6 种图表组件
     <!-- 可选包主题 -->
     <velaData:VelaDataTheme />
     <velaGlass:VelaGlassTheme />
+    <velaMobile:VelaMobileTheme />
   </Application.Styles>
 </Application>
 ```

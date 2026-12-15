@@ -5,6 +5,7 @@
     <Project Path="src/Vela.Avalonia.Glass/Vela.Avalonia.Glass.csproj" />
     <Project Path="src/Vela.Avalonia.Desktop/Vela.Avalonia.Desktop.csproj" />
     <Project Path="src/Vela.Avalonia.Charts/Vela.Avalonia.Charts.csproj" />
+    <Project Path="src/Vela.Avalonia.Mobile/Vela.Avalonia.Mobile.csproj" />
   </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/Vela.Avalonia.Gallery.Shared/Vela.Avalonia.Gallery.Shared.csproj" />

@@ -73,6 +73,7 @@ public partial class MainView : UserControl
             "dataviews" => new DataViewsPage { DataContext = _viewModel.DataViews },
             "shaders" => new ShadersPage { DataContext = _viewModel.Shaders },
             "charts" => new ChartsPage { DataContext = _viewModel.Charts },
+            "mobile" => new MobilePage(),
             "tray" => new SystemTrayPage { DataContext = _viewModel.SystemTray },
             "showcase" => new ShowcasePage { DataContext = _viewModel.Showcase },
             "stress" => new HeavyStressPage(),

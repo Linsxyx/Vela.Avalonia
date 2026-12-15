@@ -23,6 +23,18 @@
   <x:String x:Key="StrNavDataViews">Tree &amp; Data Grid</x:String>
   <x:String x:Key="StrNavShaders">Shaders &amp; Glass</x:String>
   <x:String x:Key="StrNavCharts">Charts</x:String>
+  <x:String x:Key="StrNavMobile">Mobile</x:String>
+  <x:String x:Key="StrMobileHint">Pull to refresh, swipe a track to save it, or drag the mini player up.</x:String>
+  <x:String x:Key="StrMobileQueue">Up next</x:String>
+  <x:String x:Key="StrMobileSaved">Favorites</x:String>
+  <x:String x:Key="StrMobileSave">Save</x:String>
+  <x:String x:Key="StrMobileRemove">Remove</x:String>
+  <x:String x:Key="StrMobileNowPlaying">Now playing</x:String>
+  <x:String x:Key="StrMobileDetails">Track details</x:String>
+  <x:String x:Key="StrMobileBackHint">Swipe from the left edge to go back.</x:String>
+  <x:String x:Key="StrMobileEmpty">No tracks here yet.</x:String>
+  <x:String x:Key="StrMobileActions">Track actions</x:String>
+  <x:String x:Key="StrMobileCollapse">Minimize player</x:String>
   <x:String x:Key="StrNavTray">System Tray</x:String>
   <x:String x:Key="StrNavStress">Stress Test</x:String>
 

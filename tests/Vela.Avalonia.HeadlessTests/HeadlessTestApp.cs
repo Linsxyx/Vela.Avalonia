@@ -4,6 +4,7 @@ using Avalonia.Styling;
 using Vela.Avalonia.Data;
 using Vela.Avalonia.Gallery.Showcase;
 using Vela.Avalonia.Glass;
+using Vela.Avalonia.Mobile;
 using Vela.Avalonia.Tokens;
 
 [assembly: AvaloniaTestApplication(typeof(Vela.Avalonia.HeadlessTests.HeadlessTestAppBuilder))]
@@ -21,6 +22,7 @@ public sealed class HeadlessTestApp : Application
         Styles.Add(Theme);
         Styles.Add(new VelaDataTheme());
         Styles.Add(new VelaGlassTheme());
+        Styles.Add(new VelaMobileTheme());
         Styles.Add(new ShowcaseThemes());
     }
 }

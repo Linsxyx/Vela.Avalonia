@@ -57,6 +57,7 @@ dotnet add package Vela.Avalonia.Data     # DataGrid, TreeView, TreeTable, DragL
 dotnet add package Vela.Avalonia.Glass    # LiquidGlass, GlassCard, GlassMenu, SkSL Shaders
 dotnet add package Vela.Avalonia.Desktop  # System tray & Win32/macOS desktop integration
 dotnet add package Vela.Avalonia.Charts   # 6 vector charts
+dotnet add package Vela.Avalonia.Mobile   # Safe areas, mobile navigation, sheets, and gestures
 ```
 
 ### 2. Add the theme
@@ -69,6 +70,7 @@ Register `VelaTheme` directly in `App.axaml` (`FluentTheme` is no longer require
              xmlns:vela="using:Vela.Avalonia"
              xmlns:velaData="using:Vela.Avalonia.Data"
              xmlns:velaGlass="using:Vela.Avalonia.Glass"
+             xmlns:velaMobile="using:Vela.Avalonia.Mobile"
              x:Class="MyApp.App"
              RequestedThemeVariant="Default">
   <Application.Styles>
@@ -76,6 +78,7 @@ Register `VelaTheme` directly in `App.axaml` (`FluentTheme` is no longer require
     <!-- Optional package themes -->
     <velaData:VelaDataTheme />
     <velaGlass:VelaGlassTheme />
+    <velaMobile:VelaMobileTheme />
   </Application.Styles>
 </Application>
 ```

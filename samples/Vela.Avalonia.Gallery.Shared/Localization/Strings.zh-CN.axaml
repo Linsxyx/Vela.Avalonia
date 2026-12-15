@@ -23,6 +23,18 @@
   <x:String x:Key="StrNavDataViews">树与数据表格</x:String>
   <x:String x:Key="StrNavShaders">着色器与液态玻璃</x:String>
   <x:String x:Key="StrNavCharts">数据图表</x:String>
+  <x:String x:Key="StrNavMobile">移动端</x:String>
+  <x:String x:Key="StrMobileHint">下拉刷新，横滑曲目可收藏，上滑迷你播放器可展开。</x:String>
+  <x:String x:Key="StrMobileQueue">播放队列</x:String>
+  <x:String x:Key="StrMobileSaved">我的收藏</x:String>
+  <x:String x:Key="StrMobileSave">收藏</x:String>
+  <x:String x:Key="StrMobileRemove">移除</x:String>
+  <x:String x:Key="StrMobileNowPlaying">正在播放</x:String>
+  <x:String x:Key="StrMobileDetails">曲目详情</x:String>
+  <x:String x:Key="StrMobileBackHint">从左边缘向右滑动返回。</x:String>
+  <x:String x:Key="StrMobileEmpty">暂无曲目。</x:String>
+  <x:String x:Key="StrMobileActions">曲目操作</x:String>
+  <x:String x:Key="StrMobileCollapse">收起播放器</x:String>
   <x:String x:Key="StrNavTray">系统托盘</x:String>
   <x:String x:Key="StrNavStress">压力测试</x:String>
 

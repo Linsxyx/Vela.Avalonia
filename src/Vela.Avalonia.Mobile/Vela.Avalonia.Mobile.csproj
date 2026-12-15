@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>Vela.Avalonia.Mobile</PackageId>
+    <Authors>Vela.Avalonia Contributors</Authors>
+    <Description>Mobile navigation, sheets, safe areas, and touch gestures for Vela.Avalonia.</Description>
+    <PackageTags>avalonia;avaloniaui;mobile;navigation;gestures;sheets;vela;net10</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>vela-icon.png</PackageIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Vela.Avalonia.Tests" />
+    <InternalsVisibleTo Include="Vela.Avalonia.HeadlessTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
+    <None Include="..\..\assets\branding\vela-icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vela.Avalonia\Vela.Avalonia.csproj" />
+  </ItemGroup>
+</Project>

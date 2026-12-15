@@ -2,9 +2,9 @@
 
 [English overview](../README.md) · [中文说明](../README.zh-CN.md) · [Interactive gallery](https://linsxyx.github.io/Vela.Avalonia/)
 
-The catalog follows the current source tree. All components below belong to `Vela.Avalonia` unless the charts package is specified. The gallery links open working XAML examples; their adjacent `.axaml.cs` files and [view models](../samples/Vela.Avalonia.Gallery.Shared/ViewModels) contain the associated behavior.
+The catalog follows the current source tree. The gallery links open working XAML examples; their adjacent `.axaml.cs` files and [view models](../samples/Vela.Avalonia.Gallery.Shared/ViewModels) contain the associated behavior.
 
-本目录以当前源码为准。除图表外，以下组件均属于 `Vela.Avalonia`。示例链接指向 Gallery 的 XAML，交互逻辑位于同名 `.axaml.cs` 文件和对应的 ViewModel 中。
+本目录以当前源码为准。示例链接指向 Gallery 的 XAML，交互逻辑位于同名 `.axaml.cs` 文件和对应的 ViewModel 中。
 
 ## Window and navigation · 窗口与导航
 
@@ -55,6 +55,19 @@ See [DataViewsViewModel](../samples/Vela.Avalonia.Gallery.Shared/ViewModels/Data
 | `VelaPopupSurface`, `VelaMorphSlotPanel` | Reusable popup and animated-layout primitives / 浮层与动效布局基础组件 | [Source](../src/Vela.Avalonia/Controls) |
 
 Vela also supplies themes for standard Avalonia `ContextMenu`, `MenuItem`, `ScrollBar`, and `ToolTip` controls.
+
+## Mobile · 移动端
+
+Add `Vela.Avalonia.Mobile` and register `VelaMobileTheme` after `VelaTheme`. The [mobile gallery](../samples/Vela.Avalonia.Gallery.Shared/Views/MobilePage.axaml) uses inherited `VelaSafeArea.SimulatedInsets` for desktop previews. Leave it unset on devices to use platform insets.
+
+引用 `Vela.Avalonia.Mobile`，在 `VelaTheme` 后注册 `VelaMobileTheme`。[移动端示例](../samples/Vela.Avalonia.Gallery.Shared/Views/MobilePage.axaml) 使用可继承的 `VelaSafeArea.SimulatedInsets` 在桌面模拟安全区。真机上不设置该属性即可使用系统提供的边距。
+
+| Components | Purpose / 用途 |
+| --- | --- |
+| `VelaSafeArea`, `VelaBottomTabBar`, `VelaBottomTabItem` | System insets, keyboard avoidance, and bottom tabs / 安全区、键盘避让与底部标签 |
+| `VelaNavigationStack`, `VelaNavigationBar` | Page history and interactive swipe back / 页面栈与侧滑返回 |
+| `VelaBottomSheetHost`, `VelaActionSheet`, `VelaExpandableSheet` | Modal actions and a persistent mini player / 模态操作与常驻迷你播放器 |
+| `VelaPullToRefresh`, `VelaSwipeActionItem` | Pull to refresh and reveal row actions / 下拉刷新与侧滑操作 |
 
 ## Charts · 图表
 

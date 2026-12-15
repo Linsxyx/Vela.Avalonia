@@ -1,0 +1,19 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Vela.Avalonia.Mobile.VelaMobileTheme">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Vela.Avalonia.Mobile/Tokens/VelaMobileTokens.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia.Mobile/Themes/VelaSafeArea.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia.Mobile/Themes/VelaBottomTabBar.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia.Mobile/Themes/VelaNavigationStack.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia.Mobile/Themes/VelaBottomSheet.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia.Mobile/Themes/VelaActionSheet.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia.Mobile/Themes/VelaExpandableSheet.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia.Mobile/Themes/VelaPullToRefresh.axaml" />
+        <ResourceInclude Source="avares://Vela.Avalonia.Mobile/Themes/VelaSwipeActionItem.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+</Styles>

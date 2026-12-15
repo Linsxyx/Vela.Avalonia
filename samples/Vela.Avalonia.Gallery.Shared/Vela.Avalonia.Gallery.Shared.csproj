@@ -21,6 +21,7 @@
     <ProjectReference Include="..\..\src\Vela.Avalonia.Glass\Vela.Avalonia.Glass.csproj" />
     <ProjectReference Include="..\..\src\Vela.Avalonia.Desktop\Vela.Avalonia.Desktop.csproj" />
     <ProjectReference Include="..\..\src\Vela.Avalonia.Charts\Vela.Avalonia.Charts.csproj" />
+    <ProjectReference Include="..\..\src\Vela.Avalonia.Mobile\Vela.Avalonia.Mobile.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Vela.Avalonia.Controls">
+  <ControlTheme x:Key="{x:Type controls:VelaExpandableSheet}" TargetType="controls:VelaExpandableSheet">
+    <Setter Property="CollapsedHeight" Value="{DynamicResource VelaMobileMiniSheetHeight}" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid IsVisible="{TemplateBinding IsSheetVisible}">
+          <Border x:Name="PART_Sheet" VerticalAlignment="Bottom" Background="Transparent" ClipToBounds="True">
+            <Grid>
+              <Border x:Name="PART_Surface" IsHitTestVisible="False" />
+              <ContentPresenter x:Name="PART_Expanded" Content="{TemplateBinding ExpandedContent}"
+                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+              <ContentPresenter x:Name="PART_Collapsed" Background="Transparent"
+                                Height="{TemplateBinding CollapsedHeight}" VerticalAlignment="Top"
+                                Content="{TemplateBinding CollapsedContent}"
+                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+            </Grid>
+          </Border>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

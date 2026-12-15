@@ -241,6 +241,7 @@ public partial class MainViewModel : ViewModelBase
         yield return NavCmd(loc.Get("StrNavDataViews"), "dataviews", "VelaIconTable", "G V");
         yield return NavCmd(loc.Get("StrNavShaders"), "shaders", "VelaIconSparkles", "G S");
         yield return NavCmd(loc.Get("StrNavCharts"), "charts", "VelaIconChart", "G C");
+        yield return NavCmd(loc.Get("StrNavMobile"), "mobile", "VelaIconLayers", "G M");
         yield return NavCmd(loc.Get("StrNavTray"), "tray", "VelaIconBell", "G T");
         yield return NavCmd(loc.Get("StrNavShowcase"), "showcase", "VelaIconSparkles", "G W");
         yield return NavCmd(loc.Get("StrNavStress"), "stress", "VelaIconTrendingUp", "G B");

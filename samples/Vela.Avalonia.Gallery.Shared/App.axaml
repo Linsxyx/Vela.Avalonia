@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vela="using:Vela.Avalonia"
              xmlns:velaData="using:Vela.Avalonia.Data"
+             xmlns:velaMobile="using:Vela.Avalonia.Mobile"
              xmlns:velaGlass="using:Vela.Avalonia.Glass"
              xmlns:showcase="using:Vela.Avalonia.Gallery.Showcase"
              x:Class="Vela.Avalonia.Gallery.App"
@@ -10,6 +11,7 @@
     <vela:VelaTheme Accent="Violet" />
     <velaData:VelaDataTheme />
     <velaGlass:VelaGlassTheme />
+    <velaMobile:VelaMobileTheme />
     <showcase:ShowcaseThemes />
     <StyleInclude Source="avares://Vela.Avalonia.Gallery.Shared/Styles/GalleryStyles.axaml" />
   </Application.Styles>

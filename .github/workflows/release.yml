@@ -57,6 +57,7 @@ jobs:
           dotnet pack src/Vela.Avalonia.Glass/Vela.Avalonia.Glass.csproj -c Release --no-build -p:Version=${{ steps.ver.outputs.version }} -o ./artifacts
           dotnet pack src/Vela.Avalonia.Desktop/Vela.Avalonia.Desktop.csproj -c Release --no-build -p:Version=${{ steps.ver.outputs.version }} -o ./artifacts
           dotnet pack src/Vela.Avalonia.Charts/Vela.Avalonia.Charts.csproj -c Release --no-build -p:Version=${{ steps.ver.outputs.version }} -o ./artifacts
+          dotnet pack src/Vela.Avalonia.Mobile/Vela.Avalonia.Mobile.csproj -c Release --no-build -p:Version=${{ steps.ver.outputs.version }} -o ./artifacts
           ls -la ./artifacts
 
       # NuGet Trusted Publishing (OIDC) — no long-lived API key secret needed!
