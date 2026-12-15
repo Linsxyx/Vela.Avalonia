@@ -192,7 +192,7 @@ public partial class VelaExpandableSheet : TemplatedControl
         _expanded = e.NameScope.Find<Control>("PART_Expanded");
         if (_collapsed is not null)
             _collapsed.Tapped += OnCollapsedTapped;
-        MobileChrome.ApplySurface(_surface, SurfaceMaterial);
+        MobileChrome.ApplySurface(_surface, SurfaceMaterial, reduceBlur: MobileChrome.IsMobile);
         ApplyProgress(ExpansionProgress);
     }
 
@@ -207,7 +207,7 @@ public partial class VelaExpandableSheet : TemplatedControl
         }
         if (property == SurfaceMaterialProperty)
         {
-            MobileChrome.ApplySurface(_surface, SurfaceMaterial, _sheet?.CornerRadius ?? default);
+            MobileChrome.ApplySurface(_surface, SurfaceMaterial, _sheet?.CornerRadius ?? default, MobileChrome.IsMobile);
             ApplyProgress(_spring.Value);
             return;
         }
@@ -215,6 +215,13 @@ public partial class VelaExpandableSheet : TemplatedControl
             _drag.Cancel();
         if (property == IsFloatingCollapsedProperty)
             PseudoClasses.Set(":floating", IsFloatingCollapsed);
+        // At either stop a tab-bar spring can only move the collapsed player.
+        if (property == MinimizeProgressProperty && _spring.Value is 0 or 1)
+        {
+            if (IsSheetVisible && _spring.Value == 0)
+                UpdateDocking(0);
+            return;
+        }
         if (property == BoundsProperty || property == IsSheetVisibleProperty || property == CollapsedHeightProperty ||
             property == BottomOffsetProperty || property == IsFloatingCollapsedProperty || property == CollapsedHorizontalMarginProperty ||
             property == CollapsedCornerRadiusProperty || property == ExpandedCornerRadiusProperty ||
@@ -261,6 +268,21 @@ public partial class VelaExpandableSheet : TemplatedControl
         }
     }
 
+    private void UpdateDocking(double p)
+    {
+        if (_sheet is null || _collapsed is null)
+            return;
+
+        var leading = Leading;
+        var trailing = Trailing;
+        var left = leading * (1 - p);
+        MobileChrome.SetMargin(_sheet, new Thickness(left, 0, trailing * (1 - p), EffectiveBottom * (1 - p)));
+        if (p < 1)
+            MobileChrome.SetWidth(_collapsed, Math.Max(0, Bounds.Width - leading - trailing));
+        if (p > 0 && _expanded is not null && MobileChrome.Changed(Canvas.GetLeft(_expanded), -left))
+            Canvas.SetLeft(_expanded, -left);
+    }
+
     private void ApplyProgress(double progress)
     {
         var p = Math.Clamp(progress, 0, 1);
@@ -268,38 +290,58 @@ public partial class VelaExpandableSheet : TemplatedControl
         if (_sheet is null || _collapsed is null || _expanded is null)
             return;
 
-        var left = Leading * (1 - p);
-        _sheet.Margin = new Thickness(left, 0, Trailing * (1 - p), EffectiveBottom * (1 - p));
-        _sheet.Height = double.Lerp(CollapsedHeight, Bounds.Height, p);
+        if (!IsSheetVisible)
+        {
+            if (_surface is { IsVisible: true })
+                _surface.IsVisible = false;
+            ResetBackdrop();
+            EndFlight();
+            return;
+        }
+
+        UpdateDocking(p);
+        MobileChrome.SetHeight(_sheet, double.Lerp(CollapsedHeight, Bounds.Height, p));
         var modal = new CornerRadius(36, 36, 0, 0);
-        _sheet.CornerRadius = p < 0.5
+        var radius = p < 0.5
             ? Interpolate(CollapsedCornerRadius, modal, 2 * p)
             : Interpolate(modal, ExpandedCornerRadius, 2 * p - 1);
-        MobileChrome.SetRadius(_surface, _sheet.CornerRadius);
+        if (MobileChrome.Changed(_sheet.CornerRadius, radius))
+        {
+            _sheet.CornerRadius = radius;
+            MobileChrome.SetRadius(_surface, radius);
+        }
         if (_fill is not null)
             _fill.Opacity = double.Lerp(SurfaceMaterial == VelaSurfaceMaterial.LiquidGlass ? 0.5 : 0, 1, p);
         if (_surface is not null)
+        {
             _surface.Opacity = SurfaceMaterial == VelaSurfaceMaterial.Solid ? 1 : 1 - p * p;
+            if (_surface.IsVisible != (_surface.Opacity > 0.01))
+                _surface.IsVisible = _surface.Opacity > 0.01;
+        }
 
         // Beyond either stop only the physical card yields, never the public progress.
-        var overshoot = 24 * Math.Tanh((progress - p) * Travel / 120);
+        var overshoot = progress == p ? 0 : 24 * Math.Tanh((progress - p) * Travel / 120);
         _pull.Y = Math.Max(0, -overshoot);
         _stretch.ScaleY = 1 + Math.Max(0, overshoot) / Math.Max(1, Bounds.Height);
 
-        _collapsed.Width = Math.Max(0, Bounds.Width - Leading - Trailing);
-        _expanded.Width = Bounds.Width;
-        _expanded.Height = Bounds.Height;
-        Canvas.SetLeft(_expanded, -left);
+        if (p > 0)
+        {
+            MobileChrome.SetWidth(_expanded, Bounds.Width);
+            MobileChrome.SetHeight(_expanded, Bounds.Height);
+        }
         _collapsed.Opacity = Math.Max(0, 1 - p * 2);
         _expanded.Opacity = p;
-        _collapsed.IsVisible = p < 1;
-        _expanded.IsVisible = p > 0;
-        _collapsed.IsHitTestVisible = p < 0.5;
-        _expanded.IsHitTestVisible = p >= 0.5;
+        if (_collapsed.IsVisible != (p < 1))
+            _collapsed.IsVisible = p < 1;
+        if (_expanded.IsVisible != (p > 0))
+            _expanded.IsVisible = p > 0;
+        if (_collapsed.IsHitTestVisible != (p < 0.5))
+            _collapsed.IsHitTestVisible = p < 0.5;
+        if (_expanded.IsHitTestVisible != (p >= 0.5))
+            _expanded.IsHitTestVisible = p >= 0.5;
 
-        var active = IsSheetVisible && _attached;
-        UpdateBackdrop(active ? p : 0);
-        if (active && SharedElementContent is not null && _shared is not null && p is > 0.005 and < 0.995)
+        UpdateBackdrop(_attached ? p : 0);
+        if (_attached && SharedElementContent is not null && _shared is not null && p is > 0.005 and < 0.995)
             BeginFlight();
         else
             EndFlight();

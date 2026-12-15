@@ -15,6 +15,17 @@
     </Setter>
   </ControlTheme>
 
+  <ControlTheme x:Key="VelaNavigationActionGlass" TargetType="Border">
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="MinWidth" Value="{DynamicResource VelaMobileTouchTargetMin}" />
+    <Setter Property="MinHeight" Value="{DynamicResource VelaMobileTouchTargetMin}" />
+    <Setter Property="CornerRadius" Value="22" />
+    <Setter Property="Background" Value="{DynamicResource VelaMobileChromeTintBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource VelaMobileRimBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BoxShadow" Value="{DynamicResource VelaShadowResting}" />
+  </ControlTheme>
+
   <ControlTheme x:Key="{x:Type controls:VelaNavigationBar}" TargetType="controls:VelaNavigationBar">
     <Setter Property="VerticalAlignment" Value="Top" />
     <Setter Property="Template">
@@ -34,7 +45,8 @@
                 <StackPanel x:Name="PART_Leading" HorizontalAlignment="Left" VerticalAlignment="Center"
                             Orientation="Horizontal" Spacing="6">
                   <Grid IsVisible="{TemplateBinding ShowBackButton}">
-                    <Border x:Name="PART_BackGlass" IsHitTestVisible="False" />
+                    <Border x:Name="PART_BackGlass" Theme="{StaticResource VelaNavigationActionGlass}"
+                            IsVisible="{TemplateBinding UseGlassChrome}" />
                     <Button x:Name="PART_Back" Theme="{DynamicResource VelaIconButtonTheme}"
                             Width="{DynamicResource VelaMobileTouchTargetMin}" Height="{DynamicResource VelaMobileTouchTargetMin}"
                             Command="{TemplateBinding BackCommand}" AutomationProperties.Name="Back">
@@ -42,21 +54,25 @@
                     </Button>
                   </Grid>
                   <Grid IsVisible="{TemplateBinding LeadingContent, Converter={x:Static ObjectConverters.IsNotNull}}">
-                    <Border x:Name="PART_LeadingGlass" MinWidth="44" MinHeight="44" IsHitTestVisible="False" />
+                    <Border x:Name="PART_LeadingGlass" Theme="{StaticResource VelaNavigationActionGlass}"
+                            IsVisible="{TemplateBinding UseGlassChrome}" />
                     <ContentPresenter Content="{TemplateBinding LeadingContent}" VerticalAlignment="Center" HorizontalAlignment="Center" />
                   </Grid>
                 </StackPanel>
                 <Grid x:Name="PART_Trailing" HorizontalAlignment="Right" VerticalAlignment="Center">
                   <Grid IsVisible="{TemplateBinding TrailingContent, Converter={x:Static ObjectConverters.IsNotNull}}">
-                    <Border x:Name="PART_TrailingGlass" MinWidth="44" MinHeight="44" IsHitTestVisible="False" />
+                    <Border x:Name="PART_TrailingGlass" Theme="{StaticResource VelaNavigationActionGlass}"
+                            IsVisible="{TemplateBinding UseGlassChrome}" />
                     <ContentPresenter Content="{TemplateBinding TrailingContent}" VerticalAlignment="Center" HorizontalAlignment="Center" />
                   </Grid>
                 </Grid>
               </Grid>
-              <Border x:Name="PART_LargeTitle" Grid.Row="1" ClipToBounds="True" Padding="16,0">
-                <TextBlock Text="{TemplateBinding Title}" FontSize="32" FontWeight="Bold" VerticalAlignment="Bottom"
-                           TextTrimming="CharacterEllipsis" />
-              </Border>
+              <Grid Grid.Row="1" ClipToBounds="True" IsHitTestVisible="False">
+                <Border x:Name="PART_LargeTitle" Padding="16,0">
+                  <TextBlock Text="{TemplateBinding Title}" FontSize="32" FontWeight="Bold" VerticalAlignment="Bottom"
+                             TextTrimming="CharacterEllipsis" />
+                </Border>
+              </Grid>
             </Grid>
           </controls:VelaSafeArea>
         </Grid>

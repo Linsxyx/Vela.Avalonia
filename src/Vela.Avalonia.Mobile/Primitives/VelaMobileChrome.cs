@@ -41,7 +41,8 @@ public sealed class VelaMobileScrollTracker
         if (!double.IsFinite(offset))
             return;
         offset = Math.Max(0, offset);
-        if (offset == ScrollOffset)
+        // Accumulate slow movement against the last published sample, but always reach the top.
+        if (offset == ScrollOffset || (offset > 0 && Math.Abs(offset - ScrollOffset) < 0.5))
             return;
 
         ScrollDirection = offset > ScrollOffset ? VelaMobileScrollDirection.Down : VelaMobileScrollDirection.Up;
@@ -116,9 +117,7 @@ public static class VelaMobileChrome
             _host.AttachedToVisualTree -= OnAttached;
             _host.DetachedFromVisualTree -= OnDetached;
             Disconnect();
-            _host.SetCurrentValue(ScrollOffsetProperty, 0);
-            _host.SetCurrentValue(ScrollDirectionProperty, VelaMobileScrollDirection.None);
-            _host.SetCurrentValue(IsMinimizedProperty, false);
+            SetState(0, VelaMobileScrollDirection.None, false);
         }
 
         private void OnAttached(object? sender, VisualTreeAttachmentEventArgs e) => Connect();
@@ -174,9 +173,17 @@ public static class VelaMobileChrome
             // The orb can be tapped to expand independently of scrolling.
             _tracker.IsMinimized = GetIsMinimized(_host);
             _tracker.Update(_viewer!.Offset.Y);
-            _host.SetCurrentValue(ScrollOffsetProperty, _tracker.ScrollOffset);
-            _host.SetCurrentValue(ScrollDirectionProperty, _tracker.ScrollDirection);
-            _host.SetCurrentValue(IsMinimizedProperty, _tracker.IsMinimized);
+            SetState(_tracker.ScrollOffset, _tracker.ScrollDirection, _tracker.IsMinimized);
+        }
+
+        private void SetState(double offset, VelaMobileScrollDirection direction, bool minimized)
+        {
+            if (GetScrollOffset(_host) != offset)
+                _host.SetCurrentValue(ScrollOffsetProperty, offset);
+            if (GetScrollDirection(_host) != direction)
+                _host.SetCurrentValue(ScrollDirectionProperty, direction);
+            if (GetIsMinimized(_host) != minimized)
+                _host.SetCurrentValue(IsMinimizedProperty, minimized);
         }
     }
 }

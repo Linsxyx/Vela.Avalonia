@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.VisualTree;
 using Vela.Avalonia.Mobile;
 using Vela.Avalonia.Tokens;
@@ -21,6 +22,8 @@ public enum VelaNavigationBarDisplayMode
 /// </summary>
 public class VelaNavigationBar : TemplatedControl
 {
+    private const double LargeTitleHeight = 48;
+
     public static readonly StyledProperty<string?> TitleProperty =
         AvaloniaProperty.Register<VelaNavigationBar, string?>(nameof(Title));
 
@@ -52,8 +55,11 @@ public class VelaNavigationBar : TemplatedControl
         AvaloniaProperty.Register<VelaNavigationBar, double>(nameof(ScrollOffset), validate: double.IsFinite);
 
     public static readonly StyledProperty<double> CollapseDistanceProperty =
-        AvaloniaProperty.Register<VelaNavigationBar, double>(nameof(CollapseDistance), 48,
+        AvaloniaProperty.Register<VelaNavigationBar, double>(nameof(CollapseDistance), LargeTitleHeight,
             validate: value => double.IsFinite(value) && value > 0);
+
+    public static readonly StyledProperty<bool> CollapseLayoutHeightProperty =
+        AvaloniaProperty.Register<VelaNavigationBar, bool>(nameof(CollapseLayoutHeight));
 
     public static readonly DirectProperty<VelaNavigationBar, double> CollapseProgressProperty =
         AvaloniaProperty.RegisterDirect<VelaNavigationBar, double>(nameof(CollapseProgress), bar => bar.CollapseProgress);
@@ -64,6 +70,13 @@ public class VelaNavigationBar : TemplatedControl
     public VelaNavigationBarDisplayMode DisplayMode { get => GetValue(DisplayModeProperty); set => SetValue(DisplayModeProperty, value); }
     public double ScrollOffset { get => GetValue(ScrollOffsetProperty); set => SetValue(ScrollOffsetProperty, value); }
     public double CollapseDistance { get => GetValue(CollapseDistanceProperty); set => SetValue(CollapseDistanceProperty, value); }
+
+    /// <summary>
+    /// Set to true for a header in an auto-sized row that must shrink with its title.
+    /// By default the bar overlays scrolling content and keeps its expanded layout height.
+    /// </summary>
+    public bool CollapseLayoutHeight { get => GetValue(CollapseLayoutHeightProperty); set => SetValue(CollapseLayoutHeightProperty, value); }
+
     public double CollapseProgress => _collapseProgress;
     public bool UseGlassChrome { get => GetValue(UseGlassChromeProperty); set => SetValue(UseGlassChromeProperty, value); }
 
@@ -83,7 +96,7 @@ public class VelaNavigationBar : TemplatedControl
     private Control? _inline;
     private Control? _leading;
     private Control? _trailing;
-    private Border?[] _buttons = [];
+    private readonly TranslateTransform _largeOffset = new();
     private double _collapseProgress = 1;
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
@@ -101,6 +114,8 @@ public class VelaNavigationBar : TemplatedControl
         _surface = e.NameScope.Find<Border>("PART_Surface");
         _safeArea = e.NameScope.Find<VelaSafeArea>("PART_SafeArea");
         _large = e.NameScope.Find<Control>("PART_LargeTitle");
+        if (_large is not null)
+            _large.RenderTransform = _largeOffset;
         _inline = e.NameScope.Find<Control>("PART_InlineTitle");
         _leading = e.NameScope.Find<Control>("PART_Leading");
         _trailing = e.NameScope.Find<Control>("PART_Trailing");
@@ -108,20 +123,18 @@ public class VelaNavigationBar : TemplatedControl
             _leading.SizeChanged += OnActionsChanged;
         if (_trailing is not null)
             _trailing.SizeChanged += OnActionsChanged;
-        _buttons = [e.NameScope.Find<Border>("PART_BackGlass"), e.NameScope.Find<Border>("PART_LeadingGlass"),
-            e.NameScope.Find<Border>("PART_TrailingGlass")];
         UpdateChrome();
-        UpdateCollapse();
+        UpdateCollapse(force: true);
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
-        if (change.Property == ApplyTopSafeAreaProperty || change.Property == SurfaceMaterialProperty ||
-            change.Property == UseGlassChromeProperty)
+        if (change.Property == ApplyTopSafeAreaProperty || change.Property == SurfaceMaterialProperty)
             UpdateChrome();
-        else if (change.Property == DisplayModeProperty || change.Property == ScrollOffsetProperty ||
-                 change.Property == CollapseDistanceProperty)
+        else if (change.Property == DisplayModeProperty || change.Property == CollapseLayoutHeightProperty)
+            UpdateCollapse(force: true);
+        else if (change.Property == ScrollOffsetProperty || change.Property == CollapseDistanceProperty)
             UpdateCollapse();
     }
 
@@ -129,15 +142,9 @@ public class VelaNavigationBar : TemplatedControl
     {
         if (_safeArea is not null)
             _safeArea.Edges = ApplyTopSafeArea ? VelaSafeAreaEdges.Top : VelaSafeAreaEdges.None;
-        MobileChrome.ApplySurface(_surface, SurfaceMaterial);
-        foreach (var button in _buttons)
-        {
-            if (button is null)
-                continue;
-            button.IsVisible = UseGlassChrome;
-            if (UseGlassChrome && button.Child is null)
-                MobileChrome.ApplySurface(button, VelaSurfaceMaterial.LiquidGlass, new CornerRadius(22));
-        }
+        var material = MobileChrome.IsMobile && SurfaceMaterial == VelaSurfaceMaterial.LiquidGlass
+            ? VelaSurfaceMaterial.Frosted : SurfaceMaterial;
+        MobileChrome.ApplySurface(_surface, material, reduceBlur: MobileChrome.IsMobile);
     }
 
     private void OnActionsChanged(object? sender, SizeChangedEventArgs e)
@@ -148,15 +155,32 @@ public class VelaNavigationBar : TemplatedControl
         _inline.Margin = new Thickness(inset, 0);
     }
 
-    private void UpdateCollapse()
+    private void UpdateCollapse(bool force = false)
     {
-        var p = DisplayMode == VelaNavigationBarDisplayMode.Inline ? 1 : Math.Clamp(ScrollOffset / CollapseDistance, 0, 1);
+        var largeTitle = DisplayMode == VelaNavigationBarDisplayMode.LargeTitle;
+        var p = largeTitle ? Math.Clamp(ScrollOffset / CollapseDistance, 0, 1) : 1;
+        var showSurface = p > 0.01;
+        // Never skip an endpoint or a visibility transition, even for very small offsets.
+        if (!force && (p == _collapseProgress || (p is > 0 and < 1 && Math.Abs(p - _collapseProgress) < 0.0005 &&
+            showSurface == (_collapseProgress > 0.01))))
+            return;
+
         SetAndRaise(CollapseProgressProperty, ref _collapseProgress, p);
         if (_large is null || _inline is null || _surface is null)
             return;
 
-        _large.Height = 48 * (1 - p);
-        _large.IsVisible = p < 1;
+        var overlay = largeTitle && !CollapseLayoutHeight;
+        // Only the inline row and safe area need a backdrop in overlay mode.
+        if (force)
+            _surface.Margin = overlay ? new Thickness(0, 0, 0, LargeTitleHeight) : default;
+        if (force || !overlay)
+        {
+            _large.Height = overlay ? LargeTitleHeight : LargeTitleHeight * (1 - p);
+            _large.IsVisible = overlay || p < 1;
+        }
+        _largeOffset.Y = overlay ? -LargeTitleHeight * p : 0;
+        if (_surface.IsVisible != showSurface)
+            _surface.IsVisible = showSurface;
         _large.Opacity = 1 - p;
         _inline.Opacity = _surface.Opacity = p;
     }

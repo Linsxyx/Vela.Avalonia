@@ -37,8 +37,8 @@
         <vela:VelaBottomSheetHost x:Name="Sheets" vela:VelaSafeArea.SimulatedInsets="0,16,0,12">
           <Grid>
             <vela:VelaNavigationStack x:Name="Navigation">
-              <Grid RowDefinitions="Auto,*">
-                <vela:VelaNavigationBar Title="{Binding #Tabs.SelectedItem.Header}" DisplayMode="LargeTitle"
+              <Grid>
+                <vela:VelaNavigationBar x:Name="Header" ZIndex="1" Title="{Binding #Tabs.SelectedItem.Header}" DisplayMode="LargeTitle"
                                         UseGlassChrome="True" SurfaceMaterial="LiquidGlass"
                                         ScrollOffset="{Binding #QueueScroll.(vela:VelaMobileChrome.ScrollOffset)}">
                   <vela:VelaNavigationBar.TrailingContent>
@@ -48,7 +48,7 @@
                     </Button>
                   </vela:VelaNavigationBar.TrailingContent>
                 </vela:VelaNavigationBar>
-                <vela:VelaPullToRefresh x:Name="Refresh" Grid.Row="1">
+                <vela:VelaPullToRefresh x:Name="Refresh">
                   <ScrollViewer x:Name="QueueScroll" vela:VelaMobileChrome.TrackScroll="True"
                                 HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
                     <ScrollViewer.OpacityMask>
@@ -58,7 +58,8 @@
                         <GradientStop Color="Transparent" Offset="1" />
                       </LinearGradientBrush>
                     </ScrollViewer.OpacityMask>
-                    <StackPanel Spacing="6" Margin="16,8,16,158">
+                    <StackPanel Spacing="6" Margin="16,2,16,158">
+                      <Border Height="{Binding #Header.Bounds.Height}" />
                       <TextBox x:Name="Search" IsVisible="False" PlaceholderText="{DynamicResource StrSearch}" />
                       <vela:VelaSwipeActionItem x:Name="Track" LeadingActionContent="{DynamicResource StrMobileSave}"
                                                 TrailingActionContent="{DynamicResource StrMobileRemove}">

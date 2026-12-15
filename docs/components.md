@@ -81,6 +81,10 @@ Set `vela:VelaMobileChrome.TrackScroll="True"` on a `ScrollViewer` or `ListBox` 
 | `VelaBottomTabBar` | `x:Name="Tabs" Variant="Floating" SurfaceMaterial="LiquidGlass" IsMinimized="{Binding #Queue.(vela:VelaMobileChrome.IsMinimized), Mode=TwoWay}" HideProgress="{Binding #Player.ExpansionProgress}"` |
 | `VelaExpandableSheet` | `x:Name="Player" IsFloatingCollapsed="True" CollapsedHeight="56" BottomOffset="84" MinimizeProgress="{Binding #Tabs.MinimizeProgress}" BackdropTarget="{Binding #Navigation}"` |
 
+By default, a large title slides and fades while the header keeps its expanded height. Place the bar named `Header` over the scroll viewer in the same grid cell with `ZIndex="1"`. Start the scrolling content with `<Border Height="{Binding #Header.Bounds.Height}" />` to reserve space including the top inset. For a separate auto-sized row that needs to shrink, set `CollapseLayoutHeight="True"`.
+
+大标题默认通过平移和渐隐收起，导航栏保持展开时的布局高度。将名为 `Header` 的导航栏与滚动视图放在同一网格单元中，设置 `ZIndex="1"`。在滚动内容顶部添加 `<Border Height="{Binding #Header.Bounds.Height}" />`，为导航栏和顶部安全区留出空间。若导航栏独占需要随标题收起的自适应行，设置 `CollapseLayoutHeight="True"`。
+
 Place the player over a sibling named `Navigation`. Add the bottom safe inset to both player offsets if the tabs apply it. Reserve `MinimizedTrailingOffset="76"` for a trailing orb, or use `12` for a trailing gap. Mark each resting cover with `vela:VelaExpandableSheet.IsSharedAnchor="True"` and supply a separate stretchable copy as `SharedElementContent`. The player measures both covers and draws the copy only while moving between them. Liquid Glass uses the optional Glass provider and falls back to tinted frosted chrome.
 
 播放器与背景容器 `Navigation` 同级，置于其上方。若标签栏应用底部安全区，播放器的 `BottomOffset` 和 `MinimizedBottomOffset` 也应加上该安全区高度。右侧有独立圆形按钮时设置 `MinimizedTrailingOffset="76"`，仅留边距时可设为 `12`。用 `vela:VelaExpandableSheet.IsSharedAnchor="True"` 标记两端的封面，再用独立、可缩放的副本设置 `SharedElementContent`。过渡时播放器按两端实测位置绘制副本。未注册 Glass 提供程序时，液态玻璃会回退到带底色的磨砂效果。

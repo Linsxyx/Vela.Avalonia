@@ -290,9 +290,19 @@ public class VelaBottomTabBar : TemplatedControl
 
     private void UpdateTranslation()
     {
-        _translate.Y = HideProgress * (Bounds.Height + 8);
-        if (_root is not null)
-            _root.IsHitTestVisible = HideProgress < 1;
+        var progress = HideProgress;
+        _translate.Y = progress * (Bounds.Height + 8);
+        var visible = progress < 0.999;
+        if (_root is null || _root.IsVisible == visible)
+            return;
+
+        _root.IsHitTestVisible = _root.IsVisible = visible;
+        if (_surface is not null)
+            _surface.IsVisible = visible;
+        if (visible)
+            UpdateLayoutParts();
+        else if (_orbSurface is not null)
+            _orbSurface.IsVisible = false;
     }
 
     private void UpdateChrome()
@@ -301,8 +311,8 @@ public class VelaBottomTabBar : TemplatedControl
         PseudoClasses.Set(":floating", floating);
         if (_safeArea is not null)
             _safeArea.Edges = ApplyBottomSafeArea ? VelaSafeAreaEdges.Bottom : VelaSafeAreaEdges.None;
-        MobileChrome.ApplySurface(_surface, SurfaceMaterial, floating ? new CornerRadius(31) : default);
-        MobileChrome.ApplySurface(_orbSurface, SurfaceMaterial, new CornerRadius(28));
+        MobileChrome.ApplySurface(_surface, SurfaceMaterial, floating ? new CornerRadius(31) : default, MobileChrome.IsMobile);
+        MobileChrome.ApplySurface(_orbSurface, SurfaceMaterial, new CornerRadius(28), MobileChrome.IsMobile);
         if (_lens is not null)
         {
             _lens.Child = SurfaceMaterial == VelaSurfaceMaterial.LiquidGlass
@@ -325,41 +335,51 @@ public class VelaBottomTabBar : TemplatedControl
 
     private void ApplyMinimize(double value)
     {
-        SetAndRaise(MinimizeProgressProperty, ref _minimizeProgress, Math.Clamp(value, 0, 1));
-        UpdateLayoutParts();
+        if (SetAndRaise(MinimizeProgressProperty, ref _minimizeProgress, Math.Clamp(value, 0, 1)))
+            UpdateLayoutParts();
     }
 
     private void UpdateLayoutParts()
     {
-        if (_row is null || _pill is null || _track is null || _orb is null || _clip is null || _rim is null)
+        if (HideProgress >= 0.999 || _row is null || _pill is null || _track is null || _orb is null || _clip is null || _rim is null)
             return;
 
         var floating = Variant == VelaBottomTabBarVariant.Floating;
         var p = MinimizeProgress;
-        _orb.IsVisible = floating && IsTrailingOrbVisible && TrailingOrbContent is not null;
-        var width = Math.Max(0, _row.Bounds.Width - (_orb.IsVisible ? 64 : 0));
+        var showOrb = floating && IsTrailingOrbVisible && TrailingOrbContent is not null;
+        if (_orb.IsVisible != showOrb)
+            _orb.IsVisible = showOrb;
+        if (_orbSurface is not null && _orbSurface.IsVisible != showOrb)
+            _orbSurface.IsVisible = showOrb;
+        var width = Math.Max(0, _row.Bounds.Width - (showOrb ? 64 : 0));
         var height = double.Lerp(_row.Bounds.Height, 56, p);
-        _orb.Margin = new Thickness(0, 0, 0, Math.Max(0, (height - 56) / 2));
-        _pill.Width = double.Lerp(width, Math.Min(width, 56), p);
-        _pill.Height = height;
-        _clip.CornerRadius = _rim.CornerRadius = floating ? new CornerRadius(height / 2) : default;
+        if (showOrb)
+            MobileChrome.SetMargin(_orb, new Thickness(0, 0, 0, Math.Max(0, (height - 56) / 2)));
+        MobileChrome.SetWidth(_pill, double.Lerp(width, Math.Min(width, 56), p));
+        MobileChrome.SetHeight(_pill, height);
+        var radius = floating ? new CornerRadius(height / 2) : default;
+        if (MobileChrome.Changed(_clip.CornerRadius, radius))
+            _clip.CornerRadius = _rim.CornerRadius = radius;
         MobileChrome.SetRadius(_surface, _clip.CornerRadius);
         if (_surface is not null)
-            _surface.Margin = new Thickness(0, 0, 0, floating ? 0 : -(_safeArea?.Padding.Bottom ?? 0));
+            MobileChrome.SetMargin(_surface, new Thickness(0, 0, 0, floating ? 0 : -(_safeArea?.Padding.Bottom ?? 0)));
 
         // Keep the full track laid out at its original width. Only its window
         // shrinks, bringing the selected glyph to the center of the orb.
-        _track.Width = width;
-        _track.Height = height;
+        MobileChrome.SetWidth(_track, width);
+        MobileChrome.SetHeight(_track, height);
         _trackOffset.X = p > 0 && SelectedItem is not null ? p * (28 - SelectedItem.IconCenterX(_track)) : 0;
-        _track.IsHitTestVisible = p < 0.5;
-        KeyboardNavigation.SetTabNavigation(_track, p < 0.5 ? KeyboardNavigationMode.Continue : KeyboardNavigationMode.None);
-        if (_expand is not null)
+        if (_track.IsHitTestVisible != (p < 0.5))
+        {
+            _track.IsHitTestVisible = p < 0.5;
+            KeyboardNavigation.SetTabNavigation(_track, p < 0.5 ? KeyboardNavigationMode.Continue : KeyboardNavigationMode.None);
+        }
+        if (_expand is not null && _expand.IsVisible != (p >= 0.5))
             _expand.IsVisible = p >= 0.5;
         if (_lens is not null)
             _lens.Opacity = 1 - p;
-        foreach (var tab in Items)
-            tab.ApplyMinimize(p);
+        for (var i = 0; i < Items.Count; i++)
+            Items[i].ApplyMinimize(p);
     }
 
     private bool BeginScrub(Point origin, Visual? source, double distance)

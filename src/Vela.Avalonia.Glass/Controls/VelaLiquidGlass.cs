@@ -16,6 +16,8 @@ namespace Vela.Avalonia.Controls;
 /// </summary>
 public sealed class VelaLiquidGlassLens : Control
 {
+    internal const double MinOpacity = 0.01;
+
     public static readonly StyledProperty<CornerRadius> CornerRadiusProperty =
         Border.CornerRadiusProperty.AddOwner<VelaLiquidGlassLens>();
 
@@ -57,9 +59,18 @@ public sealed class VelaLiquidGlassLens : Control
         IsHitTestVisible = false;
     }
 
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        // A cached empty draw list needs recording again when the lens fades back in.
+        if (change.Property == IsVisibleProperty ||
+            (change.Property == OpacityProperty && (change.GetOldValue<double>() > MinOpacity) != (Opacity > MinOpacity)))
+            InvalidateVisual();
+    }
+
     public override void Render(DrawingContext context)
     {
-        if (!EnableRefraction || Bounds.Width <= 1 || Bounds.Height <= 1)
+        if (!IsEffectivelyVisible || Opacity <= MinOpacity || !EnableRefraction || Bounds.Width <= 1 || Bounds.Height <= 1)
             return;
 
         var isDark = ActualThemeVariant == ThemeVariant.Dark;
@@ -188,11 +199,10 @@ public sealed class VelaLiquidGlassLens : Control
                 return;
 
             using var lease = skiaFeature.Lease();
-            var canvas = lease.SkCanvas;
-            var surface = lease.SkSurface;
-            if (surface is null || lease.CurrentOpacity <= 0.001)
+            if (lease.CurrentOpacity <= MinOpacity || lease.SkSurface is not { } surface)
                 return;
 
+            var canvas = lease.SkCanvas;
             var totalMatrix = canvas.TotalMatrix;
             if (!totalMatrix.TryInvert(out var deviceToLocal))
                 return;
@@ -276,15 +286,14 @@ public sealed class VelaLiquidGlassLens : Control
             if (w > inset * 2.0f + 2.0f && h > inset * 2.0f + 2.0f)
             {
                 var innerRect = new SKRect(inset, inset, w - inset, h - inset);
-                var innerRadii = new SKPoint[4]
+                // The outer round rect already owns its radii. Reuse this thread's scratch array.
+                for (var i = 0; i < skRadii.Length; i++)
                 {
-                    new(MathF.Max(0f, radii[0] - inset), MathF.Max(0f, radii[0] - inset)),
-                    new(MathF.Max(0f, radii[1] - inset), MathF.Max(0f, radii[1] - inset)),
-                    new(MathF.Max(0f, radii[2] - inset), MathF.Max(0f, radii[2] - inset)),
-                    new(MathF.Max(0f, radii[3] - inset), MathF.Max(0f, radii[3] - inset)),
-                };
+                    var r = MathF.Max(0f, radii[i] - inset);
+                    skRadii[i] = new SKPoint(r, r);
+                }
                 using var innerRRect = new SKRoundRect();
-                innerRRect.SetRectRadii(innerRect, innerRadii);
+                innerRRect.SetRectRadii(innerRect, skRadii);
                 canvas.ClipRoundRect(innerRRect, SKClipOperation.Difference, antialias: false);
             }
 
@@ -419,9 +428,13 @@ public class VelaLiquidGlass : ContentControl, IVelaBackdropCacheOwner
     private Border? _backdropHost;
     private bool _backdropSuspended;
 
-    static VelaLiquidGlass()
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
-        BlurRadiusProperty.Changed.AddClassHandler<VelaLiquidGlass>((g, _) => g.SyncBlurEffect());
+        base.OnPropertyChanged(change);
+        if (change.Property == BlurRadiusProperty || change.Property == IsVisibleProperty ||
+            (change.Property == OpacityProperty &&
+             (change.GetOldValue<double>() > VelaLiquidGlassLens.MinOpacity) != (Opacity > VelaLiquidGlassLens.MinOpacity)))
+            SyncBlurEffect();
     }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
@@ -458,7 +471,10 @@ public class VelaLiquidGlass : ContentControl, IVelaBackdropCacheOwner
     private void SyncBlurEffect()
     {
         if (_backdropHost is null) return;
-        var enabled = !_backdropSuspended && VisualRoot is not null && BlurRadius > 0.1;
+        var opaque = Opacity > VelaLiquidGlassLens.MinOpacity;
+        if (_backdropHost.IsVisible != opaque)
+            _backdropHost.IsVisible = opaque;
+        var enabled = opaque && IsVisible && !_backdropSuspended && VisualRoot is not null && BlurRadius > 0.1;
         VelaBackdropCacheHelper.ApplyBlur(_backdropHost, enabled, BlurRadius);
     }
 }

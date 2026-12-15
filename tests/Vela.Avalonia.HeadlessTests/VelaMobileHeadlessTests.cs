@@ -70,20 +70,73 @@ public class VelaMobileHeadlessTests
     }
 
     [AvaloniaFact]
+    public void LargeTitle_OverlaysContentWithoutRemeasuringOrArrangingTheHeader()
+    {
+        var bar = new CountingNavigationBar
+        {
+            Title = "Library", DisplayMode = VelaNavigationBarDisplayMode.LargeTitle,
+            SurfaceMaterial = VelaSurfaceMaterial.LiquidGlass, UseGlassChrome = true, ShowBackButton = true,
+            LeadingContent = new Button(), TrailingContent = new Button(),
+        };
+        VelaSafeArea.SetSimulatedInsets(bar, new Thickness(0, 20, 0, 0));
+        using var preview = new Preview(bar);
+        var large = Part<Border>(bar, "PART_LargeTitle");
+        var offset = Assert.IsType<TranslateTransform>(large.RenderTransform);
+        var inline = Part<StackPanel>(bar, "PART_InlineTitle");
+        var surface = Part<Border>(bar, "PART_Surface");
+        Assert.False(surface.IsVisible);
+        Assert.False(surface.Child!.IsEffectivelyVisible);
+        Assert.False(bar.CollapseLayoutHeight);
+        Assert.Equal(120, bar.Bounds.Height);
+        foreach (var name in new[] { "PART_BackGlass", "PART_LeadingGlass", "PART_TrailingGlass" })
+        {
+            var action = Part<Border>(bar, name);
+            Assert.True(action.IsVisible);
+            Assert.NotNull(action.Background);
+            Assert.NotNull(action.BorderBrush);
+            Assert.Null(action.BackdropEffect);
+            Assert.Null(action.Child);
+        }
+
+        var layout = (bar.Measures, bar.Arranges);
+        foreach (var y in new[] { 0.48, 0.49, 12, 24, 47, 48, 100, 200, 0 })
+        {
+            bar.ScrollOffset = y;
+            preview.Layout();
+            var p = Math.Min(1, y / 48);
+            Assert.Equal(120, bar.Bounds.Height);
+            Assert.Equal(48, large.Bounds.Height);
+            Assert.Equal(-48 * p, offset.Y, 5);
+            Assert.Equal(1 - p, large.Opacity, 5);
+            Assert.Equal(p, inline.Opacity, 5);
+            Assert.Equal(p > 0.01, surface.IsVisible);
+            if (surface.IsVisible)
+                Assert.Equal(72, surface.Bounds.Height);
+            Assert.Equal(layout, (bar.Measures, bar.Arranges));
+        }
+
+        bar.ScrollOffset = 100;
+        bar.DisplayMode = VelaNavigationBarDisplayMode.Inline;
+        preview.Layout();
+        Assert.Equal(72, bar.Bounds.Height);
+        Assert.Equal(72, surface.Bounds.Height);
+        Assert.False(large.IsVisible);
+    }
+
+    [AvaloniaFact]
     public void LargeTitle_TradesHeightAndOpacityWithInlineChrome()
     {
         var bar = new VelaNavigationBar
         {
             Title = "Library", DisplayMode = VelaNavigationBarDisplayMode.LargeTitle,
-            ShowBackButton = true, UseGlassChrome = true, TrailingContent = new Button { Width = 44 },
+            CollapseLayoutHeight = true, ShowBackButton = true, UseGlassChrome = true, TrailingContent = new Button { Width = 44 },
         };
         using var preview = new Preview(bar);
         var large = Part<Border>(bar, "PART_LargeTitle");
         var inline = Part<StackPanel>(bar, "PART_InlineTitle");
         Assert.Equal(100, bar.Bounds.Height);
         Assert.Equal(0, inline.Opacity);
-        Assert.IsType<VelaLiquidGlass>(Part<Border>(bar, "PART_BackGlass").Child);
-        Assert.IsType<VelaLiquidGlass>(Part<Border>(bar, "PART_TrailingGlass").Child);
+        Assert.False(Part<Border>(bar, "PART_Surface").IsVisible);
         bar.ScrollOffset = 24;
         preview.Layout();
         Assert.Equal(76, bar.Bounds.Height);
@@ -95,6 +148,55 @@ public class VelaMobileHeadlessTests
         Assert.False(large.IsVisible);
         Assert.Equal(52, bar.Bounds.Height);
         Assert.Equal(1, inline.Opacity);
+    }
+
+    [AvaloniaFact]
+    public void LiquidGlass_SkipsHiddenLensesAndReleasesTransparentBackdropCaches()
+    {
+        var glass = new VelaLiquidGlass();
+        using var preview = new Preview(glass);
+        var host = Part<Border>(glass, "PART_BackdropHost");
+        var lens = Assert.IsType<VelaLiquidGlassLens>(host.Child);
+        Assert.True(lens.Bounds.Width > 1 && lens.Bounds.Height > 1);
+        Assert.NotNull(host.BackdropEffectCache);
+        var group = new DrawingGroup();
+        using (var context = group.Open())
+        {
+            lens.Opacity = 0;
+            lens.Render(context);
+            lens.Opacity = 0.01;
+            lens.Render(context);
+            lens.Opacity = 1;
+            glass.IsVisible = false;
+            Assert.False(lens.IsEffectivelyVisible);
+            lens.Render(context);
+        }
+        Assert.Empty(group.Children);
+        Assert.Null(host.BackdropEffectCache);
+        glass.IsVisible = true;
+        Assert.NotNull(host.BackdropEffect);
+        glass.Opacity = 0.01;
+        Assert.Null(host.BackdropEffect);
+        Assert.Null(host.BackdropEffectCache);
+        Assert.False(lens.IsEffectivelyVisible);
+        glass.Opacity = 0.5;
+        preview.Layout();
+        Assert.True(lens.IsEffectivelyVisible);
+        Assert.NotNull(host.BackdropEffectCache);
+        Assert.Equal(glass.BlurRadius, Assert.IsType<BlurEffect>(host.BackdropEffect).Radius);
+    }
+
+    [AvaloniaFact]
+    public void MobileBlur_CapsFrostedFallbackAndKeepsOpticalRefractionOnFloatingChrome()
+    {
+        var surface = new Border();
+        MobileChrome.ApplySurface(surface, VelaSurfaceMaterial.Frosted, reduceBlur: true);
+        var frost = Assert.IsType<Border>(Assert.IsType<Border>(surface.Child).Child);
+        Assert.Equal(6, Assert.IsType<BlurEffect>(frost.BackdropEffect).Radius);
+        MobileChrome.ApplySurface(surface, VelaSurfaceMaterial.LiquidGlass, reduceBlur: true);
+        var glass = Assert.IsType<VelaLiquidGlass>(surface.Child);
+        Assert.Equal(6, glass.BlurRadius);
+        Assert.True(glass.EnableRefraction);
     }
 
     [AvaloniaFact]
@@ -152,7 +254,40 @@ public class VelaMobileHeadlessTests
         tabs.IsTrailingOrbVisible = false;
         preview.Layout();
         Assert.False(orb.IsVisible);
+        Assert.False(Part<Border>(tabs, "PART_OrbSurface").IsVisible);
         Assert.Equal(296, surface.Bounds.Width);
+    }
+
+    [AvaloniaFact]
+    public void FloatingTabs_HideBothSurfacesAndApplyDeferredMinimizeOnReturn()
+    {
+        var tabs = new VelaBottomTabBar
+        {
+            Variant = VelaBottomTabBarVariant.Floating, SurfaceMaterial = VelaSurfaceMaterial.LiquidGlass,
+            TrailingOrbContent = new Button(), Items = { new VelaBottomTabItem() },
+        };
+        using var preview = new Preview(tabs);
+        var root = Part<Grid>(tabs, "PART_Root");
+        var surface = Part<Border>(tabs, "PART_Surface");
+        var orb = Part<Border>(tabs, "PART_OrbSurface");
+        var pill = Part<Grid>(tabs, "PART_Pill");
+        var width = pill.Width;
+        tabs.HideProgress = 1;
+        tabs.IsMinimized = true;
+        preview.Layout();
+        Assert.False(root.IsVisible);
+        Assert.False(surface.IsVisible);
+        Assert.False(orb.IsVisible);
+        Assert.False(surface.Child!.IsEffectivelyVisible);
+        Assert.False(orb.Child!.IsEffectivelyVisible);
+        Assert.Equal(width, pill.Width);
+        tabs.HideProgress = 0;
+        preview.Layout();
+        Assert.True(root.IsVisible);
+        Assert.True(surface.IsVisible);
+        Assert.True(orb.IsVisible);
+        Assert.Equal(56, pill.Width);
+        Assert.Equal(56, pill.Height);
     }
 
     [AvaloniaFact]
@@ -375,10 +510,16 @@ public class VelaMobileHeadlessTests
         using var preview = new Preview(player);
         var sheet = Part<Border>(player, "PART_Sheet");
         var surface = Part<Border>(player, "PART_Surface");
+        var expanded = Part<Control>(player, "PART_Expanded");
         var fallback = Assert.IsType<Border>(surface.Child);
         Assert.Equal(new Rect(12, 460, 296, 56), sheet.Bounds);
+        player.MinimizeProgress = 0.001;
+        Assert.Equal(new Thickness(12, 0, 12, 84), sheet.Margin);
         player.MinimizeProgress = 0.5;
         preview.Layout();
+        Assert.True(double.IsNaN(expanded.Width));
+        Assert.True(double.IsNaN(expanded.Height));
+        Assert.False(expanded.IsSet(Canvas.LeftProperty));
         Assert.Equal(new Thickness(44, 0, 44, 48), sheet.Margin);
         player.MinimizeProgress = 1;
         preview.Layout();
@@ -396,8 +537,10 @@ public class VelaMobileHeadlessTests
         Assert.Equal(new Rect(0, 0, 320, 600), sheet.Bounds);
         Assert.Equal(default, sheet.CornerRadius);
         Assert.Equal(0, surface.Opacity);
+        Assert.False(surface.IsVisible);
         player.Collapse();
         preview.Layout();
+        Assert.True(surface.IsVisible);
         Assert.Equal(new Rect(76, 532, 168, 56), sheet.Bounds);
         preview.TouchDrag(new Point(160, 548), new Point(160, 590), () =>
         {
@@ -450,11 +593,14 @@ public class VelaMobileHeadlessTests
             Assert.Equal(0.09, scrim.Opacity, 5);
         });
         Assert.True(player.IsExpanded);
+        Assert.False(Part<Border>(player, "PART_Surface").IsVisible);
+        Assert.False(glass.IsEffectivelyVisible);
         Assert.False(artwork.IsVisible);
         Assert.Equal(0.8, mini.Opacity);
         Assert.Equal(1, cover.Opacity);
         Assert.Equal(0.94, backdrop.RenderTransform!.Value.M11, 5);
         player.Collapse();
+        Assert.True(glass.IsEffectivelyVisible);
         Assert.Same(original, backdrop.RenderTransform);
         Assert.Same(clip, backdrop.Clip);
         Assert.Equal(0, scrim.Opacity);
@@ -694,6 +840,25 @@ public class VelaMobileHeadlessTests
 
     private static T Part<T>(Control parent, string name) where T : Control =>
         parent.GetVisualDescendants().OfType<T>().Single(control => control.Name == name);
+
+    private sealed class CountingNavigationBar : VelaNavigationBar
+    {
+        protected override Type StyleKeyOverride => typeof(VelaNavigationBar);
+        public int Measures { get; private set; }
+        public int Arranges { get; private set; }
+
+        protected override Size MeasureOverride(Size availableSize)
+        {
+            Measures++;
+            return base.MeasureOverride(availableSize);
+        }
+
+        protected override Size ArrangeOverride(Size finalSize)
+        {
+            Arranges++;
+            return base.ArrangeOverride(finalSize);
+        }
+    }
 
     private sealed class AwarePage : Border, IVelaNavigationAware
     {

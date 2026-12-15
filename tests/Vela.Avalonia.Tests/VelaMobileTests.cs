@@ -136,6 +136,22 @@ public class VelaMobileTests
     }
 
     [Fact]
+    public void ScrollTracker_IgnoresSubpixelReversalsAndAccumulatesSlowMovement()
+    {
+        var tracker = new VelaMobileScrollTracker();
+        tracker.Update(20);
+        tracker.Update(19.75);
+        Assert.Equal(20, tracker.ScrollOffset);
+        Assert.Equal(VelaMobileScrollDirection.Down, tracker.ScrollDirection);
+        tracker.Update(19.5);
+        Assert.Equal(19.5, tracker.ScrollOffset);
+        Assert.Equal(VelaMobileScrollDirection.Up, tracker.ScrollDirection);
+        tracker.Update(0.3);
+        tracker.Update(0);
+        Assert.Equal(0, tracker.ScrollOffset);
+    }
+
+    [Fact]
     public void FloatingChrome_ResolvesOffTreeAndKeepsDockedDefaults()
     {
         var tabs = new VelaBottomTabBar { IsMinimized = true };
@@ -165,6 +181,13 @@ public class VelaMobileTests
         Assert.Equal(0, bar.CollapseProgress);
         bar.ScrollOffset = 24;
         Assert.Equal(0.5, bar.CollapseProgress);
+        bar.ScrollOffset = 24.01;
+        Assert.Equal(0.5, bar.CollapseProgress);
+        bar.ScrollOffset = 47.99;
+        Assert.True(bar.CollapseProgress < 1);
+        bar.ScrollOffset = 48;
+        Assert.Equal(1, bar.CollapseProgress);
+        bar.ScrollOffset = 24;
         bar.CollapseDistance = 12;
         Assert.Equal(1, bar.CollapseProgress);
         bar.ScrollOffset = -42;
