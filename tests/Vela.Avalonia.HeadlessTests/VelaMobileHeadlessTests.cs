@@ -83,7 +83,8 @@ public class VelaMobileHeadlessTests
         var otherState = VelaGlassInteractionState.For(TopLevel.GetTopLevel(other)!);
         state.SuspendRefractionOnScroll = true;
         viewer.Offset = new Vector(0, 0.25);
-        Assert.Equal(0, VelaMobileChrome.GetScrollOffset(viewer));
+        Assert.Equal(0.25, VelaMobileChrome.GetScrollOffset(viewer));
+        Assert.Equal(VelaMobileScrollDirection.None, VelaMobileChrome.GetScrollDirection(viewer));
         Assert.True(state.IsRefractionSuspended);
         Assert.False(otherState.IsScrolling);
         Assert.False(otherState.SuspendRefractionOnScroll);
@@ -1351,6 +1352,44 @@ public class VelaMobileHeadlessTests
             Assert.True(shelf.Offset.X > 0);
         AssertNoPull(refresh);
         Assert.Equal(0, command.Calls);
+    }
+
+    [AvaloniaFact]
+    public void ScrollViewer_BindsScrollGestureRecognizerBoundaryMetricsAndAvoidsEdgeJump()
+    {
+        var shelf = new ScrollViewer
+        {
+            Height = 200,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            Content = new Border { Width = 900, Background = Brushes.Transparent },
+        };
+        var outer = new ScrollViewer
+        {
+            Content = new StackPanel
+            {
+                Children =
+                {
+                    new Border { Height = 200, Background = Brushes.Transparent },
+                    shelf,
+                    new Border { Height = 1500, Background = Brushes.Transparent },
+                }
+            }
+        };
+        using var preview = new Preview(outer);
+        outer.Offset = new Vector(0, 100);
+        preview.Layout();
+
+        var presenter = Assert.IsType<global::Avalonia.Controls.Presenters.ScrollContentPresenter>(shelf.Presenter);
+        var recognizer = Assert.Single(presenter.GestureRecognizers.OfType<global::Avalonia.Input.GestureRecognizers.ScrollGestureRecognizer>());
+        Assert.Equal(presenter.Offset, recognizer.Offset);
+        Assert.Equal(presenter.Viewport, recognizer.Viewport);
+        Assert.Equal(presenter.Extent, recognizer.Extent);
+
+        // Dragging right while the horizontal shelf is already at X=0 should not falsely jump the outer vertical scroll.
+        preview.TouchDrag(new Point(80, 160), new Point(200, 162));
+        Assert.Equal(0, shelf.Offset.X);
+        Assert.InRange(Math.Abs(outer.Offset.Y - 100), 0, 2);
     }
 
     [AvaloniaFact]

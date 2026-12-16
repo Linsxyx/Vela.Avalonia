@@ -137,17 +137,25 @@ public class VelaMobileTests
     }
 
     [Fact]
-    public void ScrollTracker_IgnoresSubpixelReversalsAndAccumulatesSlowMovement()
+    public void ScrollTracker_IgnoresSubpixelReversalsAndPublishesContinuousOffset()
     {
         var tracker = new VelaMobileScrollTracker();
+        tracker.Update(0.2);
+        Assert.Equal(0.2, tracker.ScrollOffset);
+        Assert.Equal(VelaMobileScrollDirection.None, tracker.ScrollDirection);
+        tracker.Update(0);
+        Assert.Equal(0, tracker.ScrollOffset);
+        Assert.Equal(VelaMobileScrollDirection.None, tracker.ScrollDirection);
+
         tracker.Update(20);
         tracker.Update(19.75);
-        Assert.Equal(20, tracker.ScrollOffset);
+        Assert.Equal(19.75, tracker.ScrollOffset);
         Assert.Equal(VelaMobileScrollDirection.Down, tracker.ScrollDirection);
         tracker.Update(19.5);
         Assert.Equal(19.5, tracker.ScrollOffset);
         Assert.Equal(VelaMobileScrollDirection.Up, tracker.ScrollDirection);
         tracker.Update(0.3);
+        Assert.Equal(0.3, tracker.ScrollOffset);
         tracker.Update(0);
         Assert.Equal(0, tracker.ScrollOffset);
     }

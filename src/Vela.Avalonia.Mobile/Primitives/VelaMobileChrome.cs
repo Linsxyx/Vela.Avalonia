@@ -20,6 +20,7 @@ public enum VelaMobileScrollDirection
 public sealed class VelaMobileScrollTracker
 {
     private double _pivot;
+    private double _directionAnchor;
     private bool _minimized;
 
     public double ScrollOffset { get; private set; }
@@ -42,12 +43,18 @@ public sealed class VelaMobileScrollTracker
         if (!double.IsFinite(offset))
             return;
         offset = Math.Max(0, offset);
-        // Accumulate slow movement against the last published sample, but always reach the top.
-        if (offset == ScrollOffset || (offset > 0 && Math.Abs(offset - ScrollOffset) < 0.5))
+        if (offset == ScrollOffset)
             return;
 
-        ScrollDirection = offset > ScrollOffset ? VelaMobileScrollDirection.Down : VelaMobileScrollDirection.Up;
         ScrollOffset = offset;
+
+        // Ignore subpixel reversals for direction and minimize hysteresis while keeping
+        // ScrollOffset continuous for scroll-linked headers, and always settle at the top.
+        if (offset == _directionAnchor || (offset > 0 && Math.Abs(offset - _directionAnchor) < 0.5))
+            return;
+
+        ScrollDirection = offset > _directionAnchor ? VelaMobileScrollDirection.Down : VelaMobileScrollDirection.Up;
+        _directionAnchor = offset;
         if (IsMinimized)
         {
             _pivot = Math.Max(_pivot, offset);
