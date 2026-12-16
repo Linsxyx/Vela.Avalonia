@@ -35,8 +35,11 @@ public sealed class VelaGlassSurfaceProvider : IVelaSurfaceProvider
                 TintLevel = request.TintLevel,
                 RimThickness = request.RimThickness,
                 Content = content,
-                [!VelaGlassCard.CardShadowProperty] = VelaResourceBinding.Create(request.ShadowResourceKey),
             };
+            if (!string.IsNullOrEmpty(request.ShadowResourceKey))
+                card[!VelaGlassCard.CardShadowProperty] = VelaResourceBinding.Create(request.ShadowResourceKey);
+            else
+                card.CardShadow = default;
             if (request.MinWidth.HasValue) card.MinWidth = request.MinWidth.Value;
             if (request.MaxWidth.HasValue) card.MaxWidth = request.MaxWidth.Value;
             return card;
@@ -55,6 +58,10 @@ public sealed class VelaGlassSurfaceProvider : IVelaSurfaceProvider
                 Specular = request.Specular,
                 Content = content,
             };
+            if (!string.IsNullOrEmpty(request.ShadowResourceKey))
+                glass[!VelaLiquidGlass.GlassShadowProperty] = VelaResourceBinding.Create(request.ShadowResourceKey);
+            else
+                glass.GlassShadow = default;
             if (request.MinWidth.HasValue) glass.MinWidth = request.MinWidth.Value;
             if (request.MaxWidth.HasValue) glass.MaxWidth = request.MaxWidth.Value;
             return glass;

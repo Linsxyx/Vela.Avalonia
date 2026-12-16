@@ -468,6 +468,9 @@ public class VelaLiquidGlass : ContentControl, IVelaBackdropCacheOwner
     public static readonly StyledProperty<IBrush?> GlassTintProperty =
         AvaloniaProperty.Register<VelaLiquidGlass, IBrush?>(nameof(GlassTint));
 
+    public static readonly StyledProperty<BoxShadows> GlassShadowProperty =
+        AvaloniaProperty.Register<VelaLiquidGlass, BoxShadows>(nameof(GlassShadow));
+
     public double BlurRadius { get => GetValue(BlurRadiusProperty); set => SetValue(BlurRadiusProperty, value); }
     public double BevelWidth { get => GetValue(BevelWidthProperty); set => SetValue(BevelWidthProperty, value); }
     public double Refraction { get => GetValue(RefractionProperty); set => SetValue(RefractionProperty, value); }
@@ -475,6 +478,7 @@ public class VelaLiquidGlass : ContentControl, IVelaBackdropCacheOwner
     public double Specular { get => GetValue(SpecularProperty); set => SetValue(SpecularProperty, value); }
     public bool EnableRefraction { get => GetValue(EnableRefractionProperty); set => SetValue(EnableRefractionProperty, value); }
     public IBrush? GlassTint { get => GetValue(GlassTintProperty); set => SetValue(GlassTintProperty, value); }
+    public BoxShadows GlassShadow { get => GetValue(GlassShadowProperty); set => SetValue(GlassShadowProperty, value); }
 
     protected override Type StyleKeyOverride => typeof(VelaLiquidGlass);
 

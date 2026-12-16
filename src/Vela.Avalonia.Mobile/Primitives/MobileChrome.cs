@@ -46,7 +46,7 @@ internal static class MobileChrome
     // Only the backdrop changes on a material switch. Hosted controls keep their
     // original logical and visual parents, even with an optional optical provider.
     public static void ApplySurface(Border? backdrop, VelaSurfaceMaterial material, CornerRadius radius = default,
-        bool reduceBlur = false)
+        bool reduceBlur = false, bool suppressShadow = false)
     {
         if (backdrop is null)
             return;
@@ -63,7 +63,7 @@ internal static class MobileChrome
                 Material = material,
                 CornerRadius = radius,
                 BlurRadius = reduceBlur ? 6 : 14,
-                ShadowResourceKey = "VelaShadowResting",
+                ShadowResourceKey = suppressShadow ? null : "VelaShadowResting",
             }, null);
         // The registry's fallback normally looks up the optional Glass theme's tint.
         if (backdrop.Child is Border { Child: Border frost })

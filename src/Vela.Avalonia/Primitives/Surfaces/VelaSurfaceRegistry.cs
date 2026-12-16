@@ -149,8 +149,9 @@ public static class VelaSurfaceRegistry
             BorderThickness = new Thickness(0),
             ClipToBounds = false,
             Child = border,
-            [!Border.BoxShadowProperty] = VelaResourceBinding.Create(request.ShadowResourceKey),
         };
+        if (!string.IsNullOrEmpty(request.ShadowResourceKey))
+            shadowHost[!Border.BoxShadowProperty] = VelaResourceBinding.Create(request.ShadowResourceKey);
 
         return shadowHost;
     }

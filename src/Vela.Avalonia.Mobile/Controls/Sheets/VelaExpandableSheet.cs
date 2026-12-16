@@ -203,7 +203,7 @@ public partial class VelaExpandableSheet : TemplatedControl
             _expanded.RenderTransform = motion;
         if (_shared is not null)
             _shared.RenderTransform = new TransformGroup { Children = { _artworkScale, _artworkOffset } };
-        MobileChrome.ApplySurface(_surface, SurfaceMaterial, CollapsedCornerRadius, MobileChrome.IsMobile);
+        MobileChrome.ApplySurface(_surface, SurfaceMaterial, CollapsedCornerRadius, MobileChrome.IsMobile, suppressShadow: true);
         UpdateDocking();
         ApplyProgress(_spring.Value);
     }
@@ -219,7 +219,7 @@ public partial class VelaExpandableSheet : TemplatedControl
         }
         if (property == SurfaceMaterialProperty)
         {
-            MobileChrome.ApplySurface(_surface, SurfaceMaterial, CollapsedCornerRadius, MobileChrome.IsMobile);
+            MobileChrome.ApplySurface(_surface, SurfaceMaterial, CollapsedCornerRadius, MobileChrome.IsMobile, suppressShadow: true);
             return;
         }
         if (property == CollapsedCornerRadiusProperty)

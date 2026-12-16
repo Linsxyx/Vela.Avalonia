@@ -6,6 +6,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using Vela.Avalonia.Mobile;
+using Vela.Avalonia.Primitives;
 using Vela.Avalonia.Tokens;
 
 namespace Vela.Avalonia.Controls;
@@ -16,6 +17,12 @@ public enum VelaNavigationBarDisplayMode
     LargeTitle,
 }
 
+public enum VelaScrollEdgeStyle
+{
+    None,
+    Soft,
+}
+
 /// <summary>
 /// Safe-area-aware page header. Without an explicit <see cref="BackCommand"/>,
 /// the back button pops the nearest enclosing <see cref="VelaNavigationStack"/>.
@@ -24,6 +31,7 @@ public class VelaNavigationBar : TemplatedControl
 {
     private const double SharedTitleHeight = 48;
     private const double LargeTitleHeight = 40;
+    private const double SoftEdgeFeatherHeight = 20;
 
     public static readonly StyledProperty<string?> TitleProperty =
         AvaloniaProperty.Register<VelaNavigationBar, string?>(nameof(Title));
@@ -68,6 +76,9 @@ public class VelaNavigationBar : TemplatedControl
     public static readonly StyledProperty<bool> UseGlassChromeProperty =
         AvaloniaProperty.Register<VelaNavigationBar, bool>(nameof(UseGlassChrome));
 
+    public static readonly StyledProperty<VelaScrollEdgeStyle> ScrollEdgeStyleProperty =
+        AvaloniaProperty.Register<VelaNavigationBar, VelaScrollEdgeStyle>(nameof(ScrollEdgeStyle));
+
     public VelaNavigationBarDisplayMode DisplayMode { get => GetValue(DisplayModeProperty); set => SetValue(DisplayModeProperty, value); }
     public double ScrollOffset { get => GetValue(ScrollOffsetProperty); set => SetValue(ScrollOffsetProperty, value); }
     public double CollapseDistance { get => GetValue(CollapseDistanceProperty); set => SetValue(CollapseDistanceProperty, value); }
@@ -80,6 +91,7 @@ public class VelaNavigationBar : TemplatedControl
 
     public double CollapseProgress => _collapseProgress;
     public bool UseGlassChrome { get => GetValue(UseGlassChromeProperty); set => SetValue(UseGlassChromeProperty, value); }
+    public VelaScrollEdgeStyle ScrollEdgeStyle { get => GetValue(ScrollEdgeStyleProperty); set => SetValue(ScrollEdgeStyleProperty, value); }
 
     public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
     public string? Subtitle { get => GetValue(SubtitleProperty); set => SetValue(SubtitleProperty, value); }
@@ -158,6 +170,11 @@ public class VelaNavigationBar : TemplatedControl
         base.OnPropertyChanged(change);
         if (change.Property == ApplyTopSafeAreaProperty || change.Property == SurfaceMaterialProperty)
             UpdateChrome();
+        else if (change.Property == ScrollEdgeStyleProperty)
+        {
+            UpdateChrome();
+            UpdateCollapse(force: true);
+        }
         else if (change.Property == DisplayModeProperty || change.Property == CollapseLayoutHeightProperty ||
                  change.Property == ShowBackButtonProperty || change.Property == LeadingContentProperty)
             UpdateCollapse(force: true);
@@ -169,6 +186,18 @@ public class VelaNavigationBar : TemplatedControl
     {
         if (_safeArea is not null)
             _safeArea.Edges = ApplyTopSafeArea ? VelaSafeAreaEdges.Top : VelaSafeAreaEdges.None;
+        if (ScrollEdgeStyle == VelaScrollEdgeStyle.Soft)
+        {
+            if (_surface is not null)
+            {
+                _surface.CornerRadius = default;
+                _surface.Child = new Border
+                {
+                    [!Border.BackgroundProperty] = VelaResourceBinding.Create("VelaMobileSoftEdgeBrush"),
+                };
+            }
+            return;
+        }
         MobileChrome.ApplySurface(_surface, SurfaceMaterial, reduceBlur: MobileChrome.IsMobile);
     }
 
@@ -210,7 +239,10 @@ public class VelaNavigationBar : TemplatedControl
             if (_largeHost is not null)
                 Grid.SetRow(_largeHost, shared ? 0 : 1);
             UpdateTitleInsets();
-            _surface.Margin = overlay && !shared ? new Thickness(0, 0, 0, LargeTitleHeight) : default;
+            var softFeather = ScrollEdgeStyle == VelaScrollEdgeStyle.Soft && overlay ? SoftEdgeFeatherHeight : 0;
+            _surface.Margin = overlay && !shared
+                ? new Thickness(0, 0, 0, LargeTitleHeight - softFeather)
+                : new Thickness(0, 0, 0, -softFeather);
         }
         if (force || !overlay)
         {

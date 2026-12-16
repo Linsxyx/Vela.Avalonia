@@ -19,7 +19,7 @@ public sealed record VelaSurfaceRequest
     public double Specular { get; init; } = 0.85;
     public VelaGlassTintLevel TintLevel { get; init; } = VelaGlassTintLevel.HighContrast;
     public Thickness RimThickness { get; init; } = new(1.2);
-    public string ShadowResourceKey { get; init; } = "VelaShadowFloating";
+    public string? ShadowResourceKey { get; init; } = "VelaShadowFloating";
     public double? MinWidth { get; init; }
     public double? MaxWidth { get; init; }
 }

@@ -311,8 +311,8 @@ public class VelaBottomTabBar : TemplatedControl
         PseudoClasses.Set(":floating", floating);
         if (_safeArea is not null)
             _safeArea.Edges = ApplyBottomSafeArea ? VelaSafeAreaEdges.Bottom : VelaSafeAreaEdges.None;
-        MobileChrome.ApplySurface(_surface, SurfaceMaterial, floating ? new CornerRadius(31) : default, MobileChrome.IsMobile);
-        MobileChrome.ApplySurface(_orbSurface, SurfaceMaterial, new CornerRadius(28), MobileChrome.IsMobile);
+        MobileChrome.ApplySurface(_surface, SurfaceMaterial, floating ? new CornerRadius(31) : default, MobileChrome.IsMobile, suppressShadow: floating);
+        MobileChrome.ApplySurface(_orbSurface, SurfaceMaterial, new CornerRadius(28), MobileChrome.IsMobile, suppressShadow: true);
         if (_lens is not null)
         {
             _lens.Child = SurfaceMaterial == VelaSurfaceMaterial.LiquidGlass

@@ -1514,6 +1514,84 @@ public class VelaMobileHeadlessTests
         Assert.Equal(0, tabs.HideProgress);
     }
 
+    [AvaloniaFact]
+    public void NavigationBar_SoftScrollEdgeRendersGradientWithoutBlurOrLayoutReflow()
+    {
+        var bar = new CountingNavigationBar
+        {
+            Title = "Discover", DisplayMode = VelaNavigationBarDisplayMode.LargeTitle,
+            ScrollEdgeStyle = VelaScrollEdgeStyle.Soft, SurfaceMaterial = VelaSurfaceMaterial.LiquidGlass,
+            UseGlassChrome = true, TrailingContent = new Button { Width = 44, Height = 44 },
+        };
+        VelaSafeArea.SetSimulatedInsets(bar, new Thickness(0, 20, 0, 0));
+        using var preview = new Preview(bar);
+
+        var surface = Part<Border>(bar, "PART_Surface");
+        Assert.False(surface.IsVisible);
+        var scrim = Assert.IsType<Border>(surface.Child);
+        Assert.IsType<LinearGradientBrush>(scrim.Background);
+        Assert.Null(scrim.BackdropEffect);
+        Assert.Equal(0, scrim.BoxShadow.Count);
+        Assert.Equal(68, bar.Bounds.Height);
+
+        var layout = (bar.Measures, bar.Arranges);
+        foreach (var y in new[] { 12.5, 24d, 48d, 100d, 0d })
+        {
+            bar.ScrollOffset = y;
+            preview.Layout();
+            Assert.Equal(68, bar.Bounds.Height);
+            Assert.Equal(y > 12, surface.IsVisible);
+            if (surface.IsVisible)
+                Assert.Equal(88, surface.Bounds.Height);
+            Assert.Equal(layout, (bar.Measures, bar.Arranges));
+        }
+
+        bar.ScrollEdgeStyle = VelaScrollEdgeStyle.None;
+        preview.Layout();
+        Assert.IsType<VelaLiquidGlass>(surface.Child);
+    }
+
+    [AvaloniaFact]
+    public void FloatingMobileGlassChrome_SuppressesDuplicateInnerBoxShadow()
+    {
+        var tabs = new VelaBottomTabBar
+        {
+            Variant = VelaBottomTabBarVariant.Floating,
+            SurfaceMaterial = VelaSurfaceMaterial.LiquidGlass,
+            TrailingOrbContent = new Button { Width = 44, Height = 44 },
+        };
+        tabs.Items.Add(new VelaBottomTabItem { Header = "Home" });
+        tabs.Items.Add(new VelaBottomTabItem { Header = "Library" });
+
+        var sheet = new VelaExpandableSheet
+        {
+            IsSheetVisible = true,
+            IsFloatingCollapsed = true,
+            SurfaceMaterial = VelaSurfaceMaterial.LiquidGlass,
+            CollapsedContent = new TextBlock { Text = "Mini" },
+            ExpandedContent = new TextBlock { Text = "Full" },
+        };
+
+        var root = new Grid { Children = { tabs, sheet } };
+        using var preview = new Preview(root);
+
+        var tabSurface = Part<Border>(tabs, "PART_Surface");
+        var tabGlass = Assert.IsType<VelaLiquidGlass>(tabSurface.Child);
+        Assert.NotEqual(0, tabSurface.BoxShadow.Count);
+        Assert.Equal(0, tabGlass.GlassShadow.Count);
+
+        var orbSurface = Part<Border>(tabs, "PART_OrbSurface");
+        var orbGlass = Assert.IsType<VelaLiquidGlass>(orbSurface.Child);
+        Assert.NotEqual(0, orbSurface.BoxShadow.Count);
+        Assert.Equal(0, orbGlass.GlassShadow.Count);
+
+        var sheetHost = Part<Border>(sheet, "PART_Sheet");
+        var sheetSurface = Part<Border>(sheet, "PART_Surface");
+        var sheetGlass = Assert.IsType<VelaLiquidGlass>(sheetSurface.Child);
+        Assert.NotEqual(0, sheetHost.BoxShadow.Count);
+        Assert.Equal(0, sheetGlass.GlassShadow.Count);
+    }
+
     private static T Part<T>(Control parent, string name) where T : Control =>
         parent.GetVisualDescendants().OfType<T>().Single(control => control.Name == name);
 

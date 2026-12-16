@@ -4,10 +4,24 @@
     <ResourceDictionary x:Key="Light">
       <SolidColorBrush x:Key="VelaMobileFrostedTintBrush" Color="#C8FFFFFF" />
       <SolidColorBrush x:Key="VelaMobileChromeTintBrush" Color="#80FFFFFF" />
+      <LinearGradientBrush x:Key="VelaMobileSoftEdgeBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Color="#F2FFFFFF" Offset="0" />
+        <GradientStop Color="#EBFFFFFF" Offset="0.58" />
+        <GradientStop Color="#CCFFFFFF" Offset="0.76" />
+        <GradientStop Color="#66FFFFFF" Offset="0.89" />
+        <GradientStop Color="#00FFFFFF" Offset="1" />
+      </LinearGradientBrush>
     </ResourceDictionary>
     <ResourceDictionary x:Key="Dark">
       <SolidColorBrush x:Key="VelaMobileFrostedTintBrush" Color="#C825252B" />
       <SolidColorBrush x:Key="VelaMobileChromeTintBrush" Color="#8025252B" />
+      <LinearGradientBrush x:Key="VelaMobileSoftEdgeBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Color="#F2191919" Offset="0" />
+        <GradientStop Color="#EB191919" Offset="0.58" />
+        <GradientStop Color="#CC191919" Offset="0.76" />
+        <GradientStop Color="#66191919" Offset="0.89" />
+        <GradientStop Color="#00191919" Offset="1" />
+      </LinearGradientBrush>
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
   <LinearGradientBrush x:Key="VelaMobileRimBrush" StartPoint="0%,0%" EndPoint="30%,100%">

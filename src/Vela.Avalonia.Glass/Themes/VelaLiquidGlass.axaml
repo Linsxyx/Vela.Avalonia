@@ -20,12 +20,13 @@
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     <Setter Property="VerticalContentAlignment" Value="Stretch" />
     <Setter Property="GlassTint" Value="{DynamicResource VelaLiquidGlassTintBrush}" />
+    <Setter Property="GlassShadow" Value="{DynamicResource VelaShadowRaised}" />
     <Setter Property="BorderBrush" Value="{DynamicResource VelaLiquidGlassBorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="Template">
       <ControlTemplate>
         <Border CornerRadius="{TemplateBinding CornerRadius}"
-                BoxShadow="{DynamicResource VelaShadowRaised}">
+                BoxShadow="{TemplateBinding GlassShadow}">
           <Panel>
             <!-- Layer 1: Avalonia 12.2 native GPU BackdropEffect blur + Liquid Glass SkSL optical refraction -->
             <Border x:Name="PART_BackdropHost"
