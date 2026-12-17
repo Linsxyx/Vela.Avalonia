@@ -191,6 +191,13 @@ public sealed class VelaLiquidGlassLens : Control
         private readonly bool _isDark;
         private readonly bool _rimOnly;
 
+        // Only immutable lens parameters and clips survive a replay. The scene
+        // and its device transform are always sampled from the current frame.
+        private SKRuntimeEffectUniforms? _uniforms;
+        private SKRoundRect? _outerClip;
+        private SKRoundRect? _innerClip;
+        private float _preparedBevel;
+
         public Rect Bounds => _bounds;
 
         public LiquidGlassDrawOp(
@@ -226,8 +233,15 @@ public sealed class VelaLiquidGlassLens : Control
             _isDark == op._isDark &&
             _rimOnly == op._rimOnly;
 
-        public void Dispose()
+        public void Dispose() => ReleaseLens();
+
+        private void ReleaseLens()
         {
+            _uniforms?.Dispose();
+            _outerClip?.Dispose();
+            _innerClip?.Dispose();
+            _uniforms = null;
+            _outerClip = _innerClip = null;
         }
 
         public void Render(ImmediateDrawingContext context)
@@ -278,29 +292,15 @@ public sealed class VelaLiquidGlassLens : Control
             if (IsInsideFlatInterior(localClip, w, h, radii, effectiveBevel))
                 return;
 
-            using var uniforms = new SKRuntimeEffectUniforms(effect)
-            {
-                ["uHalfSize"] = new SKPoint(w * 0.5f, h * 0.5f),
-                ["uRadii"] = radii,
-                ["uBevel"] = effectiveBevel,
-                ["uSpecular"] = _specular,
-                ["uDark"] = _isDark ? 1.0f : 0.0f,
-            };
+            // A change of rendering backend can change the effective bevel.
+            if (_uniforms is null || _preparedBevel != effectiveBevel)
+                PrepareLens(effect, localRect, radii, effectiveBevel);
 
             using var lensShader = _rimOnly
-                ? effect.ToShader(uniforms)
-                : CreateRefractionShader(effect, uniforms, surface, region, deviceToLocal);
+                ? effect.ToShader(_uniforms!)
+                : CreateRefractionShader(effect, _uniforms!, surface, region, deviceToLocal);
             if (lensShader is null)
                 return;
-
-            var skRadii = t_skRadii ??= new SKPoint[4];
-            skRadii[0] = new SKPoint(radii[0], radii[0]);
-            skRadii[1] = new SKPoint(radii[1], radii[1]);
-            skRadii[2] = new SKPoint(radii[2], radii[2]);
-            skRadii[3] = new SKPoint(radii[3], radii[3]);
-
-            using var rrect = new SKRoundRect();
-            rrect.SetRectRadii(localRect, skRadii);
 
             using var paint = new SKPaint
             {
@@ -310,10 +310,40 @@ public sealed class VelaLiquidGlassLens : Control
             };
 
             canvas.Save();
-            canvas.ClipRoundRect(rrect, SKClipOperation.Intersect, antialias: true);
+            canvas.ClipRoundRect(_outerClip!, SKClipOperation.Intersect, antialias: true);
+            if (_innerClip is not null)
+                canvas.ClipRoundRect(_innerClip, SKClipOperation.Difference, antialias: false);
+            canvas.DrawRect(localRect, paint);
+            canvas.Restore();
+        }
 
-            // Clip out the flat optical interior where edgeDist >= effectiveBevel so the SkSL
-            // fragment shader only executes on the refractive bezel band (saves 80%+ fragment work).
+        private void PrepareLens(SKRuntimeEffect effect, SKRect localRect, float[] radii, float effectiveBevel)
+        {
+            ReleaseLens();
+            var w = localRect.Width;
+            var h = localRect.Height;
+            _preparedBevel = effectiveBevel;
+            _uniforms = new SKRuntimeEffectUniforms(effect)
+            {
+                ["uHalfSize"] = new SKPoint(w * 0.5f, h * 0.5f),
+                ["uRadii"] = radii,
+                ["uBevel"] = effectiveBevel,
+                ["uSpecular"] = _specular,
+                ["uDark"] = _isDark ? 1.0f : 0.0f,
+            };
+            if (!_rimOnly)
+            {
+                _uniforms["uRefraction"] = _refraction;
+                _uniforms["uDispersion"] = _dispersion;
+            }
+
+            var skRadii = t_skRadii ??= new SKPoint[4];
+            for (var i = 0; i < skRadii.Length; i++)
+                skRadii[i] = new SKPoint(radii[i], radii[i]);
+            _outerClip = new SKRoundRect();
+            _outerClip.SetRectRadii(localRect, skRadii);
+
+            // Exclude only the flat interior. Keep the antialiasing margin.
             var inset = effectiveBevel + 1.0f;
             if (w > inset * 2.0f + 2.0f && h > inset * 2.0f + 2.0f)
             {
@@ -324,16 +354,12 @@ public sealed class VelaLiquidGlassLens : Control
                     var r = MathF.Max(0f, radii[i] - inset);
                     skRadii[i] = new SKPoint(r, r);
                 }
-                using var innerRRect = new SKRoundRect();
-                innerRRect.SetRectRadii(innerRect, skRadii);
-                canvas.ClipRoundRect(innerRRect, SKClipOperation.Difference, antialias: false);
+                _innerClip = new SKRoundRect();
+                _innerClip.SetRectRadii(innerRect, skRadii);
             }
-
-            canvas.DrawRect(localRect, paint);
-            canvas.Restore();
         }
 
-        private SKShader? CreateRefractionShader(SKRuntimeEffect effect, SKRuntimeEffectUniforms uniforms,
+        private static SKShader? CreateRefractionShader(SKRuntimeEffect effect, SKRuntimeEffectUniforms uniforms,
             SKSurface surface, SKRectI region, SKMatrix deviceToLocal)
         {
             using var snapshot = surface.Snapshot(region);
@@ -343,8 +369,6 @@ public sealed class VelaLiquidGlassLens : Control
             var snapshotToLocal = deviceToLocal.PreConcat(SKMatrix.CreateTranslation(region.Left, region.Top));
             using var sceneShader = snapshot.ToShader(SKShaderTileMode.Clamp, SKShaderTileMode.Clamp, LinearSampling, snapshotToLocal);
             using var children = new SKRuntimeEffectChildren(effect) { ["uScene"] = sceneShader };
-            uniforms["uRefraction"] = _refraction;
-            uniforms["uDispersion"] = _dispersion;
             return effect.ToShader(uniforms, children);
         }
 
@@ -382,27 +406,14 @@ public sealed class VelaLiquidGlassLens : Control
                 uniform float uSpecular;
                 uniform float uDark;
 
-                // Clean-room Inigo Quilez rounded-box SDF & analytical gradient
-                float sdRoundBox(float2 p, float2 b, float4 r) {
-                    float rad = p.y < 0.0 ? (p.x < 0.0 ? r.x : r.y) : (p.x < 0.0 ? r.w : r.z);
-                    float2 q = abs(p) - b + rad;
-                    return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - rad;
-                }
-
-                float2 sdNormal(float2 p, float2 b, float4 r) {
-                    float rad = p.y < 0.0 ? (p.x < 0.0 ? r.x : r.y) : (p.x < 0.0 ? r.w : r.z);
-                    float2 q = abs(p) - b + rad;
+                half4 main(float2 fragCoord) {
+                    // Share the rounded-box distance terms with its analytical gradient.
+                    float2 p = fragCoord - uHalfSize;
+                    float rad = p.y < 0.0 ? (p.x < 0.0 ? uRadii.x : uRadii.y) : (p.x < 0.0 ? uRadii.w : uRadii.z);
+                    float2 q = abs(p) - uHalfSize + rad;
                     float2 outside = max(q, 0.0);
                     float len = length(outside);
-                    float2 grad = len > 0.0001
-                        ? outside / len
-                        : (q.x > q.y ? float2(1.0, 0.0) : float2(0.0, 1.0));
-                    return grad * sign(p);
-                }
-
-                half4 main(float2 fragCoord) {
-                    float2 p = fragCoord - uHalfSize;
-                    float sdf = sdRoundBox(p, uHalfSize, uRadii);
+                    float sdf = min(max(q.x, q.y), 0.0) + len - rad;
                     float edgeDist = max(0.0, -sdf);
 
                     // Flat optical interior: sample directly with subtle glass clarity
@@ -410,7 +421,10 @@ public sealed class VelaLiquidGlassLens : Control
                         return {{(rimOnly ? "half4(0.0)" : "uScene.eval(fragCoord)")}};
                     }
 
-                    float2 n = sdNormal(p, uHalfSize, uRadii);
+                    float2 grad = len > 0.0001
+                        ? outside / len
+                        : (q.x > q.y ? float2(1.0, 0.0) : float2(0.0, 1.0));
+                    float2 n = grad * sign(p);
                     float u = clamp(edgeDist / max(uBevel, 0.001), 0.0, 1.0);
 
                     // Convex glass bezel curvature (steep at lip, smoothly tangent to flat interior)

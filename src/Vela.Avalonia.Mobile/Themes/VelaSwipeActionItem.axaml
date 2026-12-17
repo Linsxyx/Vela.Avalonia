@@ -11,12 +11,12 @@
           <Button x:Name="PART_Leading" HorizontalAlignment="Left" VerticalAlignment="Stretch"
                   Background="{DynamicResource VelaAccentSubtleBrush}" CornerRadius="0"
                   Content="{TemplateBinding LeadingActionContent}" Command="{TemplateBinding LeadingCommand}"
-                  IsVisible="{TemplateBinding LeadingActionContent, Converter={x:Static ObjectConverters.IsNotNull}}"
+                  IsVisible="False"
                   MinWidth="{TemplateBinding SwipeThreshold}" />
           <Button x:Name="PART_Trailing" HorizontalAlignment="Right" VerticalAlignment="Stretch"
                   Background="{DynamicResource VelaDangerSubtleBrush}" CornerRadius="0"
                   Content="{TemplateBinding TrailingActionContent}" Command="{TemplateBinding TrailingCommand}"
-                  IsVisible="{TemplateBinding TrailingActionContent, Converter={x:Static ObjectConverters.IsNotNull}}"
+                  IsVisible="False"
                   MinWidth="{TemplateBinding SwipeThreshold}" />
           <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
                             ContentTemplate="{TemplateBinding ContentTemplate}" Background="{TemplateBinding Background}"

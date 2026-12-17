@@ -50,7 +50,12 @@ public class VelaSwipeActionItem : ContentControl
         _ = new MobileDrag(this, true, BeginDrag, Drag, Release);
     }
 
-    public void Close() => _offset.Animate(0);
+    public void Close()
+    {
+        if (_offset.Value == 0 && _offset.Target == 0)
+            return;
+        _offset.Animate(0);
+    }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
@@ -78,7 +83,15 @@ public class VelaSwipeActionItem : ContentControl
             return false;
         _start = _offset.Value;
         _rest = _offset.Target;
-        return _start != 0 || (distance > 0 ? LeadingActionContent : TrailingActionContent) is not null;
+        var canDrag = _start != 0 || (distance > 0 ? LeadingActionContent : TrailingActionContent) is not null;
+        if (canDrag)
+        {
+            if (_leading is not null && LeadingActionContent is not null && (_start > 0 || distance > 0))
+                _leading.IsVisible = true;
+            if (_trailing is not null && TrailingActionContent is not null && (_start < 0 || distance < 0))
+                _trailing.IsVisible = true;
+        }
+        return canDrag;
     }
 
     private double WidthFor(Button? button) => Math.Max(SwipeThreshold, button?.Bounds.Width ?? 0);
@@ -102,8 +115,18 @@ public class VelaSwipeActionItem : ContentControl
     {
         _translate.X = offset;
         if (_leading is not null)
-            _leading.IsHitTestVisible = _leading.IsTabStop = offset > 0;
+        {
+            var showLeading = offset > 0 && LeadingActionContent is not null;
+            if (_leading.IsVisible != showLeading)
+                _leading.IsVisible = showLeading;
+            _leading.IsHitTestVisible = _leading.IsTabStop = showLeading;
+        }
         if (_trailing is not null)
-            _trailing.IsHitTestVisible = _trailing.IsTabStop = offset < 0;
+        {
+            var showTrailing = offset < 0 && TrailingActionContent is not null;
+            if (_trailing.IsVisible != showTrailing)
+                _trailing.IsVisible = showTrailing;
+            _trailing.IsHitTestVisible = _trailing.IsTabStop = showTrailing;
+        }
     }
 }

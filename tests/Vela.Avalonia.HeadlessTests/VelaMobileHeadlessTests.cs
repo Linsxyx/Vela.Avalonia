@@ -422,6 +422,49 @@ public class VelaMobileHeadlessTests
     }
 
     [AvaloniaFact]
+    public void LiquidGlass_ReplaysTheLensAgainstTheCurrentBackdrop()
+    {
+        var backdrop = new Border { Background = Brushes.White };
+        var lens = new VelaLiquidGlassLens { CornerRadius = new CornerRadius(12, 24, 18, 22) };
+        var content = new Grid
+        {
+            Width = 160, Height = 64,
+            HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
+            Children =
+            {
+                backdrop,
+                new Border { Height = 6, VerticalAlignment = VerticalAlignment.Top, Background = Brushes.Black },
+                lens,
+            }
+        };
+        using var preview = new Preview(content);
+        var window = Assert.IsType<Window>(TopLevel.GetTopLevel(lens));
+        var white = ReadBezel();
+        backdrop.Background = Brushes.Red;
+        var red = ReadBezel();
+        Assert.NotEqual(white, red);
+        backdrop.Background = Brushes.White;
+        Assert.Equal(white, ReadBezel());
+
+        // A new draw operation must also pick up changes to the geometry and optics.
+        lens.Width = 64;
+        Assert.NotEqual(white, ReadBezel());
+        lens.Width = 160;
+        Assert.Equal(white, ReadBezel());
+        lens.Refraction = 0;
+        lens.Dispersion = 0;
+        Assert.NotEqual(white, ReadBezel());
+
+        int ReadBezel()
+        {
+            using var frame = window.CaptureRenderedFrame()!;
+            using var pixels = frame.Lock();
+            // This row is black in the source. Refraction bends the colored area into it.
+            return Marshal.ReadInt32(pixels.Address + pixels.RowBytes * 3 + 40 * 4);
+        }
+    }
+
+    [AvaloniaFact]
     public void LiquidGlass_SkipsHiddenLensesAndReleasesTransparentBackdropCaches()
     {
         var glass = new VelaLiquidGlass();
@@ -1206,8 +1249,14 @@ public class VelaMobileHeadlessTests
             LeadingCommand = leading, TrailingCommand = trailing,
         };
         using var preview = new Preview(row);
+        var leadingButton = Part<Button>(row, "PART_Leading");
+        var trailingButton = Part<Button>(row, "PART_Trailing");
+        Assert.False(leadingButton.IsVisible);
+        Assert.False(trailingButton.IsVisible);
         var translation = Assert.IsType<TranslateTransform>(row.Presenter!.RenderTransform);
         preview.Drag(new Point(150, 100), new Point(260, 100));
+        Assert.True(leadingButton.IsVisible);
+        Assert.False(trailingButton.IsVisible);
         Assert.True(translation.X >= row.SwipeThreshold);
         Assert.Equal(0, leading.Calls);
         preview.Click(Part<Button>(row, "PART_Leading"));

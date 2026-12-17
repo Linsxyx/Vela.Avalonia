@@ -346,6 +346,48 @@ public class VelaShaderBackground : Control
         int Preset,
         bool AllowTransition);
 
+    // At high refresh rates a single step can be less than half a byte. Keep the
+    // fractional progress between frames so a static background can settle again.
+    internal struct PaletteColor
+    {
+        private float _r, _g, _b, _a;
+        private SKColor _target;
+
+        public SKColor Value { get; private set; }
+        public readonly bool IsAnimating => Value != _target;
+
+        public void SetTarget(SKColor target, bool snap)
+        {
+            _target = target;
+            if (snap || Value == target)
+                Snap();
+        }
+
+        private void Snap()
+        {
+            Value = _target;
+            _r = _target.Red;
+            _g = _target.Green;
+            _b = _target.Blue;
+            _a = _target.Alpha;
+        }
+
+        public void Advance(float factor)
+        {
+            if (!IsAnimating)
+                return;
+
+            _r += (_target.Red - _r) * factor;
+            _g += (_target.Green - _g) * factor;
+            _b += (_target.Blue - _b) * factor;
+            _a += (_target.Alpha - _a) * factor;
+            Value = new SKColor((byte)MathF.Round(_r), (byte)MathF.Round(_g),
+                (byte)MathF.Round(_b), (byte)MathF.Round(_a));
+            if (!IsAnimating)
+                Snap();
+        }
+    }
+
     private sealed class ShaderBackgroundVisualHandler : CompositionCustomVisualHandler
     {
         public static readonly object ReleaseResourcesMessage = new();
@@ -374,11 +416,10 @@ public class VelaShaderBackground : Control
         private CornerRadius _corners;
         private bool _isDark;
 
-        private SKColor _curBase, _tgtBase;
-        private SKColor _curC1, _tgtC1;
-        private SKColor _curC2, _tgtC2;
-        private SKColor _curC3, _tgtC3;
+        private PaletteColor _base, _c1, _c2, _c3;
         private bool _paletteInitialized;
+        private bool PaletteNeedsLerp => _paletteInitialized &&
+            (_base.IsAnimating || _c1.IsAnimating || _c2.IsAnimating || _c3.IsAnimating);
 
         private float _time;
         private bool _animationLoopRegistered;
@@ -433,27 +474,23 @@ public class VelaShaderBackground : Control
                     break;
 
                 case PaletteMessage pal:
-                    _isDark = pal.IsDark;
-                    _tgtBase = pal.BaseColor;
-                    _tgtC1 = pal.Color1;
-                    _tgtC2 = pal.Color2;
-                    _tgtC3 = pal.Color3;
+                    if (_paletteInitialized && !PaletteNeedsLerp && _isDark == pal.IsDark &&
+                        _base.Value == pal.BaseColor && _c1.Value == pal.Color1 &&
+                        _c2.Value == pal.Color2 && _c3.Value == pal.Color3)
+                        break;
 
-                    if (pal.Snap || !_paletteInitialized || _reducedMotion)
-                    {
-                        _paletteInitialized = true;
-                        _curBase = _tgtBase;
-                        _curC1 = _tgtC1;
-                        _curC2 = _tgtC2;
-                        _curC3 = _tgtC3;
-                        _cacheDirty = true;
-                        Invalidate();
-                    }
-                    else
-                    {
-                        _cacheDirty = true;
+                    _isDark = pal.IsDark;
+                    var snap = pal.Snap || !_paletteInitialized || _reducedMotion;
+                    _base.SetTarget(pal.BaseColor, snap);
+                    _c1.SetTarget(pal.Color1, snap);
+                    _c2.SetTarget(pal.Color2, snap);
+                    _c3.SetTarget(pal.Color3, snap);
+                    _paletteInitialized = true;
+                    _cacheDirty = true;
+                    if (PaletteNeedsLerp)
                         EnsureAnimationLoop();
-                    }
+                    else
+                        Invalidate();
                     break;
 
                 case EffectMessage eff:
@@ -493,10 +530,7 @@ public class VelaShaderBackground : Control
             if (_oldEffect is not null && _transitionProgress < 1f)
                 return true;
 
-            if (_paletteInitialized && (_curBase != _tgtBase || _curC1 != _tgtC1 || _curC2 != _tgtC2 || _curC3 != _tgtC3))
-                return true;
-
-            return false;
+            return PaletteNeedsLerp;
         }
 
         private void EnsureAnimationLoop()
@@ -523,8 +557,7 @@ public class VelaShaderBackground : Control
 
             var now = CompositionNow;
             var isTransitioning = _oldEffect is not null && _transitionProgress < 1f;
-            var paletteNeedsLerp = _paletteInitialized &&
-                                   (_curBase != _tgtBase || _curC1 != _tgtC1 || _curC2 != _tgtC2 || _curC3 != _tgtC3);
+            var paletteNeedsLerp = PaletteNeedsLerp;
 
             // Throttle steady ambient flow to MaxFrameRate while keeping theme/shader transitions fluid
             if (!paletteNeedsLerp && !isTransitioning && _maxFrameRate > 0 && _lastRenderTick.HasValue)
@@ -560,12 +593,11 @@ public class VelaShaderBackground : Control
             if (paletteNeedsLerp)
             {
                 var lerpFactor = 1f - MathF.Exp(-dt * 6.5f);
-                var settled = true;
-                _curBase = LerpColor(_curBase, _tgtBase, lerpFactor, ref settled);
-                _curC1 = LerpColor(_curC1, _tgtC1, lerpFactor, ref settled);
-                _curC2 = LerpColor(_curC2, _tgtC2, lerpFactor, ref settled);
-                _curC3 = LerpColor(_curC3, _tgtC3, lerpFactor, ref settled);
-                if (settled)
+                _base.Advance(lerpFactor);
+                _c1.Advance(lerpFactor);
+                _c2.Advance(lerpFactor);
+                _c3.Advance(lerpFactor);
+                if (!PaletteNeedsLerp)
                     _cacheDirty = true;
             }
 
@@ -612,9 +644,7 @@ public class VelaShaderBackground : Control
                 return;
             }
 
-            var isDynamic = _shouldAnimate
-                            || _oldEffect is not null
-                            || (_paletteInitialized && (_curBase != _tgtBase || _curC1 != _tgtC1 || _curC2 != _tgtC2 || _curC3 != _tgtC3));
+            var isDynamic = _shouldAnimate || _oldEffect is not null || PaletteNeedsLerp;
 
             if (isDynamic)
             {
@@ -637,13 +667,13 @@ public class VelaShaderBackground : Control
                 var ease = SmoothStep(_transitionProgress);
                 using var oldShader = _oldEffect.CreateShader(
                     w, h, _time, _oldPreset, _intensity, _isDark, 1f,
-                    _curBase, _curC1, _curC2, _curC3, _resBuf, _vec3Buf);
+                    _base.Value, _c1.Value, _c2.Value, _c3.Value, _resBuf, _vec3Buf);
                 if (oldShader is not null)
                     DrawWithShader(canvas, rect, rrect, oldShader, 255);
 
                 using var newShader = _effect!.CreateShader(
                     w, h, _time, _preset, _intensity, _isDark, ease,
-                    _curBase, _curC1, _curC2, _curC3, _resBuf, _vec3Buf);
+                    _base.Value, _c1.Value, _c2.Value, _c3.Value, _resBuf, _vec3Buf);
                 if (newShader is not null)
                     DrawWithShader(canvas, rect, rrect, newShader, (byte)Math.Clamp(MathF.Round(ease * 255f), 0, 255));
                 return;
@@ -651,7 +681,7 @@ public class VelaShaderBackground : Control
 
             using var shader = _effect!.CreateShader(
                 w, h, _time, _preset, _intensity, _isDark, 1f,
-                _curBase, _curC1, _curC2, _curC3, _resBuf, _vec3Buf);
+                _base.Value, _c1.Value, _c2.Value, _c3.Value, _resBuf, _vec3Buf);
             if (shader is not null)
                 DrawWithShader(canvas, rect, rrect, shader, 255);
         }
@@ -711,7 +741,7 @@ public class VelaShaderBackground : Control
 
             using var shader = _effect!.CreateShader(
                 rect.Width, rect.Height, _time, _preset, _intensity, _isDark, 1f,
-                _curBase, _curC1, _curC2, _curC3, _resBuf, _vec3Buf);
+                _base.Value, _c1.Value, _c2.Value, _c3.Value, _resBuf, _vec3Buf);
 
             if (shader is null)
             {
@@ -760,7 +790,7 @@ public class VelaShaderBackground : Control
         {
             using var paint = new SKPaint
             {
-                Color = _paletteInitialized ? _curBase : (_isDark ? new SKColor(19, 19, 22) : new SKColor(248, 248, 251)),
+                Color = _paletteInitialized ? _base.Value : (_isDark ? new SKColor(19, 19, 22) : new SKColor(248, 248, 251)),
                 IsAntialias = rrect is not null,
             };
 
@@ -786,25 +816,6 @@ public class VelaShaderBackground : Control
         {
             var t = Math.Clamp(x, 0f, 1f);
             return t * t * (3f - 2f * t);
-        }
-
-        private static SKColor LerpColor(SKColor cur, SKColor tgt, float t, ref bool settled)
-        {
-            if (cur == tgt)
-                return cur;
-
-            var dr = tgt.Red - cur.Red;
-            var dg = tgt.Green - cur.Green;
-            var db = tgt.Blue - cur.Blue;
-            if (Math.Abs(dr) <= 1 && Math.Abs(dg) <= 1 && Math.Abs(db) <= 1)
-                return tgt;
-
-            settled = false;
-            return new SKColor(
-                (byte)Math.Clamp(MathF.Round(cur.Red + dr * t), 0, 255),
-                (byte)Math.Clamp(MathF.Round(cur.Green + dg * t), 0, 255),
-                (byte)Math.Clamp(MathF.Round(cur.Blue + db * t), 0, 255),
-                255);
         }
     }
 }

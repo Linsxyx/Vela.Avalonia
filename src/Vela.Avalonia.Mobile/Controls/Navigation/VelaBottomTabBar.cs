@@ -106,13 +106,21 @@ public class VelaBottomTabItem : Button
         _minimize = progress;
         var fade = Math.Max(0, 1 - progress * 1.8);
         if (_item is not null)
-            _item.Opacity = IsSelected ? 1 : fade;
+        {
+            var itemOpacity = IsSelected ? 1 : fade;
+            if (_item.Opacity != itemOpacity)
+                _item.Opacity = itemOpacity;
+        }
         if (_label is not null)
         {
-            _label.Opacity = EffectiveIcon is null ? 1 : fade;
-            _iconOffset.Y = progress * (_label.Bounds.Height * 0.5 + 1);
+            var labelOpacity = EffectiveIcon is null ? 1 : fade;
+            if (_label.Opacity != labelOpacity)
+                _label.Opacity = labelOpacity;
+            var offsetY = progress * (_label.Bounds.Height * 0.5 + 1);
+            if (_iconOffset.Y != offsetY)
+                _iconOffset.Y = offsetY;
         }
-        if (_badge is not null)
+        if (_badge is not null && _badge.Opacity != fade)
             _badge.Opacity = fade;
     }
 }
@@ -187,6 +195,9 @@ public class VelaBottomTabBar : TemplatedControl
     private Border? _rim;
     private Border? _lens;
     private double _minimizeProgress;
+    private double _cachedIconCenterX = double.NaN;
+    private VelaBottomTabItem? _cachedIconItem;
+    private double _cachedTrackWidth = double.NaN;
     private double _scrubStart;
     private VelaBottomTabItem? _priorSelection;
     private bool _scrubbing;
@@ -368,7 +379,25 @@ public class VelaBottomTabBar : TemplatedControl
         // shrinks, bringing the selected glyph to the center of the orb.
         MobileChrome.SetWidth(_track, width);
         MobileChrome.SetHeight(_track, height);
-        _trackOffset.X = p > 0 && SelectedItem is not null ? p * (28 - SelectedItem.IconCenterX(_track)) : 0;
+        if (p > 0 && SelectedItem is not null)
+        {
+            if (!ReferenceEquals(_cachedIconItem, SelectedItem) || _cachedTrackWidth != width || double.IsNaN(_cachedIconCenterX))
+            {
+                _cachedIconCenterX = SelectedItem.IconCenterX(_track);
+                _cachedIconItem = SelectedItem;
+                _cachedTrackWidth = width;
+            }
+            var targetX = p * (28 - _cachedIconCenterX);
+            if (_trackOffset.X != targetX)
+                _trackOffset.X = targetX;
+        }
+        else
+        {
+            _cachedIconCenterX = double.NaN;
+            _cachedIconItem = null;
+            if (_trackOffset.X != 0)
+                _trackOffset.X = 0;
+        }
         if (_track.IsHitTestVisible != (p < 0.5))
         {
             _track.IsHitTestVisible = p < 0.5;

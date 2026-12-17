@@ -176,7 +176,16 @@ public static class VelaBackdropCacheHelper
             if (cr.IsUniform)
             {
                 var r = Math.Clamp(cr.TopLeft, 0.0, maxR);
-                _border.Clip = new RectangleGeometry(new Rect(0, 0, w, h), r, r);
+                if (_border.Clip is RectangleGeometry existing)
+                {
+                    existing.Rect = new Rect(0, 0, w, h);
+                    existing.RadiusX = r;
+                    existing.RadiusY = r;
+                }
+                else
+                {
+                    _border.Clip = new RectangleGeometry(new Rect(0, 0, w, h), r, r);
+                }
             }
             else
             {

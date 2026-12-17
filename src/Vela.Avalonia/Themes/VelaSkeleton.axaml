@@ -35,7 +35,7 @@
     <Style Selector="^:loading /template/ Border#PART_Bone">
       <Setter Property="IsVisible" Value="True" />
     </Style>
-    <Style Selector="^:loading:not(:reduced) /template/ Border#PART_Bone">
+    <Style Selector="^:loading:not(:reduced):not(:paused) /template/ Border#PART_Bone">
       <Style.Animations>
         <Animation Duration="0:0:1.8" IterationCount="INFINITE" Easing="SineEaseInOut">
           <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0.85" /></KeyFrame>
