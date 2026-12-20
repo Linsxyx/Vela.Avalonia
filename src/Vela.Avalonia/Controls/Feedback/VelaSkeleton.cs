@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Layout;
 using Vela.Avalonia.Motion;
+using Vela.Avalonia.Primitives;
 
 namespace Vela.Avalonia.Controls;
 
@@ -26,6 +27,8 @@ public class VelaSkeleton : ContentControl
 
     private bool _attached;
     private bool _hasEffectiveViewport = true;
+    private IDisposable? _suspension;
+    private bool _renderSuspended;
 
     static VelaSkeleton()
     {
@@ -44,6 +47,8 @@ public class VelaSkeleton : ContentControl
         base.OnAttachedToVisualTree(e);
         _attached = true;
         _hasEffectiveViewport = true;
+        _suspension?.Dispose();
+        _suspension = VelaTopLevelSuspension.Subscribe(this, OnRenderSuspensionChanged, out _renderSuspended);
         EffectiveViewportChanged += OnEffectiveViewportChanged;
         VelaMotionOptions.ReducedMotionChanged += OnReducedMotionChanged;
         UpdatePseudoClasses();
@@ -52,10 +57,19 @@ public class VelaSkeleton : ContentControl
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         _attached = false;
+        _suspension?.Dispose();
+        _suspension = null;
+        _renderSuspended = false;
         EffectiveViewportChanged -= OnEffectiveViewportChanged;
         VelaMotionOptions.ReducedMotionChanged -= OnReducedMotionChanged;
         UpdatePseudoClasses();
         base.OnDetachedFromVisualTree(e);
+    }
+
+    private void OnRenderSuspensionChanged(bool suspended)
+    {
+        _renderSuspended = suspended;
+        UpdatePseudoClasses();
     }
 
     private void OnReducedMotionChanged(object? sender, EventArgs e) => UpdatePseudoClasses();
@@ -75,6 +89,6 @@ public class VelaSkeleton : ContentControl
         PseudoClasses.Set(":loading", IsLoading);
         PseudoClasses.Set(":circle", IsCircle);
         PseudoClasses.Set(":reduced", VelaMotionOptions.ReducedMotion);
-        PseudoClasses.Set(":paused", !_attached || !IsVisible || !_hasEffectiveViewport);
+        PseudoClasses.Set(":paused", !_attached || !IsVisible || !_hasEffectiveViewport || _renderSuspended);
     }
 }

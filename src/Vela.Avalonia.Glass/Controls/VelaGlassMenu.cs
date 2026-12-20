@@ -13,6 +13,7 @@ using Avalonia.Media;
 using Avalonia.Metadata;
 using Avalonia.Styling;
 using Avalonia.VisualTree;
+using Vela.Avalonia.Primitives;
 using Vela.Avalonia.Motion;
 using Vela.Avalonia.Tokens;
 
@@ -308,6 +309,8 @@ public class VelaGlassMenu : TemplatedControl, IVelaBackdropCacheOwner
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
+        _suspension?.Dispose();
+        _suspension = VelaTopLevelSuspension.Subscribe(this, OnRenderSuspensionChanged, out _renderSuspended);
         VelaTheme.AccentChanged += OnThemeChanged;
         ActualThemeVariantChanged += OnThemeVariantChanged;
         if (IsOpen)
@@ -317,6 +320,9 @@ public class VelaGlassMenu : TemplatedControl, IVelaBackdropCacheOwner
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        _suspension?.Dispose();
+        _suspension = null;
+        _renderSuspended = false;
         base.OnDetachedFromVisualTree(e);
         VelaTheme.AccentChanged -= OnThemeChanged;
         ActualThemeVariantChanged -= OnThemeVariantChanged;
@@ -327,6 +333,14 @@ public class VelaGlassMenu : TemplatedControl, IVelaBackdropCacheOwner
     }
 
     private bool _backdropSuspended;
+    private IDisposable? _suspension;
+    private bool _renderSuspended;
+
+    private void OnRenderSuspensionChanged(bool suspended)
+    {
+        _renderSuspended = suspended;
+        SyncBackdropBlur();
+    }
 
     void IVelaBackdropCacheOwner.SuspendBackdropCache()
     {
@@ -513,7 +527,7 @@ public class VelaGlassMenu : TemplatedControl, IVelaBackdropCacheOwner
         if (_blurBackdrop is null)
             return;
 
-        var enabled = !_backdropSuspended && VisualRoot is not null && BlurBackground && BlurRadius > 0.1;
+        var enabled = !_backdropSuspended && !_renderSuspended && VisualRoot is not null && BlurBackground && BlurRadius > 0.1;
         VelaBackdropCacheHelper.ApplyBlur(_blurBackdrop, enabled, Math.Clamp(BlurRadius, 0.0, 120.0));
     }
 

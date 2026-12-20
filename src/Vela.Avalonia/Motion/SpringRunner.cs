@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Controls;
+using Vela.Avalonia.Primitives;
 
 namespace Vela.Avalonia.Motion;
 
@@ -104,6 +105,9 @@ public sealed class SpringRunner
         private readonly List<SpringRunner> _active = new(8);
         private readonly List<SpringRunner> _snapshot = new(8);
         private readonly Action<TimeSpan> _frameCallback;
+        private readonly Action<bool> _suspensionCallback;
+        private VelaTopLevelSuspension? _suspension;
+        private IDisposable? _suspensionSubscription;
         private bool _framePending;
         private TimeSpan? _lastFrame;
 
@@ -111,6 +115,7 @@ public sealed class SpringRunner
         {
             _topLevelRef = new WeakReference<TopLevel>(topLevel);
             _frameCallback = OnFrame;
+            _suspensionCallback = OnSuspensionChanged;
         }
 
         public void Add(SpringRunner runner)
@@ -118,6 +123,7 @@ public sealed class SpringRunner
             if (!_active.Contains(runner))
                 _active.Add(runner);
 
+            EnsureSuspensionHook();
             ScheduleIfNeeded();
         }
 
@@ -129,17 +135,49 @@ public sealed class SpringRunner
                 // Keep _framePending true if an RAF callback is already in flight so a
                 // same-frame Wake() cannot enqueue a second concurrent animation pump.
                 _lastFrame = null;
+                DetachSuspensionHook();
             }
+        }
+
+        private void EnsureSuspensionHook()
+        {
+            if (_suspensionSubscription is not null || _active.Count == 0)
+                return;
+
+            if (!_topLevelRef.TryGetTarget(out var topLevel))
+                return;
+
+            _suspension = VelaTopLevelSuspension.For(topLevel);
+            _suspensionSubscription = _suspension.Subscribe(_suspensionCallback);
+        }
+
+        private void DetachSuspensionHook()
+        {
+            _suspensionSubscription?.Dispose();
+            _suspensionSubscription = null;
+            _suspension = null;
+        }
+
+        private void OnSuspensionChanged(bool suspended)
+        {
+            if (suspended)
+            {
+                _lastFrame = null;
+                return;
+            }
+
+            ScheduleIfNeeded();
         }
 
         private void ScheduleIfNeeded()
         {
-            if (_framePending || _active.Count == 0)
+            if (_framePending || _active.Count == 0 || _suspension?.IsSuspended == true)
                 return;
 
             if (!_topLevelRef.TryGetTarget(out var topLevel))
             {
                 _active.Clear();
+                DetachSuspensionHook();
                 return;
             }
 
@@ -156,6 +194,13 @@ public sealed class SpringRunner
             {
                 _lastFrame = null;
                 _active.Clear();
+                DetachSuspensionHook();
+                return;
+            }
+
+            if (_suspension?.IsSuspended == true)
+            {
+                _lastFrame = null;
                 return;
             }
 
@@ -178,12 +223,18 @@ public sealed class SpringRunner
 
             if (_active.Count > 0)
             {
+                if (_suspension?.IsSuspended == true)
+                {
+                    _lastFrame = null;
+                    return;
+                }
                 _framePending = true;
                 topLevel.RequestAnimationFrame(_frameCallback);
             }
             else
             {
                 _lastFrame = null;
+                DetachSuspensionHook();
             }
         }
     }

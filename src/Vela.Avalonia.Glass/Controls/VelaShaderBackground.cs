@@ -7,6 +7,7 @@ using Avalonia.Skia;
 using Avalonia.Styling;
 using SkiaSharp;
 using Vela.Avalonia.Motion;
+using Vela.Avalonia.Primitives;
 using Vela.Avalonia.Tokens;
 
 namespace Vela.Avalonia.Controls;
@@ -87,8 +88,9 @@ public class VelaShaderBackground : Control
 
     private CompositionCustomVisual? _customVisual;
     private Window? _hostWindow;
+    private IDisposable? _suspension;
     private bool _windowActive = true;
-    private bool _windowMinimized;
+    private bool _renderSuspended;
     private bool _paletteSentOnce;
 
     static VelaShaderBackground()
@@ -127,6 +129,8 @@ public class VelaShaderBackground : Control
         VelaMotionOptions.ReducedMotionChanged += OnReducedMotionChanged;
         EffectiveViewportChanged += OnEffectiveViewportChanged;
         _hasEffectiveViewport = true;
+        _suspension?.Dispose();
+        _suspension = VelaTopLevelSuspension.Subscribe(this, OnRenderSuspensionChanged, out _renderSuspended);
         AttachHostWindow(TopLevel.GetTopLevel(this) as Window);
 
         var compositor = ElementComposition.GetElementVisual(this)?.Compositor;
@@ -149,6 +153,9 @@ public class VelaShaderBackground : Control
         ActualThemeVariantChanged -= OnThemeVariantChanged;
         VelaMotionOptions.ReducedMotionChanged -= OnReducedMotionChanged;
         EffectiveViewportChanged -= OnEffectiveViewportChanged;
+        _suspension?.Dispose();
+        _suspension = null;
+        _renderSuspended = false;
         DetachHostWindow();
 
         if (_customVisual is not null)
@@ -188,6 +195,17 @@ public class VelaShaderBackground : Control
         _customVisual.Size = new Vector(Bounds.Width, Bounds.Height);
     }
 
+    private void OnRenderSuspensionChanged(bool suspended)
+    {
+        if (_renderSuspended == suspended)
+            return;
+        _renderSuspended = suspended;
+        if (suspended)
+            _customVisual?.SendHandlerMessage(ShaderBackgroundVisualHandler.SuspendResourcesMessage);
+        else
+            SendConfigMessage();
+    }
+
     private void AttachHostWindow(Window? window)
     {
         DetachHostWindow();
@@ -196,10 +214,8 @@ public class VelaShaderBackground : Control
 
         _hostWindow = window;
         _windowActive = window.IsActive;
-        _windowMinimized = window.WindowState == WindowState.Minimized;
         window.Activated += OnHostWindowActivated;
         window.Deactivated += OnHostWindowDeactivated;
-        window.PropertyChanged += OnHostWindowPropertyChanged;
     }
 
     private void DetachHostWindow()
@@ -209,10 +225,8 @@ public class VelaShaderBackground : Control
 
         _hostWindow.Activated -= OnHostWindowActivated;
         _hostWindow.Deactivated -= OnHostWindowDeactivated;
-        _hostWindow.PropertyChanged -= OnHostWindowPropertyChanged;
         _hostWindow = null;
         _windowActive = true;
-        _windowMinimized = false;
     }
 
     private void OnHostWindowActivated(object? sender, EventArgs e)
@@ -227,24 +241,12 @@ public class VelaShaderBackground : Control
         SendConfigMessage();
     }
 
-    private void OnHostWindowPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
-    {
-        if (e.Property == Window.WindowStateProperty && _hostWindow is not null)
-        {
-            _windowMinimized = _hostWindow.WindowState == WindowState.Minimized;
-            SendConfigMessage();
-        }
-    }
-
     private void OnAccentChanged(object? sender, VelaAccent accent) => SendPaletteMessage(snap: false);
     private void OnThemeVariantChanged(object? sender, EventArgs e) => SendPaletteMessage(snap: false);
 
     private bool ComputeShouldAnimate()
     {
-        if (!IsAnimated || VelaMotionOptions.ReducedMotion || !IsEffectivelyVisible || !_hasEffectiveViewport)
-            return false;
-
-        if (_windowMinimized)
+        if (_renderSuspended || !IsAnimated || VelaMotionOptions.ReducedMotion || !IsEffectivelyVisible || !_hasEffectiveViewport)
             return false;
 
         if (PauseWhenWindowInactive && !_windowActive)
@@ -259,6 +261,7 @@ public class VelaShaderBackground : Control
             return;
 
         _customVisual.SendHandlerMessage(new ConfigMessage(
+            IsSuspended: _renderSuspended,
             ShouldAnimate: ComputeShouldAnimate(),
             Speed: (float)Math.Clamp(Speed, 0.0, 4.0),
             Intensity: (float)Math.Clamp(Intensity, 0.0, 1.5),
@@ -324,6 +327,7 @@ public class VelaShaderBackground : Control
     private static SKColor ToSk(Color c) => new(c.R, c.G, c.B, c.A);
 
     private readonly record struct ConfigMessage(
+        bool IsSuspended,
         bool ShouldAnimate,
         float Speed,
         float Intensity,
@@ -391,6 +395,7 @@ public class VelaShaderBackground : Control
     private sealed class ShaderBackgroundVisualHandler : CompositionCustomVisualHandler
     {
         public static readonly object ReleaseResourcesMessage = new();
+        public static readonly object SuspendResourcesMessage = new();
 
         // Half-resolution static cache: smooth ambient shaders look identical with linear upscaling at 1/4 memory & fill cost.
         private const float StaticCacheScale = 0.5f;
@@ -425,6 +430,7 @@ public class VelaShaderBackground : Control
         private bool _animationLoopRegistered;
         private TimeSpan? _lastTick;
         private TimeSpan? _lastRenderTick;
+        private bool _suspended;
         private bool _released;
 
         // Static offscreen GPU cache (owned together because Snapshot shares the surface's texture).
@@ -441,8 +447,19 @@ public class VelaShaderBackground : Control
             if (ReferenceEquals(message, ReleaseResourcesMessage))
             {
                 _released = true;
+                _suspended = true;
                 _shouldAnimate = false;
                 _oldEffect = null;
+                ReleaseCache();
+                return;
+            }
+
+            if (ReferenceEquals(message, SuspendResourcesMessage))
+            {
+                _suspended = true;
+                _shouldAnimate = false;
+                _lastTick = null;
+                _lastRenderTick = null;
                 ReleaseCache();
                 return;
             }
@@ -450,6 +467,17 @@ public class VelaShaderBackground : Control
             switch (message)
             {
                 case ConfigMessage cfg:
+                    var wasSuspended = _suspended;
+                    _suspended = cfg.IsSuspended;
+                    if (_suspended)
+                    {
+                        _shouldAnimate = false;
+                        _lastTick = null;
+                        _lastRenderTick = null;
+                        ReleaseCache();
+                        break;
+                    }
+
                     var visualChanged =
                         MathF.Abs(_intensity - cfg.Intensity) > 0.0001f ||
                         _forceSoftwareRendering != cfg.ForceSoftwareRendering ||
@@ -464,7 +492,7 @@ public class VelaShaderBackground : Control
                     _reducedMotion = cfg.ReducedMotion;
                     _corners = cfg.CornerRadius;
 
-                    if (visualChanged)
+                    if (visualChanged || wasSuspended)
                     {
                         _cacheDirty = true;
                         Invalidate();
@@ -487,6 +515,8 @@ public class VelaShaderBackground : Control
                     _c3.SetTarget(pal.Color3, snap);
                     _paletteInitialized = true;
                     _cacheDirty = true;
+                    if (_suspended)
+                        break;
                     if (PaletteNeedsLerp)
                         EnsureAnimationLoop();
                     else
@@ -513,15 +543,18 @@ public class VelaShaderBackground : Control
                     _effect = eff.Effect;
                     _preset = eff.Preset;
                     _cacheDirty = true;
-                    Invalidate();
-                    EnsureAnimationLoop();
+                    if (!_suspended)
+                    {
+                        Invalidate();
+                        EnsureAnimationLoop();
+                    }
                     break;
             }
         }
 
         private bool NeedsFrameTick()
         {
-            if (_released)
+            if (_released || _suspended)
                 return false;
 
             if (_shouldAnimate)
@@ -617,7 +650,7 @@ public class VelaShaderBackground : Control
 
         public override void OnRender(ImmediateDrawingContext drawingContext)
         {
-            if (_released)
+            if (_released || _suspended)
                 return;
 
             var w = (float)EffectiveSize.X;

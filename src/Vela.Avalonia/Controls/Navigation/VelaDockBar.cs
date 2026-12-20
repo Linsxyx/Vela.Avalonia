@@ -311,22 +311,35 @@ public class VelaDockBar : TemplatedControl, IVelaBackdropCacheOwner
     }
 
     private bool _backdropSuspended;
+    private IDisposable? _suspension;
+    private bool _renderSuspended;
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
+        _suspension?.Dispose();
+        _suspension = VelaTopLevelSuspension.Subscribe(this, OnRenderSuspensionChanged, out _renderSuspended);
         SyncItemSubscriptions();
         ApplyMaterial();
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        _suspension?.Dispose();
+        _suspension = null;
+        _renderSuspended = false;
         base.OnDetachedFromVisualTree(e);
         _runner.Stop();
         ClearItemSubscriptions();
         DetachTemplateHandlers();
         VelaBackdropCacheHelper.Release(_tabsBackdrop);
         VelaBackdropCacheHelper.Release(_searchBackdrop);
+    }
+
+    private void OnRenderSuspensionChanged(bool suspended)
+    {
+        _renderSuspended = suspended;
+        ApplyMaterial();
     }
 
     void IVelaBackdropCacheOwner.SuspendBackdropCache()
@@ -798,7 +811,7 @@ public class VelaDockBar : TemplatedControl, IVelaBackdropCacheOwner
             _ => 0.0,
         };
 
-        var enableBlur = !_backdropSuspended && VisualRoot is not null && blurRadius > 0.1;
+        var enableBlur = !_backdropSuspended && !_renderSuspended && VisualRoot is not null && blurRadius > 0.1;
         VelaBackdropCacheHelper.ApplyBlur(_tabsBackdrop, enableBlur, blurRadius);
         VelaBackdropCacheHelper.ApplyBlur(_searchBackdrop, enableBlur, blurRadius);
 

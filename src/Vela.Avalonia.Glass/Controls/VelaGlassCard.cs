@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
+using Vela.Avalonia.Primitives;
 using Vela.Avalonia.Tokens;
 
 namespace Vela.Avalonia.Controls;
@@ -66,6 +67,8 @@ public class VelaGlassCard : ContentControl, IVelaBackdropCacheOwner
 
     private Border? _blurBackdrop;
     private bool _backdropSuspended;
+    private IDisposable? _suspension;
+    private bool _renderSuspended;
 
     static VelaGlassCard()
     {
@@ -83,13 +86,24 @@ public class VelaGlassCard : ContentControl, IVelaBackdropCacheOwner
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
+        _suspension?.Dispose();
+        _suspension = VelaTopLevelSuspension.Subscribe(this, OnRenderSuspensionChanged, out _renderSuspended);
         SyncBackdropBlur();
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        _suspension?.Dispose();
+        _suspension = null;
+        _renderSuspended = false;
         base.OnDetachedFromVisualTree(e);
         VelaBackdropCacheHelper.Release(_blurBackdrop);
+    }
+
+    private void OnRenderSuspensionChanged(bool suspended)
+    {
+        _renderSuspended = suspended;
+        SyncBackdropBlur();
     }
 
     void IVelaBackdropCacheOwner.SuspendBackdropCache()
@@ -109,7 +123,7 @@ public class VelaGlassCard : ContentControl, IVelaBackdropCacheOwner
         if (_blurBackdrop is null)
             return;
 
-        var enabled = !_backdropSuspended && VisualRoot is not null && BlurBackground && BlurRadius > 0.1;
+        var enabled = !_backdropSuspended && !_renderSuspended && VisualRoot is not null && BlurBackground && BlurRadius > 0.1;
         VelaBackdropCacheHelper.ApplyBlur(_blurBackdrop, enabled, Math.Clamp(BlurRadius, 0.0, 120.0));
     }
 }

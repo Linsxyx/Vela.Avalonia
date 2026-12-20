@@ -5,6 +5,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Media;
 using Avalonia.Metadata;
 using Vela.Avalonia.Motion;
+using Vela.Avalonia.Primitives;
 
 namespace Vela.Avalonia.Controls;
 
@@ -28,6 +29,8 @@ public sealed class VelaSpinnerRing : Control
     public IBrush? Foreground { get => GetValue(ForegroundProperty); set => SetValue(ForegroundProperty, value); }
 
     private readonly Action<TimeSpan> _frameCallback;
+    private IDisposable? _suspension;
+    private bool _renderSuspended;
     private double _angleDeg;
     private bool _framePending;
     private TimeSpan? _lastFrame;
@@ -56,6 +59,8 @@ public sealed class VelaSpinnerRing : Control
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
+        _suspension?.Dispose();
+        _suspension = VelaTopLevelSuspension.Subscribe(this, OnRenderSuspensionChanged, out _renderSuspended);
         ActualThemeVariantChanged += OnThemeOrResourceChanged;
         ResourcesChanged += OnResourcesChanged;
         InvalidateBrushCache();
@@ -64,10 +69,19 @@ public sealed class VelaSpinnerRing : Control
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        _suspension?.Dispose();
+        _suspension = null;
+        _renderSuspended = false;
         base.OnDetachedFromVisualTree(e);
         ActualThemeVariantChanged -= OnThemeOrResourceChanged;
         ResourcesChanged -= OnResourcesChanged;
         _lastFrame = null;
+    }
+
+    private void OnRenderSuspensionChanged(bool suspended)
+    {
+        _renderSuspended = suspended;
+        UpdateLoop();
     }
 
     private void OnResourcesChanged(object? sender, ResourcesChangedEventArgs e) => OnThemeOrResourceChanged(sender, EventArgs.Empty);
@@ -88,7 +102,7 @@ public sealed class VelaSpinnerRing : Control
 
     private void UpdateLoop()
     {
-        if (!IsActive || !IsEffectivelyVisible || VisualRoot is null)
+        if (!IsActive || !IsEffectivelyVisible || VisualRoot is null || _renderSuspended)
         {
             _lastFrame = null;
             return;
@@ -99,7 +113,7 @@ public sealed class VelaSpinnerRing : Control
 
     private void ScheduleNextFrame()
     {
-        if (_framePending || !IsActive || !IsEffectivelyVisible)
+        if (_framePending || !IsActive || !IsEffectivelyVisible || _renderSuspended)
             return;
 
         var top = TopLevel.GetTopLevel(this);
@@ -113,7 +127,7 @@ public sealed class VelaSpinnerRing : Control
     private void OnFrame(TimeSpan ts)
     {
         _framePending = false;
-        if (!IsActive || !IsEffectivelyVisible || VisualRoot is null)
+        if (!IsActive || !IsEffectivelyVisible || VisualRoot is null || _renderSuspended)
         {
             _lastFrame = null;
             return;
@@ -260,18 +274,31 @@ public class VelaBusyOverlay : TemplatedControl, IVelaBackdropCacheOwner
     }
 
     private bool _backdropSuspended;
+    private IDisposable? _suspension;
+    private bool _renderSuspended;
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
+        _suspension?.Dispose();
+        _suspension = VelaTopLevelSuspension.Subscribe(this, OnRenderSuspensionChanged, out _renderSuspended);
         ApplyBlur();
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        _suspension?.Dispose();
+        _suspension = null;
+        _renderSuspended = false;
         base.OnDetachedFromVisualTree(e);
         _runner.Stop();
         VelaBackdropCacheHelper.Release(_backdrop);
+    }
+
+    private void OnRenderSuspensionChanged(bool suspended)
+    {
+        _renderSuspended = suspended;
+        ApplyBlur();
     }
 
     void IVelaBackdropCacheOwner.SuspendBackdropCache()
@@ -290,7 +317,7 @@ public class VelaBusyOverlay : TemplatedControl, IVelaBackdropCacheOwner
     {
         if (_backdrop is null) return;
         var overlayActive = IsBusy || (_overlay?.IsVisible ?? false);
-        var enabled = !_backdropSuspended && VisualRoot is not null && overlayActive && UseBackdropBlur && BlurRadius > 0.5;
+        var enabled = !_backdropSuspended && !_renderSuspended && VisualRoot is not null && overlayActive && UseBackdropBlur && BlurRadius > 0.5;
         VelaBackdropCacheHelper.ApplyBlur(_backdrop, enabled, BlurRadius);
     }
 

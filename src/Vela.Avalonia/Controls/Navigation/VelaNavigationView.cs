@@ -13,6 +13,7 @@ using Avalonia.Media;
 using Avalonia.Metadata;
 using Avalonia.Threading;
 using Vela.Avalonia.Motion;
+using Vela.Avalonia.Primitives;
 
 namespace Vela.Avalonia.Controls;
 
@@ -702,18 +703,32 @@ public class VelaNavigationView : TemplatedControl
         }, DispatcherPriority.Loaded);
     }
 
+    private IDisposable? _suspension;
+    private bool _renderSuspended;
+
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
+        _suspension?.Dispose();
+        _suspension = VelaTopLevelSuspension.Subscribe(this, OnRenderSuspensionChanged, out _renderSuspended);
         ApplyPaneBackdrop();
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        _suspension?.Dispose();
+        _suspension = null;
+        _renderSuspended = false;
         base.OnDetachedFromVisualTree(e);
         _runner.Stop();
         DetachTemplateHandlers();
         VelaBackdropCacheHelper.Release(_paneBorder);
+    }
+
+    private void OnRenderSuspensionChanged(bool suspended)
+    {
+        _renderSuspended = suspended;
+        ApplyPaneBackdrop();
     }
 
     private void DetachTemplateHandlers()
@@ -871,7 +886,7 @@ public class VelaNavigationView : TemplatedControl
         if (_paneBorder is null) return;
         VelaBackdropCacheHelper.ApplyBlur(
             _paneBorder,
-            enabled: PaneVariant == VelaNavigationPaneVariant.Frosted && VisualRoot is not null,
+            enabled: PaneVariant == VelaNavigationPaneVariant.Frosted && !_renderSuspended && VisualRoot is not null,
             radius: Math.Clamp(FrostedBlurRadius, 0.0, 120.0));
     }
 

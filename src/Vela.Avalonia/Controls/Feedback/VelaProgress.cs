@@ -3,8 +3,10 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Vela.Avalonia.Motion;
+using Vela.Avalonia.Primitives;
 
 namespace Vela.Avalonia.Controls;
 
@@ -14,7 +16,7 @@ namespace Vela.Avalonia.Controls;
 /// - Automatic completion transition (accent -> success green + check icon at 100%)
 /// - Optional indeterminate sliding animation
 /// </summary>
-[PseudoClasses(":complete", ":indeterminate")]
+[PseudoClasses(":complete", ":indeterminate", ":paused")]
 public class VelaProgress : TemplatedControl
 {
     public static readonly StyledProperty<string?> LabelProperty =
@@ -61,6 +63,10 @@ public class VelaProgress : TemplatedControl
     private Border? _fill;
     private ScaleTransform? _fillScale;
     private bool _initialized;
+    private bool _attached;
+    private bool _hasEffectiveViewport = true;
+    private IDisposable? _suspension;
+    private bool _renderSuspended;
 
     static VelaProgress()
     {
@@ -68,6 +74,7 @@ public class VelaProgress : TemplatedControl
         MinimumProperty.Changed.AddClassHandler<VelaProgress>((p, _) => p.SyncProgress(animate: true));
         MaximumProperty.Changed.AddClassHandler<VelaProgress>((p, _) => p.SyncProgress(animate: true));
         IsIndeterminateProperty.Changed.AddClassHandler<VelaProgress>((p, _) => p.UpdatePseudoClasses());
+        IsVisibleProperty.Changed.AddClassHandler<VelaProgress>((p, _) => p.UpdatePseudoClasses());
     }
 
     public VelaProgress()
@@ -94,10 +101,43 @@ public class VelaProgress : TemplatedControl
         SyncProgress(animate: false);
     }
 
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        _attached = true;
+        _hasEffectiveViewport = true;
+        _suspension?.Dispose();
+        _suspension = VelaTopLevelSuspension.Subscribe(this, OnRenderSuspensionChanged, out _renderSuspended);
+        EffectiveViewportChanged += OnEffectiveViewportChanged;
+        UpdatePseudoClasses();
+    }
+
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        _attached = false;
+        _suspension?.Dispose();
+        _suspension = null;
+        _renderSuspended = false;
+        EffectiveViewportChanged -= OnEffectiveViewportChanged;
+        UpdatePseudoClasses();
         base.OnDetachedFromVisualTree(e);
         _runner.Stop();
+    }
+
+    private void OnRenderSuspensionChanged(bool suspended)
+    {
+        _renderSuspended = suspended;
+        UpdatePseudoClasses();
+    }
+
+    private void OnEffectiveViewportChanged(object? sender, EffectiveViewportChangedEventArgs e)
+    {
+        var visibleInViewport = e.EffectiveViewport.Width > 0 && e.EffectiveViewport.Height > 0;
+        if (_hasEffectiveViewport != visibleInViewport)
+        {
+            _hasEffectiveViewport = visibleInViewport;
+            UpdatePseudoClasses();
+        }
     }
 
     private double ComputeRatio()
@@ -150,5 +190,6 @@ public class VelaProgress : TemplatedControl
         var isComplete = !IsIndeterminate && ComputeRatio() >= 1.0 - 1e-6;
         PseudoClasses.Set(":complete", isComplete);
         PseudoClasses.Set(":indeterminate", IsIndeterminate);
+        PseudoClasses.Set(":paused", !_attached || !IsVisible || !_hasEffectiveViewport || _renderSuspended);
     }
 }

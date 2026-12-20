@@ -20,7 +20,9 @@ public sealed class VelaLiquidGlassLens : Control
 {
     internal const double MinOpacity = 0.01;
     private VelaGlassInteractionState? _interaction;
+    private IDisposable? _suspension;
     private bool _suspended;
+    private bool _renderSuspended;
 
     public static readonly StyledProperty<CornerRadius> CornerRadiusProperty =
         Border.CornerRadiusProperty.AddOwner<VelaLiquidGlassLens>();
@@ -66,6 +68,8 @@ public sealed class VelaLiquidGlassLens : Control
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
+        _suspension?.Dispose();
+        _suspension = VelaTopLevelSuspension.Subscribe(this, OnRenderSuspensionChanged, out _renderSuspended);
         if (TopLevel.GetTopLevel(this) is { } top)
         {
             _interaction = VelaGlassInteractionState.For(top);
@@ -76,10 +80,22 @@ public sealed class VelaLiquidGlassLens : Control
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        _suspension?.Dispose();
+        _suspension = null;
+        _renderSuspended = false;
         if (_interaction is not null)
             _interaction.Changed -= OnInteractionChanged;
         _interaction = null;
         base.OnDetachedFromVisualTree(e);
+    }
+
+    private void OnRenderSuspensionChanged(bool suspended)
+    {
+        if (_renderSuspended == suspended)
+            return;
+        _renderSuspended = suspended;
+        if (!suspended)
+            InvalidateVisual();
     }
 
     private void OnInteractionChanged(object? sender, EventArgs e)
@@ -104,7 +120,7 @@ public sealed class VelaLiquidGlassLens : Control
 
     public override void Render(DrawingContext context)
     {
-        if (!IsEffectivelyVisible || Opacity <= MinOpacity || !EnableRefraction || Bounds.Width <= 1 || Bounds.Height <= 1)
+        if (_renderSuspended || !IsEffectivelyVisible || Opacity <= MinOpacity || !EnableRefraction || Bounds.Width <= 1 || Bounds.Height <= 1)
             return;
 
         var isDark = ActualThemeVariant == ThemeVariant.Dark;
@@ -498,6 +514,8 @@ public class VelaLiquidGlass : ContentControl, IVelaBackdropCacheOwner
 
     private Border? _backdropHost;
     private bool _backdropSuspended;
+    private IDisposable? _suspension;
+    private bool _renderSuspended;
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
@@ -518,13 +536,24 @@ public class VelaLiquidGlass : ContentControl, IVelaBackdropCacheOwner
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
+        _suspension?.Dispose();
+        _suspension = VelaTopLevelSuspension.Subscribe(this, OnRenderSuspensionChanged, out _renderSuspended);
         SyncBlurEffect();
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        _suspension?.Dispose();
+        _suspension = null;
+        _renderSuspended = false;
         base.OnDetachedFromVisualTree(e);
         VelaBackdropCacheHelper.Release(_backdropHost);
+    }
+
+    private void OnRenderSuspensionChanged(bool suspended)
+    {
+        _renderSuspended = suspended;
+        SyncBlurEffect();
     }
 
     void IVelaBackdropCacheOwner.SuspendBackdropCache()
@@ -545,7 +574,7 @@ public class VelaLiquidGlass : ContentControl, IVelaBackdropCacheOwner
         var opaque = Opacity > VelaLiquidGlassLens.MinOpacity;
         if (_backdropHost.IsVisible != opaque)
             _backdropHost.IsVisible = opaque;
-        var enabled = opaque && IsVisible && !_backdropSuspended && VisualRoot is not null && BlurRadius > 0.1;
+        var enabled = opaque && IsVisible && !_backdropSuspended && !_renderSuspended && VisualRoot is not null && BlurRadius > 0.1;
         VelaBackdropCacheHelper.ApplyBlur(_backdropHost, enabled, BlurRadius);
     }
 }
