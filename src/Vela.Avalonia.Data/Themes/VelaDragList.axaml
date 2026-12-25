@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="using:Vela.Avalonia.Controls">
+                    xmlns:controls="using:Vela.Avalonia.Controls"
+                    xmlns:motion="using:Vela.Avalonia.Motion">
 
   <ControlTheme x:Key="{x:Type controls:VelaDragItem}" TargetType="controls:VelaDragItem">
     <Setter Property="Background" Value="Transparent" />
@@ -48,8 +49,8 @@
                 Padding="{TemplateBinding Padding}">
           <Border.Transitions>
             <Transitions>
-              <BrushTransition Property="Background" Duration="0:0:0.14" />
-              <BrushTransition Property="BorderBrush" Duration="0:0:0.14" />
+              <motion:VelaBrushTransition Property="Background" Duration="0:0:0.14" />
+              <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.14" />
             </Transitions>
           </Border.Transitions>
 

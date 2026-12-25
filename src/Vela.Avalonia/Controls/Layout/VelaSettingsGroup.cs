@@ -36,6 +36,8 @@ public class VelaSettingsGroup : TemplatedControl
     protected override Type StyleKeyOverride => typeof(VelaSettingsGroup);
 
     private StackPanel? _rowsHost;
+    private readonly List<Control> _trackedItems = new();
+    private readonly List<Border> _dividers = new();
 
     public VelaSettingsGroup()
     {
@@ -45,6 +47,8 @@ public class VelaSettingsGroup : TemplatedControl
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
+        DetachTrackedItems();
+        _dividers.Clear();
         _rowsHost?.Children.Clear();
         _rowsHost = e.NameScope.Find<StackPanel>("PART_RowsHost");
         RebuildRows();
@@ -55,8 +59,24 @@ public class VelaSettingsGroup : TemplatedControl
         RebuildRows();
     }
 
+    private void DetachTrackedItems()
+    {
+        for (var i = 0; i < _trackedItems.Count; i++)
+            _trackedItems[i].PropertyChanged -= OnItemPropertyChanged;
+        _trackedItems.Clear();
+    }
+
+    private void OnItemPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (e.Property == IsVisibleProperty)
+            SyncDividerVisibility();
+    }
+
     private void RebuildRows()
     {
+        DetachTrackedItems();
+        _dividers.Clear();
+
         if (_rowsHost is null)
             return;
 
@@ -65,27 +85,47 @@ public class VelaSettingsGroup : TemplatedControl
         {
             if (i > 0)
             {
-                _rowsHost.Children.Add(new Border
+                var divider = new Border
                 {
                     Height = 1,
                     Margin = new Thickness(16, 0),
                     [!Border.BackgroundProperty] = VelaResourceBinding.Create("VelaBorderSubtleBrush"),
-                });
+                };
+                _dividers.Add(divider);
+                _rowsHost.Children.Add(divider);
             }
 
             var item = Items[i];
             if (item.Parent is Panel oldPanel)
                 oldPanel.Children.Remove(item);
+            item.PropertyChanged += OnItemPropertyChanged;
+            _trackedItems.Add(item);
             _rowsHost.Children.Add(item);
+        }
+
+        SyncDividerVisibility();
+    }
+
+    private void SyncDividerVisibility()
+    {
+        var seenVisible = false;
+        for (var i = 0; i < Items.Count; i++)
+        {
+            var isVisible = Items[i].IsVisible;
+            if (i > 0 && i - 1 < _dividers.Count)
+                _dividers[i - 1].IsVisible = seenVisible && isVisible;
+            if (isVisible)
+                seenVisible = true;
         }
     }
 }
 
 /// <summary>
 /// Individual preference row inside <see cref="VelaSettingsGroup"/> with optional icon tile,
-/// title, subtitle description, trailing control slot, and optional click navigation.
+/// title, subtitle description, trailing control slot, optional responsive narrow stacking,
+/// and optional click navigation.
 /// </summary>
-[PseudoClasses(":clickable", ":pressed")]
+[PseudoClasses(":clickable", ":pressed", ":compact")]
 public class VelaSettingsRow : TemplatedControl
 {
     public static readonly StyledProperty<Geometry?> IconProperty =
@@ -112,6 +152,16 @@ public class VelaSettingsRow : TemplatedControl
     public static readonly StyledProperty<object?> CommandParameterProperty =
         AvaloniaProperty.Register<VelaSettingsRow, object?>(nameof(CommandParameter));
 
+    /// <summary>
+    /// Width threshold (in DIPs) below which the row applies the <c>:compact</c> pseudo-class
+    /// and stacks trailing <see cref="Content"/> onto a second row. Set to <c>0</c> (default) to disable.
+    /// </summary>
+    public static readonly StyledProperty<double> CompactBreakpointProperty =
+        AvaloniaProperty.Register<VelaSettingsRow, double>(
+            nameof(CompactBreakpoint),
+            0.0,
+            coerce: static (_, v) => double.IsNaN(v) || v < 0.0 ? 0.0 : v);
+
     public Geometry? Icon { get => GetValue(IconProperty); set => SetValue(IconProperty, value); }
     public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
     public string? Description { get => GetValue(DescriptionProperty); set => SetValue(DescriptionProperty, value); }
@@ -123,6 +173,7 @@ public class VelaSettingsRow : TemplatedControl
     public bool ShowChevron { get => GetValue(ShowChevronProperty); set => SetValue(ShowChevronProperty, value); }
     public ICommand? Command { get => GetValue(CommandProperty); set => SetValue(CommandProperty, value); }
     public object? CommandParameter { get => GetValue(CommandParameterProperty); set => SetValue(CommandParameterProperty, value); }
+    public double CompactBreakpoint { get => GetValue(CompactBreakpointProperty); set => SetValue(CompactBreakpointProperty, value); }
 
     public event EventHandler? Click;
 
@@ -131,12 +182,40 @@ public class VelaSettingsRow : TemplatedControl
     static VelaSettingsRow()
     {
         IsClickableProperty.Changed.AddClassHandler<VelaSettingsRow>((r, _) => r.UpdatePseudoClasses());
+        CompactBreakpointProperty.Changed.AddClassHandler<VelaSettingsRow>((r, _) => r.UpdateCompactState(r.Bounds.Width));
     }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
         UpdatePseudoClasses();
+        UpdateCompactState(Bounds.Width);
+    }
+
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        if (double.IsFinite(availableSize.Width) && availableSize.Width > 0)
+            UpdateCompactState(availableSize.Width);
+        return base.MeasureOverride(availableSize);
+    }
+
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        if (double.IsFinite(finalSize.Width) && finalSize.Width > 0)
+            UpdateCompactState(finalSize.Width);
+        return base.ArrangeOverride(finalSize);
+    }
+
+    internal static bool ResolveCompact(double width, double breakpoint)
+        => breakpoint > 0.0
+        && double.IsFinite(breakpoint)
+        && width > 0.0
+        && double.IsFinite(width)
+        && width < breakpoint;
+
+    private void UpdateCompactState(double width)
+    {
+        PseudoClasses.Set(":compact", ResolveCompact(width, CompactBreakpoint));
     }
 
     private void UpdatePseudoClasses()

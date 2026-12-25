@@ -13,8 +13,8 @@
                   MinHeight="{StaticResource VelaControlHeightSm}"
                   Padding="12,0"
                   CornerRadius="12"
-                  Background="{DynamicResource VelaSurfaceBrush}"
-                  BorderBrush="{DynamicResource VelaBorderBrush}"
+                  Background="{DynamicResource VelaControlSurfaceBrush}"
+                  BorderBrush="{DynamicResource VelaControlBorderBrush}"
                   BorderThickness="1"
                   Foreground="{DynamicResource VelaForegroundBrush}"
                   FontSize="{StaticResource VelaTextSm}"
@@ -71,12 +71,12 @@
     </Setter>
 
     <Style Selector="^ /template/ Button#PART_Trigger:pointerover">
-      <Setter Property="Background" Value="{DynamicResource VelaSurfaceMutedBrush}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderStrongBrush}" />
+      <Setter Property="Background" Value="{DynamicResource VelaControlHoverBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderHoverBrush}" />
     </Style>
     <Style Selector="^:open /template/ Button#PART_Trigger">
-      <Setter Property="Background" Value="{DynamicResource VelaSurfaceMutedBrush}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderStrongBrush}" />
+      <Setter Property="Background" Value="{DynamicResource VelaControlHoverBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderHoverBrush}" />
     </Style>
   </ControlTheme>
 

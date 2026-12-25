@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="using:Vela.Avalonia.Controls">
+                    xmlns:controls="using:Vela.Avalonia.Controls"
+                    xmlns:motion="using:Vela.Avalonia.Motion">
 
   <ControlTheme x:Key="{x:Type controls:VelaSettingsGroup}" TargetType="controls:VelaSettingsGroup">
     <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -41,7 +42,7 @@
   </ControlTheme>
 
   <ControlTheme x:Key="{x:Type controls:VelaSettingsRow}" TargetType="controls:VelaSettingsRow">
-    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Background" Value="{DynamicResource VelaTransparentBrush}" />
     <Setter Property="Padding" Value="16,13" />
     <Setter Property="MinHeight" Value="54" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -53,13 +54,18 @@
                 MinHeight="{TemplateBinding MinHeight}">
           <Border.Transitions>
             <Transitions>
-              <BrushTransition Property="Background" Duration="0:0:0.14" />
+              <motion:VelaBrushTransition Property="Background" Duration="0:0:0.14" />
             </Transitions>
           </Border.Transitions>
 
-          <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="14">
+          <Grid x:Name="PART_Layout"
+                ColumnDefinitions="Auto,*,Auto,Auto"
+                RowDefinitions="Auto,Auto"
+                ColumnSpacing="14">
             <!-- Optional Leading Icon Tile -->
-            <Border Grid.Column="0"
+            <Border x:Name="PART_IconTile"
+                    Grid.Row="0"
+                    Grid.Column="0"
                     Width="32"
                     Height="32"
                     CornerRadius="9"
@@ -77,7 +83,9 @@
             </Border>
 
             <!-- Title + Subtitle -->
-            <StackPanel Grid.Column="1"
+            <StackPanel x:Name="PART_TextStack"
+                        Grid.Row="0"
+                        Grid.Column="1"
                         Spacing="2"
                         VerticalAlignment="Center">
               <TextBlock Text="{TemplateBinding Title}"
@@ -93,13 +101,18 @@
             </StackPanel>
 
             <!-- Trailing Action / Control Slot -->
-            <ContentPresenter Grid.Column="2"
+            <ContentPresenter x:Name="PART_Content"
+                              Grid.Row="0"
+                              Grid.Column="2"
                               Content="{TemplateBinding Content}"
                               VerticalAlignment="Center"
-                              HorizontalAlignment="Right" />
+                              HorizontalAlignment="Right"
+                              IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}" />
 
             <!-- Optional Disclosure Chevron -->
-            <PathIcon Grid.Column="3"
+            <PathIcon x:Name="PART_Chevron"
+                      Grid.Row="0"
+                      Grid.Column="3"
                       Width="14"
                       Height="14"
                       Margin="-4,0,0,0"
@@ -111,6 +124,17 @@
         </Border>
       </ControlTemplate>
     </Setter>
+
+    <Style Selector="^:compact /template/ StackPanel#PART_TextStack">
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector="^:compact /template/ ContentPresenter#PART_Content">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="4" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Margin" Value="0,10,0,0" />
+    </Style>
 
     <Style Selector="^:clickable:pointerover /template/ Border#PART_Root">
       <Setter Property="Background" Value="{DynamicResource VelaSurfaceMutedBrush}" />

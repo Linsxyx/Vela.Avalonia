@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="using:Vela.Avalonia.Controls">
+                    xmlns:controls="using:Vela.Avalonia.Controls"
+                    xmlns:motion="using:Vela.Avalonia.Motion">
 
   <ControlTheme x:Key="{x:Type controls:VelaTreeTable}" TargetType="controls:VelaTreeTable">
     <Setter Property="Background" Value="{DynamicResource VelaSurfaceBrush}" />
@@ -92,7 +93,7 @@
     <Style Selector="^ /template/ StackPanel#PART_HeaderPanel Border.vela-table-header-cell">
       <Setter Property="Transitions">
         <Transitions>
-          <BrushTransition Property="Background" Duration="0:0:0.12" />
+          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.12" />
         </Transitions>
       </Setter>
     </Style>

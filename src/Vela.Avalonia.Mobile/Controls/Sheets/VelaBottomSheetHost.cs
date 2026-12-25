@@ -87,9 +87,14 @@ public class VelaBottomSheetHost : ContentControl
     /// <summary>Opens an action list. Pass a null cancel label to omit the cancel row.</summary>
     public void ShowActionSheet(IEnumerable<VelaActionSheetItem> items, Control? headerContent = null,
         string? cancelText = "Cancel", VelaBottomSheetOptions? options = null, Action? onClosed = null)
+        => ShowActionSheet(items, headerContent, cancelText, columns: 1, options, onClosed);
+
+    /// <summary>Opens an action list with the specified column count. Pass a null cancel label to omit the cancel row.</summary>
+    public void ShowActionSheet(IEnumerable<VelaActionSheetItem> items, Control? headerContent,
+        string? cancelText, int columns, VelaBottomSheetOptions? options = null, Action? onClosed = null)
     {
         ArgumentNullException.ThrowIfNull(items);
-        var sheet = new VelaActionSheet { HeaderContent = headerContent, CancelText = cancelText };
+        var sheet = new VelaActionSheet { HeaderContent = headerContent, CancelText = cancelText, Columns = columns };
         foreach (var item in items)
             sheet.Items.Add(item);
         Show(sheet, options, () =>

@@ -1,6 +1,18 @@
 namespace Vela.Avalonia.Tokens;
 
 /// <summary>
+/// Controls the global surface chrome profile applied by <see cref="VelaTheme"/>.
+/// </summary>
+public enum VelaSurfaceProfile
+{
+    /// <summary>Clean opaque surface palette (default, 100% backward compatible).</summary>
+    Opaque,
+
+    /// <summary>Translucent ambient control, hover, track, and border palette tuned for ambient shader or wallpaper backdrops.</summary>
+    Ambient,
+}
+
+/// <summary>
 /// Unified surface material mode supported across Vela overlay and chrome controls.
 /// </summary>
 public enum VelaSurfaceMaterial

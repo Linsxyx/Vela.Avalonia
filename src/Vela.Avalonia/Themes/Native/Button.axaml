@@ -10,9 +10,9 @@
     <Setter Property="Padding" Value="16,0" />
     <Setter Property="CornerRadius" Value="{StaticResource VelaRadiusControl}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="Background" Value="{DynamicResource VelaSurfaceBrush}" />
+    <Setter Property="Background" Value="{DynamicResource VelaControlSurfaceBrush}" />
     <Setter Property="Foreground" Value="{DynamicResource VelaForegroundBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderBrush}" />
     <Setter Property="FontSize" Value="{StaticResource VelaTextSm}" />
     <Setter Property="FontWeight" Value="Medium" />
     <Setter Property="Cursor" Value="Hand" />
@@ -33,8 +33,8 @@
                 BoxShadow="0 0 0 0 Transparent">
           <Border.Transitions>
             <Transitions>
-              <BrushTransition Property="Background" Duration="0:0:0.16" />
-              <BrushTransition Property="BorderBrush" Duration="0:0:0.16" />
+              <motion:VelaBrushTransition Property="Background" Duration="0:0:0.16" />
+              <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.16" />
               <DoubleTransition Property="Opacity" Duration="0:0:0.16" />
             </Transitions>
           </Border.Transitions>
@@ -79,7 +79,8 @@
 
     <!-- Default (Secondary) interaction states -->
     <Style Selector="^:pointerover /template/ Border#PART_Border">
-      <Setter Property="Background" Value="{DynamicResource VelaSurfaceMutedBrush}" />
+      <Setter Property="Background" Value="{DynamicResource VelaControlHoverBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderHoverBrush}" />
       <Setter Property="BoxShadow" Value="{DynamicResource VelaShadowResting}" />
     </Style>
     <Style Selector="^:disabled">
@@ -123,22 +124,23 @@
 
     <!-- Secondary variant (explicit) -->
     <Style Selector="^.secondary">
-      <Setter Property="Background" Value="{DynamicResource VelaSurfaceBrush}" />
+      <Setter Property="Background" Value="{DynamicResource VelaControlSurfaceBrush}" />
       <Setter Property="Foreground" Value="{DynamicResource VelaForegroundBrush}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderBrush}" />
     </Style>
 
     <!-- Ghost variant -->
     <Style Selector="^.ghost">
-      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Background" Value="{DynamicResource VelaTransparentBrush}" />
       <Setter Property="Foreground" Value="{DynamicResource VelaTextSecondaryBrush}" />
-      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="{DynamicResource VelaTransparentBrush}" />
     </Style>
     <Style Selector="^.ghost:pointerover">
       <Setter Property="Foreground" Value="{DynamicResource VelaForegroundBrush}" />
     </Style>
     <Style Selector="^.ghost:pointerover /template/ Border#PART_Border">
       <Setter Property="Background" Value="{DynamicResource VelaSurfaceMutedBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource VelaTransparentBrush}" />
       <Setter Property="BoxShadow" Value="0 0 0 0 Transparent" />
     </Style>
 

@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="using:Vela.Avalonia.Controls">
+                    xmlns:controls="using:Vela.Avalonia.Controls"
+                    xmlns:motion="using:Vela.Avalonia.Motion">
 
   <!-- Quiet section heading ("Workspace", "Pinned") -> folds into centered hairline in compact rail -->
   <ControlTheme x:Key="{x:Type controls:VelaNavSectionHeader}" TargetType="controls:VelaNavSectionHeader">
@@ -40,13 +41,13 @@
         <StackPanel Spacing="0">
           <Border x:Name="PART_RowBorder"
                   Height="34"
-                  Background="Transparent"
+                  Background="{DynamicResource VelaTransparentBrush}"
                   CornerRadius="9"
                   Cursor="Hand"
                   ClipToBounds="True">
             <Border.Transitions>
               <Transitions>
-                <BrushTransition Property="Background" Duration="0:0:0.12" />
+                <motion:VelaBrushTransition Property="Background" Duration="0:0:0.12" />
               </Transitions>
             </Border.Transitions>
 

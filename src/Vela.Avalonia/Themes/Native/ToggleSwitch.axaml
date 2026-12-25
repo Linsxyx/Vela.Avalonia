@@ -22,7 +22,7 @@
                     Background="{DynamicResource VelaControlTrackBrush}">
               <Border.Transitions>
                 <Transitions>
-                  <BrushTransition Property="Background" Duration="0:0:0.16" />
+                  <motion:VelaBrushTransition Property="Background" Duration="0:0:0.16" />
                 </Transitions>
               </Border.Transitions>
             </Border>
@@ -46,7 +46,7 @@
                       BoxShadow="{DynamicResource VelaControlThumbShadow}">
                 <Border.Transitions>
                   <Transitions>
-                    <BrushTransition Property="Background" Duration="0:0:0.24" />
+                    <motion:VelaBrushTransition Property="Background" Duration="0:0:0.24" />
                   </Transitions>
                 </Border.Transitions>
               </Border>

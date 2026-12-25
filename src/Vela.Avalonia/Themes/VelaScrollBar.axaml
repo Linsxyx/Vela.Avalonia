@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:motion="using:Vela.Avalonia.Motion">
 
   <!-- Clean, thin Arc-inspired overlay ScrollBar (quiet pill thumb, zero bulky arrows) -->
   <ControlTheme x:Key="VelaScrollThumbTheme" TargetType="Thumb">
@@ -9,7 +10,7 @@
     <Setter Property="Transitions">
       <Transitions>
         <DoubleTransition Property="Opacity" Duration="0:0:0.16" />
-        <BrushTransition Property="Background" Duration="0:0:0.16" />
+        <motion:VelaBrushTransition Property="Background" Duration="0:0:0.16" />
       </Transitions>
     </Setter>
     <Setter Property="Template">

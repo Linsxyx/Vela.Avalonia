@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="using:Vela.Avalonia.Controls">
+                    xmlns:controls="using:Vela.Avalonia.Controls"
+                    xmlns:motion="using:Vela.Avalonia.Motion">
 
   <ControlTheme x:Key="{x:Type controls:VelaAccordion}" TargetType="controls:VelaAccordion">
     <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderBrush}" />
@@ -28,7 +29,7 @@
                 BorderThickness="{TemplateBinding BorderThickness}">
           <StackPanel>
             <Button x:Name="PART_Trigger"
-                    Background="Transparent"
+                    Background="{DynamicResource VelaTransparentBrush}"
                     BorderThickness="0"
                     Padding="{TemplateBinding HeaderPadding}"
                     HorizontalAlignment="Stretch"
@@ -42,7 +43,7 @@
                           Padding="{TemplateBinding Padding}">
                     <Border.Transitions>
                       <Transitions>
-                        <BrushTransition Property="Background" Duration="0:0:0.12" />
+                        <motion:VelaBrushTransition Property="Background" Duration="0:0:0.12" />
                       </Transitions>
                     </Border.Transitions>
                     <ContentPresenter Content="{TemplateBinding Content}" />

@@ -46,6 +46,7 @@ public static class VelaListAssist
 
     static VelaListAssist()
     {
+        TemplatedControl.TemplateAppliedEvent.AddClassHandler<ListBox>((lb, _) => EnsureState(lb).Sync());
         VariantProperty.Changed.AddClassHandler<ListBox>((lb, _) => EnsureState(lb).Sync());
         DensityProperty.Changed.AddClassHandler<ListBox>((lb, _) => EnsureState(lb).Sync());
         ShowSelectionIndicatorProperty.Changed.AddClassHandler<ListBox>((lb, _) => EnsureState(lb).Sync());

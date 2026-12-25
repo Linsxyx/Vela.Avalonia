@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
@@ -23,7 +24,8 @@ public sealed class VelaActionSheetItem
     public Action? OnClick { get; init; }
 }
 
-/// <summary>A scrollable action list with an optional preview and a separate cancel button.</summary>
+/// <summary>A scrollable action list with an optional preview, optional multi-column grid layout, and a separate cancel button.</summary>
+[PseudoClasses(":grid")]
 public class VelaActionSheet : TemplatedControl
 {
     public static readonly StyledProperty<Control?> HeaderContentProperty =
@@ -32,8 +34,19 @@ public class VelaActionSheet : TemplatedControl
     public static readonly StyledProperty<string?> CancelTextProperty =
         AvaloniaProperty.Register<VelaActionSheet, string?>(nameof(CancelText), "Cancel");
 
+    /// <summary>
+    /// Number of columns for arranging action buttons. Defaults to <c>1</c> (vertical list);
+    /// values greater than <c>1</c> arrange actions in a <see cref="UniformGrid"/> with that many columns.
+    /// </summary>
+    public static readonly StyledProperty<int> ColumnsProperty =
+        AvaloniaProperty.Register<VelaActionSheet, int>(
+            nameof(Columns),
+            1,
+            coerce: static (_, v) => Math.Max(1, v));
+
     public Control? HeaderContent { get => GetValue(HeaderContentProperty); set => SetValue(HeaderContentProperty, value); }
     public string? CancelText { get => GetValue(CancelTextProperty); set => SetValue(CancelTextProperty, value); }
+    public int Columns { get => GetValue(ColumnsProperty); set => SetValue(ColumnsProperty, value); }
 
     [Content]
     public ObservableCollection<VelaActionSheetItem> Items { get; } = new();
@@ -67,17 +80,108 @@ public class VelaActionSheet : TemplatedControl
         base.OnPropertyChanged(change);
         if (change.Property == HeaderContentProperty && _header is not null)
             _header.Child = HeaderContent;
+        else if (change.Property == ColumnsProperty)
+            RebuildActions();
     }
 
     private void OnCancel(object? sender, RoutedEventArgs e) => this.FindAncestorOfType<VelaBottomSheetHost>()?.Close();
 
     private void RebuildActions()
     {
+        var columns = Math.Max(1, Columns);
+        var isGrid = columns > 1;
+        PseudoClasses.Set(":grid", isGrid);
+
         if (_items is null)
             return;
 
         _items.Children.Clear();
+
+        Panel targetHost;
+        if (_items is UniformGrid existingGrid)
+        {
+            existingGrid.Columns = columns;
+            targetHost = existingGrid;
+        }
+        else if (isGrid)
+        {
+            var grid = new UniformGrid { Columns = columns };
+            _items.Children.Add(grid);
+            targetHost = grid;
+        }
+        else
+        {
+            targetHost = _items;
+        }
+
         foreach (var item in Items)
+            targetHost.Children.Add(BuildActionButton(item, isGrid));
+    }
+
+    private Button BuildActionButton(VelaActionSheetItem item, bool isGrid)
+    {
+        Button button;
+        if (isGrid)
+        {
+            var tile = new StackPanel
+            {
+                Orientation = Orientation.Vertical,
+                Spacing = 4,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+            };
+
+            if (item.Icon is not null)
+            {
+                tile.Children.Add(new PathIcon
+                {
+                    Data = item.Icon,
+                    Width = 20,
+                    Height = 20,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                });
+            }
+
+            tile.Children.Add(new TextBlock
+            {
+                Text = item.Title,
+                FontWeight = FontWeight.Medium,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                TextAlignment = TextAlignment.Center,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+            });
+
+            if (!string.IsNullOrEmpty(item.Subtitle))
+            {
+                tile.Children.Add(new TextBlock
+                {
+                    Text = item.Subtitle,
+                    FontSize = 11.5,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    TextAlignment = TextAlignment.Center,
+                    TextTrimming = TextTrimming.CharacterEllipsis,
+                    [!TextBlock.ForegroundProperty] = VelaResourceBinding.Create("VelaTextSecondaryBrush"),
+                });
+            }
+
+            button = new Button
+            {
+                MinHeight = 52,
+                Margin = new Thickness(4),
+                Padding = new Thickness(10, 8),
+                CornerRadius = new CornerRadius(14),
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                HorizontalContentAlignment = HorizontalAlignment.Center,
+                VerticalContentAlignment = VerticalAlignment.Center,
+                IsEnabled = item.IsEnabled,
+                Command = item.Command,
+                Content = tile,
+                [!BackgroundProperty] = VelaResourceBinding.Create("VelaSurfaceMutedBrush"),
+                [!ForegroundProperty] = VelaResourceBinding.Create(item.IsDestructive ? "VelaDangerBrush" : "VelaForegroundBrush"),
+                [!ThemeProperty] = VelaResourceBinding.Create("VelaIconButtonTheme"),
+            };
+        }
+        else
         {
             var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12 };
             if (item.Icon is not null)
@@ -96,7 +200,7 @@ public class VelaActionSheet : TemplatedControl
             }
             row.Children.Add(labels);
 
-            var button = new Button
+            button = new Button
             {
                 MinHeight = 48,
                 Padding = new Thickness(12, 8),
@@ -108,12 +212,13 @@ public class VelaActionSheet : TemplatedControl
                 [!ForegroundProperty] = VelaResourceBinding.Create(item.IsDestructive ? "VelaDangerBrush" : "VelaForegroundBrush"),
                 [!ThemeProperty] = VelaResourceBinding.Create("VelaIconButtonTheme"),
             };
-            button.Click += (_, _) =>
-            {
-                this.FindAncestorOfType<VelaBottomSheetHost>()?.Close();
-                item.OnClick?.Invoke();
-            };
-            _items.Children.Add(button);
         }
+
+        button.Click += (_, _) =>
+        {
+            this.FindAncestorOfType<VelaBottomSheetHost>()?.Close();
+            item.OnClick?.Invoke();
+        };
+        return button;
     }
 }

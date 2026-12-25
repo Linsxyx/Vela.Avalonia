@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:motion="using:Vela.Avalonia.Motion"
                     xmlns:primitives="using:Vela.Avalonia.Primitives">
 
   <ControlTheme x:Key="{x:Type CheckBox}" TargetType="CheckBox">
@@ -15,12 +16,12 @@
           <Grid Width="18" Height="18" VerticalAlignment="Top" Margin="0,2,0,0">
             <Border x:Name="PART_Box"
                     CornerRadius="5.5"
-                    Background="{DynamicResource VelaSurfaceBrush}"
+                    Background="{DynamicResource VelaControlSurfaceBrush}"
                     BorderBrush="{DynamicResource VelaBorderStrongBrush}"
                     BorderThickness="1.25">
               <Border.Transitions>
                 <Transitions>
-                  <BrushTransition Property="BorderBrush" Duration="0:0:0.14" />
+                  <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.14" />
                 </Transitions>
               </Border.Transitions>
             </Border>

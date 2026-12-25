@@ -1,13 +1,14 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:chrome="clr-namespace:Avalonia.Controls.Chrome;assembly=Avalonia.Controls"
-                    xmlns:controls="using:Vela.Avalonia.Controls">
+                    xmlns:controls="using:Vela.Avalonia.Controls"
+                    xmlns:motion="using:Vela.Avalonia.Motion">
 
   <ControlTheme x:Key="VelaCaptionButtonTheme" TargetType="Button">
     <Setter Property="Width" Value="34" />
     <Setter Property="Height" Value="28" />
     <Setter Property="CornerRadius" Value="7" />
-    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Background" Value="{DynamicResource VelaTransparentBrush}" />
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Foreground" Value="{DynamicResource VelaTextSecondaryBrush}" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -20,7 +21,7 @@
                 CornerRadius="{TemplateBinding CornerRadius}">
           <Border.Transitions>
             <Transitions>
-              <BrushTransition Property="Background" Duration="0:0:0.12" />
+              <motion:VelaBrushTransition Property="Background" Duration="0:0:0.12" />
             </Transitions>
           </Border.Transitions>
           <ContentPresenter Content="{TemplateBinding Content}"
@@ -29,10 +30,10 @@
         </Border>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^:pointerover /template/ Border#PART_Bg">
+    <Style Selector="^:pointerover /template/ Border#PART_Bg, ^.snap-hover /template/ Border#PART_Bg">
       <Setter Property="Background" Value="{DynamicResource VelaSurfaceMutedBrush}" />
     </Style>
-    <Style Selector="^:pointerover">
+    <Style Selector="^:pointerover, ^.snap-hover">
       <Setter Property="Foreground" Value="{DynamicResource VelaForegroundBrush}" />
     </Style>
     <Style Selector="^.close:pointerover /template/ Border#PART_Bg">

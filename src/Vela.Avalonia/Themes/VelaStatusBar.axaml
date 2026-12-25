@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="using:Vela.Avalonia.Controls">
+                    xmlns:controls="using:Vela.Avalonia.Controls"
+                    xmlns:motion="using:Vela.Avalonia.Motion">
 
   <ControlTheme x:Key="{x:Type controls:VelaStatusBarSeparator}" TargetType="controls:VelaStatusBarSeparator">
     <Setter Property="Width" Value="1" />
@@ -15,7 +16,7 @@
   </ControlTheme>
 
   <ControlTheme x:Key="{x:Type controls:VelaStatusBarItem}" TargetType="controls:VelaStatusBarItem">
-    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Background" Value="{DynamicResource VelaTransparentBrush}" />
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Foreground" Value="{DynamicResource VelaTextSecondaryBrush}" />
     <Setter Property="FontSize" Value="11.5" />
@@ -32,7 +33,7 @@
                 Padding="{TemplateBinding Padding}">
           <Border.Transitions>
             <Transitions>
-              <BrushTransition Property="Background" Duration="0:0:0.12" />
+              <motion:VelaBrushTransition Property="Background" Duration="0:0:0.12" />
             </Transitions>
           </Border.Transitions>
           <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">

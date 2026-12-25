@@ -1,11 +1,12 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="using:Vela.Avalonia.Controls">
+                    xmlns:controls="using:Vela.Avalonia.Controls"
+                    xmlns:motion="using:Vela.Avalonia.Motion">
 
   <ControlTheme x:Key="{x:Type controls:VelaComboBox}" TargetType="controls:VelaComboBox">
     <Setter Property="Foreground" Value="{DynamicResource VelaForegroundBrush}" />
-    <Setter Property="Background" Value="{DynamicResource VelaSurfaceBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderBrush}" />
+    <Setter Property="Background" Value="{DynamicResource VelaControlSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="12" />
     <Setter Property="MinHeight" Value="40" />
@@ -29,8 +30,8 @@
                     Padding="11,0,8,0">
               <Border.Transitions>
                 <Transitions>
-                  <BrushTransition Property="Background" Duration="0:0:0.14" />
-                  <BrushTransition Property="BorderBrush" Duration="0:0:0.14" />
+                  <motion:VelaBrushTransition Property="Background" Duration="0:0:0.14" />
+                  <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.14" />
                 </Transitions>
               </Border.Transitions>
 
@@ -162,12 +163,15 @@
     </Setter>
 
     <Style Selector="^:pointerover /template/ Border#PART_Anchor">
-      <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderStrongBrush}" />
+      <Setter Property="Background" Value="{DynamicResource VelaInputHoverBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderHoverBrush}" />
     </Style>
     <Style Selector="^:focus-within /template/ Border#PART_Anchor">
+      <Setter Property="Background" Value="{DynamicResource VelaInputHoverBrush}" />
       <Setter Property="BorderBrush" Value="{DynamicResource VelaForegroundBrush}" />
     </Style>
     <Style Selector="^:open /template/ Border#PART_Anchor">
+      <Setter Property="Background" Value="{DynamicResource VelaInputHoverBrush}" />
       <Setter Property="BorderBrush" Value="{DynamicResource VelaForegroundBrush}" />
     </Style>
     <Style Selector="^:has-value /template/ Button#PART_ClearButton">

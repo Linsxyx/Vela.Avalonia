@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="using:Vela.Avalonia.Controls">
+                    xmlns:controls="using:Vela.Avalonia.Controls"
+                    xmlns:motion="using:Vela.Avalonia.Motion">
 
   <ControlTheme x:Key="{x:Type controls:VelaScrubInput}" TargetType="controls:VelaScrubInput">
     <Setter Property="MinWidth" Value="120" />
@@ -17,13 +18,13 @@
             <!-- Separate background shell layer so boundary strain never stretches text -->
             <Border x:Name="PART_Shell"
                     CornerRadius="10"
-                    Background="{DynamicResource VelaSurfaceMutedBrush}"
-                    BorderBrush="{DynamicResource VelaBorderBrush}"
+                    Background="{DynamicResource VelaControlTrackSurfaceBrush}"
+                    BorderBrush="{DynamicResource VelaControlBorderBrush}"
                     BorderThickness="1"
                     ClipToBounds="True">
               <Border.Transitions>
                 <Transitions>
-                  <BrushTransition Property="BorderBrush" Duration="0:0:0.14" />
+                  <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.14" />
                 </Transitions>
               </Border.Transitions>
 

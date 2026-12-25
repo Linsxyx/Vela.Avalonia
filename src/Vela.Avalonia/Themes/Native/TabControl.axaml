@@ -13,7 +13,7 @@
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Transitions">
       <Transitions>
-        <BrushTransition Property="Foreground" Duration="0:0:0.15" />
+        <motion:VelaBrushTransition Property="Foreground" Duration="0:0:0.15" />
       </Transitions>
     </Setter>
     <Setter Property="Template">
@@ -68,15 +68,15 @@
                   HorizontalAlignment="Left"
                   CornerRadius="12"
                   Padding="3"
-                  Background="{DynamicResource VelaSurfaceMutedBrush}"
-                  BorderBrush="{DynamicResource VelaBorderBrush}"
+                  Background="{DynamicResource VelaControlTrackSurfaceBrush}"
+                  BorderBrush="{DynamicResource VelaControlBorderBrush}"
                   BorderThickness="1">
             <Grid x:Name="PART_Track">
               <Canvas IsHitTestVisible="False">
                 <Border x:Name="PART_Indicator"
                         CornerRadius="9"
-                        Background="{DynamicResource VelaSurfaceBrush}"
-                        BorderBrush="{DynamicResource VelaBorderBrush}"
+                        Background="{DynamicResource VelaControlSelectedBrush}"
+                        BorderBrush="{DynamicResource VelaControlBorderBrush}"
                         BorderThickness="1"
                         BoxShadow="{DynamicResource VelaShadowResting}"
                         IsHitTestVisible="False" />

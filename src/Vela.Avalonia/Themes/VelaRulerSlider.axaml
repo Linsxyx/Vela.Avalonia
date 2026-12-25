@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="using:Vela.Avalonia.Controls">
+                    xmlns:controls="using:Vela.Avalonia.Controls"
+                    xmlns:motion="using:Vela.Avalonia.Motion">
 
   <ControlTheme x:Key="{x:Type controls:VelaRulerSlider}" TargetType="controls:VelaRulerSlider">
     <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -38,14 +39,14 @@
           <Border x:Name="PART_Viewport"
                   Height="62"
                   CornerRadius="14"
-                  Background="{DynamicResource VelaSurfaceMutedBrush}"
-                  BorderBrush="{DynamicResource VelaBorderBrush}"
+                  Background="{DynamicResource VelaControlTrackSurfaceBrush}"
+                  BorderBrush="{DynamicResource VelaControlBorderBrush}"
                   BorderThickness="1"
                   ClipToBounds="True"
                   Cursor="SizeWestEast">
             <Border.Transitions>
               <Transitions>
-                <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+                <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.15" />
               </Transitions>
             </Border.Transitions>
             <controls:VelaRulerTape x:Name="PART_Tape" />

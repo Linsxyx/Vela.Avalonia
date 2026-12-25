@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="using:Vela.Avalonia.Controls">
+                    xmlns:controls="using:Vela.Avalonia.Controls"
+                    xmlns:motion="using:Vela.Avalonia.Motion">
 
   <ControlTheme x:Key="{x:Type controls:VelaTagInput}" TargetType="controls:VelaTagInput">
     <Setter Property="Template">
@@ -16,13 +17,13 @@
                   MinHeight="42"
                   Padding="6"
                   CornerRadius="12"
-                  Background="{DynamicResource VelaSurfaceBrush}"
+                  Background="{DynamicResource VelaInputSurfaceBrush}"
                   BorderBrush="{DynamicResource VelaBorderStrongBrush}"
                   BorderThickness="1"
                   Cursor="Ibeam">
             <Border.Transitions>
               <Transitions>
-                <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+                <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.15" />
               </Transitions>
             </Border.Transitions>
 

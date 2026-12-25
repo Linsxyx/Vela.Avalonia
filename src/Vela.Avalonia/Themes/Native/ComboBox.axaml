@@ -9,7 +9,7 @@
     <Setter Property="Padding" Value="10,0" />
     <Setter Property="CornerRadius" Value="9" />
     <Setter Property="Foreground" Value="{DynamicResource VelaForegroundBrush}" />
-    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Background" Value="{DynamicResource VelaTransparentBrush}" />
     <Setter Property="FontSize" Value="{StaticResource VelaTextSm}" />
     <Setter Property="Cursor" Value="Hand" />
     <Setter Property="Template">
@@ -48,8 +48,8 @@
 
   <ControlTheme x:Key="{x:Type ComboBox}" TargetType="ComboBox">
     <Setter Property="Foreground" Value="{DynamicResource VelaForegroundBrush}" />
-    <Setter Property="Background" Value="{DynamicResource VelaSurfaceBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderBrush}" />
+    <Setter Property="Background" Value="{DynamicResource VelaControlSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="12" />
     <Setter Property="MinHeight" Value="40" />
@@ -80,8 +80,8 @@
                     Padding="{TemplateBinding Padding}">
               <Border.Transitions>
                 <Transitions>
-                  <BrushTransition Property="Background" Duration="0:0:0.14" />
-                  <BrushTransition Property="BorderBrush" Duration="0:0:0.14" />
+                  <motion:VelaBrushTransition Property="Background" Duration="0:0:0.14" />
+                  <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.14" />
                 </Transitions>
               </Border.Transitions>
 
@@ -153,12 +153,12 @@
     </Style>
 
     <Style Selector="^:pointerover /template/ Border#Background">
-      <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderStrongBrush}" />
-      <Setter Property="Background" Value="{DynamicResource VelaSurfaceMutedBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderHoverBrush}" />
+      <Setter Property="Background" Value="{DynamicResource VelaControlHoverBrush}" />
     </Style>
     <Style Selector="^:dropdownopen /template/ Border#Background">
-      <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderStrongBrush}" />
-      <Setter Property="Background" Value="{DynamicResource VelaSurfaceMutedBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderHoverBrush}" />
+      <Setter Property="Background" Value="{DynamicResource VelaControlHoverBrush}" />
     </Style>
     <Style Selector="^:disabled">
       <Setter Property="Opacity" Value="0.5" />

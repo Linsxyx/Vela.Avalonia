@@ -31,6 +31,26 @@
       <SolidColorBrush x:Key="VelaControlTrackHoverBrush" Color="{StaticResource VelaControlTrackHoverColor}" />
       <Color x:Key="VelaControlThumbColor">#FFFFFFFF</Color>
       <SolidColorBrush x:Key="VelaControlThumbBrush" Color="{StaticResource VelaControlThumbColor}" />
+      <Color x:Key="VelaTransparentColor">#00F4F4F4</Color>
+      <SolidColorBrush x:Key="VelaTransparentBrush" Color="{StaticResource VelaTransparentColor}" />
+      <Color x:Key="VelaControlSurfaceColor">#FFFFFFFF</Color>
+      <SolidColorBrush x:Key="VelaControlSurfaceBrush" Color="{StaticResource VelaControlSurfaceColor}" />
+      <Color x:Key="VelaControlHoverColor">#FFF4F4F4</Color>
+      <SolidColorBrush x:Key="VelaControlHoverBrush" Color="{StaticResource VelaControlHoverColor}" />
+      <Color x:Key="VelaControlSelectedColor">#FFFFFFFF</Color>
+      <SolidColorBrush x:Key="VelaControlSelectedBrush" Color="{StaticResource VelaControlSelectedColor}" />
+      <Color x:Key="VelaControlBorderColor">#FFE6E6E6</Color>
+      <SolidColorBrush x:Key="VelaControlBorderBrush" Color="{StaticResource VelaControlBorderColor}" />
+      <Color x:Key="VelaControlBorderHoverColor">#FFC4C4C4</Color>
+      <SolidColorBrush x:Key="VelaControlBorderHoverBrush" Color="{StaticResource VelaControlBorderHoverColor}" />
+      <Color x:Key="VelaControlTrackSurfaceColor">#FFF4F4F4</Color>
+      <SolidColorBrush x:Key="VelaControlTrackSurfaceBrush" Color="{StaticResource VelaControlTrackSurfaceColor}" />
+      <Color x:Key="VelaInputSurfaceColor">#FFFFFFFF</Color>
+      <SolidColorBrush x:Key="VelaInputSurfaceBrush" Color="{StaticResource VelaInputSurfaceColor}" />
+      <Color x:Key="VelaInputHoverColor">#FFFFFFFF</Color>
+      <SolidColorBrush x:Key="VelaInputHoverBrush" Color="{StaticResource VelaInputHoverColor}" />
+      <Color x:Key="VelaSkeletonColor">#FFE6E6E6</Color>
+      <SolidColorBrush x:Key="VelaSkeletonBrush" Color="{StaticResource VelaSkeletonColor}" />
       <Color x:Key="VelaToneTealColor">#FF007467</Color>
       <SolidColorBrush x:Key="VelaToneTealBrush" Color="{StaticResource VelaToneTealColor}" />
       <Color x:Key="VelaToneSkyColor">#FF136D9E</Color>
@@ -106,6 +126,26 @@
       <SolidColorBrush x:Key="VelaControlTrackHoverBrush" Color="{StaticResource VelaControlTrackHoverColor}" />
       <Color x:Key="VelaControlThumbColor">#FFF5F5F5</Color>
       <SolidColorBrush x:Key="VelaControlThumbBrush" Color="{StaticResource VelaControlThumbColor}" />
+      <Color x:Key="VelaTransparentColor">#00242424</Color>
+      <SolidColorBrush x:Key="VelaTransparentBrush" Color="{StaticResource VelaTransparentColor}" />
+      <Color x:Key="VelaControlSurfaceColor">#FF191919</Color>
+      <SolidColorBrush x:Key="VelaControlSurfaceBrush" Color="{StaticResource VelaControlSurfaceColor}" />
+      <Color x:Key="VelaControlHoverColor">#FF242424</Color>
+      <SolidColorBrush x:Key="VelaControlHoverBrush" Color="{StaticResource VelaControlHoverColor}" />
+      <Color x:Key="VelaControlSelectedColor">#FF191919</Color>
+      <SolidColorBrush x:Key="VelaControlSelectedBrush" Color="{StaticResource VelaControlSelectedColor}" />
+      <Color x:Key="VelaControlBorderColor">#FF2B2B2B</Color>
+      <SolidColorBrush x:Key="VelaControlBorderBrush" Color="{StaticResource VelaControlBorderColor}" />
+      <Color x:Key="VelaControlBorderHoverColor">#FF484848</Color>
+      <SolidColorBrush x:Key="VelaControlBorderHoverBrush" Color="{StaticResource VelaControlBorderHoverColor}" />
+      <Color x:Key="VelaControlTrackSurfaceColor">#FF242424</Color>
+      <SolidColorBrush x:Key="VelaControlTrackSurfaceBrush" Color="{StaticResource VelaControlTrackSurfaceColor}" />
+      <Color x:Key="VelaInputSurfaceColor">#FF191919</Color>
+      <SolidColorBrush x:Key="VelaInputSurfaceBrush" Color="{StaticResource VelaInputSurfaceColor}" />
+      <Color x:Key="VelaInputHoverColor">#FF191919</Color>
+      <SolidColorBrush x:Key="VelaInputHoverBrush" Color="{StaticResource VelaInputHoverColor}" />
+      <Color x:Key="VelaSkeletonColor">#FF2B2B2B</Color>
+      <SolidColorBrush x:Key="VelaSkeletonBrush" Color="{StaticResource VelaSkeletonColor}" />
       <Color x:Key="VelaToneTealColor">#FF37D5C1</Color>
       <SolidColorBrush x:Key="VelaToneTealBrush" Color="{StaticResource VelaToneTealColor}" />
       <Color x:Key="VelaToneSkyColor">#FF7CC4F0</Color>

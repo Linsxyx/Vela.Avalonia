@@ -1,6 +1,43 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="using:Vela.Avalonia.Controls">
+                    xmlns:controls="using:Vela.Avalonia.Controls"
+                    xmlns:motion="using:Vela.Avalonia.Motion">
+
+  <ControlTheme x:Key="VelaColorPickerTriggerTheme" TargetType="Button">
+    <Setter Property="Background" Value="{DynamicResource VelaControlSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="8,6,12,6" />
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="PART_Bg"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <Border.Transitions>
+            <Transitions>
+              <motion:VelaBrushTransition Property="Background" Duration="0:0:0.14" />
+              <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.14" />
+            </Transitions>
+          </Border.Transitions>
+          <ContentPresenter Content="{TemplateBinding Content}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#PART_Bg">
+      <Setter Property="Background" Value="{DynamicResource VelaControlHoverBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderHoverBrush}" />
+    </Style>
+  </ControlTheme>
 
   <ControlTheme x:Key="{x:Type controls:VelaColorPicker}" TargetType="controls:VelaColorPicker">
     <Setter Property="HorizontalAlignment" Value="Left" />
@@ -10,13 +47,7 @@
       <ControlTemplate>
         <Grid>
           <Button x:Name="PART_Trigger"
-                  Theme="{StaticResource VelaIconButtonTheme}"
-                  Background="{DynamicResource VelaSurfaceBrush}"
-                  BorderBrush="{DynamicResource VelaBorderBrush}"
-                  BorderThickness="1"
-                  CornerRadius="12"
-                  Padding="8,6,12,6"
-                  MinHeight="40">
+                  Theme="{StaticResource VelaColorPickerTriggerTheme}">
             <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
               <Border Width="24"
                       Height="24"
@@ -318,7 +349,7 @@
     </Style>
 
     <Style Selector="^:pointerover /template/ Button#PART_Trigger">
-      <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderStrongBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderHoverBrush}" />
     </Style>
     <Style Selector="^:open /template/ Button#PART_Trigger">
       <Setter Property="BorderBrush" Value="{DynamicResource VelaAccentBrush}" />

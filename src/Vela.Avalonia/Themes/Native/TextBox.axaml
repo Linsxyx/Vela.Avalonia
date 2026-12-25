@@ -1,10 +1,11 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:motion="using:Vela.Avalonia.Motion"
                     xmlns:primitives="using:Vela.Avalonia.Primitives">
 
   <ControlTheme x:Key="{x:Type TextBox}" TargetType="TextBox">
     <Setter Property="Foreground" Value="{DynamicResource VelaForegroundBrush}" />
-    <Setter Property="Background" Value="{DynamicResource VelaSurfaceBrush}" />
+    <Setter Property="Background" Value="{DynamicResource VelaInputSurfaceBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderStrongBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="12" />
@@ -35,8 +36,8 @@
                   Padding="{TemplateBinding Padding}">
             <Border.Transitions>
               <Transitions>
-                <BrushTransition Property="BorderBrush" Duration="0:0:0.16" />
-                <BrushTransition Property="Background" Duration="0:0:0.16" />
+                <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.16" />
+                <motion:VelaBrushTransition Property="Background" Duration="0:0:0.16" />
               </Transitions>
             </Border.Transitions>
 
@@ -151,9 +152,11 @@
 
     <!-- Hover / Focus / Error / Disabled -->
     <Style Selector="^:pointerover:not(.error) /template/ Border#PART_Border">
+      <Setter Property="Background" Value="{DynamicResource VelaInputHoverBrush}" />
       <Setter Property="BorderBrush" Value="{DynamicResource VelaForegroundBrush}" />
     </Style>
     <Style Selector="^:focus:not(.error) /template/ Border#PART_Border">
+      <Setter Property="Background" Value="{DynamicResource VelaInputHoverBrush}" />
       <Setter Property="BorderBrush" Value="{DynamicResource VelaForegroundBrush}" />
     </Style>
     <Style Selector="^.error /template/ Border#PART_Border">

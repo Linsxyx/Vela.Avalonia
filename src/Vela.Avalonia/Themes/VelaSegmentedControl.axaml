@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="using:Vela.Avalonia.Controls">
+                    xmlns:controls="using:Vela.Avalonia.Controls"
+                    xmlns:motion="using:Vela.Avalonia.Motion">
 
   <ControlTheme x:Key="{x:Type controls:VelaSegmentedItem}" TargetType="controls:VelaSegmentedItem">
     <Setter Property="MinHeight" Value="{StaticResource VelaControlHeightSm}" />
@@ -14,7 +15,7 @@
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="Transitions">
       <Transitions>
-        <BrushTransition Property="Foreground" Duration="0:0:0.16" />
+        <motion:VelaBrushTransition Property="Foreground" Duration="0:0:0.16" />
       </Transitions>
     </Setter>
     <Setter Property="Template">
@@ -39,8 +40,8 @@
   </ControlTheme>
 
   <ControlTheme x:Key="{x:Type controls:VelaSegmentedControl}" TargetType="controls:VelaSegmentedControl">
-    <Setter Property="Background" Value="{DynamicResource VelaSurfaceMutedBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderBrush}" />
+    <Setter Property="Background" Value="{DynamicResource VelaControlTrackSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="{StaticResource VelaRadiusControl}" />
     <Setter Property="Padding" Value="3" />
@@ -64,8 +65,8 @@
             <Grid x:Name="PART_Track">
               <Canvas IsHitTestVisible="False">
                 <Border x:Name="PART_Indicator"
-                        Background="{DynamicResource VelaSurfaceBrush}"
-                        BorderBrush="{DynamicResource VelaBorderBrush}"
+                        Background="{DynamicResource VelaControlSelectedBrush}"
+                        BorderBrush="{DynamicResource VelaControlBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="{StaticResource VelaRadiusControlInner}"
                         BoxShadow="{DynamicResource VelaShadowResting}"

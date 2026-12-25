@@ -21,8 +21,8 @@
                     Height="48"
                     CornerRadius="14"
                     HorizontalAlignment="Center"
-                    Background="{DynamicResource VelaSurfaceMutedBrush}"
-                    BorderBrush="{DynamicResource VelaBorderBrush}"
+                    Background="{DynamicResource VelaControlTrackSurfaceBrush}"
+                    BorderBrush="{DynamicResource VelaControlBorderBrush}"
                     BorderThickness="1">
               <PathIcon x:Name="PART_Icon"
                         Width="21"

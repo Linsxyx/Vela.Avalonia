@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Chrome;
@@ -234,6 +235,13 @@ public class VelaWindow : Window
     public static readonly StyledProperty<IVelaWindowTrayAttachment?> TrayIconProperty =
         AvaloniaProperty.Register<VelaWindow, IVelaWindowTrayAttachment?>(nameof(TrayIcon));
 
+    /// <summary>
+    /// Enables native Windows 11 Snap Layouts flyout on hover over the custom maximize caption button
+    /// via a reflection-free, NativeAOT-safe Win32 <c>WM_NCHITTEST</c> hook (default <c>true</c> on Windows).
+    /// </summary>
+    public static readonly StyledProperty<bool> EnableWindowsSnapLayoutProperty =
+        AvaloniaProperty.Register<VelaWindow, bool>(nameof(EnableWindowsSnapLayout), true);
+
     public static readonly DirectProperty<VelaWindow, Thickness> TitleBarPaddingProperty =
         AvaloniaProperty.RegisterDirect<VelaWindow, Thickness>(nameof(TitleBarPadding), o => o.TitleBarPadding);
 
@@ -305,6 +313,7 @@ public class VelaWindow : Window
     public double MaxWidthScreenRatio { get => GetValue(MaxWidthScreenRatioProperty); set => SetValue(MaxWidthScreenRatioProperty, value); }
     public double MaxHeightScreenRatio { get => GetValue(MaxHeightScreenRatioProperty); set => SetValue(MaxHeightScreenRatioProperty, value); }
     public IVelaWindowTrayAttachment? TrayIcon { get => GetValue(TrayIconProperty); set => SetValue(TrayIconProperty, value); }
+    public bool EnableWindowsSnapLayout { get => GetValue(EnableWindowsSnapLayoutProperty); set => SetValue(EnableWindowsSnapLayoutProperty, value); }
 
     private Thickness _titleBarPadding;
     public Thickness TitleBarPadding
@@ -370,6 +379,7 @@ public class VelaWindow : Window
     private Button? _minimizeButton;
     private Button? _maximizeButton;
     private Button? _closeButton;
+    private IDisposable? _snapLayoutAttachment;
     private long _lastTitleClickTicks;
     private bool _isFullScreenTitleBarRevealed;
     private readonly DispatcherTimer _hideTitleBarTimer = new() { Interval = TimeSpan.FromMilliseconds(1000) };
@@ -415,6 +425,7 @@ public class VelaWindow : Window
         });
         TopmostProperty.Changed.AddClassHandler<VelaWindow>((w, _) => w.SyncWindowState());
         TrayIconProperty.Changed.AddClassHandler<VelaWindow>((w, e) => w.OnTrayIconChanged(e.OldValue as IVelaWindowTrayAttachment, e.NewValue as IVelaWindowTrayAttachment));
+        EnableWindowsSnapLayoutProperty.Changed.AddClassHandler<VelaWindow>((w, _) => w.SyncWindowsSnapLayout());
     }
 
     public VelaWindow()
@@ -430,6 +441,7 @@ public class VelaWindow : Window
         SyncWindowState();
         SyncMaterial();
         SyncBarState();
+        SyncWindowsSnapLayout();
     }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
@@ -485,6 +497,7 @@ public class VelaWindow : Window
         SyncWindowState();
         SyncMaterial();
         SyncBarState();
+        SyncWindowsSnapLayout();
     }
 
     private void SyncChrome()
@@ -520,6 +533,192 @@ public class VelaWindow : Window
             TitleBarPadding = new Thickness(12, 0);
             ShowCustomCaptionButtons = false;
         }
+
+        SyncWindowsSnapLayout();
+    }
+
+    private void SyncWindowsSnapLayout()
+    {
+        _snapLayoutAttachment?.Dispose();
+        _snapLayoutAttachment = null;
+
+        if (OperatingSystem.IsWindows() &&
+            EnableWindowsSnapLayout &&
+            UseCustomTitleBar &&
+            ShowCustomCaptionButtons &&
+            _maximizeButton is not null)
+        {
+            _snapLayoutAttachment = AttachWindowsSnapLayout(this, _maximizeButton);
+        }
+    }
+
+    /// <summary>
+    /// Attaches a zero-reflection, NativeAOT/trimming-safe Windows 11 Snap Layout <c>WM_NCHITTEST</c>
+    /// hook to <paramref name="window"/> for <paramref name="maximizeButton"/>.
+    /// Returns <c>HTMAXBUTTON</c> while hovering over <paramref name="maximizeButton"/> (triggering the
+    /// OS Snap Layout flyout) and toggles the <c>snap-hover</c> CSS class on the button so themes can
+    /// style <c>:pointerover</c> and <c>.snap-hover</c> identically without reflection.
+    /// On non-Windows platforms this method returns a no-op <see cref="IDisposable"/>.
+    /// </summary>
+    public static IDisposable AttachWindowsSnapLayout(Window window, Button maximizeButton)
+    {
+        ArgumentNullException.ThrowIfNull(window);
+        ArgumentNullException.ThrowIfNull(maximizeButton);
+
+        if (!OperatingSystem.IsWindows())
+            return NoopDisposable.Instance;
+
+        return new WindowsSnapLayoutAttachment(window, maximizeButton);
+    }
+
+    internal static PixelPoint UnpackScreenPoint(nint lParam)
+    {
+        var packed = unchecked((int)(long)lParam);
+        return new PixelPoint((short)(packed & 0xffff), (short)((packed >> 16) & 0xffff));
+    }
+
+    internal static int EvaluateSnapLayoutHitTest(
+        bool canMaximize,
+        WindowState windowState,
+        bool isButtonVisible,
+        bool isButtonEnabled,
+        Rect buttonBounds,
+        Point clientPoint,
+        bool isLeftMouseButtonDown,
+        out bool isInside,
+        out bool handled)
+    {
+        const int htClient = 1;
+        const int htMaxButton = 9;
+
+        if (!canMaximize ||
+            windowState == WindowState.FullScreen ||
+            !isButtonVisible ||
+            !isButtonEnabled ||
+            buttonBounds.Width <= 0 ||
+            buttonBounds.Height <= 0)
+        {
+            isInside = false;
+            handled = false;
+            return 0;
+        }
+
+        isInside = buttonBounds.Contains(clientPoint);
+        if (!isInside)
+        {
+            handled = false;
+            return 0;
+        }
+
+        handled = true;
+        return isLeftMouseButtonDown ? htClient : htMaxButton;
+    }
+
+    internal static void ApplySnapHoverClass(Button maximizeButton, bool isHovering)
+    {
+        maximizeButton.Classes.Set("snap-hover", isHovering);
+    }
+
+    private sealed class NoopDisposable : IDisposable
+    {
+        public static readonly NoopDisposable Instance = new();
+        public void Dispose() { }
+    }
+
+    private sealed class WindowsSnapLayoutAttachment : IDisposable
+    {
+        private const uint WmNcHitTest = 0x0084;
+        private const uint WmNcMouseLeave = 0x02A2;
+        private const uint WmMouseLeave = 0x02A3;
+        private const int VkLButton = 0x01;
+
+        private readonly Window _window;
+        private readonly Button _maximizeButton;
+        private readonly Win32Properties.CustomWndProcHookCallback _callback;
+        private bool _pointerOnButton;
+        private bool _disposed;
+
+        public WindowsSnapLayoutAttachment(Window window, Button maximizeButton)
+        {
+            _window = window;
+            _maximizeButton = maximizeButton;
+            _callback = WndProcHook;
+            Win32Properties.AddWndProcHookCallback(_window, _callback);
+            _window.Deactivated += OnWindowDeactivated;
+            _maximizeButton.DetachedFromVisualTree += OnButtonDetached;
+        }
+
+        private nint WndProcHook(nint hwnd, uint message, nint wParam, nint lParam, ref bool handled)
+        {
+            if (_disposed)
+                return 0;
+
+            if (message is WmNcMouseLeave or WmMouseLeave)
+            {
+                SetHover(false);
+                return 0;
+            }
+
+            if (message != WmNcHitTest)
+                return 0;
+
+            var canHit = _window.CanMaximize
+                && _window.WindowState != WindowState.FullScreen
+                && _maximizeButton.IsEffectivelyVisible
+                && _maximizeButton.IsEffectivelyEnabled;
+
+            if (!canHit)
+            {
+                SetHover(false);
+                return 0;
+            }
+
+            var screenPoint = UnpackScreenPoint(lParam);
+            var clientPoint = _maximizeButton.PointToClient(screenPoint);
+            var hit = EvaluateSnapLayoutHitTest(
+                _window.CanMaximize,
+                _window.WindowState,
+                _maximizeButton.IsEffectivelyVisible,
+                _maximizeButton.IsEffectivelyEnabled,
+                new Rect(_maximizeButton.Bounds.Size),
+                clientPoint,
+                IsLeftMouseButtonDown(),
+                out var isInside,
+                out handled);
+
+            SetHover(isInside);
+            return hit;
+        }
+
+        private void OnWindowDeactivated(object? sender, EventArgs e) => SetHover(false);
+
+        private void OnButtonDetached(object? sender, VisualTreeAttachmentEventArgs e) => SetHover(false);
+
+        private void SetHover(bool isHovering)
+        {
+            if (_pointerOnButton == isHovering)
+                return;
+
+            _pointerOnButton = isHovering;
+            ApplySnapHoverClass(_maximizeButton, isHovering);
+        }
+
+        public void Dispose()
+        {
+            if (_disposed)
+                return;
+
+            _disposed = true;
+            _window.Deactivated -= OnWindowDeactivated;
+            _maximizeButton.DetachedFromVisualTree -= OnButtonDetached;
+            Win32Properties.RemoveWndProcHookCallback(_window, _callback);
+            SetHover(false);
+        }
+
+        private static bool IsLeftMouseButtonDown() => (GetAsyncKeyState(VkLButton) & 0x8000) != 0;
+
+        [DllImport("user32.dll")]
+        private static extern short GetAsyncKeyState(int virtualKey);
     }
 
     internal static bool ResolveCustomCaptionButtonsVisible(bool useCustomTitleBar, VelaWindowChromeMode mode, bool isMacOs)
@@ -854,6 +1053,8 @@ public class VelaWindow : Window
     {
         _hideTitleBarTimer.Stop();
         _showTitleBarTimer.Stop();
+        _snapLayoutAttachment?.Dispose();
+        _snapLayoutAttachment = null;
 
         if (TrayIcon is not null)
         {
