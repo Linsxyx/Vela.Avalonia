@@ -366,6 +366,113 @@ public class Vela035HeadlessTests
     }
 
     [AvaloniaFact]
+    public void VelaWindow_HitTestSnapLayoutButton_SkipsDetachedHiddenOverlayAndForeignButtonsWithoutThrowing()
+    {
+        var detachedButton = new Button { Width = 32, Height = 28 };
+        var hiddenOverlayButton = new Button { Width = 32, Height = 28 };
+        var hiddenOverlayRoot = new Grid
+        {
+            IsVisible = false,
+            Children =
+            {
+                new ContentControl
+                {
+                    Content = new Border
+                    {
+                        Child = new StackPanel
+                        {
+                            Children = { hiddenOverlayButton },
+                        },
+                    },
+                },
+            },
+        };
+
+        var window = new Window
+        {
+            Width = 480,
+            Height = 320,
+            Content = hiddenOverlayRoot,
+        };
+        var otherButton = new Button { Width = 32, Height = 28 };
+        var otherWindow = new Window
+        {
+            Width = 320,
+            Height = 200,
+            Content = otherButton,
+        };
+
+        window.Show();
+        window.UpdateLayout();
+        otherWindow.Show();
+        otherWindow.UpdateLayout();
+
+        try
+        {
+            // 1. Completely detached button (IsEffectivelyVisible defaults to true in Avalonia 12)
+            Assert.False(detachedButton.IsAttachedToVisualTree());
+            Assert.True(detachedButton.IsEffectivelyVisible);
+            Assert.False(VelaWindow.CanHitTestSnapLayoutButton(window, detachedButton));
+            Assert.Equal(0, VelaWindow.HitTestSnapLayoutButton(window, detachedButton, new PixelPoint(10, 10), false, out var isInside, out var handled));
+            Assert.False(isInside);
+            Assert.False(handled);
+
+            // 2. Button inside an unapplied ContentControl under a hidden ancestor (mirrors NowPlayingView on cold start)
+            Assert.False(hiddenOverlayButton.IsAttachedToVisualTree());
+            Assert.True(hiddenOverlayButton.IsEffectivelyVisible);
+            Assert.False(VelaWindow.CanHitTestSnapLayoutButton(window, hiddenOverlayButton));
+            Assert.Equal(0, VelaWindow.HitTestSnapLayoutButton(window, hiddenOverlayButton, new PixelPoint(10, 10), false, out isInside, out handled));
+            Assert.False(isInside);
+            Assert.False(handled);
+
+            // 3. Button belonging to another TopLevel window
+            Assert.True(otherButton.IsAttachedToVisualTree());
+            Assert.False(VelaWindow.CanHitTestSnapLayoutButton(window, otherButton));
+            Assert.Equal(0, VelaWindow.HitTestSnapLayoutButton(window, otherButton, new PixelPoint(10, 10), false, out isInside, out handled));
+            Assert.False(isInside);
+            Assert.False(handled);
+
+            // 4. Once overlay becomes visible and ContentControl applies its template, hit-testing works
+            hiddenOverlayRoot.IsVisible = true;
+            window.UpdateLayout();
+            Assert.True(hiddenOverlayButton.IsAttachedToVisualTree());
+            Assert.True(VelaWindow.CanHitTestSnapLayoutButton(window, hiddenOverlayButton));
+
+            var centerScreen = hiddenOverlayButton.PointToScreen(
+                new Point(hiddenOverlayButton.Bounds.Width / 2, hiddenOverlayButton.Bounds.Height / 2));
+            var hitHover = VelaWindow.HitTestSnapLayoutButton(window, hiddenOverlayButton, centerScreen, false, out isInside, out handled);
+            Assert.Equal(9, hitHover);
+            Assert.True(isInside);
+            Assert.True(handled);
+
+            // 5. Non-hit-testable ancestor (e.g. closing fade-out overlay) suppresses hit-test
+            hiddenOverlayRoot.IsHitTestVisible = false;
+            Assert.False(VelaWindow.CanHitTestSnapLayoutButton(window, hiddenOverlayButton));
+            Assert.Equal(0, VelaWindow.HitTestSnapLayoutButton(window, hiddenOverlayButton, centerScreen, false, out isInside, out handled));
+            Assert.False(isInside);
+            Assert.False(handled);
+
+            // 6. Hiding or detaching after attachment stays safe
+            hiddenOverlayRoot.IsHitTestVisible = true;
+            hiddenOverlayRoot.IsVisible = false;
+            window.UpdateLayout();
+            Assert.False(VelaWindow.CanHitTestSnapLayoutButton(window, hiddenOverlayButton));
+
+            window.Content = null;
+            window.UpdateLayout();
+            Assert.False(hiddenOverlayButton.IsAttachedToVisualTree());
+            Assert.Equal(0, VelaWindow.HitTestSnapLayoutButton(window, hiddenOverlayButton, centerScreen, false, out isInside, out handled));
+            Assert.False(isInside);
+            Assert.False(handled);
+        }
+        finally
+        {
+            otherWindow.Close();
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
     public void VelaActionSheet_ColumnsGreaterThanOne_UsesUniformGridAndPreservesSingleColumnDefault()
     {
         var prevReduced = VelaMotionOptions.ReducedMotion;

@@ -8,6 +8,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform;
+using Avalonia.VisualTree;
 using Vela.Avalonia.Primitives;
 using Vela.Avalonia.Tokens;
 using Avalonia.Threading;
@@ -577,6 +578,62 @@ public class VelaWindow : Window
         return new PixelPoint((short)(packed & 0xffff), (short)((packed >> 16) & 0xffff));
     }
 
+    internal static bool CanHitTestSnapLayoutButton(Window window, Button maximizeButton)
+    {
+        if (!window.CanMaximize ||
+            window.WindowState == WindowState.FullScreen ||
+            !window.IsVisible ||
+            !maximizeButton.IsAttachedToVisualTree() ||
+            !ReferenceEquals(TopLevel.GetTopLevel(maximizeButton), window) ||
+            !maximizeButton.IsEffectivelyVisible ||
+            !maximizeButton.IsEffectivelyEnabled ||
+            maximizeButton.Bounds.Width <= 0 ||
+            maximizeButton.Bounds.Height <= 0)
+        {
+            return false;
+        }
+
+        // Respect ancestor IsHitTestVisible=false (e.g. fading-out overlay containers).
+        for (Visual? current = maximizeButton; current is not null; current = current.GetVisualParent())
+        {
+            if (current is InputElement { IsHitTestVisible: false })
+                return false;
+
+            if (ReferenceEquals(current, window))
+                break;
+        }
+
+        return true;
+    }
+
+    internal static int HitTestSnapLayoutButton(
+        Window window,
+        Button maximizeButton,
+        PixelPoint screenPoint,
+        bool isLeftMouseButtonDown,
+        out bool isInside,
+        out bool handled)
+    {
+        if (!CanHitTestSnapLayoutButton(window, maximizeButton))
+        {
+            isInside = false;
+            handled = false;
+            return 0;
+        }
+
+        var clientPoint = maximizeButton.PointToClient(screenPoint);
+        return EvaluateSnapLayoutHitTest(
+            window.CanMaximize,
+            window.WindowState,
+            maximizeButton.IsEffectivelyVisible,
+            maximizeButton.IsEffectivelyEnabled,
+            new Rect(maximizeButton.Bounds.Size),
+            clientPoint,
+            isLeftMouseButtonDown,
+            out isInside,
+            out handled);
+    }
+
     internal static int EvaluateSnapLayoutHitTest(
         bool canMaximize,
         WindowState windowState,
@@ -662,26 +719,17 @@ public class VelaWindow : Window
             if (message != WmNcHitTest)
                 return 0;
 
-            var canHit = _window.CanMaximize
-                && _window.WindowState != WindowState.FullScreen
-                && _maximizeButton.IsEffectivelyVisible
-                && _maximizeButton.IsEffectivelyEnabled;
-
-            if (!canHit)
+            if (handled)
             {
                 SetHover(false);
                 return 0;
             }
 
             var screenPoint = UnpackScreenPoint(lParam);
-            var clientPoint = _maximizeButton.PointToClient(screenPoint);
-            var hit = EvaluateSnapLayoutHitTest(
-                _window.CanMaximize,
-                _window.WindowState,
-                _maximizeButton.IsEffectivelyVisible,
-                _maximizeButton.IsEffectivelyEnabled,
-                new Rect(_maximizeButton.Bounds.Size),
-                clientPoint,
+            var hit = HitTestSnapLayoutButton(
+                _window,
+                _maximizeButton,
+                screenPoint,
                 IsLeftMouseButtonDown(),
                 out var isInside,
                 out handled);
