@@ -94,8 +94,10 @@ public sealed class VelaLiquidGlassLens : Control
         if (_renderSuspended == suspended)
             return;
         _renderSuspended = suspended;
-        if (!suspended)
-            InvalidateVisual();
+        // Re-record on both edges so suspending drops the retained LiquidGlassDrawOp
+        // (releasing native Skia lens resources and preventing refraction against an unblurred scene)
+        // and resuming restores it immediately.
+        InvalidateVisual();
     }
 
     private void OnInteractionChanged(object? sender, EventArgs e)

@@ -1,8 +1,11 @@
 using System.Reflection;
+using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -269,6 +272,149 @@ public sealed class BackgroundSuspensionHeadlessTests
         }, "VelaShaderBackground_SuspendResume");
 
         VelaAppLifecycle.SetBackgroundSuspended(false);
+    }
+
+    [AvaloniaFact]
+    public void VelaLiquidGlass_SuspendsRefractionLensPixelsAlongsideBackdropBlur()
+    {
+        const int width = 160;
+        const int height = 64;
+        var glass = new VelaLiquidGlass
+        {
+            Width = width,
+            Height = height,
+            BlurRadius = 12,
+            CornerRadius = new CornerRadius(24),
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Top,
+        };
+        var window = new Window
+        {
+            Width = width,
+            Height = height,
+            Content = new Grid
+            {
+                Children =
+                {
+                    new Border { Background = Brushes.White },
+                    new Border { Height = 6, VerticalAlignment = VerticalAlignment.Top, Background = Brushes.Black },
+                    glass,
+                }
+            }
+        };
+
+        try
+        {
+            VelaAppLifecycle.SetBackgroundSuspended(false);
+            window.Show();
+            window.UpdateLayout();
+
+            var host = FindDescendant<Border>(glass, "PART_BackdropHost");
+            Assert.NotNull(host.BackdropEffect);
+
+            var active = CapturePixels();
+            glass.EnableRefraction = false;
+            var flat = CapturePixels();
+            Assert.True(Green(active, 3) > Green(flat, 3) + 20);
+            glass.EnableRefraction = true;
+            Assert.Equal(active, CapturePixels());
+
+            // Background suspension must clear BOTH backdrop blur and the retained refraction DrawOp
+            // so the lens never refracts an unblurred backdrop while suspended.
+            VelaAppLifecycle.SetBackgroundSuspended(true);
+            Assert.Null(host.BackdropEffect);
+            Assert.Null(host.BackdropEffectCache);
+            var suspended = CapturePixels();
+            Assert.True(Green(active, 3) > Green(suspended, 3) + 20);
+
+            // Returning to foreground restores both blur and optical refraction.
+            VelaAppLifecycle.SetBackgroundSuspended(false);
+            Assert.NotNull(host.BackdropEffect);
+            Assert.NotNull(host.BackdropEffectCache);
+            Assert.Equal(active, CapturePixels());
+        }
+        finally
+        {
+            VelaAppLifecycle.SetBackgroundSuspended(false);
+            window.Close();
+        }
+
+        static int Green(int[] pixels, int y) => (pixels[y * width + width / 2] >> 8) & 255;
+
+        int[] CapturePixels()
+        {
+            using var frame = window.CaptureRenderedFrame()!;
+            using var locked = frame.Lock();
+            var result = new int[width * height];
+            for (var y = 0; y < height; y++)
+                Marshal.Copy(locked.Address + locked.RowBytes * y, result, y * width, width);
+            return result;
+        }
+    }
+
+    [AvaloniaFact]
+    public void VelaAppLifecycle_IgnoresActivatableLifetimeOnDesktop_AndTracksOnMobileAndBrowser()
+    {
+        Assert.False(VelaAppLifecycle.ShouldAutoTrackActivatableLifetime(isAndroid: false, isIOS: false, isBrowser: false));
+        Assert.True(VelaAppLifecycle.ShouldAutoTrackActivatableLifetime(isAndroid: true, isIOS: false, isBrowser: false));
+        Assert.True(VelaAppLifecycle.ShouldAutoTrackActivatableLifetime(isAndroid: false, isIOS: true, isBrowser: false));
+        Assert.True(VelaAppLifecycle.ShouldAutoTrackActivatableLifetime(isAndroid: false, isIOS: false, isBrowser: true));
+
+        var fakeLifetime = new FakeActivatableLifetime();
+        var glass = new VelaLiquidGlass { Width = 160, Height = 56, BlurRadius = 12, Content = new TextBlock { Text = "Glass" } };
+        var window = new Window { Width = 240, Height = 120, Content = glass };
+
+        try
+        {
+            VelaAppLifecycle.SetBackgroundSuspended(false);
+            VelaAppLifecycle.ActivatableLifetimeSourceProviderForTests = () => fakeLifetime;
+
+            // Desktop (macOS focus loss sends Deactivated(Background) via applicationDidResignActive:):
+            // must NOT suspend or strip glass blur while the window remains visible.
+            VelaAppLifecycle.AutoTrackActivatableLifetimeOverrideForTests = () => false;
+            window.Show();
+            window.UpdateLayout();
+            VelaAppLifecycle.RefreshLifetimeHookForTests();
+
+            var host = FindDescendant<Border>(glass, "PART_BackdropHost");
+            Assert.NotNull(host.BackdropEffect);
+
+            fakeLifetime.RaiseDeactivated(ActivationKind.Background);
+            Assert.False(VelaAppLifecycle.IsBackgroundSuspended);
+            Assert.NotNull(host.BackdropEffect);
+            Assert.NotNull(host.BackdropEffectCache);
+
+            // Mobile / Browser: automatic IActivatableLifetime tracking stays active.
+            VelaAppLifecycle.AutoTrackActivatableLifetimeOverrideForTests = () => true;
+            VelaAppLifecycle.RefreshLifetimeHookForTests();
+
+            fakeLifetime.RaiseDeactivated(ActivationKind.Background);
+            Assert.True(VelaAppLifecycle.IsBackgroundSuspended);
+            Assert.Null(host.BackdropEffect);
+            Assert.Null(host.BackdropEffectCache);
+
+            fakeLifetime.RaiseActivated(ActivationKind.Background);
+            Assert.False(VelaAppLifecycle.IsBackgroundSuspended);
+            Assert.NotNull(host.BackdropEffect);
+            Assert.NotNull(host.BackdropEffectCache);
+        }
+        finally
+        {
+            VelaAppLifecycle.AutoTrackActivatableLifetimeOverrideForTests = null;
+            VelaAppLifecycle.ActivatableLifetimeSourceProviderForTests = null;
+            VelaAppLifecycle.RefreshLifetimeHookForTests();
+            VelaAppLifecycle.SetBackgroundSuspended(false);
+            window.Close();
+        }
+    }
+
+    private sealed class FakeActivatableLifetime : VelaAppLifecycle.IActivatableLifetimeSource
+    {
+        public event EventHandler<ActivatedEventArgs>? Activated;
+        public event EventHandler<ActivatedEventArgs>? Deactivated;
+
+        public void RaiseActivated(ActivationKind kind) => Activated?.Invoke(this, new ActivatedEventArgs(kind));
+        public void RaiseDeactivated(ActivationKind kind) => Deactivated?.Invoke(this, new ActivatedEventArgs(kind));
     }
 
     private static T FindDescendant<T>(Visual root, string name) where T : Control =>
