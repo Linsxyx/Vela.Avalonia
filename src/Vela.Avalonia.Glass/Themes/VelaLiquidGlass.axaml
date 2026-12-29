@@ -9,7 +9,7 @@
     </ResourceDictionary>
     <ResourceDictionary x:Key="Dark">
       <SolidColorBrush x:Key="VelaLiquidGlassTintBrush" Color="#2E1E1E24" />
-      <SolidColorBrush x:Key="VelaLiquidGlassBorderBrush" Color="#38FFFFFF" />
+      <SolidColorBrush x:Key="VelaLiquidGlassBorderBrush" Color="#14FFFFFF" />
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 

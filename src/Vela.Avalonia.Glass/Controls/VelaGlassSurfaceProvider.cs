@@ -100,4 +100,18 @@ public sealed class VelaGlassSurfaceProvider : IVelaSurfaceProvider
         shader[!Visual.OpacityProperty] = request.Host[!request.OpacityProperty];
         return shader;
     }
+
+    public Control CreateProgressiveBlur(VelaProgressiveBlurRequest request)
+    {
+        var blur = new VelaProgressiveBlur
+        {
+            Edge = request.Edge,
+            BlurRadius = request.BlurRadius,
+            FeatherStart = request.FeatherStart,
+            IsHitTestVisible = false,
+        };
+        if (!string.IsNullOrEmpty(request.TintBrushResourceKey))
+            blur[!VelaProgressiveBlur.TintBrushProperty] = VelaResourceBinding.Create(request.TintBrushResourceKey);
+        return blur;
+    }
 }

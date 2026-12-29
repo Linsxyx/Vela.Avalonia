@@ -52,6 +52,24 @@ public sealed record VelaShaderBackgroundRequest
     public required AvaloniaProperty OpacityProperty { get; init; }
 }
 
+public enum VelaProgressiveBlurEdge
+{
+    Top,
+    Bottom,
+}
+
+/// <summary>
+/// Parameters describing a borderless progressive-blur scroll edge surface whose blur
+/// feathers smoothly from full intensity at the anchored edge to clear at the opposite edge.
+/// </summary>
+public sealed record VelaProgressiveBlurRequest
+{
+    public VelaProgressiveBlurEdge Edge { get; init; } = VelaProgressiveBlurEdge.Top;
+    public double BlurRadius { get; init; } = 16.0;
+    public double FeatherStart { get; init; } = 0.56;
+    public string? TintBrushResourceKey { get; init; }
+}
+
 /// <summary>
 /// Extension point implemented by optional surface packages (such as <c>Vela.Avalonia.Glass</c>)
 /// to supply optical glass containers, SDF lens overlays, and SkSL shader backgrounds without
@@ -66,4 +84,6 @@ public interface IVelaSurfaceProvider
     Control? CreateLens(VelaLensRequest request) => null;
 
     Control? CreateShaderBackground(VelaShaderBackgroundRequest request) => null;
+
+    Control? CreateProgressiveBlur(VelaProgressiveBlurRequest request) => null;
 }

@@ -115,6 +115,22 @@ public static class VelaSurfaceRegistry
         return null;
     }
 
+    public static Control? CreateProgressiveBlur(VelaProgressiveBlurRequest request)
+    {
+        IVelaSurfaceProvider[] snapshot;
+        lock (Gate)
+            snapshot = Providers.Count == 0 ? [] : Providers.ToArray();
+
+        for (var i = snapshot.Length - 1; i >= 0; i--)
+        {
+            var blur = snapshot[i].CreateProgressiveBlur(request);
+            if (blur is not null)
+                return blur;
+        }
+
+        return null;
+    }
+
     private static Control CreateFallbackSurface(VelaSurfaceRequest request, Control? content)
     {
         var border = new Border

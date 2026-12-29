@@ -456,8 +456,11 @@ public sealed class VelaLiquidGlassLens : Control
                     float rimGlow = pow(max(facing, 0.0), 1.6);
                     float backBounce = pow(max(-facing, 0.0), 2.2);
 
-                    float specBoost = mix(0.75, 1.15, uDark) * uSpecular;
-                    float highlight = (lipMask * (0.08 + 0.44 * rimGlow + 0.16 * backBounce)
+                    // Dark-mode Liquid Glass uses a restrained smoky catchlight (Weber contrast is much
+                    // higher on dark surfaces), while Light mode keeps its crisp sunlit rim.
+                    float specBoost = mix(0.75, 0.36, uDark) * uSpecular;
+                    float baseLip = mix(0.08, 0.025, uDark);
+                    float highlight = (lipMask * (baseLip + 0.44 * rimGlow + 0.16 * backBounce)
                                     + 0.05 * domeSlope * rimGlow) * specBoost;
                     float innerShade = 0.07 * domeSlope * backBounce * uSpecular;
 

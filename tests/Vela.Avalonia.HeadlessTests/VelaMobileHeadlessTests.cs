@@ -1601,6 +1601,303 @@ public class VelaMobileHeadlessTests
     }
 
     [AvaloniaFact]
+    public void NavigationBar_SoftBlurScrollEdgeRendersProgressiveBlurWithoutBordersOrLayoutReflow()
+    {
+        var bar = new CountingNavigationBar
+        {
+            Title = "Discover", DisplayMode = VelaNavigationBarDisplayMode.LargeTitle,
+            ScrollEdgeStyle = VelaScrollEdgeStyle.SoftBlur, SurfaceMaterial = VelaSurfaceMaterial.LiquidGlass,
+            UseGlassChrome = true, TrailingContent = new Button { Width = 44, Height = 44 },
+        };
+        VelaSafeArea.SetSimulatedInsets(bar, new Thickness(0, 20, 0, 0));
+        using var preview = new Preview(bar);
+
+        var surface = Part<Border>(bar, "PART_Surface");
+        Assert.False(surface.IsVisible);
+        var blur = Assert.IsType<VelaProgressiveBlur>(surface.Child);
+        Assert.Equal(VelaProgressiveBlurEdge.Top, blur.Edge);
+        Assert.True(blur.BlurRadius >= 12);
+        Assert.NotNull(blur.TintBrush);
+        Assert.Equal(68, bar.Bounds.Height);
+
+        var layout = (bar.Measures, bar.Arranges);
+        foreach (var y in new[] { 12.5, 24d, 48d, 100d, 0d })
+        {
+            bar.ScrollOffset = y;
+            preview.Layout();
+            Assert.Equal(68, bar.Bounds.Height);
+            Assert.Equal(y > 12, surface.IsVisible);
+            if (surface.IsVisible)
+                Assert.Equal(108, surface.Bounds.Height);
+            Assert.Equal(layout, (bar.Measures, bar.Arranges));
+        }
+
+        bar.ScrollEdgeStyle = VelaScrollEdgeStyle.None;
+        preview.Layout();
+        Assert.IsType<VelaLiquidGlass>(surface.Child);
+    }
+
+    [AvaloniaFact]
+    public void NavigationBar_SoftBlurFeatherRendersSmoothlyPastBarBoundsWithoutHardClip()
+    {
+        var stripes = new StackPanel { Orientation = Orientation.Horizontal };
+        for (var i = 0; i < 40; i++)
+            stripes.Children.Add(new Border { Width = 6, Height = 160, Background = i % 2 == 0 ? Brushes.Black : Brushes.White });
+
+        var bar = new VelaNavigationBar
+        {
+            Title = "Discover",
+            DisplayMode = VelaNavigationBarDisplayMode.LargeTitle,
+            CollapseLayoutHeight = false,
+            ScrollEdgeStyle = VelaScrollEdgeStyle.SoftBlur,
+            SurfaceMaterial = VelaSurfaceMaterial.LiquidGlass,
+            UseGlassChrome = true,
+            ScrollOffset = 100,
+            ZIndex = 1,
+        };
+        VelaSafeArea.SetSimulatedInsets(bar, new Thickness(0, 20, 0, 0));
+
+        var root = new Grid { Width = 240, Height = 160, Children = { stripes, bar } };
+        var window = new Window
+        {
+            Width = 240,
+            Height = 160,
+            Content = root,
+            RequestedThemeVariant = global::Avalonia.Styling.ThemeVariant.Dark,
+        };
+        window.Show();
+        HeadlessLeakVerifier.FlushLayoutAndRender(window, renderTicks: 3);
+
+        try
+        {
+            var surface = Part<Border>(bar, "PART_Surface");
+            var blur = Assert.IsType<VelaProgressiveBlur>(surface.Child);
+            var frame = window.CaptureRenderedFrame()!;
+
+            byte ReadR(int x, int y)
+            {
+                using var fb = frame.Lock();
+                var px = unchecked((uint)System.Runtime.InteropServices.Marshal.ReadInt32(fb.Address, y * fb.RowBytes + x * 4));
+                return frame.Format == global::Avalonia.Platform.PixelFormats.Rgba8888
+                    ? (byte)(px & 0xFF)
+                    : (byte)((px >> 16) & 0xFF);
+            }
+
+            // bar.Bounds.Height == 68 (20 safe + 48 title), surface/blur must extend 40px past bar (to y=108)
+            // without a hard clip cliff at y=67 -> y=68!
+            var at67 = ReadR(9, 67);
+            var at68 = ReadR(9, 68);
+            var at69 = ReadR(9, 69);
+            var at80 = ReadR(9, 80);
+            var at125 = ReadR(9, 125);
+            Assert.False(bar.ClipToBounds);
+            Assert.True(Math.Abs(at67 - at69) <= 20,
+                $"Hard clip at bar bottom! barH={bar.Bounds.Height}, surfH={surface.Bounds.Height}, blurH={blur.Bounds.Height}, R(67)={at67}, R(68)={at68}, R(69)={at69}, R(80)={at80}, R(125)={at125}");
+            // At y=80 (12px below bar bottom, inside the 40px feather zone), white stripe must still be visibly blurred/tinted (< 235)
+            // and monotonically lighter than y=67, while y=125 is completely unblurred raw white (255).
+            Assert.True(at80 > at67 && at80 < 235,
+                $"Expected monotonic soft feather below bar bottom, got R(67)={at67}, R(80)={at80}, R(125)={at125}");
+            Assert.True(at125 > 250);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void VelaProgressiveBlur_BlursTopFeathersBottomSmoothlyAndHasNoEdgeBorderHalo()
+    {
+        // High-contrast vertical stripes on left half (x: 0..119) to verify real blur & smooth feather;
+        // solid purple backdrop on right half (x: 120..199) to verify zero white border or dark halo on all edges.
+        var stripes = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Stretch,
+            Width = 120,
+        };
+        for (var i = 0; i < 20; i++)
+        {
+            stripes.Children.Add(new Border
+            {
+                Width = 6,
+                Background = i % 2 == 0 ? Brushes.Black : Brushes.White,
+            });
+        }
+
+        var solidBackdrop = new Border
+        {
+            HorizontalAlignment = HorizontalAlignment.Right,
+            VerticalAlignment = VerticalAlignment.Stretch,
+            Width = 80,
+            Background = new SolidColorBrush(Color.FromRgb(90, 56, 118)),
+        };
+
+        var progressiveBlur = new VelaProgressiveBlur
+        {
+            Edge = VelaProgressiveBlurEdge.Top,
+            BlurRadius = 16,
+            FeatherStart = 0.50,
+            TintBrush = null,
+            Height = 100,
+            VerticalAlignment = VerticalAlignment.Top,
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+        };
+
+        var root = new Panel
+        {
+            Width = 200,
+            Height = 140,
+            Children = { stripes, solidBackdrop, progressiveBlur },
+        };
+
+        var window = new Window
+        {
+            Width = 200,
+            Height = 140,
+            Content = root,
+            RequestedThemeVariant = global::Avalonia.Styling.ThemeVariant.Dark,
+        };
+        window.Show();
+        HeadlessLeakVerifier.FlushLayoutAndRender(window, renderTicks: 3);
+
+        try
+        {
+            (byte R, byte G, byte B) ReadRgb(global::Avalonia.Media.Imaging.WriteableBitmap bmp, int x, int y)
+            {
+                using var fb = bmp.Lock();
+                var px = unchecked((uint)System.Runtime.InteropServices.Marshal.ReadInt32(fb.Address, y * fb.RowBytes + x * 4));
+                var b0 = (byte)(px & 0xFF);
+                var b1 = (byte)((px >> 8) & 0xFF);
+                var b2 = (byte)((px >> 16) & 0xFF);
+                return bmp.Format == global::Avalonia.Platform.PixelFormats.Rgba8888
+                    ? (b0, b1, b2)
+                    : (b2, b1, b0);
+            }
+
+            var frame = window.CaptureRenderedFrame()!;
+
+            // 1. Top region (y=12) genuinely blurs the black/white stripes (x=3 black stripe, x=9 white stripe).
+            var blurredBlack = ReadRgb(frame, 3, 12).R;
+            var blurredWhite = ReadRgb(frame, 9, 12).R;
+            Assert.InRange(blurredBlack, 40, 215);
+            Assert.InRange(blurredWhite, 40, 215);
+            Assert.True(blurredWhite - blurredBlack < 120,
+                $"Expected significant blur reduction at top, got white={blurredWhite}, black={blurredBlack}");
+
+            // 2. Unblurred region below (y=120) keeps full sharp black/white contrast.
+            Assert.True(ReadRgb(frame, 3, 120).R < 5);
+            Assert.True(ReadRgb(frame, 9, 120).R > 250);
+
+            // 3. Bottom feather edge (y=98..101) transitions smoothly without a hard jump or white rim line.
+            var blackY98 = ReadRgb(frame, 3, 98).R;
+            var blackY100 = ReadRgb(frame, 3, 100).R;
+            Assert.True(Math.Abs(blackY98 - blackY100) <= 18,
+                $"Expected smooth bottom feather without sharp seam, got y98={blackY98}, y100={blackY100}");
+
+            // 4. Solid purple region (90, 56, 118) shows zero white border line or dark clamp halo on top/right/bottom edges.
+            foreach (var (px, py) in new[] { (160, 0), (160, 1), (199, 12), (160, 50), (160, 99), (160, 100) })
+            {
+                var (r, g, b) = ReadRgb(frame, px, py);
+                Assert.True(Math.Abs(r - 90) <= 3 && Math.Abs(g - 56) <= 3 && Math.Abs(b - 118) <= 3,
+                    $"Unexpected border/halo pixel at ({px},{py}): rgb({r},{g},{b})");
+            }
+
+            // 5. Background suspension stops blurring cleanly.
+            VelaAppLifecycle.SetBackgroundSuspended(true);
+            try
+            {
+                HeadlessLeakVerifier.FlushLayoutAndRender(window, renderTicks: 3);
+                var suspendedFrame = window.CaptureRenderedFrame()!;
+                Assert.True(ReadRgb(suspendedFrame, 3, 12).R < 5);
+                Assert.True(ReadRgb(suspendedFrame, 9, 12).R > 250);
+            }
+            finally
+            {
+                VelaAppLifecycle.SetBackgroundSuspended(false);
+            }
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void VelaLiquidGlass_DarkModeSpecularRimIsRestrainedAndMobileRimIsThemeAware()
+    {
+        var backdrop = new Border { Background = new SolidColorBrush(Color.FromRgb(25, 25, 28)) };
+        var glass = new VelaLiquidGlass
+        {
+            Width = 120,
+            Height = 56,
+            CornerRadius = new CornerRadius(28),
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+        };
+        var root = new Grid { Width = 160, Height = 96, Children = { backdrop, glass } };
+        var window = new Window
+        {
+            Width = 160,
+            Height = 96,
+            Content = root,
+            RequestedThemeVariant = global::Avalonia.Styling.ThemeVariant.Dark,
+        };
+        window.Show();
+        HeadlessLeakVerifier.FlushLayoutAndRender(window, renderTicks: 3);
+
+        try
+        {
+            byte ReadMaxChannel(global::Avalonia.Media.Imaging.WriteableBitmap bmp, int x, int y)
+            {
+                using var fb = bmp.Lock();
+                var px = unchecked((uint)System.Runtime.InteropServices.Marshal.ReadInt32(fb.Address, y * fb.RowBytes + x * 4));
+                var b0 = (byte)(px & 0xFF);
+                var b1 = (byte)((px >> 8) & 0xFF);
+                var b2 = (byte)((px >> 16) & 0xFF);
+                return Math.Max(b0, Math.Max(b1, b2));
+            }
+
+            // Sample peak brightness along the top-left bezel in Dark mode.
+            var darkFrame = window.CaptureRenderedFrame()!;
+            byte darkPeak = 0;
+            for (var y = 20; y < 48; y++)
+                for (var x = 20; x < 64; x++)
+                    darkPeak = Math.Max(darkPeak, ReadMaxChannel(darkFrame, x, y));
+
+            // Dark-mode rim must stay smoky & restrained (never blowing out to chalk white > 125 on a #19191C backdrop)
+            // while still showing a visible specular catchlight above the #19191C (28) base.
+            Assert.InRange(darkPeak, 38, 120);
+
+            // Switch to Light theme: specular rim is noticeably brighter than Dark mode on the same dark backdrop.
+            window.RequestedThemeVariant = global::Avalonia.Styling.ThemeVariant.Light;
+            HeadlessLeakVerifier.FlushLayoutAndRender(window, renderTicks: 3);
+            var lightFrame = window.CaptureRenderedFrame()!;
+            byte lightPeak = 0;
+            for (var y = 20; y < 48; y++)
+                for (var x = 20; x < 64; x++)
+                    lightPeak = Math.Max(lightPeak, ReadMaxChannel(lightFrame, x, y));
+
+            Assert.True(lightPeak > darkPeak + 40,
+                $"Expected Light-mode rim ({lightPeak}) to be brighter than Dark-mode rim ({darkPeak}).");
+
+            // VelaMobileRimBrush resolves to distinct Light and Dark gradients (Dark top stop stays restrained).
+            Assert.True(Application.Current!.TryFindResource("VelaMobileRimBrush", global::Avalonia.Styling.ThemeVariant.Dark, out var darkRimObj));
+            Assert.True(Application.Current!.TryFindResource("VelaMobileRimBrush", global::Avalonia.Styling.ThemeVariant.Light, out var lightRimObj));
+            var darkRim = Assert.IsType<LinearGradientBrush>(darkRimObj);
+            var lightRim = Assert.IsType<LinearGradientBrush>(lightRimObj);
+            Assert.True(darkRim.GradientStops[0].Color.A <= 0x30,
+                $"Expected restrained Dark VelaMobileRimBrush peak alpha, got 0x{darkRim.GradientStops[0].Color.A:X2}");
+            Assert.True(lightRim.GradientStops[0].Color.A > darkRim.GradientStops[0].Color.A * 2);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
     public void FloatingMobileGlassChrome_SuppressesDuplicateInnerBoxShadow()
     {
         var tabs = new VelaBottomTabBar

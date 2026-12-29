@@ -4,6 +4,12 @@
     <ResourceDictionary x:Key="Light">
       <SolidColorBrush x:Key="VelaMobileFrostedTintBrush" Color="#C8FFFFFF" />
       <SolidColorBrush x:Key="VelaMobileChromeTintBrush" Color="#80FFFFFF" />
+      <SolidColorBrush x:Key="VelaMobileSoftBlurTintBrush" Color="#85FFFFFF" />
+      <LinearGradientBrush x:Key="VelaMobileRimBrush" StartPoint="0%,0%" EndPoint="30%,100%">
+        <GradientStop Color="#A8FFFFFF" Offset="0" />
+        <GradientStop Color="#16FFFFFF" Offset="0.65" />
+        <GradientStop Color="#50FFFFFF" Offset="1" />
+      </LinearGradientBrush>
       <LinearGradientBrush x:Key="VelaMobileSoftEdgeBrush" StartPoint="0%,0%" EndPoint="0%,100%">
         <GradientStop Color="#F2FFFFFF" Offset="0" />
         <GradientStop Color="#EBFFFFFF" Offset="0.58" />
@@ -15,6 +21,12 @@
     <ResourceDictionary x:Key="Dark">
       <SolidColorBrush x:Key="VelaMobileFrostedTintBrush" Color="#C825252B" />
       <SolidColorBrush x:Key="VelaMobileChromeTintBrush" Color="#8025252B" />
+      <SolidColorBrush x:Key="VelaMobileSoftBlurTintBrush" Color="#7814151C" />
+      <LinearGradientBrush x:Key="VelaMobileRimBrush" StartPoint="0%,0%" EndPoint="30%,100%">
+        <GradientStop Color="#26FFFFFF" Offset="0" />
+        <GradientStop Color="#06FFFFFF" Offset="0.62" />
+        <GradientStop Color="#12FFFFFF" Offset="1" />
+      </LinearGradientBrush>
       <LinearGradientBrush x:Key="VelaMobileSoftEdgeBrush" StartPoint="0%,0%" EndPoint="0%,100%">
         <GradientStop Color="#F2191919" Offset="0" />
         <GradientStop Color="#EB191919" Offset="0.58" />
@@ -24,11 +36,6 @@
       </LinearGradientBrush>
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
-  <LinearGradientBrush x:Key="VelaMobileRimBrush" StartPoint="0%,0%" EndPoint="30%,100%">
-    <GradientStop Color="#A8FFFFFF" Offset="0" />
-    <GradientStop Color="#16FFFFFF" Offset="0.65" />
-    <GradientStop Color="#50FFFFFF" Offset="1" />
-  </LinearGradientBrush>
   <x:Double x:Key="VelaMobileTouchTargetMin">44</x:Double>
   <x:Double x:Key="VelaMobileTabBarHeight">60</x:Double>
   <x:Double x:Key="VelaMobileNavBarHeight">44</x:Double>

@@ -21,6 +21,7 @@ public enum VelaScrollEdgeStyle
 {
     None,
     Soft,
+    SoftBlur,
 }
 
 /// <summary>
@@ -32,6 +33,7 @@ public class VelaNavigationBar : TemplatedControl
     private const double SharedTitleHeight = 48;
     private const double LargeTitleHeight = 40;
     private const double SoftEdgeFeatherHeight = 20;
+    private const double SoftBlurFeatherHeight = 40;
 
     public static readonly StyledProperty<string?> TitleProperty =
         AvaloniaProperty.Register<VelaNavigationBar, string?>(nameof(Title));
@@ -186,6 +188,24 @@ public class VelaNavigationBar : TemplatedControl
     {
         if (_safeArea is not null)
             _safeArea.Edges = ApplyTopSafeArea ? VelaSafeAreaEdges.Top : VelaSafeAreaEdges.None;
+        if (ScrollEdgeStyle == VelaScrollEdgeStyle.SoftBlur)
+        {
+            if (_surface is not null)
+            {
+                _surface.CornerRadius = default;
+                _surface.Child = VelaSurfaceRegistry.CreateProgressiveBlur(new VelaProgressiveBlurRequest
+                {
+                    Edge = VelaProgressiveBlurEdge.Top,
+                    BlurRadius = MobileChrome.IsMobile ? 16 : 20,
+                    FeatherStart = 0.58,
+                    TintBrushResourceKey = "VelaMobileSoftBlurTintBrush",
+                }) ?? new Border
+                {
+                    [!Border.BackgroundProperty] = VelaResourceBinding.Create("VelaMobileSoftEdgeBrush"),
+                };
+            }
+            return;
+        }
         if (ScrollEdgeStyle == VelaScrollEdgeStyle.Soft)
         {
             if (_surface is not null)
@@ -239,7 +259,14 @@ public class VelaNavigationBar : TemplatedControl
             if (_largeHost is not null)
                 Grid.SetRow(_largeHost, shared ? 0 : 1);
             UpdateTitleInsets();
-            var softFeather = ScrollEdgeStyle == VelaScrollEdgeStyle.Soft && overlay ? SoftEdgeFeatherHeight : 0;
+            var softFeather = overlay
+                ? ScrollEdgeStyle switch
+                {
+                    VelaScrollEdgeStyle.Soft => SoftEdgeFeatherHeight,
+                    VelaScrollEdgeStyle.SoftBlur => SoftBlurFeatherHeight,
+                    _ => 0,
+                }
+                : 0;
             _surface.Margin = overlay && !shared
                 ? new Thickness(0, 0, 0, LargeTitleHeight - softFeather)
                 : new Thickness(0, 0, 0, -softFeather);
