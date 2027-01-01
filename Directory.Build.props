@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <AvaloniaVersion>12.2.0</AvaloniaVersion>
+    <AvaloniaVersion>12.2.2</AvaloniaVersion>
     <VersionPrefix>0.3.8</VersionPrefix>
     <Deterministic>true</Deterministic>
     <IncludeSymbols>true</IncludeSymbols>
