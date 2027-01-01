@@ -21,18 +21,20 @@
                 BorderThickness="{TemplateBinding BorderThickness}"
                 CornerRadius="{TemplateBinding CornerRadius}"
                 Padding="{TemplateBinding Padding}">
-          <Border.Transitions>
-            <Transitions>
-              <motion:VelaBrushTransition Property="Background" Duration="0:0:0.14" />
-              <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.14" />
-            </Transitions>
-          </Border.Transitions>
           <ContentPresenter Content="{TemplateBinding Content}"
                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
         </Border>
       </ControlTemplate>
     </Setter>
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_Bg">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.14" />
+          <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.14" />
+        </Transitions>
+      </Setter>
+    </Style>
     <Style Selector="^:pointerover /template/ Border#PART_Bg">
       <Setter Property="Background" Value="{DynamicResource VelaControlHoverBrush}" />
       <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderHoverBrush}" />

@@ -47,12 +47,6 @@
                 BorderThickness="{TemplateBinding BorderThickness}"
                 CornerRadius="{TemplateBinding CornerRadius}"
                 Padding="{TemplateBinding Padding}">
-          <Border.Transitions>
-            <Transitions>
-              <motion:VelaBrushTransition Property="Background" Duration="0:0:0.14" />
-              <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.14" />
-            </Transitions>
-          </Border.Transitions>
 
           <Grid>
             <Border x:Name="PART_EmptyHint"
@@ -78,6 +72,15 @@
         </Border>
       </ControlTemplate>
     </Setter>
+
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_Root">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.14" />
+          <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.14" />
+        </Transitions>
+      </Setter>
+    </Style>
 
     <Style Selector="^:empty /template/ Border#PART_EmptyHint">
       <Setter Property="IsVisible" Value="{Binding $parent[controls:VelaDragList].EmptyPlaceholderText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />

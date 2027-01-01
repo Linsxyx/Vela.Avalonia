@@ -19,13 +19,7 @@
           <Grid Width="42" Height="24" VerticalAlignment="Center">
             <Border x:Name="PART_TrackOff"
                     CornerRadius="{StaticResource VelaRadiusPill}"
-                    Background="{DynamicResource VelaControlTrackBrush}">
-              <Border.Transitions>
-                <Transitions>
-                  <motion:VelaBrushTransition Property="Background" Duration="0:0:0.16" />
-                </Transitions>
-              </Border.Transitions>
-            </Border>
+                    Background="{DynamicResource VelaControlTrackBrush}" />
 
             <Border x:Name="PART_TrackOn"
                     CornerRadius="{StaticResource VelaRadiusPill}"
@@ -43,13 +37,7 @@
                       Height="18"
                       CornerRadius="{StaticResource VelaRadiusPill}"
                       Background="{DynamicResource VelaControlThumbBrush}"
-                      BoxShadow="{DynamicResource VelaControlThumbShadow}">
-                <Border.Transitions>
-                  <Transitions>
-                    <motion:VelaBrushTransition Property="Background" Duration="0:0:0.24" />
-                  </Transitions>
-                </Border.Transitions>
-              </Border>
+                      BoxShadow="{DynamicResource VelaControlThumbShadow}" />
             </Canvas>
           </Grid>
 
@@ -61,6 +49,20 @@
       </ControlTemplate>
     </Setter>
 
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_TrackOff">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.16" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_Thumb">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.24" />
+        </Transitions>
+      </Setter>
+    </Style>
     <Style Selector="^:pointerover /template/ Border#PART_TrackOff">
       <Setter Property="Background" Value="{DynamicResource VelaControlTrackHoverBrush}" />
     </Style>

@@ -105,7 +105,7 @@ public class VelaEmptyState : TemplatedControl
 
     private void TriggerMorph()
     {
-        if (_iconBadge is null || VelaMotionOptions.ReducedMotion)
+        if (_iconBadge is null || VelaMotion.IsReducedMotionEffective(this))
             return;
 
         _morph.Jump(0.0);

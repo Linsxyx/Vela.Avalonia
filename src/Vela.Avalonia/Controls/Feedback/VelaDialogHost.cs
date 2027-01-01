@@ -400,7 +400,7 @@ public class VelaDialogHost : ContentControl
         if (_overlayLayer is not null)
             _overlayLayer.IsHitTestVisible = false;
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _scrimOpacity.Jump(0.0);
             _cardOpacity.Jump(0.0);
@@ -422,7 +422,7 @@ public class VelaDialogHost : ContentControl
 
     private void TriggerPinnedBounce(double direction)
     {
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
             return;
 
         _cardY.SetTarget(0.0, VelaMotionTokens.Springs.SnapBack, initialVelocity: direction * 220.0);
@@ -504,7 +504,7 @@ public class VelaDialogHost : ContentControl
         _overlayLayer.IsVisible = true;
         _overlayLayer.IsHitTestVisible = true;
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _scrimOpacity.Jump(_scrimTargetOpacity);
             _cardOpacity.Jump(1.0);
@@ -942,6 +942,9 @@ public class VelaDialogHost : ContentControl
     {
         if (_isOpen && e.Key == Key.Escape)
         {
+            if (VelaImeHelper.IsComposing(e, _attachedTopLevel))
+                return;
+
             Close(null);
             e.Handled = true;
         }

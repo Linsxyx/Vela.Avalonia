@@ -77,7 +77,7 @@ public sealed class VelaCheckMark : Control
         var targetDraw = active ? 1.0 : 0.0;
         var targetMorph = indeterminate ? 1.0 : 0.0;
 
-        if (!animate || VelaMotionOptions.ReducedMotion)
+        if (!animate || VelaMotion.IsReducedMotionEffective(this))
         {
             _runner?.Stop();
             _drawSpring.Jump(targetDraw);

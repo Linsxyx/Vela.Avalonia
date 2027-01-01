@@ -325,7 +325,7 @@ public sealed class VelaPageDeck : Panel
 
     private void PlayCompositorTransitionIfEnabled(Control target)
     {
-        if (TransitionMode != VelaPageTransitionMode.CompositorFade || VelaMotionOptions.ReducedMotion)
+        if (TransitionMode != VelaPageTransitionMode.CompositorFade || VelaMotion.IsReducedMotionEffective(this))
             return;
 
         var visual = ElementComposition.GetElementVisual(target);

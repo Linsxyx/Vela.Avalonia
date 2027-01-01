@@ -11,11 +11,6 @@
     <Setter Property="FontWeight" Value="Medium" />
     <Setter Property="Cursor" Value="Hand" />
     <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Transitions">
-      <Transitions>
-        <motion:VelaBrushTransition Property="Foreground" Duration="0:0:0.15" />
-      </Transitions>
-    </Setter>
     <Setter Property="Template">
       <ControlTemplate>
         <Border Background="Transparent" Padding="{TemplateBinding Padding}" MinHeight="{TemplateBinding MinHeight}">
@@ -40,6 +35,13 @@
         </Border>
       </ControlTemplate>
     </Setter>
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False]">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="Foreground" Duration="0:0:0.15" />
+        </Transitions>
+      </Setter>
+    </Style>
     <Style Selector="^:pointerover">
       <Setter Property="Foreground" Value="{DynamicResource VelaForegroundBrush}" />
     </Style>

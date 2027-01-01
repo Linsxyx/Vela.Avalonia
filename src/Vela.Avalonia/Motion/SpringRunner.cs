@@ -34,6 +34,19 @@ public sealed class SpringRunner
         if (_running)
             return;
 
+        if (VelaMotion.IsReducedMotionEffective(_owner))
+        {
+            ClearPendingAttach();
+            bool keepRunning;
+            using (VelaMotion.EnterReducedMotionScope())
+            {
+                keepRunning = _onTick(0.016);
+            }
+
+            if (!keepRunning)
+                return;
+        }
+
         var topLevel = TopLevel.GetTopLevel(_owner);
         if (topLevel is null)
         {
@@ -89,7 +102,19 @@ public sealed class SpringRunner
             return false;
         }
 
-        var keepRunning = _onTick(dt);
+        bool keepRunning;
+        if (VelaMotion.IsReducedMotionEffective(_owner))
+        {
+            using (VelaMotion.EnterReducedMotionScope())
+            {
+                keepRunning = _onTick(dt);
+            }
+        }
+        else
+        {
+            keepRunning = _onTick(dt);
+        }
+
         if (!keepRunning)
         {
             _running = false;

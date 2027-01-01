@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Animation;
+using Avalonia.Data;
 using Avalonia.Threading;
 
 namespace Vela.Avalonia.Motion;
@@ -27,6 +28,7 @@ public class VelaBrushTransition : BrushTransition
     {
         VelaMotionOptions.EnableBrushTransitionsChanged += OnEnableBrushTransitionsChanged;
         Animatable.TransitionsProperty.Changed.AddClassHandler<Animatable>(OnAnimatableTransitionsChanged);
+        VelaMotion.IsReducedMotionProperty.Changed.AddClassHandler<StyledElement>(OnHostReducedMotionChanged);
     }
 
     public VelaBrushTransition()
@@ -74,7 +76,8 @@ public class VelaBrushTransition : BrushTransition
             if (existing.IsSyncing)
                 return;
 
-            // External caller explicitly replaced or cleared Transitions on this control; stop managing it.
+            // External caller or style selector replaced/cleared Transitions on this control; release our override.
+            existing.ClearOverride();
             HostStates.Remove(host);
         }
 
@@ -87,6 +90,27 @@ public class VelaBrushTransition : BrushTransition
 
         if (!VelaMotionOptions.EnableBrushTransitions)
             state.Sync(host, enabled: false);
+    }
+
+    private static void OnHostReducedMotionChanged(StyledElement host, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (!HostStates.TryGetValue(host, out var state))
+            return;
+
+        if (VelaMotion.IsReducedMotionEffective(host))
+        {
+            // Release our animation-priority override first so Style-gated Transitions can drop to null;
+            // if the host still has an inline VelaBrushTransition and brush transitions are disabled, re-apply it.
+            state.ClearOverride();
+            if (host.Transitions is null || !ContainsVelaBrushTransition(host.Transitions))
+                HostStates.Remove(host);
+            else if (!VelaMotionOptions.EnableBrushTransitions)
+                state.Sync(host, enabled: false);
+        }
+        else if (!VelaMotionOptions.EnableBrushTransitions)
+        {
+            state.Sync(host, enabled: false);
+        }
     }
 
     private static bool ContainsVelaBrushTransition(Transitions transitions)
@@ -186,15 +210,13 @@ public class VelaBrushTransition : BrushTransition
 
     private sealed class HostTransitionsState
     {
-        private readonly Transitions _withBrushTransitions;
         private readonly Transitions? _withoutBrushTransitions;
+        private IDisposable? _override;
 
         public bool IsSyncing { get; private set; }
 
         public HostTransitionsState(Transitions original)
         {
-            _withBrushTransitions = original;
-
             Transitions? nonBrush = null;
             for (var i = 0; i < original.Count; i++)
             {
@@ -210,14 +232,37 @@ public class VelaBrushTransition : BrushTransition
 
         public void Sync(Animatable host, bool enabled)
         {
-            var desired = enabled ? _withBrushTransitions : _withoutBrushTransitions;
-            if (ReferenceEquals(host.Transitions, desired))
+            if (!enabled)
+            {
+                if (_override is not null)
+                    return;
+
+                IsSyncing = true;
+                try
+                {
+                    _override = host.SetValue(Animatable.TransitionsProperty, _withoutBrushTransitions, BindingPriority.Animation);
+                }
+                finally
+                {
+                    IsSyncing = false;
+                }
+            }
+            else
+            {
+                ClearOverride();
+            }
+        }
+
+        public void ClearOverride()
+        {
+            if (_override is null)
                 return;
 
             IsSyncing = true;
             try
             {
-                host.Transitions = desired;
+                _override.Dispose();
+                _override = null;
             }
             finally
             {

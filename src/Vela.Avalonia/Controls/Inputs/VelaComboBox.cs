@@ -92,7 +92,7 @@ public class VelaComboBox : TemplatedControl
         {
             _searchBox.TextChanged -= OnSearchTextChanged;
             _searchBox.GotFocus -= OnSearchGotFocus;
-            _searchBox.KeyDown -= OnSearchKeyDown;
+            _searchBox.RemoveHandler(KeyDownEvent, OnSearchKeyDown);
         }
         if (_clearButton is not null)
             _clearButton.Click -= OnClearClick;
@@ -122,7 +122,7 @@ public class VelaComboBox : TemplatedControl
         {
             _searchBox.TextChanged += OnSearchTextChanged;
             _searchBox.GotFocus += OnSearchGotFocus;
-            _searchBox.KeyDown += OnSearchKeyDown;
+            _searchBox.AddHandler(KeyDownEvent, OnSearchKeyDown, RoutingStrategies.Tunnel);
         }
         if (_clearButton is not null)
             _clearButton.Click += OnClearClick;
@@ -173,6 +173,8 @@ public class VelaComboBox : TemplatedControl
     private void OnSearchKeyDown(object? sender, KeyEventArgs e)
     {
         if (_listBox is null) return;
+        if (VelaImeHelper.IsComposing(_searchBox) || VelaImeHelper.IsComposing(e))
+            return;
 
         switch (e.Key)
         {
@@ -311,7 +313,7 @@ public class VelaComboBox : TemplatedControl
     {
         UpdatePseudoClasses();
         var target = IsDropDownOpen ? 180.0 : 0.0;
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _chevronAngle.Jump(target);
             if (_chevronRotate is not null) _chevronRotate.Angle = target;

@@ -45,11 +45,6 @@
                   CornerRadius="9"
                   Cursor="Hand"
                   ClipToBounds="True">
-            <Border.Transitions>
-              <Transitions>
-                <motion:VelaBrushTransition Property="Background" Duration="0:0:0.12" />
-              </Transitions>
-            </Border.Transitions>
 
             <DockPanel LastChildFill="True">
               <!-- Fixed 44px leading icon slot (centered at x=22 -> 8 + 22 = 30 = 60/2 dead center of compact rail) -->
@@ -123,6 +118,14 @@
         </StackPanel>
       </ControlTemplate>
     </Setter>
+
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_RowBorder">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.12" />
+        </Transitions>
+      </Setter>
+    </Style>
 
     <!-- Nested Child Item Styling: clean 12px indent when text-only, balanced 34px icon slot when icon is present -->
     <Style Selector="^:child:not(:has-icon) /template/ Panel#PART_IconSlot">

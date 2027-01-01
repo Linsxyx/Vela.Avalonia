@@ -326,7 +326,7 @@ public sealed class VelaTreeChevron : Control
     public void SetExpanded(bool expanded, bool animate)
     {
         var target = expanded ? 90.0 : 0.0;
-        if (!animate || VelaMotionOptions.ReducedMotion)
+        if (!animate || VelaMotion.IsReducedMotionEffective(this))
         {
             _angleSpring.Jump(target);
             _runner.Stop();
@@ -344,7 +344,7 @@ public sealed class VelaTreeChevron : Control
         PseudoClasses.Set(":expanded", IsExpanded);
         var target = IsExpanded ? 90.0 : 0.0;
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _angleSpring.Jump(target);
             InvalidateVisual();

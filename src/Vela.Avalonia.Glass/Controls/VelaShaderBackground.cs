@@ -120,6 +120,8 @@ public class VelaShaderBackground : Control
     }
 
     private bool _hasEffectiveViewport = true;
+    private bool _isEffectivelyVisible;
+    private IDisposable? _visibilitySub;
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
@@ -129,6 +131,8 @@ public class VelaShaderBackground : Control
         VelaMotionOptions.ReducedMotionChanged += OnReducedMotionChanged;
         EffectiveViewportChanged += OnEffectiveViewportChanged;
         _hasEffectiveViewport = true;
+        _visibilitySub?.Dispose();
+        _visibilitySub = VelaEffectiveVisibility.Subscribe(this, OnEffectiveVisibilityChanged, out _isEffectivelyVisible);
         _suspension?.Dispose();
         _suspension = VelaTopLevelSuspension.Subscribe(this, OnRenderSuspensionChanged, out _renderSuspended);
         AttachHostWindow(TopLevel.GetTopLevel(this) as Window);
@@ -153,6 +157,9 @@ public class VelaShaderBackground : Control
         ActualThemeVariantChanged -= OnThemeVariantChanged;
         VelaMotionOptions.ReducedMotionChanged -= OnReducedMotionChanged;
         EffectiveViewportChanged -= OnEffectiveViewportChanged;
+        _visibilitySub?.Dispose();
+        _visibilitySub = null;
+        _isEffectivelyVisible = false;
         _suspension?.Dispose();
         _suspension = null;
         _renderSuspended = false;
@@ -166,6 +173,12 @@ public class VelaShaderBackground : Control
         }
 
         base.OnDetachedFromVisualTree(e);
+    }
+
+    private void OnEffectiveVisibilityChanged(bool isEffectivelyVisible)
+    {
+        _isEffectivelyVisible = isEffectivelyVisible;
+        SendConfigMessage();
     }
 
     private void OnReducedMotionChanged(object? sender, EventArgs e) => SendConfigMessage();
@@ -185,6 +198,8 @@ public class VelaShaderBackground : Control
         base.OnPropertyChanged(change);
         if (change.Property == BoundsProperty)
             UpdateVisualSize();
+        else if (change.Property == VelaMotion.IsReducedMotionProperty)
+            SendConfigMessage();
     }
 
     private void UpdateVisualSize()
@@ -246,7 +261,7 @@ public class VelaShaderBackground : Control
 
     private bool ComputeShouldAnimate()
     {
-        if (_renderSuspended || !IsAnimated || VelaMotionOptions.ReducedMotion || !IsEffectivelyVisible || !_hasEffectiveViewport)
+        if (_renderSuspended || !IsAnimated || VelaMotion.IsReducedMotionEffective(this) || !_isEffectivelyVisible || !_hasEffectiveViewport)
             return false;
 
         if (PauseWhenWindowInactive && !_windowActive)
@@ -268,7 +283,7 @@ public class VelaShaderBackground : Control
             MaxFrameRate: MaxFrameRate,
             TransitionDuration: (float)Math.Clamp(TransitionDuration, 0.0, 5.0),
             ForceSoftwareRendering: ForceSoftwareRendering,
-            ReducedMotion: VelaMotionOptions.ReducedMotion,
+            ReducedMotion: VelaMotion.IsReducedMotionEffective(this),
             CornerRadius: CornerRadius));
     }
 
@@ -289,7 +304,7 @@ public class VelaShaderBackground : Control
             Color1: ToSk(c1),
             Color2: ToSk(c2),
             Color3: ToSk(c3),
-            Snap: snap || VelaMotionOptions.ReducedMotion));
+            Snap: snap || VelaMotion.IsReducedMotionEffective(this)));
     }
 
     private void SendEffectMessage(bool allowTransition = true)
@@ -301,7 +316,7 @@ public class VelaShaderBackground : Control
         _customVisual.SendHandlerMessage(new EffectMessage(
             Effect: effect,
             Preset: (int)Preset,
-            AllowTransition: allowTransition && !VelaMotionOptions.ReducedMotion));
+            AllowTransition: allowTransition && !VelaMotion.IsReducedMotionEffective(this)));
     }
 
     internal VelaShaderEffect? ResolveEffect()

@@ -233,7 +233,7 @@ public class VelaLineChart : Control
 
         var wasHidden = _hoveredIndex < 0;
         _hoveredIndex = idx;
-        if (wasHidden || VelaMotionOptions.ReducedMotion)
+        if (wasHidden || VelaMotion.IsReducedMotionEffective(this))
             _crosshairX.Jump(targetX);
         else
             _crosshairX.SetTarget(targetX, VelaMotionTokens.Springs.Snappy);

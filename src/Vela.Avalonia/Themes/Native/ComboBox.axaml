@@ -70,71 +70,68 @@
                      Foreground="{DynamicResource VelaForegroundBrush}"
                      IsVisible="{TemplateBinding (primitives:VelaAssist.Label), Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
 
-          <Grid>
-            <Border x:Name="Background"
-                    MinHeight="{TemplateBinding MinHeight}"
-                    Background="{TemplateBinding Background}"
-                    BorderBrush="{TemplateBinding BorderBrush}"
-                    BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{TemplateBinding CornerRadius}"
-                    Padding="{TemplateBinding Padding}">
-              <Border.Transitions>
-                <Transitions>
-                  <motion:VelaBrushTransition Property="Background" Duration="0:0:0.14" />
-                  <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.14" />
-                </Transitions>
-              </Border.Transitions>
+          <DataValidationErrors Focusable="False">
+            <Grid>
+              <Border x:Name="Background"
+                      MinHeight="{TemplateBinding MinHeight}"
+                      Background="{TemplateBinding Background}"
+                      BorderBrush="{TemplateBinding BorderBrush}"
+                      BorderThickness="{TemplateBinding BorderThickness}"
+                      CornerRadius="{TemplateBinding CornerRadius}"
+                      Padding="{TemplateBinding Padding}">
 
-              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
-                <Panel VerticalAlignment="Center">
-                  <TextBlock x:Name="PlaceholderTextBlock"
-                             Text="{TemplateBinding PlaceholderText}"
-                             Foreground="{TemplateBinding PlaceholderForeground}"
-                             VerticalAlignment="Center"
-                             IsVisible="{TemplateBinding SelectionBoxItem, Converter={x:Static ObjectConverters.IsNull}}" />
-                  <ContentControl x:Name="ContentPresenter"
-                                  Content="{TemplateBinding SelectionBoxItem}"
-                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
-                                  VerticalAlignment="Center" />
-                </Panel>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                  <Panel VerticalAlignment="Center">
+                    <TextBlock x:Name="PlaceholderTextBlock"
+                               Text="{TemplateBinding PlaceholderText}"
+                               Foreground="{TemplateBinding PlaceholderForeground}"
+                               VerticalAlignment="Center"
+                               IsVisible="{TemplateBinding SelectionBoxItem, Converter={x:Static ObjectConverters.IsNull}}" />
+                    <ContentControl x:Name="ContentPresenter"
+                                    Content="{TemplateBinding SelectionBoxItem}"
+                                    ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                    VerticalAlignment="Center" />
+                  </Panel>
 
-                <PathIcon x:Name="PART_Chevron"
-                          Grid.Column="1"
-                          Width="15"
-                          Height="15"
-                          Data="{StaticResource VelaIconChevronDown}"
-                          Foreground="{DynamicResource VelaTextMutedBrush}"
-                          VerticalAlignment="Center" />
-              </Grid>
-            </Border>
+                  <PathIcon x:Name="PART_Chevron"
+                            Grid.Column="1"
+                            Width="15"
+                            Height="15"
+                            Data="{StaticResource VelaIconChevronDown}"
+                            Foreground="{DynamicResource VelaTextMutedBrush}"
+                            VerticalAlignment="Center" />
+                </Grid>
+              </Border>
 
-            <Popup x:Name="PART_Popup"
-                   WindowManagerAddShadowHint="False"
-                   IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
-                   PlacementTarget="Background"
-                   Placement="BottomEdgeAlignedLeft"
-                   HorizontalOffset="-20"
-                   VerticalOffset="-8"
-                   IsLightDismissEnabled="True">
-              <controls:VelaPopupSurface Margin="20,14,20,26"
-                                         MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
-                                         MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                                         Padding="5"
-                                         CornerRadius="14"
-                                         BorderThickness="1"
-                                         Background="{DynamicResource VelaSurfaceRaisedBrush}"
-                                         BorderBrush="{DynamicResource VelaBorderBrush}"
-                                         BoxShadow="{DynamicResource VelaShadowPopup}">
-                <ScrollViewer HorizontalScrollBarVisibility="Disabled"
-                              VerticalScrollBarVisibility="Auto">
-                  <ItemsPresenter x:Name="PART_ItemsPresenter"
-                                  ItemsPanel="{TemplateBinding ItemsPanel}" />
-                </ScrollViewer>
-              </controls:VelaPopupSurface>
-            </Popup>
-          </Grid>
+              <Popup x:Name="PART_Popup"
+                     WindowManagerAddShadowHint="False"
+                     IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
+                     PlacementTarget="Background"
+                     Placement="BottomEdgeAlignedLeft"
+                     HorizontalOffset="-20"
+                     VerticalOffset="-8"
+                     IsLightDismissEnabled="True">
+                <controls:VelaPopupSurface Margin="20,14,20,26"
+                                           MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
+                                           MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                           Padding="5"
+                                           CornerRadius="14"
+                                           BorderThickness="1"
+                                           Background="{DynamicResource VelaSurfaceRaisedBrush}"
+                                           BorderBrush="{DynamicResource VelaBorderBrush}"
+                                           BoxShadow="{DynamicResource VelaShadowPopup}">
+                  <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                                VerticalScrollBarVisibility="Auto">
+                    <ItemsPresenter x:Name="PART_ItemsPresenter"
+                                    ItemsPanel="{TemplateBinding ItemsPanel}" />
+                  </ScrollViewer>
+                </controls:VelaPopupSurface>
+              </Popup>
+            </Grid>
+          </DataValidationErrors>
 
-          <TextBlock Text="{TemplateBinding (primitives:VelaAssist.Description)}"
+          <TextBlock x:Name="PART_Description"
+                     Text="{TemplateBinding (primitives:VelaAssist.Description)}"
                      FontSize="{StaticResource VelaTextXs}"
                      Foreground="{DynamicResource VelaTextMutedBrush}"
                      TextWrapping="Wrap"
@@ -142,6 +139,15 @@
         </StackPanel>
       </ControlTemplate>
     </Setter>
+
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#Background">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.14" />
+          <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.14" />
+        </Transitions>
+      </Setter>
+    </Style>
 
     <Style Selector="^.sm">
       <Setter Property="MinHeight" Value="34" />
@@ -152,13 +158,19 @@
       <Setter Property="CornerRadius" Value="14" />
     </Style>
 
-    <Style Selector="^:pointerover /template/ Border#Background">
+    <Style Selector="^:pointerover:not(:error) /template/ Border#Background">
       <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderHoverBrush}" />
       <Setter Property="Background" Value="{DynamicResource VelaControlHoverBrush}" />
     </Style>
-    <Style Selector="^:dropdownopen /template/ Border#Background">
+    <Style Selector="^:dropdownopen:not(:error) /template/ Border#Background">
       <Setter Property="BorderBrush" Value="{DynamicResource VelaControlBorderHoverBrush}" />
       <Setter Property="Background" Value="{DynamicResource VelaControlHoverBrush}" />
+    </Style>
+    <Style Selector="^:error /template/ Border#Background">
+      <Setter Property="BorderBrush" Value="{DynamicResource VelaDangerBrush}" />
+    </Style>
+    <Style Selector="^:error /template/ TextBlock#PART_Description">
+      <Setter Property="IsVisible" Value="False" />
     </Style>
     <Style Selector="^:disabled">
       <Setter Property="Opacity" Value="0.5" />

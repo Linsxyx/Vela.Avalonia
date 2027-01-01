@@ -21,11 +21,6 @@
                   BorderBrush="{DynamicResource VelaBorderStrongBrush}"
                   BorderThickness="1"
                   Cursor="Ibeam">
-            <Border.Transitions>
-              <Transitions>
-                <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.15" />
-              </Transitions>
-            </Border.Transitions>
 
             <WrapPanel x:Name="PART_WrapHost"
                        Orientation="Horizontal"
@@ -42,6 +37,13 @@
       </ControlTemplate>
     </Setter>
 
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_Shell">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+        </Transitions>
+      </Setter>
+    </Style>
     <Style Selector="^:pointerover /template/ Border#PART_Shell">
       <Setter Property="BorderBrush" Value="{DynamicResource VelaForegroundBrush}" />
     </Style>

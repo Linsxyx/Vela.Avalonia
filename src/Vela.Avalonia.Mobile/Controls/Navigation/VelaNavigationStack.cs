@@ -72,7 +72,7 @@ public class VelaNavigationStack : TemplatedControl
     private bool _rootUnder;
     private double _detailProgress;
 
-    private bool CanAnimate => !VelaMotionOptions.ReducedMotion && Bounds.Width > 0 &&
+    private bool CanAnimate => !VelaMotion.IsReducedMotionEffective(this) && Bounds.Width > 0 &&
         _front is not null && _under is not null && _dim is not null && TopLevel.GetTopLevel(this) is not null;
 
     public VelaNavigationStack()

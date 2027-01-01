@@ -182,7 +182,7 @@ public class VelaHoldToConfirm : TemplatedControl
         {
             _isHolding = false;
             _holdingViaKey = false;
-            if (VelaMotionOptions.ReducedMotion)
+            if (VelaMotion.IsReducedMotionEffective(this))
             {
                 _progress = 1.0;
                 _rewindSpring.Jump(1.0);
@@ -211,7 +211,7 @@ public class VelaHoldToConfirm : TemplatedControl
         UpdatePseudoClasses();
         HoldChanged?.Invoke(this, true);
 
-        if (!VelaMotionOptions.ReducedMotion)
+        if (!VelaMotion.IsReducedMotionEffective(this))
             _scaleSpring.SetTarget(0.972, VelaMotionTokens.Springs.Snappy);
 
         _runner.Wake();
@@ -231,7 +231,7 @@ public class VelaHoldToConfirm : TemplatedControl
 
     private void StartRewind()
     {
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _progress = 0.0;
             _rewindSpring.Jump(0.0);

@@ -473,7 +473,7 @@ public sealed class VelaResizableLayoutPanel : Panel
 
     private void AnimatePair(PaneHost a, PaneHost b, double targetA, double targetB)
     {
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             a.SizeSpring.Jump(targetA);
             b.SizeSpring.Jump(targetB);
@@ -499,14 +499,14 @@ public sealed class VelaResizableLayoutPanel : Panel
         {
             SetPaneCollapsed(pane, false);
             var target = _lastAvailableMain * (Math.Max(0.05, pane.Model.DefaultShare) / totalShares);
-            if (VelaMotionOptions.ReducedMotion)
+            if (VelaMotion.IsReducedMotionEffective(this))
                 pane.SizeSpring.Jump(target);
             else
                 pane.SizeSpring.SetTarget(target, VelaMotionTokens.Springs.Smooth);
         }
 
         UpdateDividerBadges();
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             UpdatePaneOpacities();
             InvalidateArrange();

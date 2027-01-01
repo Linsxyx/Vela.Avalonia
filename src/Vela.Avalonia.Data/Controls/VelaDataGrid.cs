@@ -66,6 +66,8 @@ internal sealed class VelaTableHeaderCell : Border
 
     public VelaDataGridColumn Column => _column;
 
+    protected override Type StyleKeyOverride => typeof(Border);
+
     public VelaTableHeaderCell(
         Control owner,
         VelaDataGridColumn column,
@@ -451,6 +453,7 @@ public class VelaDataGrid : TemplatedControl
             _listBox.ItemTemplate = new FuncDataTemplate<VelaDataGridRowState>((_, _) => new VelaDataGridRowControl(), supportsRecycling: true);
             _listBox.TemplateApplied += OnListBoxTemplateApplied;
             _listBox.PropertyChanged += OnListBoxPropertyChanged;
+            TryAttachBodyScrollFromListBox();
         }
 
         RebuildHeaderAndLayout();
@@ -471,6 +474,7 @@ public class VelaDataGrid : TemplatedControl
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
+        TryAttachBodyScrollFromListBox();
         if (ItemsSource is INotifyCollectionChanged incc && _subscribedSource is null)
         {
             _subscribedSource = incc;
@@ -720,11 +724,34 @@ public class VelaDataGrid : TemplatedControl
 
     private void OnListBoxTemplateApplied(object? sender, TemplateAppliedEventArgs e)
     {
+        AttachBodyScroll(e.NameScope.Find<ScrollViewer>("PART_ScrollViewer"));
+    }
+
+    private void TryAttachBodyScrollFromListBox()
+    {
+        if (_bodyScroll is not null || _listBox is null)
+            return;
+
+        var scroll = _listBox.GetVisualDescendants()
+            .OfType<ScrollViewer>()
+            .FirstOrDefault(sv => sv.Name == "PART_ScrollViewer");
+        if (scroll is not null)
+            AttachBodyScroll(scroll);
+    }
+
+    private void AttachBodyScroll(ScrollViewer? scrollViewer)
+    {
+        if (ReferenceEquals(_bodyScroll, scrollViewer))
+            return;
+
         DetachBodyScroll();
-        _bodyScroll = e.NameScope.Find<ScrollViewer>("PART_ScrollViewer");
+        _bodyScroll = scrollViewer;
         if (_bodyScroll is not null)
         {
             _bodyScroll.ScrollChanged += OnBodyScrollChanged;
+            if (_headerScroll is not null && Math.Abs(_headerScroll.Offset.X - _bodyScroll.Offset.X) > 0.1)
+                _headerScroll.Offset = new Vector(_bodyScroll.Offset.X, 0);
+
             if (_bodyScroll.Viewport.Width > 0)
             {
                 _lastViewportWidth = _bodyScroll.Viewport.Width;

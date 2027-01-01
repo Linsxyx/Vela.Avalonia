@@ -328,7 +328,7 @@ public class VelaRulerSlider : TemplatedControl
 
         _internalEmitted = snapped;
         _coasting = false;
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _posSpring.Jump(snapped);
             SyncTape(redraw: true);
@@ -346,7 +346,7 @@ public class VelaRulerSlider : TemplatedControl
         _coasting = false;
         EmitValue(snapped);
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _posSpring.Jump(snapped);
             SyncTape(redraw: true);
@@ -394,7 +394,7 @@ public class VelaRulerSlider : TemplatedControl
 
         var raw = _dragStartPos - dx / PerUnit;
         var edge = Math.Clamp(raw, Minimum, SafeMax);
-        var placed = VelaMotionOptions.ReducedMotion
+        var placed = VelaMotion.IsReducedMotionEffective(this)
             ? edge
             : edge + Rubber((raw - edge) * PerUnit) / PerUnit;
 
@@ -437,7 +437,7 @@ public class VelaRulerSlider : TemplatedControl
             return;
         }
 
-        if (VelaMotionOptions.ReducedMotion || cancelled)
+        if (VelaMotion.IsReducedMotionEffective(this) || cancelled)
         {
             GlideTo(_posSpring.Value, commit: true);
             return;

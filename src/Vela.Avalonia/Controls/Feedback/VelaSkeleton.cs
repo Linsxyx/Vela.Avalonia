@@ -27,6 +27,8 @@ public class VelaSkeleton : ContentControl
 
     private bool _attached;
     private bool _hasEffectiveViewport = true;
+    private bool _isEffectivelyVisible;
+    private IDisposable? _visibilitySub;
     private IDisposable? _suspension;
     private bool _renderSuspended;
 
@@ -35,6 +37,7 @@ public class VelaSkeleton : ContentControl
         IsLoadingProperty.Changed.AddClassHandler<VelaSkeleton>((s, _) => s.UpdatePseudoClasses());
         IsCircleProperty.Changed.AddClassHandler<VelaSkeleton>((s, _) => s.UpdatePseudoClasses());
         IsVisibleProperty.Changed.AddClassHandler<VelaSkeleton>((s, _) => s.UpdatePseudoClasses());
+        VelaMotion.IsReducedMotionProperty.Changed.AddClassHandler<VelaSkeleton>((s, _) => s.UpdatePseudoClasses());
     }
 
     public VelaSkeleton()
@@ -47,6 +50,8 @@ public class VelaSkeleton : ContentControl
         base.OnAttachedToVisualTree(e);
         _attached = true;
         _hasEffectiveViewport = true;
+        _visibilitySub?.Dispose();
+        _visibilitySub = VelaEffectiveVisibility.Subscribe(this, OnEffectiveVisibilityChanged, out _isEffectivelyVisible);
         _suspension?.Dispose();
         _suspension = VelaTopLevelSuspension.Subscribe(this, OnRenderSuspensionChanged, out _renderSuspended);
         EffectiveViewportChanged += OnEffectiveViewportChanged;
@@ -57,6 +62,9 @@ public class VelaSkeleton : ContentControl
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         _attached = false;
+        _visibilitySub?.Dispose();
+        _visibilitySub = null;
+        _isEffectivelyVisible = false;
         _suspension?.Dispose();
         _suspension = null;
         _renderSuspended = false;
@@ -64,6 +72,12 @@ public class VelaSkeleton : ContentControl
         VelaMotionOptions.ReducedMotionChanged -= OnReducedMotionChanged;
         UpdatePseudoClasses();
         base.OnDetachedFromVisualTree(e);
+    }
+
+    private void OnEffectiveVisibilityChanged(bool isEffectivelyVisible)
+    {
+        _isEffectivelyVisible = isEffectivelyVisible;
+        UpdatePseudoClasses();
     }
 
     private void OnRenderSuspensionChanged(bool suspended)
@@ -88,7 +102,7 @@ public class VelaSkeleton : ContentControl
     {
         PseudoClasses.Set(":loading", IsLoading);
         PseudoClasses.Set(":circle", IsCircle);
-        PseudoClasses.Set(":reduced", VelaMotionOptions.ReducedMotion);
-        PseudoClasses.Set(":paused", !_attached || !IsVisible || !_hasEffectiveViewport || _renderSuspended);
+        PseudoClasses.Set(":reduced", VelaMotion.IsReducedMotionEffective(this));
+        PseudoClasses.Set(":paused", !_attached || !_isEffectivelyVisible || !_hasEffectiveViewport || _renderSuspended);
     }
 }

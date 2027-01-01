@@ -273,7 +273,7 @@ public class VelaFloatingBar : TemplatedControl
 
         _highlight.Height = target.Bounds.Height;
 
-        if (!_hasPlaced || VelaMotionOptions.ReducedMotion)
+        if (!_hasPlaced || VelaMotion.IsReducedMotionEffective(this))
         {
             _hasPlaced = true;
             _hlX.Jump(origin.Value.X);

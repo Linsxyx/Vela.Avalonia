@@ -169,7 +169,7 @@ public class VelaSplitButton : TemplatedControl
         }
 
         var target = IsOpen ? 180.0 : 0.0;
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _chevronAngle.Jump(target);
             if (_chevronRotate is not null) _chevronRotate.Angle = target;
@@ -299,7 +299,7 @@ public class VelaSplitButton : TemplatedControl
 
         _highlight.Width = _menuTrack.Bounds.Width;
 
-        if (!_highlightPlaced || VelaMotionOptions.ReducedMotion)
+        if (!_highlightPlaced || VelaMotion.IsReducedMotionEffective(this))
         {
             _highlightPlaced = true;
             _hlY.Jump(pos.Value.Y);

@@ -9,12 +9,35 @@ namespace Vela.Avalonia.Gallery.Views;
 
 public partial class ShowcasePage : UserControl
 {
+    private bool _subscribed;
+
     public ShowcasePage()
     {
         InitializeComponent();
-        PaymentFlowControl.PropertyChanged += OnPaymentFlowPropertyChanged;
-        Loc.Instance.LanguageChanged += OnLanguageChanged;
         UpdatePlayPauseLabel();
+    }
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        if (!_subscribed)
+        {
+            _subscribed = true;
+            PaymentFlowControl.PropertyChanged += OnPaymentFlowPropertyChanged;
+            Loc.Instance.LanguageChanged += OnLanguageChanged;
+        }
+        UpdatePlayPauseLabel();
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        if (_subscribed)
+        {
+            _subscribed = false;
+            PaymentFlowControl.PropertyChanged -= OnPaymentFlowPropertyChanged;
+            Loc.Instance.LanguageChanged -= OnLanguageChanged;
+        }
+        base.OnDetachedFromVisualTree(e);
     }
 
     private void OnPaymentFlowPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)

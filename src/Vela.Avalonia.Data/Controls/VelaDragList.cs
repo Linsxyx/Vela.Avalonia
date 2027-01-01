@@ -162,7 +162,7 @@ public class VelaDragItem : ContentControl
 
     internal void AnimateFromOffset(double dx, double dy)
     {
-        if (VelaMotionOptions.ReducedMotion || (Math.Abs(dx) < 0.5 && Math.Abs(dy) < 0.5))
+        if (VelaMotion.IsReducedMotionEffective(this) || (Math.Abs(dx) < 0.5 && Math.Abs(dy) < 0.5))
         {
             ResetFlipOffset();
             return;
@@ -477,7 +477,7 @@ public class VelaDragList : TemplatedControl
 
     internal void CaptureFlipPositions()
     {
-        if (_itemsPanel is null || VelaMotionOptions.ReducedMotion)
+        if (_itemsPanel is null || VelaMotion.IsReducedMotionEffective(this))
             return;
 
         _flipSnapshot ??= new Dictionary<VelaDragItem, Point>(_containers.Count);
@@ -1137,7 +1137,7 @@ internal sealed class VelaDragCoordinator
             _ghostTranslateTransform.Y = startY;
         }
 
-        _ghostScale.SetTarget(VelaMotionOptions.ReducedMotion ? 1.0 : 1.03, VelaMotionTokens.Springs.Snappy);
+        _ghostScale.SetTarget(VelaMotion.IsReducedMotionEffective(sourceList) ? 1.0 : 1.03, VelaMotionTokens.Springs.Snappy);
 
         _springRunner = new SpringRunner(overlay, OnFrameTick);
         _springRunner.Wake();
@@ -1170,7 +1170,7 @@ internal sealed class VelaDragCoordinator
             _ghostTranslateTransform.Y = desiredY;
         }
 
-        if (!VelaMotionOptions.ReducedMotion)
+        if (!VelaMotion.IsReducedMotionEffective(_sourceList))
         {
             var tilt = Math.Clamp(_smoothedVelocityX * 0.28, -3.5, 3.5);
             _ghostTilt.SetTarget(tilt, VelaMotionTokens.Springs.Gentle);
@@ -1224,7 +1224,7 @@ internal sealed class VelaDragCoordinator
         if (_topLevelRef.TryGetTarget(out var topLevel))
             topLevel.RemoveHandler(InputElement.KeyDownEvent, OnTopLevelKeyDown);
 
-        if (VelaMotionOptions.ReducedMotion ||
+        if (VelaMotion.IsReducedMotionEffective(_sourceList) ||
             _overlayLayer is null ||
             _placeholder is null ||
             _placeholder.TranslatePoint(new Point(0, 0), _overlayLayer) is not { } targetPos)
@@ -1249,7 +1249,7 @@ internal sealed class VelaDragCoordinator
         {
             // Decay velocity tilt back toward 0 when pointer pauses.
             _smoothedVelocityX *= Math.Pow(0.08, dt);
-            if (!VelaMotionOptions.ReducedMotion && Math.Abs(_smoothedVelocityX) < 0.08)
+            if (!VelaMotion.IsReducedMotionEffective(_sourceList) && Math.Abs(_smoothedVelocityX) < 0.08)
                 _ghostTilt.SetTarget(0.0, VelaMotionTokens.Springs.Gentle);
 
             var scrolled = TryAutoScroll(dt);

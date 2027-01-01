@@ -32,8 +32,18 @@
                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                        TextAlignment="{TemplateBinding TextAlignment}"
                        TextWrapping="{TemplateBinding TextWrapping}"
-                       IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}"
-                       IsHitTestVisible="False" />
+                       IsHitTestVisible="False">
+              <TextBlock.IsVisible>
+                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                  <Binding ElementName="PART_TextPresenter"
+                           Path="PreeditText"
+                           Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                  <Binding RelativeSource="{RelativeSource TemplatedParent}"
+                           Path="Text"
+                           Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                </MultiBinding>
+              </TextBlock.IsVisible>
+            </TextBlock>
 
             <TextPresenter x:Name="PART_TextPresenter"
                            Text="{TemplateBinding Text, Mode=TwoWay}"
@@ -76,11 +86,6 @@
                 BorderThickness="{TemplateBinding BorderThickness}"
                 CornerRadius="{TemplateBinding CornerRadius}"
                 Padding="{TemplateBinding Padding}">
-          <Border.Transitions>
-            <Transitions>
-              <motion:VelaBrushTransition Property="Background" Duration="0:0:0.14" />
-            </Transitions>
-          </Border.Transitions>
           <ContentPresenter Content="{TemplateBinding Content}"
                             ContentTemplate="{TemplateBinding ContentTemplate}"
                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -88,6 +93,13 @@
         </Border>
       </ControlTemplate>
     </Setter>
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_Bg">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.14" />
+        </Transitions>
+      </Setter>
+    </Style>
     <Style Selector="^:pointerover /template/ Border#PART_Bg">
       <Setter Property="Background" Value="{DynamicResource VelaSurfaceMutedBrush}" />
     </Style>

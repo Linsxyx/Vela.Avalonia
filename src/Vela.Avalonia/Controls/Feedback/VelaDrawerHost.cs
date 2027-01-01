@@ -263,7 +263,7 @@ public class VelaDrawerHost : ContentControl
         _overlayLayer.IsVisible = true;
         _overlayLayer.IsHitTestVisible = true;
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _scrimOpacity.Jump(1.0);
             _slideX.Jump(0.0);
@@ -294,7 +294,7 @@ public class VelaDrawerHost : ContentControl
 
         var offscreenX = _currentSide == VelaDrawerSide.Left ? -(_currentWidth + 24) : (_currentWidth + 24);
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _scrimOpacity.Jump(0.0);
             _slideX.Jump(offscreenX);
@@ -413,6 +413,9 @@ public class VelaDrawerHost : ContentControl
     {
         if (_isOpen && e.Key == Key.Escape)
         {
+            if (VelaImeHelper.IsComposing(e, _attachedTopLevel))
+                return;
+
             Close();
             e.Handled = true;
         }

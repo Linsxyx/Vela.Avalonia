@@ -331,7 +331,7 @@ public class VelaCommandPalette : ContentControl
         _overlayLayer.IsVisible = true;
         _overlayLayer.IsHitTestVisible = true;
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _scrimOpacity.Jump(1.0);
             _panelOpacity.Jump(1.0);
@@ -377,7 +377,7 @@ public class VelaCommandPalette : ContentControl
 
         Closed?.Invoke(this, EventArgs.Empty);
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _scrimOpacity.Jump(0.0);
             _panelOpacity.Jump(0.0);
@@ -510,7 +510,7 @@ public class VelaCommandPalette : ContentControl
         if (this.TryFindResource("VelaBareTextBoxTheme", ActualThemeVariant, out var bareObj) && bareObj is ControlTheme bareTheme)
             _searchBox.Theme = bareTheme;
         _searchBox.TextChanged += (_, _) => OnSearchBoxTextChanged();
-        _searchBox.KeyDown += OnSearchKeyDown;
+        _searchBox.AddHandler(KeyDownEvent, OnSearchKeyDown, RoutingStrategies.Tunnel);
 
         _clearButton = new Button
         {
@@ -1018,7 +1018,7 @@ public class VelaCommandPalette : ContentControl
         _highlight.Width = Math.Max(0, _resultsTrack.Bounds.Width);
         _highlight.Height = row.Bounds.Height;
 
-        if (!_hlPlaced || !animate || VelaMotionOptions.ReducedMotion)
+        if (!_hlPlaced || !animate || VelaMotion.IsReducedMotionEffective(this))
         {
             _hlPlaced = true;
             _hlY.Jump(origin.Value.Y);
@@ -1042,6 +1042,9 @@ public class VelaCommandPalette : ContentControl
 
     private void OnSearchKeyDown(object? sender, KeyEventArgs e)
     {
+        if (VelaImeHelper.IsComposing(_searchBox) || VelaImeHelper.IsComposing(e))
+            return;
+
         if (ResultsContent is not null)
         {
             if (e.Key == Key.Enter)
@@ -1085,6 +1088,9 @@ public class VelaCommandPalette : ContentControl
 
         if (e.Key == Key.Escape && _isOpen && CloseOnEscape)
         {
+            if (VelaImeHelper.IsComposing(_searchBox) || VelaImeHelper.IsComposing(e, _attachedTopLevel))
+                return;
+
             Close();
             e.Handled = true;
             return;

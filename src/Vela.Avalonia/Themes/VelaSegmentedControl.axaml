@@ -13,11 +13,6 @@
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
-    <Setter Property="Transitions">
-      <Transitions>
-        <motion:VelaBrushTransition Property="Foreground" Duration="0:0:0.16" />
-      </Transitions>
-    </Setter>
     <Setter Property="Template">
       <ControlTemplate>
         <Border Background="Transparent"
@@ -31,6 +26,13 @@
       </ControlTemplate>
     </Setter>
 
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False]">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="Foreground" Duration="0:0:0.16" />
+        </Transitions>
+      </Setter>
+    </Style>
     <Style Selector="^:pointerover">
       <Setter Property="Foreground" Value="{DynamicResource VelaForegroundBrush}" />
     </Style>

@@ -257,7 +257,7 @@ public class VelaPagination : TemplatedControl
         _indicator.Opacity = 1;
         _positionedPage = current;
 
-        if (!animate || !_hasPositioned || VelaMotionOptions.ReducedMotion)
+        if (!animate || !_hasPositioned || VelaMotion.IsReducedMotionEffective(this))
         {
             _hasPositioned = true;
             _pillX.Jump(targetX);

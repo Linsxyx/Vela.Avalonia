@@ -1,5 +1,6 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:motion="using:Vela.Avalonia.Motion"
         x:Class="Vela.Avalonia.VelaTheme">
   <Styles.Resources>
     <ResourceDictionary>
@@ -60,6 +61,12 @@
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Styles.Resources>
+
+  <!-- Propagate global VelaMotionOptions.ReducedMotion down every TopLevel at Style priority
+       so subtree local VelaMotion.IsReducedMotion overrides remain cleanly composable. -->
+  <Style Selector=":is(TopLevel)">
+    <Setter Property="motion:VelaMotion.IsReducedMotion" Value="{DynamicResource VelaReducedMotion}" />
+  </Style>
 
   <!-- Wrap long string ToolTip content cleanly within MaxWidth -->
   <Style Selector="ToolTip TextBlock">

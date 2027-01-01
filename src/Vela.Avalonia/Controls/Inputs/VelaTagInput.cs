@@ -4,10 +4,12 @@ using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Vela.Avalonia.Motion;
+using Vela.Avalonia.Primitives;
 
 namespace Vela.Avalonia.Controls;
 
@@ -82,7 +84,7 @@ public class VelaTagInput : TemplatedControl
         if (this.TryFindResource("VelaBareTextBoxTheme", ActualThemeVariant, out var res) && res is ControlTheme ct)
             _entryBox.Theme = ct;
 
-        _entryBox.KeyDown += OnEntryKeyDown;
+        _entryBox.AddHandler(KeyDownEvent, OnEntryKeyDown, RoutingStrategies.Tunnel);
         _entryBox.GotFocus += (_, _) => PseudoClasses.Set(":focused", true);
         _entryBox.LostFocus += (_, _) =>
         {
@@ -99,6 +101,8 @@ public class VelaTagInput : TemplatedControl
     private void OnEntryKeyDown(object? sender, KeyEventArgs e)
     {
         if (_entryBox is null) return;
+        if (VelaImeHelper.IsComposing(_entryBox) || VelaImeHelper.IsComposing(e))
+            return;
 
         if (e.Key is Key.Enter or Key.OemComma)
         {
@@ -213,7 +217,7 @@ public class VelaTagInput : TemplatedControl
         protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
         {
             base.OnAttachedToVisualTree(e);
-            if (!_animateIn || VelaMotionOptions.ReducedMotion)
+            if (!_animateIn || VelaMotion.IsReducedMotionEffective(this))
             {
                 _scale.Jump(1.0);
                 _opacity.Jump(1.0);

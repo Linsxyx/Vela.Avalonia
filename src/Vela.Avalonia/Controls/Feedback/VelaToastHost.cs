@@ -193,7 +193,7 @@ public class VelaToastHost : Panel
             base.OnAttachedToVisualTree(e);
             _timer?.Start();
 
-            if (VelaMotionOptions.ReducedMotion)
+            if (VelaMotion.IsReducedMotionEffective(this))
             {
                 _opacity.Jump(1.0);
                 _y.Jump(0.0);
@@ -245,7 +245,7 @@ public class VelaToastHost : Panel
             _timer?.Stop();
             IsHitTestVisible = false;
 
-            if (VelaMotionOptions.ReducedMotion)
+            if (VelaMotion.IsReducedMotionEffective(this))
             {
                 _onRemoved(this);
                 return;

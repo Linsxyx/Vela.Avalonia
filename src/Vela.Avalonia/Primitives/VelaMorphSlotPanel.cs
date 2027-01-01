@@ -40,7 +40,7 @@ public sealed class VelaMorphSlotPanel : Panel
 
         if (maxW > 0)
         {
-            if (!_hasMeasured || VelaMotionOptions.ReducedMotion)
+            if (!_hasMeasured || VelaMotion.IsReducedMotionEffective(this))
             {
                 _hasMeasured = true;
                 _naturalWidth = maxW;

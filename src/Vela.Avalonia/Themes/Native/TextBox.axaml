@@ -27,93 +27,99 @@
                      IsVisible="{TemplateBinding (primitives:VelaAssist.Label), Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
 
           <!-- Field Box -->
-          <Border x:Name="PART_Border"
-                  MinHeight="{TemplateBinding MinHeight}"
-                  Background="{TemplateBinding Background}"
-                  BorderBrush="{TemplateBinding BorderBrush}"
-                  BorderThickness="{TemplateBinding BorderThickness}"
-                  CornerRadius="{TemplateBinding CornerRadius}"
-                  Padding="{TemplateBinding Padding}">
-            <Border.Transitions>
-              <Transitions>
-                <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.16" />
-                <motion:VelaBrushTransition Property="Background" Duration="0:0:0.16" />
-              </Transitions>
-            </Border.Transitions>
+          <DataValidationErrors Focusable="False">
+            <Border x:Name="PART_Border"
+                    MinHeight="{TemplateBinding MinHeight}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Padding="{TemplateBinding Padding}">
 
-            <DockPanel LastChildFill="True">
-              <PathIcon DockPanel.Dock="Left"
-                        Width="15"
-                        Height="15"
-                        Margin="0,0,8,0"
-                        Data="{TemplateBinding (primitives:VelaAssist.LeadingIcon)}"
-                        Foreground="{DynamicResource VelaTextMutedBrush}"
-                        VerticalAlignment="Center"
-                        IsVisible="{TemplateBinding (primitives:VelaAssist.LeadingIcon), Converter={x:Static ObjectConverters.IsNotNull}}" />
+              <DockPanel LastChildFill="True">
+                <PathIcon DockPanel.Dock="Left"
+                          Width="15"
+                          Height="15"
+                          Margin="0,0,8,0"
+                          Data="{TemplateBinding (primitives:VelaAssist.LeadingIcon)}"
+                          Foreground="{DynamicResource VelaTextMutedBrush}"
+                          VerticalAlignment="Center"
+                          IsVisible="{TemplateBinding (primitives:VelaAssist.LeadingIcon), Converter={x:Static ObjectConverters.IsNotNull}}" />
 
-              <ContentPresenter DockPanel.Dock="Left"
-                                Content="{TemplateBinding InnerLeftContent}"
-                                VerticalAlignment="Center"
-                                IsVisible="{TemplateBinding InnerLeftContent, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <ContentPresenter DockPanel.Dock="Left"
+                                  Content="{TemplateBinding InnerLeftContent}"
+                                  VerticalAlignment="Center"
+                                  IsVisible="{TemplateBinding InnerLeftContent, Converter={x:Static ObjectConverters.IsNotNull}}" />
 
-              <ContentPresenter DockPanel.Dock="Right"
-                                Content="{TemplateBinding InnerRightContent}"
-                                VerticalAlignment="Center"
-                                IsVisible="{TemplateBinding InnerRightContent, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <ContentPresenter DockPanel.Dock="Right"
+                                  Content="{TemplateBinding InnerRightContent}"
+                                  VerticalAlignment="Center"
+                                  IsVisible="{TemplateBinding InnerRightContent, Converter={x:Static ObjectConverters.IsNotNull}}" />
 
-              <Button x:Name="PART_ClearButton"
-                      DockPanel.Dock="Right"
-                      Theme="{StaticResource VelaIconButtonTheme}"
-                      Width="22"
-                      Height="22"
-                      Margin="6,0,-2,0"
-                      CornerRadius="999"
-                      Focusable="False"
-                      IsVisible="False">
-                <PathIcon Width="12"
-                          Height="12"
-                          Data="{StaticResource VelaIconClose}"
-                          Foreground="{DynamicResource VelaTextMutedBrush}" />
-              </Button>
+                <Button x:Name="PART_ClearButton"
+                        DockPanel.Dock="Right"
+                        Theme="{StaticResource VelaIconButtonTheme}"
+                        Width="22"
+                        Height="22"
+                        Margin="6,0,-2,0"
+                        CornerRadius="999"
+                        Focusable="False"
+                        IsVisible="False">
+                  <PathIcon Width="12"
+                            Height="12"
+                            Data="{StaticResource VelaIconClose}"
+                            Foreground="{DynamicResource VelaTextMutedBrush}" />
+                </Button>
 
-              <ScrollViewer x:Name="PART_ScrollViewer"
-                            HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
-                            VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}"
-                            IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
-                            AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}"
-                            VerticalAlignment="Center">
-                <Panel>
-                  <TextBlock x:Name="PART_Watermark"
-                             Text="{TemplateBinding PlaceholderText}"
-                             Foreground="{DynamicResource VelaTextMutedBrush}"
-                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                             TextAlignment="{TemplateBinding TextAlignment}"
-                             TextWrapping="{TemplateBinding TextWrapping}"
-                             IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}"
-                             IsHitTestVisible="False" />
+                <ScrollViewer x:Name="PART_ScrollViewer"
+                              HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                              VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}"
+                              IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
+                              AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}"
+                              VerticalAlignment="Center">
+                  <Panel>
+                    <TextBlock x:Name="PART_Watermark"
+                               Text="{TemplateBinding PlaceholderText}"
+                               Foreground="{DynamicResource VelaTextMutedBrush}"
+                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                               TextAlignment="{TemplateBinding TextAlignment}"
+                               TextWrapping="{TemplateBinding TextWrapping}"
+                               IsHitTestVisible="False">
+                      <TextBlock.IsVisible>
+                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                          <Binding ElementName="PART_TextPresenter"
+                                   Path="PreeditText"
+                                   Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                          <Binding RelativeSource="{RelativeSource TemplatedParent}"
+                                   Path="Text"
+                                   Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                        </MultiBinding>
+                      </TextBlock.IsVisible>
+                    </TextBlock>
 
-                  <TextPresenter x:Name="PART_TextPresenter"
-                                 Text="{TemplateBinding Text, Mode=TwoWay}"
-                                 CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}"
-                                 CaretIndex="{TemplateBinding CaretIndex}"
-                                 SelectionStart="{TemplateBinding SelectionStart}"
-                                 SelectionEnd="{TemplateBinding SelectionEnd}"
-                                 TextAlignment="{TemplateBinding TextAlignment}"
-                                 TextWrapping="{TemplateBinding TextWrapping}"
-                                 LineHeight="{TemplateBinding LineHeight}"
-                                 LetterSpacing="{TemplateBinding LetterSpacing}"
-                                 PasswordChar="{TemplateBinding PasswordChar}"
-                                 RevealPassword="{TemplateBinding RevealPassword}"
-                                 SelectionBrush="{TemplateBinding SelectionBrush}"
-                                 SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
-                                 CaretBrush="{TemplateBinding CaretBrush}"
-                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
-                </Panel>
-              </ScrollViewer>
-            </DockPanel>
-          </Border>
+                    <TextPresenter x:Name="PART_TextPresenter"
+                                   Text="{TemplateBinding Text, Mode=TwoWay}"
+                                   CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}"
+                                   CaretIndex="{TemplateBinding CaretIndex}"
+                                   SelectionStart="{TemplateBinding SelectionStart}"
+                                   SelectionEnd="{TemplateBinding SelectionEnd}"
+                                   TextAlignment="{TemplateBinding TextAlignment}"
+                                   TextWrapping="{TemplateBinding TextWrapping}"
+                                   LineHeight="{TemplateBinding LineHeight}"
+                                   LetterSpacing="{TemplateBinding LetterSpacing}"
+                                   PasswordChar="{TemplateBinding PasswordChar}"
+                                   RevealPassword="{TemplateBinding RevealPassword}"
+                                   SelectionBrush="{TemplateBinding SelectionBrush}"
+                                   SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                   CaretBrush="{TemplateBinding CaretBrush}"
+                                   VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                   HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                  </Panel>
+                </ScrollViewer>
+              </DockPanel>
+            </Border>
+          </DataValidationErrors>
 
           <!-- Error message -->
           <TextBlock Text="{TemplateBinding (primitives:VelaAssist.ErrorMessage)}"
@@ -133,6 +139,16 @@
       </ControlTemplate>
     </Setter>
 
+    <!-- Reduced-motion gated transitions -->
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_Border">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.16" />
+          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.16" />
+        </Transitions>
+      </Setter>
+    </Style>
+
     <!-- Sizes -->
     <Style Selector="^.sm">
       <Setter Property="MinHeight" Value="34" />
@@ -151,18 +167,18 @@
     </Style>
 
     <!-- Hover / Focus / Error / Disabled -->
-    <Style Selector="^:pointerover:not(.error) /template/ Border#PART_Border">
+    <Style Selector="^:pointerover:not(.error):not(:error) /template/ Border#PART_Border">
       <Setter Property="Background" Value="{DynamicResource VelaInputHoverBrush}" />
       <Setter Property="BorderBrush" Value="{DynamicResource VelaForegroundBrush}" />
     </Style>
-    <Style Selector="^:focus:not(.error) /template/ Border#PART_Border">
+    <Style Selector="^:focus:not(.error):not(:error) /template/ Border#PART_Border">
       <Setter Property="Background" Value="{DynamicResource VelaInputHoverBrush}" />
       <Setter Property="BorderBrush" Value="{DynamicResource VelaForegroundBrush}" />
     </Style>
-    <Style Selector="^.error /template/ Border#PART_Border">
+    <Style Selector="^.error /template/ Border#PART_Border, ^:error /template/ Border#PART_Border">
       <Setter Property="BorderBrush" Value="{DynamicResource VelaDangerBrush}" />
     </Style>
-    <Style Selector="^.error /template/ TextBlock#PART_Description">
+    <Style Selector="^.error /template/ TextBlock#PART_Description, ^:error /template/ TextBlock#PART_Description">
       <Setter Property="IsVisible" Value="False" />
     </Style>
     <Style Selector="^:disabled /template/ Border#PART_Border">

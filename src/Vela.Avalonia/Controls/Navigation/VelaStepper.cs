@@ -488,7 +488,7 @@ public class VelaStepper : TemplatedControl
 
         var active = ClampStep(CurrentStep);
         var from = _previousStep;
-        var reduced = VelaMotionOptions.ReducedMotion || !animate;
+        var reduced = VelaMotion.IsReducedMotionEffective(this) || !animate;
         const double staggerGap = 0.065;
 
         var accent = ResolveBrush("VelaAccentBrush");

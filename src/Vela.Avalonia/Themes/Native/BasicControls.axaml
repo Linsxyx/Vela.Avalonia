@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sc="clr-namespace:System.Collections;assembly=System.Runtime">
 
   <!-- Foundation native Avalonia ControlThemes so VelaTheme works completely standalone without FluentTheme -->
 
@@ -421,6 +422,43 @@
           <ItemsPresenter ItemsPanel="{TemplateBinding ItemsPanel}" />
         </Border>
       </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type DataValidationErrors}" TargetType="DataValidationErrors">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="DataValidationErrors">
+        <StackPanel Spacing="4">
+          <ContentPresenter x:Name="PART_ContentPresenter"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Content="{TemplateBinding Content}"
+                            Padding="{TemplateBinding Padding}" />
+          <ContentControl x:Name="PART_InlineErrorPresenter"
+                          Content="{Binding Owner.(DataValidationErrors.Errors), RelativeSource={RelativeSource TemplatedParent}}"
+                          ContentTemplate="{TemplateBinding ErrorTemplate}"
+                          IsVisible="{Binding Owner.(DataValidationErrors.HasErrors), RelativeSource={RelativeSource TemplatedParent}, FallbackValue=False}" />
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="ErrorTemplate">
+      <DataTemplate x:DataType="sc:IEnumerable">
+        <ItemsControl ItemsSource="{Binding}"
+                      Foreground="{DynamicResource VelaDangerBrush}"
+                      FontSize="{StaticResource VelaTextXs}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="x:Object">
+              <TextBlock Text="{Binding}"
+                         TextWrapping="Wrap"
+                         Foreground="{DynamicResource VelaDangerBrush}"
+                         FontSize="{StaticResource VelaTextXs}" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </DataTemplate>
     </Setter>
   </ControlTheme>
 

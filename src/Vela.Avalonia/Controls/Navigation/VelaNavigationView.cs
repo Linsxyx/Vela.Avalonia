@@ -312,7 +312,7 @@ public class VelaNavItem : TemplatedControl
         PseudoClasses.Set(":expanded", expanded);
 
         var targetAngle = IsExpanded ? 0.0 : -90.0;
-        if (!animate || VelaMotionOptions.ReducedMotion)
+        if (!animate || VelaMotion.IsReducedMotionEffective(this))
         {
             _chevronAngle.Jump(targetAngle);
             if (_chevronRotate is not null) _chevronRotate.Angle = targetAngle;
@@ -900,7 +900,7 @@ public class VelaNavigationView : TemplatedControl
         var targetProgress = IsPaneOpen ? 1.0 : 0.0;
         var targetSearch = IsPaneOpen && IsSearchVisible ? 1.0 : 0.0;
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _paneWidthSpring.Jump(targetW);
             _openProgressSpring.Jump(targetProgress);
@@ -922,7 +922,7 @@ public class VelaNavigationView : TemplatedControl
     {
         if (!_initialized) return;
         var target = DisplayMode == VelaNavigationDisplayMode.Left && IsPaneOpen && IsSearchVisible ? 1.0 : 0.0;
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _searchFoldSpring.Jump(target);
             ApplyPaneVisuals();
@@ -1202,7 +1202,7 @@ public class VelaNavigationView : TemplatedControl
         _activeIndicator.Opacity = 1.0;
         _positionedItem = active;
 
-        var shouldAnimate = _hasPositionedIndicator && animate && !VelaMotionOptions.ReducedMotion;
+        var shouldAnimate = _hasPositionedIndicator && animate && !VelaMotion.IsReducedMotionEffective(this);
         _hasPositionedIndicator = true;
 
         if (!shouldAnimate)

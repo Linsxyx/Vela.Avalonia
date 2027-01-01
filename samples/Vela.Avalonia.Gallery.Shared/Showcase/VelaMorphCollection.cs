@@ -305,7 +305,7 @@ public class VelaMorphCollection : TemplatedControl
 
         _focusSpring.SetTarget(nextTarget, InteractiveFocusSpring);
         SyncFocusedIndexFromTarget(nextTarget);
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
             UpdateInteractivePosesDirect();
         else
             _runner.Wake();
@@ -331,7 +331,7 @@ public class VelaMorphCollection : TemplatedControl
         }
 
         _previewProgress.SetTarget(1.0, OverlaySpring);
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
             ApplyPreviewVisuals();
         else
             _runner.Wake();
@@ -347,7 +347,7 @@ public class VelaMorphCollection : TemplatedControl
 
         IsPreviewOpen = false;
         _previewProgress.SetTarget(0.0, OverlaySpring);
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
             ApplyPreviewVisuals();
         else
             _runner.Wake();
@@ -600,7 +600,7 @@ public class VelaMorphCollection : TemplatedControl
 
         if (IsInteractive3DMode(LayoutMode))
         {
-            if (VelaMotionOptions.ReducedMotion)
+            if (VelaMotion.IsReducedMotionEffective(this))
                 UpdateInteractivePosesDirect();
             else
                 _runner.Wake();
@@ -783,7 +783,7 @@ public class VelaMorphCollection : TemplatedControl
         if (Math.Abs(_stagePanel.MinHeight - targetContentH) > 0.5)
             _stagePanel.MinHeight = targetContentH;
 
-        var shouldSnap = !animate || VelaMotionOptions.ReducedMotion || !_hasInitialLayout;
+        var shouldSnap = !animate || VelaMotion.IsReducedMotionEffective(this) || !_hasInitialLayout;
         var crossedListBoundary = _hasInitialLayout &&
                                   ((_lastAppliedMode == VelaCollectionLayoutMode.List) != (LayoutMode == VelaCollectionLayoutMode.List));
         _lastAppliedMode = LayoutMode;
@@ -1016,7 +1016,7 @@ public class VelaMorphCollection : TemplatedControl
         slot.TargetPose = target;
         slot.Card.ZIndex = target.ZIndex;
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             slot.JumpTo(target);
             slot.ApplyTransformVisuals();
@@ -1081,7 +1081,7 @@ public class VelaMorphCollection : TemplatedControl
         _hoverPillY.SetTarget(targetY, PillSpring);
         _hoverPillOpacity.SetTarget(1.0, PillSpring);
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
             ApplyHoverPillVisuals();
         else
             _runner.Wake();
@@ -1093,7 +1093,7 @@ public class VelaMorphCollection : TemplatedControl
             return;
 
         _hoverPillOpacity.SetTarget(0.0, PillSpring);
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
             ApplyHoverPillVisuals();
         else if (_hoverPill.IsVisible)
             _runner.Wake();

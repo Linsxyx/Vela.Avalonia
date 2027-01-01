@@ -187,7 +187,7 @@ public class VelaBreadcrumb : TemplatedControl
                 segment.Children.Add(btn);
             }
 
-            if (animateTail && isCurrent && !VelaMotionOptions.ReducedMotion)
+            if (animateTail && isCurrent && !VelaMotion.IsReducedMotionEffective(this))
             {
                 _enteringTranslate = new TranslateTransform(-8, 0);
                 segment.RenderTransform = _enteringTranslate;

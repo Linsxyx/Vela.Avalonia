@@ -501,7 +501,7 @@ internal sealed class VelaTrayFlyoutWindow : Window
 
         _highlight.Width = _menuTrack.Bounds.Width;
 
-        if (!_highlightPlaced || VelaMotionOptions.ReducedMotion)
+        if (!_highlightPlaced || VelaMotion.IsReducedMotionEffective(this))
         {
             _highlightPlaced = true;
             _hlY.Jump(pos.Value.Y);

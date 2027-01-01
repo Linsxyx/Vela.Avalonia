@@ -31,11 +31,6 @@
                 Background="{TemplateBinding Background}"
                 CornerRadius="{TemplateBinding CornerRadius}"
                 Padding="{TemplateBinding Padding}">
-          <Border.Transitions>
-            <Transitions>
-              <motion:VelaBrushTransition Property="Background" Duration="0:0:0.12" />
-            </Transitions>
-          </Border.Transitions>
           <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
             <Border x:Name="PART_Dot"
                     Width="6.5"
@@ -66,6 +61,13 @@
       </ControlTemplate>
     </Setter>
 
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_Bg">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.12" />
+        </Transitions>
+      </Setter>
+    </Style>
     <Style Selector="^:interactive">
       <Setter Property="Cursor" Value="Hand" />
     </Style>

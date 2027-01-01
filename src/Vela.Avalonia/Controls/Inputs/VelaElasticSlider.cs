@@ -268,7 +268,7 @@ public class VelaElasticSlider : TemplatedControl
             return;
         }
 
-        if (VelaMotionOptions.ReducedMotion || !AnimateProgrammaticChanges || isRapidStream)
+        if (VelaMotion.IsReducedMotionEffective(this) || !AnimateProgrammaticChanges || isRapidStream)
         {
             _posSpring.Jump(pct);
             _bubblePosSpring.Jump(pct);
@@ -389,7 +389,7 @@ public class VelaElasticSlider : TemplatedControl
         }
 
         var next = SnapValue(Value + delta);
-        if (Math.Abs(next - Value) < 1e-9 && !VelaMotionOptions.ReducedMotion)
+        if (Math.Abs(next - Value) < 1e-9 && !VelaMotion.IsReducedMotionEffective(this))
         {
             var dir = Math.Sign(delta);
             _overSpring.SetTarget(0.0, VelaMotionTokens.Springs.SnapBack, initialVelocity: dir * BumpPx);
@@ -416,7 +416,7 @@ public class VelaElasticSlider : TemplatedControl
         else if (rawPx > _railWidth)
             overPx = RubberBand(rawPx - _railWidth, StretchLimit);
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
             overPx = 0;
 
         _overSpring.Jump(overPx);
@@ -457,12 +457,12 @@ public class VelaElasticSlider : TemplatedControl
 
         CommitValue(snapped);
 
-        if (snapSmoothly && !VelaMotionOptions.ReducedMotion)
+        if (snapSmoothly && !VelaMotion.IsReducedMotionEffective(this))
             _posSpring.SetTarget(snappedPct, VelaMotionTokens.Springs.Snappy);
         else
             _posSpring.Jump(snappedPct);
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
             _bubblePosSpring.Jump(snappedPct);
         else
             _bubblePosSpring.SetTarget(snappedPct, VelaMotionTokens.Springs.TrailingBubble);
@@ -557,7 +557,7 @@ public class VelaElasticSlider : TemplatedControl
                 var clampedX = Math.Clamp(bubbleX + ThumbSize / 2.0 - bubbleW / 2.0, 0.0, Math.Max(0.0, _railWidth + ThumbSize - bubbleW));
 
                 _bubbleTranslate.X = clampedX;
-                _bubbleRotate.Angle = VelaMotionOptions.ReducedMotion
+                _bubbleRotate.Angle = VelaMotion.IsReducedMotionEffective(this)
                     ? 0.0
                     : Math.Clamp((-_bubblePosSpring.Velocity / 100.0) * _railWidth * 0.009, -11.0, 11.0);
 

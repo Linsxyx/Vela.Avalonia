@@ -864,12 +864,12 @@ public class VelaGlassMenu : TemplatedControl, IVelaBackdropCacheOwner
 
         ApplyHighlightTone(isDestructive);
 
-        if (!_highlightPlaced || VelaMotionOptions.ReducedMotion)
+        if (!_highlightPlaced || VelaMotion.IsReducedMotionEffective(this))
         {
             _highlightPlaced = true;
             _hlY.Jump(y);
             _hlH.Jump(h);
-            if (VelaMotionOptions.ReducedMotion)
+            if (VelaMotion.IsReducedMotionEffective(this))
                 _hlOpacity.Jump(1.0);
             else
                 _hlOpacity.SetTarget(1.0);
@@ -882,7 +882,7 @@ public class VelaGlassMenu : TemplatedControl, IVelaBackdropCacheOwner
             _hlOpacity.SetTarget(1.0);
         }
 
-        if (!VelaMotionOptions.ReducedMotion)
+        if (!VelaMotion.IsReducedMotionEffective(this))
             _runner.Wake();
     }
 
@@ -891,7 +891,7 @@ public class VelaGlassMenu : TemplatedControl, IVelaBackdropCacheOwner
         if (resetPlacement)
             _highlightPlaced = false;
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _hlOpacity.Jump(0.0);
             ApplyHighlightVisual();
@@ -1018,7 +1018,7 @@ public class VelaGlassMenu : TemplatedControl, IVelaBackdropCacheOwner
             targetReveal = 0.0;
         }
 
-        if (!animate || VelaMotionOptions.ReducedMotion || TopLevel.GetTopLevel(this) is null)
+        if (!animate || VelaMotion.IsReducedMotionEffective(this) || TopLevel.GetTopLevel(this) is null)
         {
             _morphW.Jump(targetW);
             _morphH.Jump(targetH);

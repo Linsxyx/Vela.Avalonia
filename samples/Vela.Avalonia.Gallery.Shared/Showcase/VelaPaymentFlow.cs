@@ -510,7 +510,7 @@ public static class VelaPaymentFlowTimeline
 /// returns with authorization, and then settles into the merchant balance while the amount travels as a chip.
 /// Supports keyboard controls (Space/Enter: Play/Pause, R: Restart, Left/Right: step stages).
 /// </summary>
-public class VelaPaymentFlow : TemplatedControl
+public class VelaPaymentFlow : TemplatedControl, IGalleryPreview
 {
     public static readonly StyledProperty<decimal> AmountProperty =
         AvaloniaProperty.Register<VelaPaymentFlow, decimal>(nameof(Amount), 42.50m);
@@ -601,7 +601,10 @@ public class VelaPaymentFlow : TemplatedControl
 
     protected override Type StyleKeyOverride => typeof(VelaPaymentFlow);
 
+    private const double StaticShowcaseSeconds = 6.10;
+
     private readonly SpringRunner _runner;
+    private readonly GalleryPreviewPlaybackController _playback;
     private VelaPaymentFlowCanvas? _canvas;
     private double _elapsed;
     private VelaPaymentFlowStage _currentStage = VelaPaymentFlowStage.Idle;
@@ -618,9 +621,9 @@ public class VelaPaymentFlow : TemplatedControl
                 return;
 
             if (e.NewValue is true)
-                s.StartRunner();
+                s._playback.NotifyExplicitPlay();
             else
-                s._runner.Stop();
+                s._playback.NotifyExplicitPause();
         });
 
         IsVisibleProperty.Changed.AddClassHandler<VelaPaymentFlow>((s, e) =>
@@ -653,25 +656,22 @@ public class VelaPaymentFlow : TemplatedControl
     public VelaPaymentFlow()
     {
         _runner = new SpringRunner(this, OnTick);
+        _playback = new GalleryPreviewPlaybackController(
+            this,
+            shouldAutoPlay: () => AutoPlay || IsPlaying,
+            playCore: StartPlaybackCore,
+            stopCore: StopPlaybackCore,
+            applyStaticFrameCore: ApplyStaticShowcaseFrame);
     }
 
     public void Play()
     {
-        if (_elapsed >= VelaPaymentFlowTimeline.TotalDuration - 0.01)
-        {
-            _elapsed = 0.0;
-            _completedNotified = false;
-        }
-
-        SetIsPlayingInternal(true);
-        StartRunner();
-        InvalidateCanvas();
+        _playback.NotifyExplicitPlay();
     }
 
     public void Pause()
     {
-        SetIsPlayingInternal(false);
-        _runner.Stop();
+        _playback.NotifyExplicitPause();
     }
 
     public void TogglePlayPause()
@@ -687,19 +687,41 @@ public class VelaPaymentFlow : TemplatedControl
         _elapsed = 0.0;
         _completedNotified = false;
         UpdateSnapshotState();
+        _playback.NotifyExplicitPlay();
+    }
+
+    public void Reset()
+    {
+        _playback.NotifyReset();
+        _elapsed = 0.0;
+        _completedNotified = false;
+        UpdateSnapshotState();
+        InvalidateCanvas();
+    }
+
+    public void ApplyStaticShowcaseFrame()
+    {
+        StopPlaybackCore();
+        SeekNormalized(StaticShowcaseSeconds / VelaPaymentFlowTimeline.TotalDuration);
+    }
+
+    private void StartPlaybackCore()
+    {
+        if (_elapsed >= VelaPaymentFlowTimeline.TotalDuration - 0.01)
+        {
+            _elapsed = 0.0;
+            _completedNotified = false;
+        }
+
         SetIsPlayingInternal(true);
         StartRunner();
         InvalidateCanvas();
     }
 
-    public void Reset()
+    private void StopPlaybackCore()
     {
         SetIsPlayingInternal(false);
         _runner.Stop();
-        _elapsed = 0.0;
-        _completedNotified = false;
-        UpdateSnapshotState();
-        InvalidateCanvas();
     }
 
     /// <summary>
@@ -752,23 +774,9 @@ public class VelaPaymentFlow : TemplatedControl
         base.OnAttachedToVisualTree(e);
         VelaTheme.AccentChanged += OnThemeOrAccentChanged;
         ActualThemeVariantChanged += OnThemeVariantChanged;
-
-        if (AutoPlay || IsPlaying)
-        {
-            if (VelaMotionOptions.ReducedMotion && _elapsed <= 0.0001)
-            {
-                // In reduced motion, land directly on the iconic clearing frame unless user manually steps
-                SeekNormalized(6.10 / VelaPaymentFlowTimeline.TotalDuration);
-            }
-            else
-            {
-                Play();
-            }
-        }
-        else
-        {
+        _playback.Attach();
+        if (!AutoPlay && !IsPlaying)
             InvalidateCanvas();
-        }
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
@@ -776,7 +784,7 @@ public class VelaPaymentFlow : TemplatedControl
         base.OnDetachedFromVisualTree(e);
         VelaTheme.AccentChanged -= OnThemeOrAccentChanged;
         ActualThemeVariantChanged -= OnThemeVariantChanged;
-        _runner.Stop();
+        _playback.Detach();
     }
 
     protected override void OnPointerPressed(PointerPressedEventArgs e)
@@ -842,11 +850,10 @@ public class VelaPaymentFlow : TemplatedControl
         if (!IsPlaying || !IsVisible)
             return false;
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             // Advance cleanly without rapid frame churn when reduced motion is enabled
-            SetIsPlayingInternal(false);
-            SeekNormalized(6.10 / VelaPaymentFlowTimeline.TotalDuration);
+            ApplyStaticShowcaseFrame();
             return false;
         }
 

@@ -18,27 +18,14 @@
                     CornerRadius="5.5"
                     Background="{DynamicResource VelaControlSurfaceBrush}"
                     BorderBrush="{DynamicResource VelaBorderStrongBrush}"
-                    BorderThickness="1.25">
-              <Border.Transitions>
-                <Transitions>
-                  <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.14" />
-                </Transitions>
-              </Border.Transitions>
-            </Border>
+                    BorderThickness="1.25" />
 
             <Border x:Name="PART_Fill"
                     CornerRadius="5.5"
                     Background="{DynamicResource VelaControlOnBrush}"
                     Opacity="0"
                     RenderTransformOrigin="50%,50%"
-                    RenderTransform="scale(0.65)">
-              <Border.Transitions>
-                <Transitions>
-                  <DoubleTransition Property="Opacity" Duration="0:0:0.16" />
-                  <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" Easing="CubicEaseOut" />
-                </Transitions>
-              </Border.Transitions>
-            </Border>
+                    RenderTransform="scale(0.65)" />
 
             <!-- Self-driving 3-point morphing checkmark <-> indeterminate dash -->
             <primitives:VelaCheckMark x:Name="PART_Mark"
@@ -63,6 +50,24 @@
       </ControlTemplate>
     </Setter>
 
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_Box">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.14" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_Fill">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.16" />
+          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" Easing="CubicEaseOut" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=True] /template/ Border#PART_Fill">
+      <Setter Property="RenderTransform" Value="scale(1)" />
+    </Style>
     <Style Selector="^:pointerover /template/ Border#PART_Box">
       <Setter Property="BorderBrush" Value="{DynamicResource VelaForegroundBrush}" />
     </Style>

@@ -65,7 +65,7 @@ public class VelaAnimatedCounter : TextBlock
 
     private void OnTargetChanged()
     {
-        if (!_hasInitialized || VelaMotionOptions.ReducedMotion)
+        if (!_hasInitialized || VelaMotion.IsReducedMotionEffective(this))
         {
             _hasInitialized = true;
             _spring.Jump(Value);

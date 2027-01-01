@@ -49,13 +49,7 @@
             <Grid>
               <Border x:Name="PART_Fill"
                       CornerRadius="{StaticResource VelaRadiusPill}"
-                      Background="{DynamicResource VelaAccentBrush}">
-                <Border.Transitions>
-                  <Transitions>
-                    <motion:VelaBrushTransition Property="Background" Duration="0:0:0.28" />
-                  </Transitions>
-                </Border.Transitions>
-              </Border>
+                      Background="{DynamicResource VelaAccentBrush}" />
 
               <!-- Indeterminate bar -->
               <Border x:Name="PART_IndeterminateBar"
@@ -73,6 +67,14 @@
         </StackPanel>
       </ControlTemplate>
     </Setter>
+
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_Fill">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.28" />
+        </Transitions>
+      </Setter>
+    </Style>
 
     <!-- Complete state (100% -> success green + check icon) -->
     <Style Selector="^:complete /template/ Border#PART_Fill">

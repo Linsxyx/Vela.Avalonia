@@ -65,6 +65,8 @@ public class VelaProgress : TemplatedControl
     private bool _initialized;
     private bool _attached;
     private bool _hasEffectiveViewport = true;
+    private bool _isEffectivelyVisible;
+    private IDisposable? _visibilitySub;
     private IDisposable? _suspension;
     private bool _renderSuspended;
 
@@ -106,6 +108,8 @@ public class VelaProgress : TemplatedControl
         base.OnAttachedToVisualTree(e);
         _attached = true;
         _hasEffectiveViewport = true;
+        _visibilitySub?.Dispose();
+        _visibilitySub = VelaEffectiveVisibility.Subscribe(this, OnEffectiveVisibilityChanged, out _isEffectivelyVisible);
         _suspension?.Dispose();
         _suspension = VelaTopLevelSuspension.Subscribe(this, OnRenderSuspensionChanged, out _renderSuspended);
         EffectiveViewportChanged += OnEffectiveViewportChanged;
@@ -115,6 +119,9 @@ public class VelaProgress : TemplatedControl
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         _attached = false;
+        _visibilitySub?.Dispose();
+        _visibilitySub = null;
+        _isEffectivelyVisible = false;
         _suspension?.Dispose();
         _suspension = null;
         _renderSuspended = false;
@@ -122,6 +129,12 @@ public class VelaProgress : TemplatedControl
         UpdatePseudoClasses();
         base.OnDetachedFromVisualTree(e);
         _runner.Stop();
+    }
+
+    private void OnEffectiveVisibilityChanged(bool isEffectivelyVisible)
+    {
+        _isEffectivelyVisible = isEffectivelyVisible;
+        UpdatePseudoClasses();
     }
 
     private void OnRenderSuspensionChanged(bool suspended)
@@ -158,7 +171,7 @@ public class VelaProgress : TemplatedControl
             return;
         }
 
-        if (!animate || VelaMotionOptions.ReducedMotion)
+        if (!animate || VelaMotion.IsReducedMotionEffective(this))
         {
             _ratioSpring.Jump(ratio);
             ApplyVisuals();
@@ -190,6 +203,6 @@ public class VelaProgress : TemplatedControl
         var isComplete = !IsIndeterminate && ComputeRatio() >= 1.0 - 1e-6;
         PseudoClasses.Set(":complete", isComplete);
         PseudoClasses.Set(":indeterminate", IsIndeterminate);
-        PseudoClasses.Set(":paused", !_attached || !IsVisible || !_hasEffectiveViewport || _renderSuspended);
+        PseudoClasses.Set(":paused", !_attached || !_isEffectivelyVisible || !_hasEffectiveViewport || _renderSuspended);
     }
 }

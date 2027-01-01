@@ -92,6 +92,7 @@ public class VelaConfirmMorph : TemplatedControl
     private Button? _cancelBtn;
     private Button? _confirmBtn;
     private Button? _undoBtn;
+    private bool _buttonsAttached;
     private DispatcherTimer? _resetTimer;
 
     public VelaConfirmMorph()
@@ -109,10 +110,13 @@ public class VelaConfirmMorph : TemplatedControl
         _confirmBtn = e.NameScope.Find<Button>("PART_ConfirmButton");
         _undoBtn = e.NameScope.Find<Button>("PART_UndoButton");
 
-        if (_idleBtn is not null) _idleBtn.Click += OnIdleClick;
-        if (_cancelBtn is not null) _cancelBtn.Click += OnCancelClick;
-        if (_confirmBtn is not null) _confirmBtn.Click += OnConfirmClick;
-        if (_undoBtn is not null) _undoBtn.Click += OnUndoClick;
+        AttachButtons();
+    }
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        AttachButtons();
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
@@ -139,8 +143,23 @@ public class VelaConfirmMorph : TemplatedControl
         State = VelaConfirmMorphState.Idle;
     }
 
+    private void AttachButtons()
+    {
+        if (_buttonsAttached) return;
+        if (_idleBtn is null && _cancelBtn is null && _confirmBtn is null && _undoBtn is null) return;
+
+        _buttonsAttached = true;
+        if (_idleBtn is not null) _idleBtn.Click += OnIdleClick;
+        if (_cancelBtn is not null) _cancelBtn.Click += OnCancelClick;
+        if (_confirmBtn is not null) _confirmBtn.Click += OnConfirmClick;
+        if (_undoBtn is not null) _undoBtn.Click += OnUndoClick;
+    }
+
     private void DetachButtons()
     {
+        if (!_buttonsAttached) return;
+
+        _buttonsAttached = false;
         if (_idleBtn is not null) _idleBtn.Click -= OnIdleClick;
         if (_cancelBtn is not null) _cancelBtn.Click -= OnCancelClick;
         if (_confirmBtn is not null) _confirmBtn.Click -= OnConfirmClick;

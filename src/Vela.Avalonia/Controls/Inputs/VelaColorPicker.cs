@@ -13,6 +13,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Vela.Avalonia.Motion;
+using Vela.Avalonia.Primitives;
 
 namespace Vela.Avalonia.Controls;
 
@@ -65,7 +66,7 @@ public sealed class VelaColorSpectrumCanvas : Control
         Saturation = s;
         Value = v;
 
-        if (!animate || _dragging || VelaMotionOptions.ReducedMotion)
+        if (!animate || _dragging || VelaMotion.IsReducedMotionEffective(this))
         {
             _sx.Jump(s);
             _sy.Jump(1.0 - v);
@@ -128,7 +129,7 @@ public sealed class VelaColorSpectrumCanvas : Control
         var s = Math.Clamp(p.X / Bounds.Width, 0.0, 1.0);
         var v = 1.0 - Math.Clamp(p.Y / Bounds.Height, 0.0, 1.0);
 
-        if (instant || VelaMotionOptions.ReducedMotion)
+        if (instant || VelaMotion.IsReducedMotionEffective(this))
         {
             _sx.Jump(s);
             _sy.Jump(1.0 - v);
@@ -234,7 +235,7 @@ public sealed class VelaColorBarCanvas : Control
     {
         Fraction = Math.Clamp(fraction, 0.0, 1.0);
         ActiveColor = activeColor;
-        if (!animate || _dragging || VelaMotionOptions.ReducedMotion)
+        if (!animate || _dragging || VelaMotion.IsReducedMotionEffective(this))
         {
             _fx.Jump(Fraction);
             InvalidateVisual();
@@ -291,7 +292,7 @@ public sealed class VelaColorBarCanvas : Control
     {
         if (Bounds.Width <= 1) return;
         var f = Math.Clamp(x / Bounds.Width, 0.0, 1.0);
-        if (instant || VelaMotionOptions.ReducedMotion)
+        if (instant || VelaMotion.IsReducedMotionEffective(this))
             _fx.Jump(f);
         else
         {
@@ -534,7 +535,7 @@ public class VelaColorPicker : TemplatedControl
         if (_formatButton is not null) _formatButton.Click += OnFormatCycleClick;
         if (_valueInput is not null)
         {
-            _valueInput.KeyDown += OnValueInputKeyDown;
+            _valueInput.AddHandler(KeyDownEvent, OnValueInputKeyDown, RoutingStrategies.Tunnel);
             _valueInput.LostFocus += OnValueInputLostFocus;
         }
         if (_addSwatchButton is not null) _addSwatchButton.Click += OnAddSwatchClick;
@@ -569,7 +570,7 @@ public class VelaColorPicker : TemplatedControl
         if (_formatButton is not null) _formatButton.Click -= OnFormatCycleClick;
         if (_valueInput is not null)
         {
-            _valueInput.KeyDown -= OnValueInputKeyDown;
+            _valueInput.RemoveHandler(KeyDownEvent, OnValueInputKeyDown);
             _valueInput.LostFocus -= OnValueInputLostFocus;
         }
         if (_addSwatchButton is not null) _addSwatchButton.Click -= OnAddSwatchClick;
@@ -615,6 +616,9 @@ public class VelaColorPicker : TemplatedControl
 
     private void OnValueInputKeyDown(object? sender, KeyEventArgs e)
     {
+        if (VelaImeHelper.IsComposing(_valueInput) || VelaImeHelper.IsComposing(e))
+            return;
+
         if (e.Key == Key.Enter)
         {
             TryCommitInputText();

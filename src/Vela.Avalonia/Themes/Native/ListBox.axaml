@@ -26,12 +26,6 @@
                   BorderThickness="{TemplateBinding BorderThickness}"
                   CornerRadius="{TemplateBinding CornerRadius}"
                   MinHeight="{TemplateBinding MinHeight}">
-            <Border.Transitions>
-              <Transitions>
-                <motion:VelaBrushTransition Property="Background" Duration="0:0:0.12" />
-                <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.12" />
-              </Transitions>
-            </Border.Transitions>
 
             <Grid>
               <Border x:Name="PART_SelectionBar"
@@ -45,14 +39,7 @@
                       Opacity="0"
                       RenderTransformOrigin="50%,50%"
                       RenderTransform="scaleY(0.45)"
-                      IsHitTestVisible="False">
-                <Border.Transitions>
-                  <Transitions>
-                    <DoubleTransition Property="Opacity" Duration="0:0:0.14" />
-                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" Easing="CubicEaseOut" />
-                  </Transitions>
-                </Border.Transitions>
-              </Border>
+                      IsHitTestVisible="False" />
 
               <DockPanel Margin="{TemplateBinding Padding}" LastChildFill="True">
                 <PathIcon x:Name="PART_Icon"
@@ -74,13 +61,7 @@
                           Foreground="{DynamicResource VelaControlOnBrush}"
                           VerticalAlignment="Center"
                           Opacity="0"
-                          IsVisible="False">
-                  <PathIcon.Transitions>
-                    <Transitions>
-                      <DoubleTransition Property="Opacity" Duration="0:0:0.14" />
-                    </Transitions>
-                  </PathIcon.Transitions>
-                </PathIcon>
+                          IsVisible="False" />
 
                 <ContentPresenter x:Name="PART_Badge"
                                   DockPanel.Dock="Right"
@@ -120,6 +101,32 @@
       </ControlTemplate>
     </Setter>
 
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_Row">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.12" />
+          <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_SelectionBar">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.14" />
+          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" Easing="CubicEaseOut" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=True] /template/ Border#PART_SelectionBar">
+      <Setter Property="RenderTransform" Value="scaleY(1)" />
+    </Style>
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ PathIcon#PART_Check">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.14" />
+        </Transitions>
+      </Setter>
+    </Style>
     <Style Selector="^.compact">
       <Setter Property="MinHeight" Value="30" />
       <Setter Property="Padding" Value="11,4" />
@@ -293,12 +300,6 @@
                 BorderThickness="{TemplateBinding BorderThickness}"
                 CornerRadius="{TemplateBinding CornerRadius}"
                 Padding="{TemplateBinding Padding}">
-          <Border.Transitions>
-            <Transitions>
-              <motion:VelaBrushTransition Property="Background" Duration="0:0:0.15" />
-              <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.15" />
-            </Transitions>
-          </Border.Transitions>
 
           <Grid RowDefinitions="*,Auto" RowSpacing="10">
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
@@ -355,6 +356,14 @@
       </ControlTemplate>
     </Setter>
 
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_Card">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.15" />
+          <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+        </Transitions>
+      </Setter>
+    </Style>
     <Style Selector="^:pointerover:not(:selected) /template/ Border#PART_Card">
       <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderStrongBrush}" />
     </Style>

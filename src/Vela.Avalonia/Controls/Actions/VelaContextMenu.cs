@@ -920,7 +920,7 @@ public class VelaContextMenu : StyledElement
 
         _highlight.Width = _menuTrack.Bounds.Width;
 
-        if (!_highlightPlaced || !glide || VelaMotionOptions.ReducedMotion)
+        if (!_highlightPlaced || !glide || VelaMotion.IsReducedMotionEffective(this) || VelaMotion.IsReducedMotionEffective(_surface))
         {
             _highlightPlaced = true;
             _hlY.Jump(pos.Value.Y);

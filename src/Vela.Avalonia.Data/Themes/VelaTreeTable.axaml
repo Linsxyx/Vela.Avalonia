@@ -28,7 +28,20 @@
                             HorizontalScrollBarVisibility="Hidden"
                             VerticalScrollBarVisibility="Disabled">
                 <StackPanel x:Name="PART_HeaderPanel"
-                            Orientation="Horizontal" />
+                            Orientation="Horizontal">
+                  <StackPanel.Styles>
+                    <Style Selector="Border.vela-table-header-cell[(motion|VelaMotion.IsReducedMotion)=False]">
+                      <Setter Property="Transitions">
+                        <Transitions>
+                          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.12" />
+                        </Transitions>
+                      </Setter>
+                    </Style>
+                    <Style Selector="Border.vela-table-header-cell:sortable:pointerover">
+                      <Setter Property="Background" Value="{DynamicResource VelaBorderSubtleBrush}" />
+                    </Style>
+                  </StackPanel.Styles>
+                </StackPanel>
               </ScrollViewer>
             </Border>
 
@@ -88,18 +101,6 @@
         </Border>
       </ControlTemplate>
     </Setter>
-
-    <!-- Header cell hover -->
-    <Style Selector="^ /template/ StackPanel#PART_HeaderPanel Border.vela-table-header-cell">
-      <Setter Property="Transitions">
-        <Transitions>
-          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.12" />
-        </Transitions>
-      </Setter>
-    </Style>
-    <Style Selector="^ /template/ StackPanel#PART_HeaderPanel Border.vela-table-header-cell:sortable:pointerover">
-      <Setter Property="Background" Value="{DynamicResource VelaBorderSubtleBrush}" />
-    </Style>
 
     <!-- Hierarchical row states (no per-row BrushTransition so virtualized recycling stays jank-free) -->
     <Style Selector="^ /template/ ListBox#PART_List Border.vela-table-row:alternate">

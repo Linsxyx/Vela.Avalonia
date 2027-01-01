@@ -3,6 +3,8 @@ using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using Avalonia.Styling;
+using Avalonia.Threading;
+using Vela.Avalonia.Motion;
 using Vela.Avalonia.Primitives;
 using Vela.Avalonia.Tokens;
 
@@ -24,6 +26,9 @@ public class VelaTheme : Styles
 
     public static event EventHandler<VelaAccent>? AccentChanged;
     public static event EventHandler<VelaSurfaceProfile>? SurfaceProfileChanged;
+
+    private static readonly object ReducedMotionThemesGate = new();
+    private static readonly List<WeakReference<VelaTheme>> LiveThemes = [];
 
     private readonly ResourceDictionary _lightAccentDict = new();
     private readonly ResourceDictionary _darkAccentDict = new();
@@ -47,8 +52,10 @@ public class VelaTheme : Styles
 
     static VelaTheme()
     {
-        // Ensure ListBox TemplateApplied class handler is registered before any ListBox mounts.
+        // Ensure ListBox TemplateApplied class handler and inheritable IsReducedMotion property are registered early.
         _ = VelaListAssist.VariantProperty;
+        _ = VelaMotion.IsReducedMotionProperty;
+        VelaMotionOptions.ReducedMotionChanged += OnGlobalReducedMotionChanged;
 
         AccentProperty.Changed.AddClassHandler<VelaTheme>((theme, e) =>
         {
@@ -81,6 +88,60 @@ public class VelaTheme : Styles
             Resources.MergedDictionaries.Add(_surfaceOverlay);
 
         Resources.MergedDictionaries.Add(_accentOverlay);
+        Resources["VelaReducedMotion"] = VelaMotionOptions.ReducedMotion;
+        RegisterLiveTheme(this);
+    }
+
+    private static void RegisterLiveTheme(VelaTheme theme)
+    {
+        lock (ReducedMotionThemesGate)
+        {
+            if (LiveThemes.Count >= 16)
+            {
+                for (var i = LiveThemes.Count - 1; i >= 0; i--)
+                {
+                    if (!LiveThemes[i].TryGetTarget(out _))
+                        LiveThemes.RemoveAt(i);
+                }
+            }
+
+            LiveThemes.Add(new WeakReference<VelaTheme>(theme));
+        }
+    }
+
+    private static void OnGlobalReducedMotionChanged(object? sender, EventArgs e)
+    {
+        var reduced = VelaMotionOptions.ReducedMotion;
+        List<VelaTheme> snapshot;
+        lock (ReducedMotionThemesGate)
+        {
+            snapshot = new List<VelaTheme>(LiveThemes.Count);
+            for (var i = LiveThemes.Count - 1; i >= 0; i--)
+            {
+                if (LiveThemes[i].TryGetTarget(out var theme))
+                    snapshot.Add(theme);
+                else
+                    LiveThemes.RemoveAt(i);
+            }
+        }
+
+        if (snapshot.Count == 0)
+            return;
+
+        if (Dispatcher.UIThread.CheckAccess())
+        {
+            ApplyReducedMotionResource(snapshot, reduced);
+        }
+        else
+        {
+            Dispatcher.UIThread.Post(() => ApplyReducedMotionResource(snapshot, reduced), DispatcherPriority.Normal);
+        }
+    }
+
+    private static void ApplyReducedMotionResource(List<VelaTheme> themes, bool reduced)
+    {
+        for (var i = 0; i < themes.Count; i++)
+            themes[i].Resources["VelaReducedMotion"] = reduced;
     }
 
     private void ApplySurfaceProfile(VelaSurfaceProfile profile)

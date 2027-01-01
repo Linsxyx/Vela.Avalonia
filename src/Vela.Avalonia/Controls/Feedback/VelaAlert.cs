@@ -52,6 +52,7 @@ public class VelaAlert : TemplatedControl
     private readonly SpringRunner _runner;
 
     private Button? _dismissButton;
+    private bool _dismissHandlersAttached;
     private bool _dismissing;
 
     static VelaAlert()
@@ -69,20 +70,44 @@ public class VelaAlert : TemplatedControl
     {
         base.OnApplyTemplate(e);
 
-        if (_dismissButton is not null)
-            _dismissButton.Click -= OnDismissClick;
+        DetachDismissButtonHandlers();
 
         _dismissButton = e.NameScope.Find<Button>("PART_DismissButton");
-        if (_dismissButton is not null)
-            _dismissButton.Click += OnDismissClick;
+        AttachDismissButtonHandlers();
+    }
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        AttachDismissButtonHandlers();
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnDetachedFromVisualTree(e);
         _runner.Stop();
-        if (_dismissButton is not null)
-            _dismissButton.Click -= OnDismissClick;
+        DetachDismissButtonHandlers();
+    }
+
+    private void AttachDismissButtonHandlers()
+    {
+        if (_dismissHandlersAttached || _dismissButton is null)
+            return;
+
+        _dismissButton.Click += OnDismissClick;
+        _dismissHandlersAttached = true;
+    }
+
+    private void DetachDismissButtonHandlers()
+    {
+        if (!_dismissHandlersAttached || _dismissButton is null)
+        {
+            _dismissHandlersAttached = false;
+            return;
+        }
+
+        _dismissButton.Click -= OnDismissClick;
+        _dismissHandlersAttached = false;
     }
 
     public void Dismiss()
@@ -93,7 +118,7 @@ public class VelaAlert : TemplatedControl
         _dismissing = true;
         IsHitTestVisible = false;
 
-        if (VelaMotionOptions.ReducedMotion || Bounds.Height <= 0)
+        if (VelaMotion.IsReducedMotionEffective(this) || Bounds.Height <= 0)
         {
             IsVisible = false;
             Dismissed?.Invoke(this, EventArgs.Empty);

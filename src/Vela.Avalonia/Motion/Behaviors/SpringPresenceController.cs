@@ -8,6 +8,7 @@ namespace Vela.Avalonia.Motion;
 /// </summary>
 public sealed class SpringPresenceController
 {
+    private readonly Visual _owner;
     private readonly SpringChannel _progress;
     private readonly SpringRunner _runner;
     private readonly Action<double, bool> _onApply;
@@ -25,6 +26,7 @@ public sealed class SpringPresenceController
         SpringSpec? enterSpec = null,
         SpringSpec? exitSpec = null)
     {
+        _owner = owner;
         _enterSpec = enterSpec ?? VelaMotionTokens.Springs.Snappy;
         _exitSpec = exitSpec ?? VelaMotionTokens.Springs.Snappy;
         _progress = new SpringChannel(0.0, _enterSpec);
@@ -44,7 +46,7 @@ public sealed class SpringPresenceController
         if (open)
             _hiddenNotified = false;
 
-        if (!animate || VelaMotionOptions.ReducedMotion)
+        if (!animate || VelaMotion.IsReducedMotionEffective(_owner))
         {
             _runner.Stop();
             _progress.Jump(target);

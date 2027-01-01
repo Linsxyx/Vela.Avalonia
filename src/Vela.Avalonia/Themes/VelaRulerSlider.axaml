@@ -44,17 +44,19 @@
                   BorderThickness="1"
                   ClipToBounds="True"
                   Cursor="SizeWestEast">
-            <Border.Transitions>
-              <Transitions>
-                <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.15" />
-              </Transitions>
-            </Border.Transitions>
             <controls:VelaRulerTape x:Name="PART_Tape" />
           </Border>
         </StackPanel>
       </ControlTemplate>
     </Setter>
 
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_Viewport">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+        </Transitions>
+      </Setter>
+    </Style>
     <Style Selector="^:pointerover /template/ Border#PART_Viewport">
       <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderStrongBrush}" />
     </Style>

@@ -5,8 +5,10 @@ using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Vela.Avalonia.Motion;
+using Vela.Avalonia.Primitives;
 
 namespace Vela.Avalonia.Controls;
 
@@ -100,7 +102,7 @@ public class VelaScrubInput : TemplatedControl
         }
         if (_inputBox is not null)
         {
-            _inputBox.KeyDown -= OnInputKeyDown;
+            _inputBox.RemoveHandler(KeyDownEvent, OnInputKeyDown);
             _inputBox.LostFocus -= OnInputLostFocus;
             _inputBox.GotFocus -= OnInputGotFocus;
         }
@@ -133,7 +135,7 @@ public class VelaScrubInput : TemplatedControl
 
         if (_inputBox is not null)
         {
-            _inputBox.KeyDown += OnInputKeyDown;
+            _inputBox.AddHandler(KeyDownEvent, OnInputKeyDown, RoutingStrategies.Tunnel);
             _inputBox.LostFocus += OnInputLostFocus;
             _inputBox.GotFocus += OnInputGotFocus;
         }
@@ -184,7 +186,7 @@ public class VelaScrubInput : TemplatedControl
         else if (raw > Maximum)
             overPx = RubberBand((raw - Maximum) / step * pps * 0.4, StrainLimit);
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
             overPx = 0.0;
 
         _strainSpring.Jump(overPx);
@@ -228,6 +230,9 @@ public class VelaScrubInput : TemplatedControl
 
     private void OnInputKeyDown(object? sender, KeyEventArgs e)
     {
+        if (VelaImeHelper.IsComposing(_inputBox) || VelaImeHelper.IsComposing(e))
+            return;
+
         if (e.Key == Key.Enter)
         {
             ParseAndCommitInput();
@@ -313,7 +318,7 @@ public class VelaScrubInput : TemplatedControl
         var span = Maximum - Minimum;
         var ratio = Math.Abs(span) < 1e-9 ? 0.0 : Math.Clamp((Value - Minimum) / span, 0.0, 1.0);
 
-        if (!animateFill || VelaMotionOptions.ReducedMotion)
+        if (!animateFill || VelaMotion.IsReducedMotionEffective(this))
         {
             _fillSpring.Jump(ratio);
             ApplyVisuals();

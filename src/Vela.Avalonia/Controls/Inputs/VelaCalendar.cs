@@ -254,7 +254,7 @@ public class VelaCalendar : TemplatedControl
         _selectionDisc.Width = match.Button.Bounds.Width;
         _selectionDisc.Height = match.Button.Bounds.Height;
 
-        var shouldAnimate = _discPlaced && animate && !VelaMotionOptions.ReducedMotion;
+        var shouldAnimate = _discPlaced && animate && !VelaMotion.IsReducedMotionEffective(this);
         _discPlaced = true;
 
         if (!shouldAnimate)

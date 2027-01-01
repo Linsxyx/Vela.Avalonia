@@ -105,7 +105,7 @@ public class VelaPopupSurface : Border
 
     public void PlayEnter()
     {
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _opacity.Jump(1.0);
             _scale.Jump(1.0);

@@ -31,23 +31,10 @@
                 CornerRadius="{TemplateBinding CornerRadius}"
                 Padding="{TemplateBinding Padding}"
                 BoxShadow="0 0 0 0 Transparent">
-          <Border.Transitions>
-            <Transitions>
-              <motion:VelaBrushTransition Property="Background" Duration="0:0:0.16" />
-              <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.16" />
-              <DoubleTransition Property="Opacity" Duration="0:0:0.16" />
-            </Transitions>
-          </Border.Transitions>
-
           <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
             <controls:VelaMorphSlotPanel x:Name="PART_LabelSlot"
                                          HorizontalAlignment="Center"
                                          VerticalAlignment="Center">
-              <controls:VelaMorphSlotPanel.Transitions>
-                <Transitions>
-                  <DoubleTransition Property="Opacity" Duration="0:0:0.16" />
-                </Transitions>
-              </controls:VelaMorphSlotPanel.Transitions>
               <ContentPresenter x:Name="PART_ContentPresenter"
                                 Content="{TemplateBinding Content}"
                                 ContentTemplate="{TemplateBinding ContentTemplate}"
@@ -76,6 +63,24 @@
         </Border>
       </ControlTemplate>
     </Setter>
+
+    <!-- Reduced-motion gated transitions -->
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_Border">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.16" />
+          <motion:VelaBrushTransition Property="BorderBrush" Duration="0:0:0.16" />
+          <DoubleTransition Property="Opacity" Duration="0:0:0.16" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ controls|VelaMorphSlotPanel#PART_LabelSlot">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.16" />
+        </Transitions>
+      </Setter>
+    </Style>
 
     <!-- Default (Secondary) interaction states -->
     <Style Selector="^:pointerover /template/ Border#PART_Border">

@@ -89,7 +89,7 @@ public class VelaGauge : Control
     private void SyncTarget()
     {
         var clamped = Math.Clamp(Value, Minimum, Maximum);
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _valueSpring.Jump(clamped);
             InvalidateVisual();

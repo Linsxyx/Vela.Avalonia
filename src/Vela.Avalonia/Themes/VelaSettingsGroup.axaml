@@ -52,11 +52,6 @@
                 Background="{TemplateBinding Background}"
                 Padding="{TemplateBinding Padding}"
                 MinHeight="{TemplateBinding MinHeight}">
-          <Border.Transitions>
-            <Transitions>
-              <motion:VelaBrushTransition Property="Background" Duration="0:0:0.14" />
-            </Transitions>
-          </Border.Transitions>
 
           <Grid x:Name="PART_Layout"
                 ColumnDefinitions="Auto,*,Auto,Auto"
@@ -125,6 +120,13 @@
       </ControlTemplate>
     </Setter>
 
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False] /template/ Border#PART_Root">
+      <Setter Property="Transitions">
+        <Transitions>
+          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.14" />
+        </Transitions>
+      </Setter>
+    </Style>
     <Style Selector="^:compact /template/ StackPanel#PART_TextStack">
       <Setter Property="Grid.ColumnSpan" Value="2" />
     </Style>

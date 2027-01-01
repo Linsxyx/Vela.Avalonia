@@ -31,6 +31,7 @@ public class VelaSegmentedControl : ListBox
     private double _lastTargetW = double.NaN;
     private double _lastTargetH = double.NaN;
     private bool _isPointerSliding;
+    private bool _trackHandlersAttached;
 
     protected override Type StyleKeyOverride => typeof(VelaSegmentedControl);
 
@@ -55,13 +56,7 @@ public class VelaSegmentedControl : ListBox
     {
         base.OnApplyTemplate(e);
 
-        if (_track is not null)
-        {
-            _track.LayoutUpdated -= OnTrackLayoutUpdated;
-            _track.RemoveHandler(PointerPressedEvent, OnTrackPointerPressed);
-            _track.RemoveHandler(PointerMovedEvent, OnTrackPointerMoved);
-            _track.RemoveHandler(PointerReleasedEvent, OnTrackPointerReleased);
-        }
+        DetachTrackHandlers();
 
         _scroller = e.NameScope.Find<ScrollViewer>("PART_Scroller");
         _track = e.NameScope.Find<Panel>("PART_Track");
@@ -74,30 +69,57 @@ public class VelaSegmentedControl : ListBox
             _indicator.Opacity = 0;
         }
 
-        if (_track is not null)
-        {
-            _track.LayoutUpdated += OnTrackLayoutUpdated;
-            _track.AddHandler(PointerPressedEvent, OnTrackPointerPressed, RoutingStrategies.Tunnel, handledEventsToo: true);
-            _track.AddHandler(PointerMovedEvent, OnTrackPointerMoved, RoutingStrategies.Tunnel, handledEventsToo: true);
-            _track.AddHandler(PointerReleasedEvent, OnTrackPointerReleased, RoutingStrategies.Tunnel, handledEventsToo: true);
-        }
+        AttachTrackHandlers();
 
         _hasPositioned = false;
         _positionedIndex = -1;
         Dispatcher.UIThread.Post(() => UpdateIndicator(animate: false), DispatcherPriority.Loaded);
     }
 
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        AttachTrackHandlers();
+        if (_track is not null)
+        {
+            _hasPositioned = false;
+            Dispatcher.UIThread.Post(() => UpdateIndicator(animate: false), DispatcherPriority.Loaded);
+        }
+    }
+
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnDetachedFromVisualTree(e);
+        _isPointerSliding = false;
         _runner.Stop();
-        if (_track is not null)
+        DetachTrackHandlers();
+    }
+
+    private void AttachTrackHandlers()
+    {
+        if (_trackHandlersAttached || _track is null)
+            return;
+
+        _track.LayoutUpdated += OnTrackLayoutUpdated;
+        _track.AddHandler(PointerPressedEvent, OnTrackPointerPressed, RoutingStrategies.Tunnel, handledEventsToo: true);
+        _track.AddHandler(PointerMovedEvent, OnTrackPointerMoved, RoutingStrategies.Tunnel, handledEventsToo: true);
+        _track.AddHandler(PointerReleasedEvent, OnTrackPointerReleased, RoutingStrategies.Tunnel, handledEventsToo: true);
+        _trackHandlersAttached = true;
+    }
+
+    private void DetachTrackHandlers()
+    {
+        if (!_trackHandlersAttached || _track is null)
         {
-            _track.LayoutUpdated -= OnTrackLayoutUpdated;
-            _track.RemoveHandler(PointerPressedEvent, OnTrackPointerPressed);
-            _track.RemoveHandler(PointerMovedEvent, OnTrackPointerMoved);
-            _track.RemoveHandler(PointerReleasedEvent, OnTrackPointerReleased);
+            _trackHandlersAttached = false;
+            return;
         }
+
+        _track.LayoutUpdated -= OnTrackLayoutUpdated;
+        _track.RemoveHandler(PointerPressedEvent, OnTrackPointerPressed);
+        _track.RemoveHandler(PointerMovedEvent, OnTrackPointerMoved);
+        _track.RemoveHandler(PointerReleasedEvent, OnTrackPointerReleased);
+        _trackHandlersAttached = false;
     }
 
     private void OnTrackPointerPressed(object? sender, PointerPressedEventArgs e)
@@ -233,7 +255,7 @@ public class VelaSegmentedControl : ListBox
             _indicator.Opacity = 1;
         _positionedIndex = SelectedIndex;
 
-        var shouldAnimate = _hasPositioned && animate && !VelaMotionOptions.ReducedMotion;
+        var shouldAnimate = _hasPositioned && animate && !VelaMotion.IsReducedMotionEffective(this);
         _hasPositioned = true;
 
         if (!shouldAnimate)
@@ -272,7 +294,7 @@ public class VelaSegmentedControl : ListBox
         if (Math.Abs(next - current) < 0.5)
             return;
 
-        if (!animate || VelaMotionOptions.ReducedMotion)
+        if (!animate || VelaMotion.IsReducedMotionEffective(this))
         {
             _scrollSpring.Jump(next);
             _scroller.Offset = new Vector(next, _scroller.Offset.Y);

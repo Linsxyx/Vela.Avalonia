@@ -63,8 +63,9 @@ public sealed class VelaCollapsePanel : Panel
             SetChildrenCollapsed(false);
             if (!_hasMeasured || _naturalHeight <= 0.0)
             {
-                _pendingExpandAnimation = !VelaMotionOptions.ReducedMotion;
-                if (VelaMotionOptions.ReducedMotion)
+                var reduced = VelaMotion.IsReducedMotionEffective(this);
+                _pendingExpandAnimation = !reduced;
+                if (reduced)
                 {
                     _opacitySpring.Jump(1.0);
                     Opacity = 1.0;
@@ -77,7 +78,7 @@ public sealed class VelaCollapsePanel : Panel
         var targetH = IsExpanded ? _naturalHeight : 0.0;
         var targetO = IsExpanded ? 1.0 : 0.0;
 
-        if (!_hasMeasured || VelaMotionOptions.ReducedMotion)
+        if (!_hasMeasured || VelaMotion.IsReducedMotionEffective(this))
         {
             _heightSpring.Jump(targetH);
             _opacitySpring.Jump(targetO);
@@ -191,6 +192,7 @@ public class VelaAccordionItem : HeaderedContentControl
     private readonly SpringRunner _runner;
     private Button? _trigger;
     private RotateTransform? _chevronRotate;
+    private bool _triggerHandlersAttached;
 
     static VelaAccordionItem()
     {
@@ -206,8 +208,7 @@ public class VelaAccordionItem : HeaderedContentControl
     {
         base.OnApplyTemplate(e);
 
-        if (_trigger is not null)
-            _trigger.Click -= OnTriggerClick;
+        DetachTriggerHandlers();
 
         _trigger = e.NameScope.Find<Button>("PART_Trigger");
         var chevron = e.NameScope.Find<PathIcon>("PART_Chevron");
@@ -219,10 +220,20 @@ public class VelaAccordionItem : HeaderedContentControl
             chevron.RenderTransform = _chevronRotate;
         }
 
-        if (_trigger is not null)
-            _trigger.Click += OnTriggerClick;
+        AttachTriggerHandlers();
 
         _chevronAngle.Jump(IsExpanded ? 180.0 : 0.0);
+        PseudoClasses.Set(":expanded", IsExpanded);
+    }
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        AttachTriggerHandlers();
+        var target = IsExpanded ? 180.0 : 0.0;
+        _chevronAngle.Jump(target);
+        if (_chevronRotate is not null)
+            _chevronRotate.Angle = target;
         PseudoClasses.Set(":expanded", IsExpanded);
     }
 
@@ -230,8 +241,28 @@ public class VelaAccordionItem : HeaderedContentControl
     {
         base.OnDetachedFromVisualTree(e);
         _runner.Stop();
-        if (_trigger is not null)
-            _trigger.Click -= OnTriggerClick;
+        DetachTriggerHandlers();
+    }
+
+    private void AttachTriggerHandlers()
+    {
+        if (_triggerHandlersAttached || _trigger is null)
+            return;
+
+        _trigger.Click += OnTriggerClick;
+        _triggerHandlersAttached = true;
+    }
+
+    private void DetachTriggerHandlers()
+    {
+        if (!_triggerHandlersAttached || _trigger is null)
+        {
+            _triggerHandlersAttached = false;
+            return;
+        }
+
+        _trigger.Click -= OnTriggerClick;
+        _triggerHandlersAttached = false;
     }
 
     private void OnTriggerClick(object? sender, RoutedEventArgs e)
@@ -249,7 +280,7 @@ public class VelaAccordionItem : HeaderedContentControl
         }
 
         var target = IsExpanded ? 180.0 : 0.0;
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _chevronAngle.Jump(target);
             if (_chevronRotate is not null) _chevronRotate.Angle = target;

@@ -7,18 +7,20 @@
     <Setter Property="Background" Value="{DynamicResource VelaBorderStrongBrush}" />
     <Setter Property="CornerRadius" Value="999" />
     <Setter Property="Opacity" Value="0.45" />
-    <Setter Property="Transitions">
-      <Transitions>
-        <DoubleTransition Property="Opacity" Duration="0:0:0.16" />
-        <motion:VelaBrushTransition Property="Background" Duration="0:0:0.16" />
-      </Transitions>
-    </Setter>
     <Setter Property="Template">
       <ControlTemplate>
         <Border Background="{TemplateBinding Background}"
                 CornerRadius="{TemplateBinding CornerRadius}" />
       </ControlTemplate>
     </Setter>
+    <Style Selector="^[(motion|VelaMotion.IsReducedMotion)=False]">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.16" />
+          <motion:VelaBrushTransition Property="Background" Duration="0:0:0.16" />
+        </Transitions>
+      </Setter>
+    </Style>
     <Style Selector="^:pointerover">
       <Setter Property="Opacity" Value="0.85" />
     </Style>

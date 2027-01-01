@@ -29,6 +29,8 @@ public sealed class VelaSpinnerRing : Control
     public IBrush? Foreground { get => GetValue(ForegroundProperty); set => SetValue(ForegroundProperty, value); }
 
     private readonly Action<TimeSpan> _frameCallback;
+    private IDisposable? _visibilitySub;
+    private bool _isEffectivelyVisible;
     private IDisposable? _suspension;
     private bool _renderSuspended;
     private double _angleDeg;
@@ -59,6 +61,8 @@ public sealed class VelaSpinnerRing : Control
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
+        _visibilitySub?.Dispose();
+        _visibilitySub = VelaEffectiveVisibility.Subscribe(this, OnEffectiveVisibilityChanged, out _isEffectivelyVisible);
         _suspension?.Dispose();
         _suspension = VelaTopLevelSuspension.Subscribe(this, OnRenderSuspensionChanged, out _renderSuspended);
         ActualThemeVariantChanged += OnThemeOrResourceChanged;
@@ -69,6 +73,9 @@ public sealed class VelaSpinnerRing : Control
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        _visibilitySub?.Dispose();
+        _visibilitySub = null;
+        _isEffectivelyVisible = false;
         _suspension?.Dispose();
         _suspension = null;
         _renderSuspended = false;
@@ -76,6 +83,12 @@ public sealed class VelaSpinnerRing : Control
         ActualThemeVariantChanged -= OnThemeOrResourceChanged;
         ResourcesChanged -= OnResourcesChanged;
         _lastFrame = null;
+    }
+
+    private void OnEffectiveVisibilityChanged(bool isEffectivelyVisible)
+    {
+        _isEffectivelyVisible = isEffectivelyVisible;
+        UpdateLoop();
     }
 
     private void OnRenderSuspensionChanged(bool suspended)
@@ -102,7 +115,7 @@ public sealed class VelaSpinnerRing : Control
 
     private void UpdateLoop()
     {
-        if (!IsActive || !IsEffectivelyVisible || VisualRoot is null || _renderSuspended)
+        if (!IsActive || !_isEffectivelyVisible || VisualRoot is null || _renderSuspended)
         {
             _lastFrame = null;
             return;
@@ -113,7 +126,7 @@ public sealed class VelaSpinnerRing : Control
 
     private void ScheduleNextFrame()
     {
-        if (_framePending || !IsActive || !IsEffectivelyVisible || _renderSuspended)
+        if (_framePending || !IsActive || !_isEffectivelyVisible || _renderSuspended)
             return;
 
         var top = TopLevel.GetTopLevel(this);
@@ -127,7 +140,7 @@ public sealed class VelaSpinnerRing : Control
     private void OnFrame(TimeSpan ts)
     {
         _framePending = false;
-        if (!IsActive || !IsEffectivelyVisible || VisualRoot is null || _renderSuspended)
+        if (!IsActive || !_isEffectivelyVisible || VisualRoot is null || _renderSuspended)
         {
             _lastFrame = null;
             return;
@@ -138,7 +151,7 @@ public sealed class VelaSpinnerRing : Control
             : 1.0 / 60.0;
         _lastFrame = ts;
 
-        var speed = VelaMotionOptions.ReducedMotion ? 140.0 : 340.0;
+        var speed = VelaMotion.IsReducedMotionEffective(this) ? 140.0 : 340.0;
         _angleDeg = (_angleDeg + dt * speed) % 360.0;
         InvalidateVisual();
     }
@@ -333,7 +346,7 @@ public class VelaBusyOverlay : TemplatedControl, IVelaBackdropCacheOwner
         if (_spinner is not null)
             _spinner.IsActive = IsBusy;
 
-        if (!animate || VelaMotionOptions.ReducedMotion)
+        if (!animate || VelaMotion.IsReducedMotionEffective(this))
         {
             _presence.Jump(target);
             ApplyPresence();

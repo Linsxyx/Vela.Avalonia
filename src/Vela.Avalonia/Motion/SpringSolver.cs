@@ -36,7 +36,7 @@ public sealed class SpringChannel
         if (initialVelocity.HasValue)
             Velocity = initialVelocity.Value;
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotionOptions.ReducedMotion || VelaMotion.IsScopedReducedMotion)
         {
             Jump(target);
             return;
@@ -58,7 +58,7 @@ public sealed class SpringChannel
         if (!IsAnimating)
             return false;
 
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotionOptions.ReducedMotion || VelaMotion.IsScopedReducedMotion)
         {
             Jump(Target);
             return false;

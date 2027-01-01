@@ -11,6 +11,7 @@ namespace Vela.Avalonia.Motion;
 /// </summary>
 public sealed class SpringGlideTrack
 {
+    private readonly Visual _owner;
     private readonly SpringChannel _x;
     private readonly SpringChannel _y;
     private readonly SpringChannel _w;
@@ -26,6 +27,7 @@ public sealed class SpringGlideTrack
 
     public SpringGlideTrack(Visual owner, SpringSpec? spec = null, bool trackVertical = false, bool driveHeight = false)
     {
+        _owner = owner;
         var motion = spec ?? VelaMotionTokens.Springs.Morph;
         _x = new SpringChannel(0.0, motion);
         _y = new SpringChannel(0.0, motion);
@@ -71,7 +73,7 @@ public sealed class SpringGlideTrack
             !double.IsFinite(targetBounds.Height) || targetBounds.Height <= 0)
             return;
 
-        if (!_hasPositioned || !animate || VelaMotionOptions.ReducedMotion)
+        if (!_hasPositioned || !animate || VelaMotion.IsReducedMotionEffective(_owner))
         {
             _x.Jump(targetBounds.X);
             _y.Jump(targetBounds.Y);
@@ -114,7 +116,7 @@ public sealed class SpringGlideTrack
         if (_indicator is null)
             return;
 
-        if (!animate || VelaMotionOptions.ReducedMotion)
+        if (!animate || VelaMotion.IsReducedMotionEffective(_owner))
         {
             _opacity.Jump(0.0);
             Apply();

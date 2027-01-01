@@ -275,7 +275,7 @@ public class VelaAvatar : TemplatedControl
         }
 
         var target = Status == VelaAvatarStatus.None ? 0.0 : 1.0;
-        if (!animate || VelaMotionOptions.ReducedMotion)
+        if (!animate || VelaMotion.IsReducedMotionEffective(this))
         {
             _statusScale.Jump(target);
             ApplyStatus();
@@ -458,7 +458,7 @@ public class VelaAvatarGroup : TemplatedControl
         ring.PointerEntered += (_, _) =>
         {
             ring.ZIndex = baseZ + 20;
-            if (!VelaMotionOptions.ReducedMotion)
+            if (!VelaMotion.IsReducedMotionEffective(ring))
                 translate.Y = -3;
         };
         ring.PointerExited += (_, _) =>

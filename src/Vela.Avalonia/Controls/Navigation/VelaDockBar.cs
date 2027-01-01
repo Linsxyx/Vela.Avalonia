@@ -288,7 +288,7 @@ public class VelaDockBar : TemplatedControl, IVelaBackdropCacheOwner
             _searchCloseButton.Click += OnSearchCloseClick;
 
         if (_searchBox is not null)
-            _searchBox.KeyDown += OnSearchBoxKeyDown;
+            _searchBox.AddHandler(KeyDownEvent, OnSearchBoxKeyDown, RoutingStrategies.Tunnel);
 
         _hasPositioned = false;
         _positionedIndex = -1;
@@ -368,7 +368,7 @@ public class VelaDockBar : TemplatedControl, IVelaBackdropCacheOwner
         if (_compactReturnButton is not null) _compactReturnButton.PointerPressed -= OnCompactReturnPressed;
         if (_searchCollapsedHit is not null) _searchCollapsedHit.PointerPressed -= OnSearchOrbPressed;
         if (_searchCloseButton is not null) _searchCloseButton.Click -= OnSearchCloseClick;
-        if (_searchBox is not null) _searchBox.KeyDown -= OnSearchBoxKeyDown;
+        if (_searchBox is not null) _searchBox.RemoveHandler(KeyDownEvent, OnSearchBoxKeyDown);
     }
 
     private readonly HashSet<VelaDockItem> _subscribedItems = new();
@@ -663,7 +663,7 @@ public class VelaDockBar : TemplatedControl, IVelaBackdropCacheOwner
         if (idx >= 0)
             SelectIndex(idx, fireClick: false);
 
-        if (!VelaMotionOptions.ReducedMotion)
+        if (!VelaMotion.IsReducedMotionEffective(this))
         {
             _pillScale.SetTarget(1.045, VelaMotionTokens.Springs.Snappy);
             _runner.Wake();
@@ -759,6 +759,9 @@ public class VelaDockBar : TemplatedControl, IVelaBackdropCacheOwner
 
     private void OnSearchBoxKeyDown(object? sender, KeyEventArgs e)
     {
+        if (VelaImeHelper.IsComposing(_searchBox) || VelaImeHelper.IsComposing(e))
+            return;
+
         if (e.Key == Key.Escape)
         {
             IsSearchExpanded = false;
@@ -777,7 +780,7 @@ public class VelaDockBar : TemplatedControl, IVelaBackdropCacheOwner
         MeasureFullTabsWidth();
 
         var target = IsSearchExpanded ? 1.0 : 0.0;
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _searchProgress.Jump(target);
             ApplySearchMorph();
@@ -874,7 +877,7 @@ public class VelaDockBar : TemplatedControl, IVelaBackdropCacheOwner
         _indicator.Opacity = Material == VelaSurfaceMaterial.LiquidGlass ? 0.62 : 1.0;
         _positionedIndex = SelectedIndex;
 
-        if (!animate || !_hasPositioned || VelaMotionOptions.ReducedMotion)
+        if (!animate || !_hasPositioned || VelaMotion.IsReducedMotionEffective(this))
         {
             _hasPositioned = true;
             _pillX.Jump(targetPos);

@@ -197,7 +197,7 @@ public class VelaCopyButton : TemplatedControl
         SyncDisplayLabel();
 
         var target = copied ? 1.0 : 0.0;
-        if (VelaMotionOptions.ReducedMotion)
+        if (VelaMotion.IsReducedMotionEffective(this))
         {
             _swapSpring.Jump(target);
             ApplySwap();

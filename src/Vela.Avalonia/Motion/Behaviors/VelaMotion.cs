@@ -14,6 +14,18 @@ namespace Vela.Avalonia.Motion;
 public static class VelaMotion
 {
     /// <summary>
+    /// Inheritable reduced-motion preference for XAML style selectors and subtree motion scoping.
+    /// Synchronized automatically from <see cref="VelaMotionOptions.ReducedMotion"/> on every <see cref="TopLevel"/>
+    /// via <see cref="VelaTheme"/>, and can also be set locally on any container subtree.
+    /// </summary>
+    public static readonly AttachedProperty<bool> IsReducedMotionProperty =
+        AvaloniaProperty.RegisterAttached<StyledElement, bool>(
+            "IsReducedMotion",
+            typeof(VelaMotion),
+            defaultValue: false,
+            inherits: true);
+
+    /// <summary>
     /// Enables tactile spring press-scale feedback on any <see cref="Button"/> (or <see cref="ToggleButton"/>).
     /// </summary>
     public static readonly AttachedProperty<bool> PressScaleEnabledProperty =
@@ -68,6 +80,40 @@ public static class VelaMotion
         ComboBoxChevronEnabledProperty.Changed.AddClassHandler<ComboBox>(OnComboBoxChevronEnabledChanged);
         TabGlideEnabledProperty.Changed.AddClassHandler<TabControl>(OnTabGlideEnabledChanged);
         SelectionRingEnabledProperty.Changed.AddClassHandler<ListBox>(OnSelectionRingEnabledChanged);
+    }
+
+    public static bool GetIsReducedMotion(StyledElement element) => element.GetValue(IsReducedMotionProperty);
+    public static void SetIsReducedMotion(StyledElement element, bool value) => element.SetValue(IsReducedMotionProperty, value);
+
+    /// <summary>
+    /// Returns <c>true</c> when either the global <see cref="VelaMotionOptions.ReducedMotion"/> accessibility floor
+    /// is enabled or <see cref="IsReducedMotionProperty"/> is <c>true</c> on <paramref name="element"/> (or an ancestor).
+    /// </summary>
+    public static bool IsReducedMotionEffective(StyledElement? element) =>
+        VelaMotionOptions.ReducedMotion || (element is not null && element.GetValue(IsReducedMotionProperty));
+
+    [ThreadStatic]
+    private static int _scopedReducedMotionDepth;
+
+    internal static bool IsScopedReducedMotion => _scopedReducedMotionDepth > 0;
+
+    internal static ReducedMotionScope EnterReducedMotionScope()
+    {
+        _scopedReducedMotionDepth++;
+        return new ReducedMotionScope(active: true);
+    }
+
+    internal readonly struct ReducedMotionScope : IDisposable
+    {
+        private readonly bool _active;
+
+        public ReducedMotionScope(bool active) => _active = active;
+
+        public void Dispose()
+        {
+            if (_active && _scopedReducedMotionDepth > 0)
+                _scopedReducedMotionDepth--;
+        }
     }
 
     public static bool GetPressScaleEnabled(Control element) => element.GetValue(PressScaleEnabledProperty);
@@ -232,7 +278,7 @@ public static class VelaMotion
                 return;
 
             EnsureTransform();
-            if (!_button.IsEffectivelyEnabled || VelaMotionOptions.ReducedMotion)
+            if (!_button.IsEffectivelyEnabled || IsReducedMotionEffective(_button))
             {
                 _spring.Jump(1.0);
                 if (_transform is not null)
@@ -290,7 +336,7 @@ public static class VelaMotion
                 _visual.RenderTransform = _transform;
             }
 
-            if (!_initialized || TopLevel.GetTopLevel(_visual) is null || VelaMotionOptions.ReducedMotion)
+            if (!_initialized || TopLevel.GetTopLevel(_visual) is null || IsReducedMotionEffective(_visual))
             {
                 _initialized = true;
                 _spring.Jump(target);
@@ -451,12 +497,13 @@ public static class VelaMotion
                 return;
 
             var on = _switch.IsChecked == true;
-            var extra = _isHolding && !VelaMotionOptions.ReducedMotion && _switch.IsEffectivelyEnabled ? PressStretch : 0.0;
+            var reduced = IsReducedMotionEffective(_switch);
+            var extra = _isHolding && !reduced && _switch.IsEffectivelyEnabled ? PressStretch : 0.0;
             var targetX = on ? Travel - extra : 0.0;
             var targetW = ThumbSize + extra;
             var targetOpacity = on ? 1.0 : 0.0;
 
-            if (!animate || VelaMotionOptions.ReducedMotion)
+            if (!animate || reduced)
             {
                 _xSpring.Jump(targetX);
                 _widthSpring.Jump(targetW);
