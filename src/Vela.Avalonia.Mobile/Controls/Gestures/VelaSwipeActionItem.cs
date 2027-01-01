@@ -1,5 +1,6 @@
 using System.Windows.Input;
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
@@ -13,6 +14,9 @@ namespace Vela.Avalonia.Controls;
 /// A horizontally draggable row. Swiping reveals a command button on either side;
 /// tapping the revealed action invokes its command and closes the row.
 /// </summary>
+[TemplatePart("PART_ContentPresenter", typeof(Control))]
+[TemplatePart("PART_Leading", typeof(Button))]
+[TemplatePart("PART_Trailing", typeof(Button))]
 public class VelaSwipeActionItem : ContentControl
 {
     public static readonly StyledProperty<object?> LeadingActionContentProperty =

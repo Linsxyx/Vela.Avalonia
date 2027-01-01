@@ -156,6 +156,8 @@ public sealed class VelaRulerTape : Control
 /// tap-to-glide, mouse wheel fine stepping, and full keyboard arrow/Page/Home/End navigation.
 /// </summary>
 [PseudoClasses(":dragging")]
+[TemplatePart("PART_Tape", typeof(VelaRulerTape))]
+[TemplatePart("PART_Viewport", typeof(Border))]
 public class VelaRulerSlider : TemplatedControl
 {
     public static readonly StyledProperty<string?> LabelProperty =

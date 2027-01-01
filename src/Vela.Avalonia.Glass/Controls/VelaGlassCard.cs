@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
@@ -14,6 +15,7 @@ namespace Vela.Avalonia.Controls;
 /// - Translucent glass sheen + aspect-ratio-compensated diagonal luminous specular rim (<see cref="VelaGlassRimBorder"/>)
 /// - Crisp clipped foreground content with unclipped outer elevation shadow
 /// </summary>
+[TemplatePart("PART_BlurBackdrop", typeof(Border))]
 public class VelaGlassCard : ContentControl, IVelaBackdropCacheOwner
 {
     public static readonly StyledProperty<double> BlurRadiusProperty =

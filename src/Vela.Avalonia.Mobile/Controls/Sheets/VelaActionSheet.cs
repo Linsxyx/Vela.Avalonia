@@ -26,6 +26,9 @@ public sealed class VelaActionSheetItem
 
 /// <summary>A scrollable action list with an optional preview, optional multi-column grid layout, and a separate cancel button.</summary>
 [PseudoClasses(":grid")]
+[TemplatePart("PART_Actions", typeof(Panel))]
+[TemplatePart("PART_Cancel", typeof(Button))]
+[TemplatePart("PART_Header", typeof(Border))]
 public class VelaActionSheet : TemplatedControl
 {
     public static readonly StyledProperty<Control?> HeaderContentProperty =

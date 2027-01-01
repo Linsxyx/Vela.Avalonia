@@ -17,6 +17,8 @@ namespace Vela.Avalonia.Controls;
 /// - Optional indeterminate sliding animation
 /// </summary>
 [PseudoClasses(":complete", ":indeterminate", ":paused")]
+[TemplatePart("PART_Fill", typeof(Border))]
+[TemplatePart("PART_Track", typeof(Border))]
 public class VelaProgress : TemplatedControl
 {
     public static readonly StyledProperty<string?> LabelProperty =

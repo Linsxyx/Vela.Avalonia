@@ -290,6 +290,11 @@ internal sealed class VelaTableHeaderCell : Border
 /// click-to-sort, interactive column resizing, single/multi selection with optional tri-state
 /// header checkbox, built-in search/filter, density presets, and footer slot (e.g. pagination).
 /// </summary>
+[TemplatePart("PART_EmptyHost", typeof(ContentPresenter))]
+[TemplatePart("PART_HeaderPanel", typeof(StackPanel))]
+[TemplatePart("PART_HeaderScroll", typeof(ScrollViewer))]
+[TemplatePart("PART_List", typeof(ListBox))]
+[TemplatePart("PART_ScrollViewer", typeof(ScrollViewer))]
 public class VelaDataGrid : TemplatedControl
 {
     internal const double CheckBoxColumnWidth = 42.0;

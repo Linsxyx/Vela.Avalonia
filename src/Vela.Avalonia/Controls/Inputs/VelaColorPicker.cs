@@ -390,6 +390,15 @@ public sealed class VelaColorBarCanvas : Control
 /// - Supports both compact popover trigger (`IsInline=False`) and embedded studio panel (`IsInline=True`)
 /// </summary>
 [PseudoClasses(":open", ":inline")]
+[TemplatePart("PART_AddSwatch", typeof(Button))]
+[TemplatePart("PART_AlphaBar", typeof(VelaColorBarCanvas))]
+[TemplatePart("PART_FormatButton", typeof(Button))]
+[TemplatePart("PART_GradePill", typeof(Border))]
+[TemplatePart("PART_HueBar", typeof(VelaColorBarCanvas))]
+[TemplatePart("PART_Spectrum", typeof(VelaColorSpectrumCanvas))]
+[TemplatePart("PART_SwatchesHost", typeof(StackPanel))]
+[TemplatePart("PART_Trigger", typeof(Button))]
+[TemplatePart("PART_ValueInput", typeof(TextBox))]
 public class VelaColorPicker : TemplatedControl
 {
     public static readonly StyledProperty<Color> SelectedColorProperty =

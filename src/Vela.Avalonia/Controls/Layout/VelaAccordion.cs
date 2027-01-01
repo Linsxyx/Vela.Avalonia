@@ -1,3 +1,4 @@
+using System.Collections.Specialized;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
@@ -24,6 +25,7 @@ public sealed class VelaCollapsePanel : Panel
     private readonly SpringChannel _heightSpring = new(0.0, VelaMotionTokens.Springs.Smooth);
     private readonly SpringChannel _opacitySpring = new(0.0, VelaMotionTokens.Springs.Snappy);
     private readonly SpringRunner _runner;
+    private readonly Dictionary<Control, IDisposable> _collapsedVisibilityOverrides = new();
     private double _naturalHeight;
     private bool _hasMeasured;
     private bool _childrenCollapsed;
@@ -46,14 +48,81 @@ public sealed class VelaCollapsePanel : Panel
         _runner.Stop();
     }
 
+    protected override void ChildrenChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        base.ChildrenChanged(sender, e);
+
+        if (e.Action == NotifyCollectionChangedAction.Reset)
+        {
+            RestoreAllChildVisibilityOverrides();
+            if (_childrenCollapsed)
+            {
+                foreach (var child in Children)
+                    ApplyChildCollapsedOverride(child);
+            }
+            return;
+        }
+
+        if (e.OldItems is not null)
+        {
+            foreach (var item in e.OldItems)
+            {
+                if (item is Control removed)
+                    RestoreChildVisibilityOverride(removed);
+            }
+        }
+
+        if (_childrenCollapsed && e.NewItems is not null)
+        {
+            foreach (var item in e.NewItems)
+            {
+                if (item is Control added)
+                    ApplyChildCollapsedOverride(added);
+            }
+        }
+    }
+
     private void SetChildrenCollapsed(bool collapsed)
     {
         if (_childrenCollapsed == collapsed)
             return;
 
         _childrenCollapsed = collapsed;
-        foreach (var child in Children)
-            child.IsVisible = !collapsed;
+        if (collapsed)
+        {
+            foreach (var child in Children)
+                ApplyChildCollapsedOverride(child);
+        }
+        else
+        {
+            RestoreAllChildVisibilityOverrides();
+        }
+    }
+
+    private void ApplyChildCollapsedOverride(Control child)
+    {
+        if (_collapsedVisibilityOverrides.ContainsKey(child))
+            return;
+
+        var handle = child.SetValue(IsVisibleProperty, false, BindingPriority.Animation);
+        if (handle is not null)
+            _collapsedVisibilityOverrides[child] = handle;
+    }
+
+    private void RestoreChildVisibilityOverride(Control child)
+    {
+        if (_collapsedVisibilityOverrides.Remove(child, out var handle))
+            handle.Dispose();
+    }
+
+    private void RestoreAllChildVisibilityOverrides()
+    {
+        if (_collapsedVisibilityOverrides.Count == 0)
+            return;
+
+        foreach (var handle in _collapsedVisibilityOverrides.Values)
+            handle.Dispose();
+        _collapsedVisibilityOverrides.Clear();
     }
 
     private void OnExpandedChanged()
@@ -175,6 +244,8 @@ public sealed class VelaCollapsePanel : Panel
 /// Port of Arc UI's Accordion item: hairline divider, spring-rotating chevron, and spring height disclosure.
 /// </summary>
 [PseudoClasses(":expanded")]
+[TemplatePart("PART_Chevron", typeof(PathIcon))]
+[TemplatePart("PART_Trigger", typeof(Button))]
 public class VelaAccordionItem : HeaderedContentControl
 {
     public static readonly StyledProperty<bool> IsExpandedProperty =

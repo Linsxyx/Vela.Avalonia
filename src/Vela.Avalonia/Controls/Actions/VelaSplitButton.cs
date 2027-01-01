@@ -26,6 +26,12 @@ public enum VelaSplitButtonVariant
 /// - Floating <see cref="VelaPopupSurface"/> menu with spring-gliding hover highlight over <see cref="VelaMenuItem"/> rows
 /// </summary>
 [PseudoClasses(":open", ":primary", ":secondary")]
+[TemplatePart("PART_Chevron", typeof(PathIcon))]
+[TemplatePart("PART_Highlight", typeof(Border))]
+[TemplatePart("PART_ItemsHost", typeof(StackPanel))]
+[TemplatePart("PART_MenuTrack", typeof(Grid))]
+[TemplatePart("PART_MenuTrigger", typeof(Button))]
+[TemplatePart("PART_PrimaryButton", typeof(Button))]
 public class VelaSplitButton : TemplatedControl
 {
     public static readonly StyledProperty<object?> ContentProperty =

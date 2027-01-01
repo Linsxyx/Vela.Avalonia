@@ -90,6 +90,8 @@ public class VelaStatusBarItem : Button
 /// Pairs naturally with <see cref="VelaWindow.BottomBarContent"/> or <see cref="VelaNavigationView.BottomBarContent"/>.
 /// </summary>
 [PseudoClasses(":compact", ":no-border")]
+[TemplatePart("PART_LeftHost", typeof(StackPanel))]
+[TemplatePart("PART_RightHost", typeof(StackPanel))]
 public class VelaStatusBar : TemplatedControl
 {
     public static readonly StyledProperty<object?> CenterContentProperty =

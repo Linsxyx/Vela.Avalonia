@@ -46,6 +46,9 @@ public enum VelaAvatarTone
 ///   and a spring-animated presence status indicator dot.
 /// </summary>
 [PseudoClasses(":sm", ":md", ":lg", ":xl", ":has-image")]
+[TemplatePart("PART_Circle", typeof(Border))]
+[TemplatePart("PART_Initials", typeof(TextBlock))]
+[TemplatePart("PART_StatusDot", typeof(Border))]
 public class VelaAvatar : TemplatedControl
 {
     public static readonly StyledProperty<string?> DisplayNameProperty =
@@ -315,6 +318,7 @@ public class VelaAvatar : TemplatedControl
 /// Overlapping stack of <see cref="VelaAvatar"/> items with crisp cutout rings,
 /// subtle hover lift, and an automatic "+N" overflow counter badge.
 /// </summary>
+[TemplatePart("PART_Host", typeof(StackPanel))]
 public class VelaAvatarGroup : TemplatedControl
 {
     public static readonly StyledProperty<int> MaxVisibleProperty =

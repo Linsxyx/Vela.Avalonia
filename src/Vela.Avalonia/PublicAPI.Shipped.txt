@@ -1,0 +1,2213 @@
+#nullable enable
+Vela.Avalonia.Controls.IVelaBackdropCacheOwner
+Vela.Avalonia.Controls.IVelaBackdropCacheOwner.ResumeBackdropCache() -> void
+Vela.Avalonia.Controls.IVelaBackdropCacheOwner.SuspendBackdropCache() -> void
+Vela.Avalonia.Controls.IVelaNavigationAware
+Vela.Avalonia.Controls.IVelaNavigationAware.OnNavigatedFrom() -> void
+Vela.Avalonia.Controls.IVelaNavigationAware.OnNavigatedTo() -> void
+Vela.Avalonia.Controls.VelaAccordion
+Vela.Avalonia.Controls.VelaAccordion.AllowMultiple.get -> bool
+Vela.Avalonia.Controls.VelaAccordion.AllowMultiple.set -> void
+Vela.Avalonia.Controls.VelaAccordion.VelaAccordion() -> void
+Vela.Avalonia.Controls.VelaAccordionItem
+Vela.Avalonia.Controls.VelaAccordionItem.HeaderPadding.get -> Avalonia.Thickness
+Vela.Avalonia.Controls.VelaAccordionItem.HeaderPadding.set -> void
+Vela.Avalonia.Controls.VelaAccordionItem.IsExpanded.get -> bool
+Vela.Avalonia.Controls.VelaAccordionItem.IsExpanded.set -> void
+Vela.Avalonia.Controls.VelaAccordionItem.VelaAccordionItem() -> void
+Vela.Avalonia.Controls.VelaAlert
+Vela.Avalonia.Controls.VelaAlert.ActionContent.get -> object?
+Vela.Avalonia.Controls.VelaAlert.ActionContent.set -> void
+Vela.Avalonia.Controls.VelaAlert.Description.get -> string?
+Vela.Avalonia.Controls.VelaAlert.Description.set -> void
+Vela.Avalonia.Controls.VelaAlert.Dismiss() -> void
+Vela.Avalonia.Controls.VelaAlert.Dismissed -> System.EventHandler?
+Vela.Avalonia.Controls.VelaAlert.IsDismissible.get -> bool
+Vela.Avalonia.Controls.VelaAlert.IsDismissible.set -> void
+Vela.Avalonia.Controls.VelaAlert.Restore() -> void
+Vela.Avalonia.Controls.VelaAlert.Title.get -> string?
+Vela.Avalonia.Controls.VelaAlert.Title.set -> void
+Vela.Avalonia.Controls.VelaAlert.Tone.get -> Vela.Avalonia.Controls.VelaAlertTone
+Vela.Avalonia.Controls.VelaAlert.Tone.set -> void
+Vela.Avalonia.Controls.VelaAlert.VelaAlert() -> void
+Vela.Avalonia.Controls.VelaAlertTone
+Vela.Avalonia.Controls.VelaAlertTone.Danger = 3 -> Vela.Avalonia.Controls.VelaAlertTone
+Vela.Avalonia.Controls.VelaAlertTone.Info = 0 -> Vela.Avalonia.Controls.VelaAlertTone
+Vela.Avalonia.Controls.VelaAlertTone.Success = 1 -> Vela.Avalonia.Controls.VelaAlertTone
+Vela.Avalonia.Controls.VelaAlertTone.Warning = 2 -> Vela.Avalonia.Controls.VelaAlertTone
+Vela.Avalonia.Controls.VelaAnimatedCounter
+Vela.Avalonia.Controls.VelaAnimatedCounter.Decimals.get -> int
+Vela.Avalonia.Controls.VelaAnimatedCounter.Decimals.set -> void
+Vela.Avalonia.Controls.VelaAnimatedCounter.Prefix.get -> string!
+Vela.Avalonia.Controls.VelaAnimatedCounter.Prefix.set -> void
+Vela.Avalonia.Controls.VelaAnimatedCounter.Suffix.get -> string!
+Vela.Avalonia.Controls.VelaAnimatedCounter.Suffix.set -> void
+Vela.Avalonia.Controls.VelaAnimatedCounter.Value.get -> double
+Vela.Avalonia.Controls.VelaAnimatedCounter.Value.set -> void
+Vela.Avalonia.Controls.VelaAnimatedCounter.VelaAnimatedCounter() -> void
+Vela.Avalonia.Controls.VelaAvatar
+Vela.Avalonia.Controls.VelaAvatar.ComputedInitials.get -> string!
+Vela.Avalonia.Controls.VelaAvatar.DisplayName.get -> string?
+Vela.Avalonia.Controls.VelaAvatar.DisplayName.set -> void
+Vela.Avalonia.Controls.VelaAvatar.Initials.get -> string?
+Vela.Avalonia.Controls.VelaAvatar.Initials.set -> void
+Vela.Avalonia.Controls.VelaAvatar.Size.get -> Vela.Avalonia.Controls.VelaAvatarSize
+Vela.Avalonia.Controls.VelaAvatar.Size.set -> void
+Vela.Avalonia.Controls.VelaAvatar.Source.get -> Avalonia.Media.IImage?
+Vela.Avalonia.Controls.VelaAvatar.Source.set -> void
+Vela.Avalonia.Controls.VelaAvatar.Status.get -> Vela.Avalonia.Controls.VelaAvatarStatus
+Vela.Avalonia.Controls.VelaAvatar.Status.set -> void
+Vela.Avalonia.Controls.VelaAvatar.Tone.get -> Vela.Avalonia.Controls.VelaAvatarTone
+Vela.Avalonia.Controls.VelaAvatar.Tone.set -> void
+Vela.Avalonia.Controls.VelaAvatar.VelaAvatar() -> void
+Vela.Avalonia.Controls.VelaAvatarGroup
+Vela.Avalonia.Controls.VelaAvatarGroup.Items.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaAvatar!>!
+Vela.Avalonia.Controls.VelaAvatarGroup.MaxVisible.get -> int
+Vela.Avalonia.Controls.VelaAvatarGroup.MaxVisible.set -> void
+Vela.Avalonia.Controls.VelaAvatarGroup.Overlap.get -> double
+Vela.Avalonia.Controls.VelaAvatarGroup.Overlap.set -> void
+Vela.Avalonia.Controls.VelaAvatarGroup.Size.get -> Vela.Avalonia.Controls.VelaAvatarSize
+Vela.Avalonia.Controls.VelaAvatarGroup.Size.set -> void
+Vela.Avalonia.Controls.VelaAvatarGroup.VelaAvatarGroup() -> void
+Vela.Avalonia.Controls.VelaAvatarSize
+Vela.Avalonia.Controls.VelaAvatarSize.Large = 2 -> Vela.Avalonia.Controls.VelaAvatarSize
+Vela.Avalonia.Controls.VelaAvatarSize.Medium = 1 -> Vela.Avalonia.Controls.VelaAvatarSize
+Vela.Avalonia.Controls.VelaAvatarSize.Small = 0 -> Vela.Avalonia.Controls.VelaAvatarSize
+Vela.Avalonia.Controls.VelaAvatarSize.XLarge = 3 -> Vela.Avalonia.Controls.VelaAvatarSize
+Vela.Avalonia.Controls.VelaAvatarStatus
+Vela.Avalonia.Controls.VelaAvatarStatus.Away = 3 -> Vela.Avalonia.Controls.VelaAvatarStatus
+Vela.Avalonia.Controls.VelaAvatarStatus.Busy = 2 -> Vela.Avalonia.Controls.VelaAvatarStatus
+Vela.Avalonia.Controls.VelaAvatarStatus.None = 0 -> Vela.Avalonia.Controls.VelaAvatarStatus
+Vela.Avalonia.Controls.VelaAvatarStatus.Offline = 4 -> Vela.Avalonia.Controls.VelaAvatarStatus
+Vela.Avalonia.Controls.VelaAvatarStatus.Online = 1 -> Vela.Avalonia.Controls.VelaAvatarStatus
+Vela.Avalonia.Controls.VelaAvatarTone
+Vela.Avalonia.Controls.VelaAvatarTone.Accent = 1 -> Vela.Avalonia.Controls.VelaAvatarTone
+Vela.Avalonia.Controls.VelaAvatarTone.Amber = 6 -> Vela.Avalonia.Controls.VelaAvatarTone
+Vela.Avalonia.Controls.VelaAvatarTone.Green = 7 -> Vela.Avalonia.Controls.VelaAvatarTone
+Vela.Avalonia.Controls.VelaAvatarTone.Neutral = 0 -> Vela.Avalonia.Controls.VelaAvatarTone
+Vela.Avalonia.Controls.VelaAvatarTone.Rose = 5 -> Vela.Avalonia.Controls.VelaAvatarTone
+Vela.Avalonia.Controls.VelaAvatarTone.Sky = 3 -> Vela.Avalonia.Controls.VelaAvatarTone
+Vela.Avalonia.Controls.VelaAvatarTone.Teal = 2 -> Vela.Avalonia.Controls.VelaAvatarTone
+Vela.Avalonia.Controls.VelaAvatarTone.Violet = 4 -> Vela.Avalonia.Controls.VelaAvatarTone
+Vela.Avalonia.Controls.VelaBackdropCacheHelper
+Vela.Avalonia.Controls.VelaBackgroundLayer
+Vela.Avalonia.Controls.VelaBackgroundLayer.BlurRadius.get -> double
+Vela.Avalonia.Controls.VelaBackgroundLayer.BlurRadius.set -> void
+Vela.Avalonia.Controls.VelaBackgroundLayer.ContentOpacity.get -> double
+Vela.Avalonia.Controls.VelaBackgroundLayer.ContentOpacity.set -> void
+Vela.Avalonia.Controls.VelaBackgroundLayer.ImageSource.get -> Avalonia.Media.IImage?
+Vela.Avalonia.Controls.VelaBackgroundLayer.ImageSource.set -> void
+Vela.Avalonia.Controls.VelaBackgroundLayer.OverlayBrush.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaBackgroundLayer.OverlayBrush.set -> void
+Vela.Avalonia.Controls.VelaBackgroundLayer.OverlayOpacity.get -> double
+Vela.Avalonia.Controls.VelaBackgroundLayer.OverlayOpacity.set -> void
+Vela.Avalonia.Controls.VelaBackgroundLayer.Stretch.get -> Avalonia.Media.Stretch
+Vela.Avalonia.Controls.VelaBackgroundLayer.Stretch.set -> void
+Vela.Avalonia.Controls.VelaBackgroundLayer.VelaBackgroundLayer() -> void
+Vela.Avalonia.Controls.VelaBadge
+Vela.Avalonia.Controls.VelaBadge.IsOutline.get -> bool
+Vela.Avalonia.Controls.VelaBadge.IsOutline.set -> void
+Vela.Avalonia.Controls.VelaBadge.IsPill.get -> bool
+Vela.Avalonia.Controls.VelaBadge.IsPill.set -> void
+Vela.Avalonia.Controls.VelaBadge.ShowDot.get -> bool
+Vela.Avalonia.Controls.VelaBadge.ShowDot.set -> void
+Vela.Avalonia.Controls.VelaBadge.Size.get -> Vela.Avalonia.Tokens.VelaControlSize
+Vela.Avalonia.Controls.VelaBadge.Size.set -> void
+Vela.Avalonia.Controls.VelaBadge.Tone.get -> Vela.Avalonia.Controls.VelaBadgeTone
+Vela.Avalonia.Controls.VelaBadge.Tone.set -> void
+Vela.Avalonia.Controls.VelaBadge.VelaBadge() -> void
+Vela.Avalonia.Controls.VelaBadgeTone
+Vela.Avalonia.Controls.VelaBadgeTone.Accent = 1 -> Vela.Avalonia.Controls.VelaBadgeTone
+Vela.Avalonia.Controls.VelaBadgeTone.Danger = 4 -> Vela.Avalonia.Controls.VelaBadgeTone
+Vela.Avalonia.Controls.VelaBadgeTone.Info = 5 -> Vela.Avalonia.Controls.VelaBadgeTone
+Vela.Avalonia.Controls.VelaBadgeTone.Neutral = 0 -> Vela.Avalonia.Controls.VelaBadgeTone
+Vela.Avalonia.Controls.VelaBadgeTone.Success = 2 -> Vela.Avalonia.Controls.VelaBadgeTone
+Vela.Avalonia.Controls.VelaBadgeTone.Warning = 3 -> Vela.Avalonia.Controls.VelaBadgeTone
+Vela.Avalonia.Controls.VelaBreadcrumb
+Vela.Avalonia.Controls.VelaBreadcrumb.ItemClicked -> System.EventHandler<Vela.Avalonia.Controls.VelaBreadcrumbItem!>?
+Vela.Avalonia.Controls.VelaBreadcrumb.Items.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaBreadcrumbItem!>!
+Vela.Avalonia.Controls.VelaBreadcrumb.VelaBreadcrumb() -> void
+Vela.Avalonia.Controls.VelaBreadcrumbItem
+Vela.Avalonia.Controls.VelaBreadcrumbItem.Click -> System.EventHandler?
+Vela.Avalonia.Controls.VelaBreadcrumbItem.Command.get -> System.Windows.Input.ICommand?
+Vela.Avalonia.Controls.VelaBreadcrumbItem.Command.set -> void
+Vela.Avalonia.Controls.VelaBreadcrumbItem.CommandParameter.get -> object?
+Vela.Avalonia.Controls.VelaBreadcrumbItem.CommandParameter.set -> void
+Vela.Avalonia.Controls.VelaBreadcrumbItem.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaBreadcrumbItem.Icon.set -> void
+Vela.Avalonia.Controls.VelaBreadcrumbItem.Label.get -> string?
+Vela.Avalonia.Controls.VelaBreadcrumbItem.Label.set -> void
+Vela.Avalonia.Controls.VelaBreadcrumbItem.VelaBreadcrumbItem() -> void
+Vela.Avalonia.Controls.VelaBusyOverlay
+Vela.Avalonia.Controls.VelaBusyOverlay.BlurRadius.get -> double
+Vela.Avalonia.Controls.VelaBusyOverlay.BlurRadius.set -> void
+Vela.Avalonia.Controls.VelaBusyOverlay.Content.get -> object?
+Vela.Avalonia.Controls.VelaBusyOverlay.Content.set -> void
+Vela.Avalonia.Controls.VelaBusyOverlay.IsBusy.get -> bool
+Vela.Avalonia.Controls.VelaBusyOverlay.IsBusy.set -> void
+Vela.Avalonia.Controls.VelaBusyOverlay.Message.get -> string?
+Vela.Avalonia.Controls.VelaBusyOverlay.Message.set -> void
+Vela.Avalonia.Controls.VelaBusyOverlay.UseBackdropBlur.get -> bool
+Vela.Avalonia.Controls.VelaBusyOverlay.UseBackdropBlur.set -> void
+Vela.Avalonia.Controls.VelaBusyOverlay.VelaBusyOverlay() -> void
+Vela.Avalonia.Controls.VelaCalendar
+Vela.Avalonia.Controls.VelaCalendar.DateSelected -> System.EventHandler<System.DateTime>?
+Vela.Avalonia.Controls.VelaCalendar.DisplayMonth.get -> System.DateTime
+Vela.Avalonia.Controls.VelaCalendar.DisplayMonth.set -> void
+Vela.Avalonia.Controls.VelaCalendar.SelectedDate.get -> System.DateTime?
+Vela.Avalonia.Controls.VelaCalendar.SelectedDate.set -> void
+Vela.Avalonia.Controls.VelaCalendar.VelaCalendar() -> void
+Vela.Avalonia.Controls.VelaCollapsePanel
+Vela.Avalonia.Controls.VelaCollapsePanel.IsExpanded.get -> bool
+Vela.Avalonia.Controls.VelaCollapsePanel.IsExpanded.set -> void
+Vela.Avalonia.Controls.VelaCollapsePanel.VelaCollapsePanel() -> void
+Vela.Avalonia.Controls.VelaColorBarCanvas
+Vela.Avalonia.Controls.VelaColorBarCanvas.VelaColorBarCanvas() -> void
+Vela.Avalonia.Controls.VelaColorFormat
+Vela.Avalonia.Controls.VelaColorFormat.Hex = 0 -> Vela.Avalonia.Controls.VelaColorFormat
+Vela.Avalonia.Controls.VelaColorFormat.Hsl = 2 -> Vela.Avalonia.Controls.VelaColorFormat
+Vela.Avalonia.Controls.VelaColorFormat.Oklch = 3 -> Vela.Avalonia.Controls.VelaColorFormat
+Vela.Avalonia.Controls.VelaColorFormat.Rgb = 1 -> Vela.Avalonia.Controls.VelaColorFormat
+Vela.Avalonia.Controls.VelaColorPicker
+Vela.Avalonia.Controls.VelaColorPicker.ColorChanged -> System.EventHandler<Avalonia.Media.Color>?
+Vela.Avalonia.Controls.VelaColorPicker.ContrastBackground.get -> Avalonia.Media.Color?
+Vela.Avalonia.Controls.VelaColorPicker.ContrastBackground.set -> void
+Vela.Avalonia.Controls.VelaColorPicker.ContrastGrade.get -> string!
+Vela.Avalonia.Controls.VelaColorPicker.ContrastRatioText.get -> string!
+Vela.Avalonia.Controls.VelaColorPicker.Format.get -> Vela.Avalonia.Controls.VelaColorFormat
+Vela.Avalonia.Controls.VelaColorPicker.Format.set -> void
+Vela.Avalonia.Controls.VelaColorPicker.FormatLabel.get -> string!
+Vela.Avalonia.Controls.VelaColorPicker.HexText.get -> string!
+Vela.Avalonia.Controls.VelaColorPicker.IsInline.get -> bool
+Vela.Avalonia.Controls.VelaColorPicker.IsInline.set -> void
+Vela.Avalonia.Controls.VelaColorPicker.IsOpen.get -> bool
+Vela.Avalonia.Controls.VelaColorPicker.IsOpen.set -> void
+Vela.Avalonia.Controls.VelaColorPicker.Label.get -> string!
+Vela.Avalonia.Controls.VelaColorPicker.Label.set -> void
+Vela.Avalonia.Controls.VelaColorPicker.PreviewBrush.get -> Avalonia.Media.IBrush!
+Vela.Avalonia.Controls.VelaColorPicker.SelectedColor.get -> Avalonia.Media.Color
+Vela.Avalonia.Controls.VelaColorPicker.SelectedColor.set -> void
+Vela.Avalonia.Controls.VelaColorPicker.ShowAlpha.get -> bool
+Vela.Avalonia.Controls.VelaColorPicker.ShowAlpha.set -> void
+Vela.Avalonia.Controls.VelaColorPicker.ShowContrast.get -> bool
+Vela.Avalonia.Controls.VelaColorPicker.ShowContrast.set -> void
+Vela.Avalonia.Controls.VelaColorPicker.Swatches.get -> System.Collections.ObjectModel.ObservableCollection<Avalonia.Media.Color>!
+Vela.Avalonia.Controls.VelaColorPicker.VelaColorPicker() -> void
+Vela.Avalonia.Controls.VelaColorSpectrumCanvas
+Vela.Avalonia.Controls.VelaColorSpectrumCanvas.VelaColorSpectrumCanvas() -> void
+Vela.Avalonia.Controls.VelaComboBox
+Vela.Avalonia.Controls.VelaComboBox.Description.get -> string?
+Vela.Avalonia.Controls.VelaComboBox.Description.set -> void
+Vela.Avalonia.Controls.VelaComboBox.DisplaySelector.get -> System.Func<object!, string!>?
+Vela.Avalonia.Controls.VelaComboBox.DisplaySelector.set -> void
+Vela.Avalonia.Controls.VelaComboBox.EmptyText.get -> string!
+Vela.Avalonia.Controls.VelaComboBox.EmptyText.set -> void
+Vela.Avalonia.Controls.VelaComboBox.IsDropDownOpen.get -> bool
+Vela.Avalonia.Controls.VelaComboBox.IsDropDownOpen.set -> void
+Vela.Avalonia.Controls.VelaComboBox.ItemsSource.get -> System.Collections.IEnumerable?
+Vela.Avalonia.Controls.VelaComboBox.ItemsSource.set -> void
+Vela.Avalonia.Controls.VelaComboBox.Label.get -> string?
+Vela.Avalonia.Controls.VelaComboBox.Label.set -> void
+Vela.Avalonia.Controls.VelaComboBox.PlaceholderText.get -> string?
+Vela.Avalonia.Controls.VelaComboBox.PlaceholderText.set -> void
+Vela.Avalonia.Controls.VelaComboBox.SelectedItem.get -> object?
+Vela.Avalonia.Controls.VelaComboBox.SelectedItem.set -> void
+Vela.Avalonia.Controls.VelaComboBox.SelectionChanged -> System.EventHandler<object?>?
+Vela.Avalonia.Controls.VelaComboBox.VelaComboBox() -> void
+Vela.Avalonia.Controls.VelaCommandItem
+Vela.Avalonia.Controls.VelaCommandItem.Description.get -> string?
+Vela.Avalonia.Controls.VelaCommandItem.Description.init -> void
+Vela.Avalonia.Controls.VelaCommandItem.Execute.get -> System.Action?
+Vela.Avalonia.Controls.VelaCommandItem.Execute.init -> void
+Vela.Avalonia.Controls.VelaCommandItem.Group.get -> string!
+Vela.Avalonia.Controls.VelaCommandItem.Group.init -> void
+Vela.Avalonia.Controls.VelaCommandItem.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaCommandItem.Icon.init -> void
+Vela.Avalonia.Controls.VelaCommandItem.Keywords.get -> string?
+Vela.Avalonia.Controls.VelaCommandItem.Keywords.init -> void
+Vela.Avalonia.Controls.VelaCommandItem.Shortcut.get -> string?
+Vela.Avalonia.Controls.VelaCommandItem.Shortcut.init -> void
+Vela.Avalonia.Controls.VelaCommandItem.Title.get -> string!
+Vela.Avalonia.Controls.VelaCommandItem.Title.init -> void
+Vela.Avalonia.Controls.VelaCommandItem.VelaCommandItem() -> void
+Vela.Avalonia.Controls.VelaCommandPalette
+Vela.Avalonia.Controls.VelaCommandPalette.ClearSearchOnOpen.get -> bool
+Vela.Avalonia.Controls.VelaCommandPalette.ClearSearchOnOpen.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.Close() -> void
+Vela.Avalonia.Controls.VelaCommandPalette.CloseOnEscape.get -> bool
+Vela.Avalonia.Controls.VelaCommandPalette.CloseOnEscape.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.CloseOnScrimClick.get -> bool
+Vela.Avalonia.Controls.VelaCommandPalette.CloseOnScrimClick.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.Closed -> System.EventHandler?
+Vela.Avalonia.Controls.VelaCommandPalette.Commands.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaCommandItem!>!
+Vela.Avalonia.Controls.VelaCommandPalette.EmptyText.get -> string!
+Vela.Avalonia.Controls.VelaCommandPalette.EmptyText.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.EnableGlobalShortcut.get -> bool
+Vela.Avalonia.Controls.VelaCommandPalette.EnableGlobalShortcut.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.FocusSearchBox(bool selectAll = false) -> void
+Vela.Avalonia.Controls.VelaCommandPalette.FooterContent.get -> object?
+Vela.Avalonia.Controls.VelaCommandPalette.FooterContent.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.HeaderContent.get -> object?
+Vela.Avalonia.Controls.VelaCommandPalette.HeaderContent.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.IsOpen.get -> bool
+Vela.Avalonia.Controls.VelaCommandPalette.IsOpen.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.IsPaletteOpen.get -> bool
+Vela.Avalonia.Controls.VelaCommandPalette.Open() -> void
+Vela.Avalonia.Controls.VelaCommandPalette.Opened -> System.EventHandler?
+Vela.Avalonia.Controls.VelaCommandPalette.PanelCornerRadius.get -> Avalonia.CornerRadius
+Vela.Avalonia.Controls.VelaCommandPalette.PanelCornerRadius.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.PanelMargin.get -> Avalonia.Thickness
+Vela.Avalonia.Controls.VelaCommandPalette.PanelMargin.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.PanelMaxHeight.get -> double
+Vela.Avalonia.Controls.VelaCommandPalette.PanelMaxHeight.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.PanelWidth.get -> double
+Vela.Avalonia.Controls.VelaCommandPalette.PanelWidth.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.PlaceholderText.get -> string!
+Vela.Avalonia.Controls.VelaCommandPalette.PlaceholderText.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.ResultsContent.get -> object?
+Vela.Avalonia.Controls.VelaCommandPalette.ResultsContent.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.SearchCommand.get -> System.Windows.Input.ICommand?
+Vela.Avalonia.Controls.VelaCommandPalette.SearchCommand.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.SearchRightContent.get -> object?
+Vela.Avalonia.Controls.VelaCommandPalette.SearchRightContent.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.SearchSubmitted -> System.EventHandler<string!>?
+Vela.Avalonia.Controls.VelaCommandPalette.SearchText.get -> string!
+Vela.Avalonia.Controls.VelaCommandPalette.SearchText.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.SearchTextChanged -> System.EventHandler<string!>?
+Vela.Avalonia.Controls.VelaCommandPalette.ShowClearButton.get -> bool
+Vela.Avalonia.Controls.VelaCommandPalette.ShowClearButton.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.ShowEscBadge.get -> bool
+Vela.Avalonia.Controls.VelaCommandPalette.ShowEscBadge.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.Toggle() -> void
+Vela.Avalonia.Controls.VelaCommandPalette.UseLiquidGlass.get -> bool
+Vela.Avalonia.Controls.VelaCommandPalette.UseLiquidGlass.set -> void
+Vela.Avalonia.Controls.VelaCommandPalette.VelaCommandPalette() -> void
+Vela.Avalonia.Controls.VelaConfirmDialogOptions
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.Body.get -> Avalonia.Controls.Control?
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.Body.init -> void
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.CancelText.get -> string!
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.CancelText.init -> void
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.CloseOnBackdropClick.get -> bool
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.CloseOnBackdropClick.init -> void
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.ConfirmText.get -> string!
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.ConfirmText.init -> void
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.Description.get -> string?
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.Description.init -> void
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.GlassBlurRadius.get -> double
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.GlassBlurRadius.init -> void
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.Icon.init -> void
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.IconBackground.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.IconBackground.init -> void
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.IsDestructive.get -> bool
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.IsDestructive.init -> void
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.Material.get -> Vela.Avalonia.Tokens.VelaSurfaceMaterial?
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.Material.init -> void
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.MaxWidth.get -> double
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.MaxWidth.init -> void
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.ShowCloseButton.get -> bool
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.ShowCloseButton.init -> void
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.Style.get -> Vela.Avalonia.Controls.VelaDialogStyle?
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.Style.init -> void
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.Title.get -> string!
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.Title.init -> void
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.Tone.get -> Vela.Avalonia.Controls.VelaDialogTone?
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.Tone.init -> void
+Vela.Avalonia.Controls.VelaConfirmDialogOptions.VelaConfirmDialogOptions() -> void
+Vela.Avalonia.Controls.VelaContextMenu
+Vela.Avalonia.Controls.VelaContextMenu.Close() -> void
+Vela.Avalonia.Controls.VelaContextMenu.Closed -> System.EventHandler?
+Vela.Avalonia.Controls.VelaContextMenu.HorizontalOffset.get -> double
+Vela.Avalonia.Controls.VelaContextMenu.HorizontalOffset.set -> void
+Vela.Avalonia.Controls.VelaContextMenu.IsOpen.get -> bool
+Vela.Avalonia.Controls.VelaContextMenu.Items.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaMenuItem!>!
+Vela.Avalonia.Controls.VelaContextMenu.MenuMaxHeight.get -> double
+Vela.Avalonia.Controls.VelaContextMenu.MenuMaxHeight.set -> void
+Vela.Avalonia.Controls.VelaContextMenu.MenuMinWidth.get -> double
+Vela.Avalonia.Controls.VelaContextMenu.MenuMinWidth.set -> void
+Vela.Avalonia.Controls.VelaContextMenu.Opened -> System.EventHandler?
+Vela.Avalonia.Controls.VelaContextMenu.Opening -> System.EventHandler<System.ComponentModel.CancelEventArgs!>?
+Vela.Avalonia.Controls.VelaContextMenu.Placement.get -> Avalonia.Controls.PlacementMode
+Vela.Avalonia.Controls.VelaContextMenu.Placement.set -> void
+Vela.Avalonia.Controls.VelaContextMenu.ShowAt(Avalonia.Controls.Control! target, bool showAtPointer = true) -> void
+Vela.Avalonia.Controls.VelaContextMenu.VelaContextMenu() -> void
+Vela.Avalonia.Controls.VelaContextMenu.VerticalOffset.get -> double
+Vela.Avalonia.Controls.VelaContextMenu.VerticalOffset.set -> void
+Vela.Avalonia.Controls.VelaCopyButton
+Vela.Avalonia.Controls.VelaCopyButton.Copied -> System.EventHandler?
+Vela.Avalonia.Controls.VelaCopyButton.CopiedLabel.get -> string!
+Vela.Avalonia.Controls.VelaCopyButton.CopiedLabel.set -> void
+Vela.Avalonia.Controls.VelaCopyButton.CopyText.get -> string?
+Vela.Avalonia.Controls.VelaCopyButton.CopyText.set -> void
+Vela.Avalonia.Controls.VelaCopyButton.DisplayLabel.get -> string!
+Vela.Avalonia.Controls.VelaCopyButton.IconOnly.get -> bool
+Vela.Avalonia.Controls.VelaCopyButton.IconOnly.set -> void
+Vela.Avalonia.Controls.VelaCopyButton.IsCopied.get -> bool
+Vela.Avalonia.Controls.VelaCopyButton.Label.get -> string!
+Vela.Avalonia.Controls.VelaCopyButton.Label.set -> void
+Vela.Avalonia.Controls.VelaCopyButton.ResetDelayMs.get -> int
+Vela.Avalonia.Controls.VelaCopyButton.ResetDelayMs.set -> void
+Vela.Avalonia.Controls.VelaCopyButton.Variant.get -> Vela.Avalonia.Controls.VelaCopyButtonVariant
+Vela.Avalonia.Controls.VelaCopyButton.Variant.set -> void
+Vela.Avalonia.Controls.VelaCopyButton.VelaCopyButton() -> void
+Vela.Avalonia.Controls.VelaCopyButtonVariant
+Vela.Avalonia.Controls.VelaCopyButtonVariant.Outline = 0 -> Vela.Avalonia.Controls.VelaCopyButtonVariant
+Vela.Avalonia.Controls.VelaCopyButtonVariant.Plain = 1 -> Vela.Avalonia.Controls.VelaCopyButtonVariant
+Vela.Avalonia.Controls.VelaDatePicker
+Vela.Avalonia.Controls.VelaDatePicker.DateFormat.get -> string!
+Vela.Avalonia.Controls.VelaDatePicker.DateFormat.set -> void
+Vela.Avalonia.Controls.VelaDatePicker.DisplayText.get -> string!
+Vela.Avalonia.Controls.VelaDatePicker.IsDropDownOpen.get -> bool
+Vela.Avalonia.Controls.VelaDatePicker.IsDropDownOpen.set -> void
+Vela.Avalonia.Controls.VelaDatePicker.Label.get -> string?
+Vela.Avalonia.Controls.VelaDatePicker.Label.set -> void
+Vela.Avalonia.Controls.VelaDatePicker.PlaceholderText.get -> string?
+Vela.Avalonia.Controls.VelaDatePicker.PlaceholderText.set -> void
+Vela.Avalonia.Controls.VelaDatePicker.SelectedDate.get -> System.DateTime?
+Vela.Avalonia.Controls.VelaDatePicker.SelectedDate.set -> void
+Vela.Avalonia.Controls.VelaDatePicker.VelaDatePicker() -> void
+Vela.Avalonia.Controls.VelaDialogHost
+Vela.Avalonia.Controls.VelaDialogHost.Close(object? result = null) -> void
+Vela.Avalonia.Controls.VelaDialogHost.DefaultMaterial.get -> Vela.Avalonia.Tokens.VelaSurfaceMaterial
+Vela.Avalonia.Controls.VelaDialogHost.DefaultMaterial.set -> void
+Vela.Avalonia.Controls.VelaDialogHost.DefaultStyle.get -> Vela.Avalonia.Controls.VelaDialogStyle
+Vela.Avalonia.Controls.VelaDialogHost.DefaultStyle.set -> void
+Vela.Avalonia.Controls.VelaDialogHost.IsDialogOpen.get -> bool
+Vela.Avalonia.Controls.VelaDialogHost.ShowAsync<TResult>(Avalonia.Controls.Control! content, Vela.Avalonia.Controls.VelaDialogOptions? options = null) -> System.Threading.Tasks.Task<TResult?>!
+Vela.Avalonia.Controls.VelaDialogHost.ShowConfirmAsync(Vela.Avalonia.Controls.VelaConfirmDialogOptions! options) -> System.Threading.Tasks.Task<bool>!
+Vela.Avalonia.Controls.VelaDialogHost.VelaDialogHost() -> void
+Vela.Avalonia.Controls.VelaDialogOptions
+Vela.Avalonia.Controls.VelaDialogOptions.CloseOnBackdropClick.get -> bool
+Vela.Avalonia.Controls.VelaDialogOptions.CloseOnBackdropClick.init -> void
+Vela.Avalonia.Controls.VelaDialogOptions.Description.get -> string?
+Vela.Avalonia.Controls.VelaDialogOptions.Description.init -> void
+Vela.Avalonia.Controls.VelaDialogOptions.GlassBlurRadius.get -> double
+Vela.Avalonia.Controls.VelaDialogOptions.GlassBlurRadius.init -> void
+Vela.Avalonia.Controls.VelaDialogOptions.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaDialogOptions.Icon.init -> void
+Vela.Avalonia.Controls.VelaDialogOptions.IconBackground.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaDialogOptions.IconBackground.init -> void
+Vela.Avalonia.Controls.VelaDialogOptions.Material.get -> Vela.Avalonia.Tokens.VelaSurfaceMaterial?
+Vela.Avalonia.Controls.VelaDialogOptions.Material.init -> void
+Vela.Avalonia.Controls.VelaDialogOptions.MaxWidth.get -> double
+Vela.Avalonia.Controls.VelaDialogOptions.MaxWidth.init -> void
+Vela.Avalonia.Controls.VelaDialogOptions.ShowCloseButton.get -> bool
+Vela.Avalonia.Controls.VelaDialogOptions.ShowCloseButton.init -> void
+Vela.Avalonia.Controls.VelaDialogOptions.Style.get -> Vela.Avalonia.Controls.VelaDialogStyle?
+Vela.Avalonia.Controls.VelaDialogOptions.Style.init -> void
+Vela.Avalonia.Controls.VelaDialogOptions.Title.get -> string?
+Vela.Avalonia.Controls.VelaDialogOptions.Title.init -> void
+Vela.Avalonia.Controls.VelaDialogOptions.Tone.get -> Vela.Avalonia.Controls.VelaDialogTone
+Vela.Avalonia.Controls.VelaDialogOptions.Tone.init -> void
+Vela.Avalonia.Controls.VelaDialogOptions.VelaDialogOptions() -> void
+Vela.Avalonia.Controls.VelaDialogStyle
+Vela.Avalonia.Controls.VelaDialogStyle.Centered = 1 -> Vela.Avalonia.Controls.VelaDialogStyle
+Vela.Avalonia.Controls.VelaDialogStyle.Standard = 0 -> Vela.Avalonia.Controls.VelaDialogStyle
+Vela.Avalonia.Controls.VelaDialogTone
+Vela.Avalonia.Controls.VelaDialogTone.Accent = 1 -> Vela.Avalonia.Controls.VelaDialogTone
+Vela.Avalonia.Controls.VelaDialogTone.Danger = 5 -> Vela.Avalonia.Controls.VelaDialogTone
+Vela.Avalonia.Controls.VelaDialogTone.Info = 2 -> Vela.Avalonia.Controls.VelaDialogTone
+Vela.Avalonia.Controls.VelaDialogTone.Neutral = 0 -> Vela.Avalonia.Controls.VelaDialogTone
+Vela.Avalonia.Controls.VelaDialogTone.Success = 3 -> Vela.Avalonia.Controls.VelaDialogTone
+Vela.Avalonia.Controls.VelaDialogTone.Warning = 4 -> Vela.Avalonia.Controls.VelaDialogTone
+Vela.Avalonia.Controls.VelaDockBar
+Vela.Avalonia.Controls.VelaDockBar.DockHeight.get -> double
+Vela.Avalonia.Controls.VelaDockBar.DockHeight.set -> void
+Vela.Avalonia.Controls.VelaDockBar.DockWidth.get -> double
+Vela.Avalonia.Controls.VelaDockBar.DockWidth.set -> void
+Vela.Avalonia.Controls.VelaDockBar.ExpandedSearchWidth.get -> double
+Vela.Avalonia.Controls.VelaDockBar.ExpandedSearchWidth.set -> void
+Vela.Avalonia.Controls.VelaDockBar.IsSearchExpanded.get -> bool
+Vela.Avalonia.Controls.VelaDockBar.IsSearchExpanded.set -> void
+Vela.Avalonia.Controls.VelaDockBar.Items.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaDockItem!>!
+Vela.Avalonia.Controls.VelaDockBar.Material.get -> Vela.Avalonia.Tokens.VelaSurfaceMaterial
+Vela.Avalonia.Controls.VelaDockBar.Material.set -> void
+Vela.Avalonia.Controls.VelaDockBar.Orientation.get -> Avalonia.Layout.Orientation
+Vela.Avalonia.Controls.VelaDockBar.Orientation.set -> void
+Vela.Avalonia.Controls.VelaDockBar.SearchClick -> System.EventHandler?
+Vela.Avalonia.Controls.VelaDockBar.SearchMode.get -> Vela.Avalonia.Controls.VelaDockSearchMode
+Vela.Avalonia.Controls.VelaDockBar.SearchMode.set -> void
+Vela.Avalonia.Controls.VelaDockBar.SearchPlaceholder.get -> string!
+Vela.Avalonia.Controls.VelaDockBar.SearchPlaceholder.set -> void
+Vela.Avalonia.Controls.VelaDockBar.SearchSubmitted -> System.EventHandler<string!>?
+Vela.Avalonia.Controls.VelaDockBar.SearchText.get -> string?
+Vela.Avalonia.Controls.VelaDockBar.SearchText.set -> void
+Vela.Avalonia.Controls.VelaDockBar.SelectedIndex.get -> int
+Vela.Avalonia.Controls.VelaDockBar.SelectedIndex.set -> void
+Vela.Avalonia.Controls.VelaDockBar.SelectedItem.get -> Vela.Avalonia.Controls.VelaDockItem?
+Vela.Avalonia.Controls.VelaDockBar.SelectedItem.set -> void
+Vela.Avalonia.Controls.VelaDockBar.SelectionChanged -> System.EventHandler<int>?
+Vela.Avalonia.Controls.VelaDockBar.ShowSearch.get -> bool
+Vela.Avalonia.Controls.VelaDockBar.ShowSearch.set -> void
+Vela.Avalonia.Controls.VelaDockBar.ShowShadow.get -> bool
+Vela.Avalonia.Controls.VelaDockBar.ShowShadow.set -> void
+Vela.Avalonia.Controls.VelaDockBar.VelaDockBar() -> void
+Vela.Avalonia.Controls.VelaDockItem
+Vela.Avalonia.Controls.VelaDockItem.Badge.get -> string?
+Vela.Avalonia.Controls.VelaDockItem.Badge.set -> void
+Vela.Avalonia.Controls.VelaDockItem.Click -> System.EventHandler?
+Vela.Avalonia.Controls.VelaDockItem.Header.get -> string?
+Vela.Avalonia.Controls.VelaDockItem.Header.set -> void
+Vela.Avalonia.Controls.VelaDockItem.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaDockItem.Icon.set -> void
+Vela.Avalonia.Controls.VelaDockItem.IsEnabled.get -> bool
+Vela.Avalonia.Controls.VelaDockItem.IsEnabled.set -> void
+Vela.Avalonia.Controls.VelaDockItem.Tag.get -> object?
+Vela.Avalonia.Controls.VelaDockItem.Tag.set -> void
+Vela.Avalonia.Controls.VelaDockItem.ToolTip.get -> string?
+Vela.Avalonia.Controls.VelaDockItem.ToolTip.set -> void
+Vela.Avalonia.Controls.VelaDockItem.VelaDockItem() -> void
+Vela.Avalonia.Controls.VelaDockSearchMode
+Vela.Avalonia.Controls.VelaDockSearchMode.ActionButton = 1 -> Vela.Avalonia.Controls.VelaDockSearchMode
+Vela.Avalonia.Controls.VelaDockSearchMode.InlineExpand = 0 -> Vela.Avalonia.Controls.VelaDockSearchMode
+Vela.Avalonia.Controls.VelaDrawerHost
+Vela.Avalonia.Controls.VelaDrawerHost.Close() -> void
+Vela.Avalonia.Controls.VelaDrawerHost.IsDrawerOpen.get -> bool
+Vela.Avalonia.Controls.VelaDrawerHost.ShowAsync(Avalonia.Controls.Control! body, Vela.Avalonia.Controls.VelaDrawerOptions? options = null) -> System.Threading.Tasks.Task!
+Vela.Avalonia.Controls.VelaDrawerHost.VelaDrawerHost() -> void
+Vela.Avalonia.Controls.VelaDrawerOptions
+Vela.Avalonia.Controls.VelaDrawerOptions.BodyPadding.get -> Avalonia.Thickness?
+Vela.Avalonia.Controls.VelaDrawerOptions.BodyPadding.init -> void
+Vela.Avalonia.Controls.VelaDrawerOptions.CloseOnBackdropClick.get -> bool
+Vela.Avalonia.Controls.VelaDrawerOptions.CloseOnBackdropClick.init -> void
+Vela.Avalonia.Controls.VelaDrawerOptions.Description.get -> string?
+Vela.Avalonia.Controls.VelaDrawerOptions.Description.init -> void
+Vela.Avalonia.Controls.VelaDrawerOptions.HeaderAction.get -> Avalonia.Controls.Control?
+Vela.Avalonia.Controls.VelaDrawerOptions.HeaderAction.init -> void
+Vela.Avalonia.Controls.VelaDrawerOptions.Material.get -> Vela.Avalonia.Tokens.VelaSurfaceMaterial
+Vela.Avalonia.Controls.VelaDrawerOptions.Material.init -> void
+Vela.Avalonia.Controls.VelaDrawerOptions.ShowHeader.get -> bool
+Vela.Avalonia.Controls.VelaDrawerOptions.ShowHeader.init -> void
+Vela.Avalonia.Controls.VelaDrawerOptions.Side.get -> Vela.Avalonia.Controls.VelaDrawerSide
+Vela.Avalonia.Controls.VelaDrawerOptions.Side.init -> void
+Vela.Avalonia.Controls.VelaDrawerOptions.Title.get -> string?
+Vela.Avalonia.Controls.VelaDrawerOptions.Title.init -> void
+Vela.Avalonia.Controls.VelaDrawerOptions.VelaDrawerOptions() -> void
+Vela.Avalonia.Controls.VelaDrawerOptions.Width.get -> double
+Vela.Avalonia.Controls.VelaDrawerOptions.Width.init -> void
+Vela.Avalonia.Controls.VelaDrawerOptions.WrapInScrollViewer.get -> bool
+Vela.Avalonia.Controls.VelaDrawerOptions.WrapInScrollViewer.init -> void
+Vela.Avalonia.Controls.VelaDrawerSide
+Vela.Avalonia.Controls.VelaDrawerSide.Left = 1 -> Vela.Avalonia.Controls.VelaDrawerSide
+Vela.Avalonia.Controls.VelaDrawerSide.Right = 0 -> Vela.Avalonia.Controls.VelaDrawerSide
+Vela.Avalonia.Controls.VelaDropdownButton
+Vela.Avalonia.Controls.VelaDropdownButton.Content.get -> object?
+Vela.Avalonia.Controls.VelaDropdownButton.Content.set -> void
+Vela.Avalonia.Controls.VelaDropdownButton.IsOpen.get -> bool
+Vela.Avalonia.Controls.VelaDropdownButton.IsOpen.set -> void
+Vela.Avalonia.Controls.VelaDropdownButton.LeadingIcon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaDropdownButton.LeadingIcon.set -> void
+Vela.Avalonia.Controls.VelaDropdownButton.MenuItems.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaMenuItem!>!
+Vela.Avalonia.Controls.VelaDropdownButton.MenuMinWidth.get -> double
+Vela.Avalonia.Controls.VelaDropdownButton.MenuMinWidth.set -> void
+Vela.Avalonia.Controls.VelaDropdownButton.VelaDropdownButton() -> void
+Vela.Avalonia.Controls.VelaElasticSlider
+Vela.Avalonia.Controls.VelaElasticSlider.AnimateProgrammaticChanges.get -> bool
+Vela.Avalonia.Controls.VelaElasticSlider.AnimateProgrammaticChanges.set -> void
+Vela.Avalonia.Controls.VelaElasticSlider.FormattedValue.get -> string!
+Vela.Avalonia.Controls.VelaElasticSlider.Label.get -> string!
+Vela.Avalonia.Controls.VelaElasticSlider.Label.set -> void
+Vela.Avalonia.Controls.VelaElasticSlider.Marks.get -> System.Collections.Generic.IReadOnlyList<double>?
+Vela.Avalonia.Controls.VelaElasticSlider.Marks.set -> void
+Vela.Avalonia.Controls.VelaElasticSlider.Maximum.get -> double
+Vela.Avalonia.Controls.VelaElasticSlider.Maximum.set -> void
+Vela.Avalonia.Controls.VelaElasticSlider.Minimum.get -> double
+Vela.Avalonia.Controls.VelaElasticSlider.Minimum.set -> void
+Vela.Avalonia.Controls.VelaElasticSlider.ShowValue.get -> bool
+Vela.Avalonia.Controls.VelaElasticSlider.ShowValue.set -> void
+Vela.Avalonia.Controls.VelaElasticSlider.Step.get -> double
+Vela.Avalonia.Controls.VelaElasticSlider.Step.set -> void
+Vela.Avalonia.Controls.VelaElasticSlider.Value.get -> double
+Vela.Avalonia.Controls.VelaElasticSlider.Value.set -> void
+Vela.Avalonia.Controls.VelaElasticSlider.ValueChanged -> System.EventHandler<double>?
+Vela.Avalonia.Controls.VelaElasticSlider.ValueSuffix.get -> string!
+Vela.Avalonia.Controls.VelaElasticSlider.ValueSuffix.set -> void
+Vela.Avalonia.Controls.VelaElasticSlider.VelaElasticSlider() -> void
+Vela.Avalonia.Controls.VelaEmptyState
+Vela.Avalonia.Controls.VelaEmptyState.ActionContent.get -> object?
+Vela.Avalonia.Controls.VelaEmptyState.ActionContent.set -> void
+Vela.Avalonia.Controls.VelaEmptyState.Description.get -> string?
+Vela.Avalonia.Controls.VelaEmptyState.Description.set -> void
+Vela.Avalonia.Controls.VelaEmptyState.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaEmptyState.Icon.set -> void
+Vela.Avalonia.Controls.VelaEmptyState.Title.get -> string?
+Vela.Avalonia.Controls.VelaEmptyState.Title.set -> void
+Vela.Avalonia.Controls.VelaEmptyState.VelaEmptyState() -> void
+Vela.Avalonia.Controls.VelaFloatingBar
+Vela.Avalonia.Controls.VelaFloatingBar.GlassBlurRadius.get -> double
+Vela.Avalonia.Controls.VelaFloatingBar.GlassBlurRadius.set -> void
+Vela.Avalonia.Controls.VelaFloatingBar.Items.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaFloatingBarItem!>!
+Vela.Avalonia.Controls.VelaFloatingBar.UseLiquidGlass.get -> bool
+Vela.Avalonia.Controls.VelaFloatingBar.UseLiquidGlass.set -> void
+Vela.Avalonia.Controls.VelaFloatingBar.VelaFloatingBar() -> void
+Vela.Avalonia.Controls.VelaFloatingBarItem
+Vela.Avalonia.Controls.VelaFloatingBarItem.Click -> System.EventHandler?
+Vela.Avalonia.Controls.VelaFloatingBarItem.Command.get -> System.Windows.Input.ICommand?
+Vela.Avalonia.Controls.VelaFloatingBarItem.Command.set -> void
+Vela.Avalonia.Controls.VelaFloatingBarItem.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaFloatingBarItem.Icon.set -> void
+Vela.Avalonia.Controls.VelaFloatingBarItem.IsActive.get -> bool
+Vela.Avalonia.Controls.VelaFloatingBarItem.IsActive.set -> void
+Vela.Avalonia.Controls.VelaFloatingBarItem.IsSeparator.get -> bool
+Vela.Avalonia.Controls.VelaFloatingBarItem.IsSeparator.set -> void
+Vela.Avalonia.Controls.VelaFloatingBarItem.IsToggle.get -> bool
+Vela.Avalonia.Controls.VelaFloatingBarItem.IsToggle.set -> void
+Vela.Avalonia.Controls.VelaFloatingBarItem.Label.get -> string?
+Vela.Avalonia.Controls.VelaFloatingBarItem.Label.set -> void
+Vela.Avalonia.Controls.VelaFloatingBarItem.ToolTipText.get -> string?
+Vela.Avalonia.Controls.VelaFloatingBarItem.ToolTipText.set -> void
+Vela.Avalonia.Controls.VelaFloatingBarItem.VelaFloatingBarItem() -> void
+Vela.Avalonia.Controls.VelaMenuBar
+Vela.Avalonia.Controls.VelaMenuBar.ActiveItem.get -> Vela.Avalonia.Controls.VelaMenuBarItem?
+Vela.Avalonia.Controls.VelaMenuBar.CloseAll() -> void
+Vela.Avalonia.Controls.VelaMenuBar.IsCompact.get -> bool
+Vela.Avalonia.Controls.VelaMenuBar.IsCompact.set -> void
+Vela.Avalonia.Controls.VelaMenuBar.Items.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaMenuBarItem!>!
+Vela.Avalonia.Controls.VelaMenuBar.OpenItem(Vela.Avalonia.Controls.VelaMenuBarItem! item) -> void
+Vela.Avalonia.Controls.VelaMenuBar.SurfaceMaterial.get -> Vela.Avalonia.Tokens.VelaSurfaceMaterial
+Vela.Avalonia.Controls.VelaMenuBar.SurfaceMaterial.set -> void
+Vela.Avalonia.Controls.VelaMenuBar.VelaMenuBar() -> void
+Vela.Avalonia.Controls.VelaMenuBarItem
+Vela.Avalonia.Controls.VelaMenuBarItem.Header.get -> string?
+Vela.Avalonia.Controls.VelaMenuBarItem.Header.set -> void
+Vela.Avalonia.Controls.VelaMenuBarItem.IsCompact.get -> bool
+Vela.Avalonia.Controls.VelaMenuBarItem.IsCompact.set -> void
+Vela.Avalonia.Controls.VelaMenuBarItem.IsOpen.get -> bool
+Vela.Avalonia.Controls.VelaMenuBarItem.IsOpen.set -> void
+Vela.Avalonia.Controls.VelaMenuBarItem.Items.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaMenuItem!>!
+Vela.Avalonia.Controls.VelaMenuBarItem.MinMenuWidth.get -> double
+Vela.Avalonia.Controls.VelaMenuBarItem.MinMenuWidth.set -> void
+Vela.Avalonia.Controls.VelaMenuBarItem.SurfaceMaterial.get -> Vela.Avalonia.Tokens.VelaSurfaceMaterial
+Vela.Avalonia.Controls.VelaMenuBarItem.SurfaceMaterial.set -> void
+Vela.Avalonia.Controls.VelaMenuBarItem.VelaMenuBarItem() -> void
+Vela.Avalonia.Controls.VelaMenuItem
+Vela.Avalonia.Controls.VelaMenuItem.Click -> System.EventHandler?
+Vela.Avalonia.Controls.VelaMenuItem.Command.get -> System.Windows.Input.ICommand?
+Vela.Avalonia.Controls.VelaMenuItem.Command.set -> void
+Vela.Avalonia.Controls.VelaMenuItem.CommandParameter.get -> object?
+Vela.Avalonia.Controls.VelaMenuItem.CommandParameter.set -> void
+Vela.Avalonia.Controls.VelaMenuItem.HasSubItems.get -> bool
+Vela.Avalonia.Controls.VelaMenuItem.Header.get -> string?
+Vela.Avalonia.Controls.VelaMenuItem.Header.set -> void
+Vela.Avalonia.Controls.VelaMenuItem.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaMenuItem.Icon.set -> void
+Vela.Avalonia.Controls.VelaMenuItem.Invoke() -> void
+Vela.Avalonia.Controls.VelaMenuItem.IsChecked.get -> bool
+Vela.Avalonia.Controls.VelaMenuItem.IsChecked.set -> void
+Vela.Avalonia.Controls.VelaMenuItem.IsDestructive.get -> bool
+Vela.Avalonia.Controls.VelaMenuItem.IsDestructive.set -> void
+Vela.Avalonia.Controls.VelaMenuItem.IsEnabled.get -> bool
+Vela.Avalonia.Controls.VelaMenuItem.IsEnabled.set -> void
+Vela.Avalonia.Controls.VelaMenuItem.IsSeparator.get -> bool
+Vela.Avalonia.Controls.VelaMenuItem.IsSeparator.set -> void
+Vela.Avalonia.Controls.VelaMenuItem.IsVisible.get -> bool
+Vela.Avalonia.Controls.VelaMenuItem.IsVisible.set -> void
+Vela.Avalonia.Controls.VelaMenuItem.Items.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaMenuItem!>!
+Vela.Avalonia.Controls.VelaMenuItem.Shortcut.get -> string?
+Vela.Avalonia.Controls.VelaMenuItem.Shortcut.set -> void
+Vela.Avalonia.Controls.VelaMenuItem.VelaMenuItem() -> void
+Vela.Avalonia.Controls.VelaMetricCard
+Vela.Avalonia.Controls.VelaMetricCard.Caption.get -> string?
+Vela.Avalonia.Controls.VelaMetricCard.Caption.set -> void
+Vela.Avalonia.Controls.VelaMetricCard.Decimals.get -> int
+Vela.Avalonia.Controls.VelaMetricCard.Decimals.set -> void
+Vela.Avalonia.Controls.VelaMetricCard.Delta.get -> string?
+Vela.Avalonia.Controls.VelaMetricCard.Delta.set -> void
+Vela.Avalonia.Controls.VelaMetricCard.DeltaTone.get -> Vela.Avalonia.Controls.VelaBadgeTone
+Vela.Avalonia.Controls.VelaMetricCard.DeltaTone.set -> void
+Vela.Avalonia.Controls.VelaMetricCard.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaMetricCard.Icon.set -> void
+Vela.Avalonia.Controls.VelaMetricCard.Label.get -> string?
+Vela.Avalonia.Controls.VelaMetricCard.Label.set -> void
+Vela.Avalonia.Controls.VelaMetricCard.Prefix.get -> string!
+Vela.Avalonia.Controls.VelaMetricCard.Prefix.set -> void
+Vela.Avalonia.Controls.VelaMetricCard.Suffix.get -> string!
+Vela.Avalonia.Controls.VelaMetricCard.Suffix.set -> void
+Vela.Avalonia.Controls.VelaMetricCard.Value.get -> double
+Vela.Avalonia.Controls.VelaMetricCard.Value.set -> void
+Vela.Avalonia.Controls.VelaMetricCard.VelaMetricCard() -> void
+Vela.Avalonia.Controls.VelaMorphSlotPanel
+Vela.Avalonia.Controls.VelaMorphSlotPanel.VelaMorphSlotPanel() -> void
+Vela.Avalonia.Controls.VelaNavItem
+Vela.Avalonia.Controls.VelaNavItem.Badge.get -> object?
+Vela.Avalonia.Controls.VelaNavItem.Badge.set -> void
+Vela.Avalonia.Controls.VelaNavItem.Category.get -> string?
+Vela.Avalonia.Controls.VelaNavItem.Category.set -> void
+Vela.Avalonia.Controls.VelaNavItem.Children.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaNavItem!>!
+Vela.Avalonia.Controls.VelaNavItem.Click -> System.EventHandler?
+Vela.Avalonia.Controls.VelaNavItem.EffectiveExpanded.get -> bool
+Vela.Avalonia.Controls.VelaNavItem.HasChildren.get -> bool
+Vela.Avalonia.Controls.VelaNavItem.Header.get -> string?
+Vela.Avalonia.Controls.VelaNavItem.Header.set -> void
+Vela.Avalonia.Controls.VelaNavItem.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaNavItem.Icon.set -> void
+Vela.Avalonia.Controls.VelaNavItem.IsExpanded.get -> bool
+Vela.Avalonia.Controls.VelaNavItem.IsExpanded.set -> void
+Vela.Avalonia.Controls.VelaNavItem.IsSelected.get -> bool
+Vela.Avalonia.Controls.VelaNavItem.IsSelected.set -> void
+Vela.Avalonia.Controls.VelaNavItem.LabelOpacity.get -> double
+Vela.Avalonia.Controls.VelaNavItem.PageContent.get -> object?
+Vela.Avalonia.Controls.VelaNavItem.PageContent.set -> void
+Vela.Avalonia.Controls.VelaNavItem.PageFactory.get -> System.Func<object?>?
+Vela.Avalonia.Controls.VelaNavItem.PageFactory.set -> void
+Vela.Avalonia.Controls.VelaNavItem.VelaNavItem() -> void
+Vela.Avalonia.Controls.VelaNavSectionHeader
+Vela.Avalonia.Controls.VelaNavSectionHeader.DividerOpacity.get -> double
+Vela.Avalonia.Controls.VelaNavSectionHeader.Header.get -> string?
+Vela.Avalonia.Controls.VelaNavSectionHeader.Header.set -> void
+Vela.Avalonia.Controls.VelaNavSectionHeader.LabelOpacity.get -> double
+Vela.Avalonia.Controls.VelaNavSectionHeader.VelaNavSectionHeader() -> void
+Vela.Avalonia.Controls.VelaNavigationDisplayMode
+Vela.Avalonia.Controls.VelaNavigationDisplayMode.Left = 0 -> Vela.Avalonia.Controls.VelaNavigationDisplayMode
+Vela.Avalonia.Controls.VelaNavigationDisplayMode.Top = 1 -> Vela.Avalonia.Controls.VelaNavigationDisplayMode
+Vela.Avalonia.Controls.VelaNavigationPaneVariant
+Vela.Avalonia.Controls.VelaNavigationPaneVariant.Floating = 1 -> Vela.Avalonia.Controls.VelaNavigationPaneVariant
+Vela.Avalonia.Controls.VelaNavigationPaneVariant.Frosted = 2 -> Vela.Avalonia.Controls.VelaNavigationPaneVariant
+Vela.Avalonia.Controls.VelaNavigationPaneVariant.Standard = 0 -> Vela.Avalonia.Controls.VelaNavigationPaneVariant
+Vela.Avalonia.Controls.VelaNavigationView
+Vela.Avalonia.Controls.VelaNavigationView.BackgroundContent.get -> object?
+Vela.Avalonia.Controls.VelaNavigationView.BackgroundContent.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.BackgroundContentOpacity.get -> double
+Vela.Avalonia.Controls.VelaNavigationView.BackgroundContentOpacity.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.BottomBarBackground.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaNavigationView.BottomBarBackground.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.BottomBarCenterContent.get -> object?
+Vela.Avalonia.Controls.VelaNavigationView.BottomBarCenterContent.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.BottomBarContent.get -> object?
+Vela.Avalonia.Controls.VelaNavigationView.BottomBarContent.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.BottomBarHeight.get -> double
+Vela.Avalonia.Controls.VelaNavigationView.BottomBarHeight.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.BottomBarLeftContent.get -> object?
+Vela.Avalonia.Controls.VelaNavigationView.BottomBarLeftContent.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.BottomBarPadding.get -> Avalonia.Thickness
+Vela.Avalonia.Controls.VelaNavigationView.BottomBarPadding.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.BottomBarRightContent.get -> object?
+Vela.Avalonia.Controls.VelaNavigationView.BottomBarRightContent.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.BrandTitle.get -> string?
+Vela.Avalonia.Controls.VelaNavigationView.BrandTitle.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.ClearInactivePageCache() -> void
+Vela.Avalonia.Controls.VelaNavigationView.CompactFooter.get -> object?
+Vela.Avalonia.Controls.VelaNavigationView.CompactFooter.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.CompactHeader.get -> object?
+Vela.Avalonia.Controls.VelaNavigationView.CompactHeader.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.CompactPaneLength.get -> double
+Vela.Avalonia.Controls.VelaNavigationView.CompactPaneLength.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.Content.get -> object?
+Vela.Avalonia.Controls.VelaNavigationView.Content.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.DisplayMode.get -> Vela.Avalonia.Controls.VelaNavigationDisplayMode
+Vela.Avalonia.Controls.VelaNavigationView.DisplayMode.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.EffectiveBottomBarVisible.get -> bool
+Vela.Avalonia.Controls.VelaNavigationView.Footer.get -> object?
+Vela.Avalonia.Controls.VelaNavigationView.Footer.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.FooterItems.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaNavItem!>!
+Vela.Avalonia.Controls.VelaNavigationView.FrostedBlurRadius.get -> double
+Vela.Avalonia.Controls.VelaNavigationView.FrostedBlurRadius.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.Header.get -> object?
+Vela.Avalonia.Controls.VelaNavigationView.Header.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.IsBottomBarVisible.get -> bool
+Vela.Avalonia.Controls.VelaNavigationView.IsBottomBarVisible.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.IsPaneOpen.get -> bool
+Vela.Avalonia.Controls.VelaNavigationView.IsPaneOpen.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.IsPaneToggleVisible.get -> bool
+Vela.Avalonia.Controls.VelaNavigationView.IsPaneToggleVisible.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.IsSearchVisible.get -> bool
+Vela.Avalonia.Controls.VelaNavigationView.IsSearchVisible.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.Items.get -> System.Collections.ObjectModel.ObservableCollection<Avalonia.Controls.Control!>!
+Vela.Avalonia.Controls.VelaNavigationView.MaxCachedPages.get -> int
+Vela.Avalonia.Controls.VelaNavigationView.MaxCachedPages.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.OpenPaneLength.get -> double
+Vela.Avalonia.Controls.VelaNavigationView.OpenPaneLength.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.PageCacheMode.get -> Vela.Avalonia.Controls.VelaPageCacheMode
+Vela.Avalonia.Controls.VelaNavigationView.PageCacheMode.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.PageFactory.get -> System.Func<object!, object?>?
+Vela.Avalonia.Controls.VelaNavigationView.PageFactory.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.PageSwitched -> System.EventHandler<Vela.Avalonia.Controls.VelaPageSwitchMetrics>?
+Vela.Avalonia.Controls.VelaNavigationView.PageTemplate.get -> Avalonia.Controls.Templates.IDataTemplate?
+Vela.Avalonia.Controls.VelaNavigationView.PageTemplate.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.PageTransitionMode.get -> Vela.Avalonia.Controls.VelaPageTransitionMode
+Vela.Avalonia.Controls.VelaNavigationView.PageTransitionMode.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.PaneVariant.get -> Vela.Avalonia.Controls.VelaNavigationPaneVariant
+Vela.Avalonia.Controls.VelaNavigationView.PaneVariant.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.SearchText.get -> string?
+Vela.Avalonia.Controls.VelaNavigationView.SearchText.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.SelectedIndex.get -> int
+Vela.Avalonia.Controls.VelaNavigationView.SelectedIndex.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.SelectedItem.get -> Vela.Avalonia.Controls.VelaNavItem?
+Vela.Avalonia.Controls.VelaNavigationView.SelectedItem.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.ShowBottomBarDivider.get -> bool
+Vela.Avalonia.Controls.VelaNavigationView.ShowBottomBarDivider.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.ShowTopBar.get -> bool
+Vela.Avalonia.Controls.VelaNavigationView.ShowTopBar.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.ShowTopBarBreadcrumb.get -> bool
+Vela.Avalonia.Controls.VelaNavigationView.ShowTopBarBreadcrumb.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.ShowTopBarDivider.get -> bool
+Vela.Avalonia.Controls.VelaNavigationView.ShowTopBarDivider.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.TopBarBackground.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaNavigationView.TopBarBackground.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.TopBarCenterContent.get -> object?
+Vela.Avalonia.Controls.VelaNavigationView.TopBarCenterContent.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.TopBarContent.get -> object?
+Vela.Avalonia.Controls.VelaNavigationView.TopBarContent.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.TopBarCustomContent.get -> object?
+Vela.Avalonia.Controls.VelaNavigationView.TopBarCustomContent.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.TopBarHeight.get -> double
+Vela.Avalonia.Controls.VelaNavigationView.TopBarHeight.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.TopBarLeftContent.get -> object?
+Vela.Avalonia.Controls.VelaNavigationView.TopBarLeftContent.set -> void
+Vela.Avalonia.Controls.VelaNavigationView.VelaNavigationView() -> void
+Vela.Avalonia.Controls.VelaPageCacheMode
+Vela.Avalonia.Controls.VelaPageCacheMode.KeepAlive = 0 -> Vela.Avalonia.Controls.VelaPageCacheMode
+Vela.Avalonia.Controls.VelaPageCacheMode.Lru = 1 -> Vela.Avalonia.Controls.VelaPageCacheMode
+Vela.Avalonia.Controls.VelaPageCacheMode.None = 2 -> Vela.Avalonia.Controls.VelaPageCacheMode
+Vela.Avalonia.Controls.VelaPageDeck
+Vela.Avalonia.Controls.VelaPageDeck.Activate(object? key, System.Func<object?>! contentFactory) -> void
+Vela.Avalonia.Controls.VelaPageDeck.CachedPageCount.get -> int
+Vela.Avalonia.Controls.VelaPageDeck.ClearInactiveCache() -> void
+Vela.Avalonia.Controls.VelaPageDeck.MaxCachedPages.get -> int
+Vela.Avalonia.Controls.VelaPageDeck.MaxCachedPages.set -> void
+Vela.Avalonia.Controls.VelaPageDeck.PageCacheMode.get -> Vela.Avalonia.Controls.VelaPageCacheMode
+Vela.Avalonia.Controls.VelaPageDeck.PageCacheMode.set -> void
+Vela.Avalonia.Controls.VelaPageDeck.PageSwitched -> System.EventHandler<Vela.Avalonia.Controls.VelaPageSwitchMetrics>?
+Vela.Avalonia.Controls.VelaPageDeck.PageTemplate.get -> Avalonia.Controls.Templates.IDataTemplate?
+Vela.Avalonia.Controls.VelaPageDeck.PageTemplate.set -> void
+Vela.Avalonia.Controls.VelaPageDeck.TransitionMode.get -> Vela.Avalonia.Controls.VelaPageTransitionMode
+Vela.Avalonia.Controls.VelaPageDeck.TransitionMode.set -> void
+Vela.Avalonia.Controls.VelaPageDeck.VelaPageDeck() -> void
+Vela.Avalonia.Controls.VelaPageSwitchMetrics
+Vela.Avalonia.Controls.VelaPageSwitchMetrics.CacheMode.get -> Vela.Avalonia.Controls.VelaPageCacheMode
+Vela.Avalonia.Controls.VelaPageSwitchMetrics.CacheMode.init -> void
+Vela.Avalonia.Controls.VelaPageSwitchMetrics.CachedCount.get -> int
+Vela.Avalonia.Controls.VelaPageSwitchMetrics.CachedCount.init -> void
+Vela.Avalonia.Controls.VelaPageSwitchMetrics.Deconstruct(out object? PageKey, out bool IsCacheHit, out System.TimeSpan Elapsed, out int CachedCount, out Vela.Avalonia.Controls.VelaPageCacheMode CacheMode) -> void
+Vela.Avalonia.Controls.VelaPageSwitchMetrics.Elapsed.get -> System.TimeSpan
+Vela.Avalonia.Controls.VelaPageSwitchMetrics.Elapsed.init -> void
+Vela.Avalonia.Controls.VelaPageSwitchMetrics.Equals(Vela.Avalonia.Controls.VelaPageSwitchMetrics other) -> bool
+Vela.Avalonia.Controls.VelaPageSwitchMetrics.IsCacheHit.get -> bool
+Vela.Avalonia.Controls.VelaPageSwitchMetrics.IsCacheHit.init -> void
+Vela.Avalonia.Controls.VelaPageSwitchMetrics.PageKey.get -> object?
+Vela.Avalonia.Controls.VelaPageSwitchMetrics.PageKey.init -> void
+Vela.Avalonia.Controls.VelaPageSwitchMetrics.VelaPageSwitchMetrics() -> void
+Vela.Avalonia.Controls.VelaPageSwitchMetrics.VelaPageSwitchMetrics(object? PageKey, bool IsCacheHit, System.TimeSpan Elapsed, int CachedCount, Vela.Avalonia.Controls.VelaPageCacheMode CacheMode) -> void
+Vela.Avalonia.Controls.VelaPageTransitionMode
+Vela.Avalonia.Controls.VelaPageTransitionMode.CompositorFade = 1 -> Vela.Avalonia.Controls.VelaPageTransitionMode
+Vela.Avalonia.Controls.VelaPageTransitionMode.Instant = 0 -> Vela.Avalonia.Controls.VelaPageTransitionMode
+Vela.Avalonia.Controls.VelaPagination
+Vela.Avalonia.Controls.VelaPagination.CurrentPage.get -> int
+Vela.Avalonia.Controls.VelaPagination.CurrentPage.set -> void
+Vela.Avalonia.Controls.VelaPagination.MaxVisiblePages.get -> int
+Vela.Avalonia.Controls.VelaPagination.MaxVisiblePages.set -> void
+Vela.Avalonia.Controls.VelaPagination.PageChanged -> System.EventHandler<int>?
+Vela.Avalonia.Controls.VelaPagination.TotalPages.get -> int
+Vela.Avalonia.Controls.VelaPagination.TotalPages.set -> void
+Vela.Avalonia.Controls.VelaPagination.VelaPagination() -> void
+Vela.Avalonia.Controls.VelaPopover
+Vela.Avalonia.Controls.VelaPopover.HorizontalOffset.get -> double
+Vela.Avalonia.Controls.VelaPopover.HorizontalOffset.set -> void
+Vela.Avalonia.Controls.VelaPopover.IsOpen.get -> bool
+Vela.Avalonia.Controls.VelaPopover.IsOpen.set -> void
+Vela.Avalonia.Controls.VelaPopover.Placement.get -> Avalonia.Controls.PlacementMode
+Vela.Avalonia.Controls.VelaPopover.Placement.set -> void
+Vela.Avalonia.Controls.VelaPopover.PopoverContent.get -> object?
+Vela.Avalonia.Controls.VelaPopover.PopoverContent.set -> void
+Vela.Avalonia.Controls.VelaPopover.VelaPopover() -> void
+Vela.Avalonia.Controls.VelaPopover.VerticalOffset.get -> double
+Vela.Avalonia.Controls.VelaPopover.VerticalOffset.set -> void
+Vela.Avalonia.Controls.VelaPopupSurface
+Vela.Avalonia.Controls.VelaPopupSurface.EnterOffsetX.get -> double
+Vela.Avalonia.Controls.VelaPopupSurface.EnterOffsetX.set -> void
+Vela.Avalonia.Controls.VelaPopupSurface.EnterOffsetY.get -> double
+Vela.Avalonia.Controls.VelaPopupSurface.EnterOffsetY.set -> void
+Vela.Avalonia.Controls.VelaPopupSurface.PlayEnter() -> void
+Vela.Avalonia.Controls.VelaPopupSurface.VelaPopupSurface() -> void
+Vela.Avalonia.Controls.VelaProgress
+Vela.Avalonia.Controls.VelaProgress.DisplayPercent.get -> string!
+Vela.Avalonia.Controls.VelaProgress.IsIndeterminate.get -> bool
+Vela.Avalonia.Controls.VelaProgress.IsIndeterminate.set -> void
+Vela.Avalonia.Controls.VelaProgress.Label.get -> string?
+Vela.Avalonia.Controls.VelaProgress.Label.set -> void
+Vela.Avalonia.Controls.VelaProgress.Maximum.get -> double
+Vela.Avalonia.Controls.VelaProgress.Maximum.set -> void
+Vela.Avalonia.Controls.VelaProgress.Minimum.get -> double
+Vela.Avalonia.Controls.VelaProgress.Minimum.set -> void
+Vela.Avalonia.Controls.VelaProgress.ShowValue.get -> bool
+Vela.Avalonia.Controls.VelaProgress.ShowValue.set -> void
+Vela.Avalonia.Controls.VelaProgress.Value.get -> double
+Vela.Avalonia.Controls.VelaProgress.Value.set -> void
+Vela.Avalonia.Controls.VelaProgress.VelaProgress() -> void
+Vela.Avalonia.Controls.VelaResizableLayoutPanel
+Vela.Avalonia.Controls.VelaResizableLayoutPanel.VelaResizableLayoutPanel() -> void
+Vela.Avalonia.Controls.VelaResizablePane
+Vela.Avalonia.Controls.VelaResizablePane.Content.get -> object?
+Vela.Avalonia.Controls.VelaResizablePane.Content.set -> void
+Vela.Avalonia.Controls.VelaResizablePane.DefaultShare.get -> double
+Vela.Avalonia.Controls.VelaResizablePane.DefaultShare.set -> void
+Vela.Avalonia.Controls.VelaResizablePane.Header.get -> string?
+Vela.Avalonia.Controls.VelaResizablePane.Header.set -> void
+Vela.Avalonia.Controls.VelaResizablePane.IsCollapsed.get -> bool
+Vela.Avalonia.Controls.VelaResizablePane.IsCollapsed.set -> void
+Vela.Avalonia.Controls.VelaResizablePane.IsCollapsible.get -> bool
+Vela.Avalonia.Controls.VelaResizablePane.IsCollapsible.set -> void
+Vela.Avalonia.Controls.VelaResizablePane.MaxSize.get -> double
+Vela.Avalonia.Controls.VelaResizablePane.MaxSize.set -> void
+Vela.Avalonia.Controls.VelaResizablePane.MinSize.get -> double
+Vela.Avalonia.Controls.VelaResizablePane.MinSize.set -> void
+Vela.Avalonia.Controls.VelaResizablePane.VelaResizablePane() -> void
+Vela.Avalonia.Controls.VelaResizablePanels
+Vela.Avalonia.Controls.VelaResizablePanels.LayoutChanged -> System.EventHandler<System.Collections.Generic.IReadOnlyList<double>!>?
+Vela.Avalonia.Controls.VelaResizablePanels.Orientation.get -> Avalonia.Layout.Orientation
+Vela.Avalonia.Controls.VelaResizablePanels.Orientation.set -> void
+Vela.Avalonia.Controls.VelaResizablePanels.Panes.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaResizablePane!>!
+Vela.Avalonia.Controls.VelaResizablePanels.ResetLayout() -> void
+Vela.Avalonia.Controls.VelaResizablePanels.VelaResizablePanels() -> void
+Vela.Avalonia.Controls.VelaResourceBinding
+Vela.Avalonia.Controls.VelaRulerSlider
+Vela.Avalonia.Controls.VelaRulerSlider.FormatString.get -> string!
+Vela.Avalonia.Controls.VelaRulerSlider.FormatString.set -> void
+Vela.Avalonia.Controls.VelaRulerSlider.FormattedValue.get -> string!
+Vela.Avalonia.Controls.VelaRulerSlider.Label.get -> string?
+Vela.Avalonia.Controls.VelaRulerSlider.Label.set -> void
+Vela.Avalonia.Controls.VelaRulerSlider.MajorEvery.get -> int
+Vela.Avalonia.Controls.VelaRulerSlider.MajorEvery.set -> void
+Vela.Avalonia.Controls.VelaRulerSlider.Maximum.get -> double
+Vela.Avalonia.Controls.VelaRulerSlider.Maximum.set -> void
+Vela.Avalonia.Controls.VelaRulerSlider.Minimum.get -> double
+Vela.Avalonia.Controls.VelaRulerSlider.Minimum.set -> void
+Vela.Avalonia.Controls.VelaRulerSlider.Step.get -> double
+Vela.Avalonia.Controls.VelaRulerSlider.Step.set -> void
+Vela.Avalonia.Controls.VelaRulerSlider.TickSpacing.get -> double
+Vela.Avalonia.Controls.VelaRulerSlider.TickSpacing.set -> void
+Vela.Avalonia.Controls.VelaRulerSlider.Unit.get -> string?
+Vela.Avalonia.Controls.VelaRulerSlider.Unit.set -> void
+Vela.Avalonia.Controls.VelaRulerSlider.Value.get -> double
+Vela.Avalonia.Controls.VelaRulerSlider.Value.set -> void
+Vela.Avalonia.Controls.VelaRulerSlider.ValueChanged -> System.EventHandler<double>?
+Vela.Avalonia.Controls.VelaRulerSlider.ValueCommitted -> System.EventHandler<double>?
+Vela.Avalonia.Controls.VelaRulerSlider.VelaRulerSlider() -> void
+Vela.Avalonia.Controls.VelaRulerTape
+Vela.Avalonia.Controls.VelaRulerTape.VelaRulerTape() -> void
+Vela.Avalonia.Controls.VelaScrubInput
+Vela.Avalonia.Controls.VelaScrubInput.HandleText.get -> string!
+Vela.Avalonia.Controls.VelaScrubInput.HandleText.set -> void
+Vela.Avalonia.Controls.VelaScrubInput.Label.get -> string?
+Vela.Avalonia.Controls.VelaScrubInput.Label.set -> void
+Vela.Avalonia.Controls.VelaScrubInput.Maximum.get -> double
+Vela.Avalonia.Controls.VelaScrubInput.Maximum.set -> void
+Vela.Avalonia.Controls.VelaScrubInput.Minimum.get -> double
+Vela.Avalonia.Controls.VelaScrubInput.Minimum.set -> void
+Vela.Avalonia.Controls.VelaScrubInput.PixelsPerStep.get -> double
+Vela.Avalonia.Controls.VelaScrubInput.PixelsPerStep.set -> void
+Vela.Avalonia.Controls.VelaScrubInput.Step.get -> double
+Vela.Avalonia.Controls.VelaScrubInput.Step.set -> void
+Vela.Avalonia.Controls.VelaScrubInput.Unit.get -> string?
+Vela.Avalonia.Controls.VelaScrubInput.Unit.set -> void
+Vela.Avalonia.Controls.VelaScrubInput.Value.get -> double
+Vela.Avalonia.Controls.VelaScrubInput.Value.set -> void
+Vela.Avalonia.Controls.VelaScrubInput.ValueChanged -> System.EventHandler<double>?
+Vela.Avalonia.Controls.VelaScrubInput.VelaScrubInput() -> void
+Vela.Avalonia.Controls.VelaSegmentedControl
+Vela.Avalonia.Controls.VelaSegmentedControl.VelaSegmentedControl() -> void
+Vela.Avalonia.Controls.VelaSegmentedItem
+Vela.Avalonia.Controls.VelaSegmentedItem.VelaSegmentedItem() -> void
+Vela.Avalonia.Controls.VelaSettingsGroup
+Vela.Avalonia.Controls.VelaSettingsGroup.Description.get -> string?
+Vela.Avalonia.Controls.VelaSettingsGroup.Description.set -> void
+Vela.Avalonia.Controls.VelaSettingsGroup.Header.get -> string?
+Vela.Avalonia.Controls.VelaSettingsGroup.Header.set -> void
+Vela.Avalonia.Controls.VelaSettingsGroup.HeaderAction.get -> object?
+Vela.Avalonia.Controls.VelaSettingsGroup.HeaderAction.set -> void
+Vela.Avalonia.Controls.VelaSettingsGroup.Items.get -> System.Collections.ObjectModel.ObservableCollection<Avalonia.Controls.Control!>!
+Vela.Avalonia.Controls.VelaSettingsGroup.VelaSettingsGroup() -> void
+Vela.Avalonia.Controls.VelaSettingsRow
+Vela.Avalonia.Controls.VelaSettingsRow.Click -> System.EventHandler?
+Vela.Avalonia.Controls.VelaSettingsRow.Command.get -> System.Windows.Input.ICommand?
+Vela.Avalonia.Controls.VelaSettingsRow.Command.set -> void
+Vela.Avalonia.Controls.VelaSettingsRow.CommandParameter.get -> object?
+Vela.Avalonia.Controls.VelaSettingsRow.CommandParameter.set -> void
+Vela.Avalonia.Controls.VelaSettingsRow.CompactBreakpoint.get -> double
+Vela.Avalonia.Controls.VelaSettingsRow.CompactBreakpoint.set -> void
+Vela.Avalonia.Controls.VelaSettingsRow.Content.get -> object?
+Vela.Avalonia.Controls.VelaSettingsRow.Content.set -> void
+Vela.Avalonia.Controls.VelaSettingsRow.Description.get -> string?
+Vela.Avalonia.Controls.VelaSettingsRow.Description.set -> void
+Vela.Avalonia.Controls.VelaSettingsRow.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaSettingsRow.Icon.set -> void
+Vela.Avalonia.Controls.VelaSettingsRow.IsClickable.get -> bool
+Vela.Avalonia.Controls.VelaSettingsRow.IsClickable.set -> void
+Vela.Avalonia.Controls.VelaSettingsRow.ShowChevron.get -> bool
+Vela.Avalonia.Controls.VelaSettingsRow.ShowChevron.set -> void
+Vela.Avalonia.Controls.VelaSettingsRow.Title.get -> string?
+Vela.Avalonia.Controls.VelaSettingsRow.Title.set -> void
+Vela.Avalonia.Controls.VelaSettingsRow.VelaSettingsRow() -> void
+Vela.Avalonia.Controls.VelaSkeleton
+Vela.Avalonia.Controls.VelaSkeleton.IsCircle.get -> bool
+Vela.Avalonia.Controls.VelaSkeleton.IsCircle.set -> void
+Vela.Avalonia.Controls.VelaSkeleton.IsLoading.get -> bool
+Vela.Avalonia.Controls.VelaSkeleton.IsLoading.set -> void
+Vela.Avalonia.Controls.VelaSkeleton.VelaSkeleton() -> void
+Vela.Avalonia.Controls.VelaSpinnerRing
+Vela.Avalonia.Controls.VelaSpinnerRing.Foreground.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaSpinnerRing.Foreground.set -> void
+Vela.Avalonia.Controls.VelaSpinnerRing.IsActive.get -> bool
+Vela.Avalonia.Controls.VelaSpinnerRing.IsActive.set -> void
+Vela.Avalonia.Controls.VelaSpinnerRing.StrokeThickness.get -> double
+Vela.Avalonia.Controls.VelaSpinnerRing.StrokeThickness.set -> void
+Vela.Avalonia.Controls.VelaSpinnerRing.VelaSpinnerRing() -> void
+Vela.Avalonia.Controls.VelaSplitButton
+Vela.Avalonia.Controls.VelaSplitButton.Click -> System.EventHandler<Avalonia.Interactivity.RoutedEventArgs!>?
+Vela.Avalonia.Controls.VelaSplitButton.Command.get -> System.Windows.Input.ICommand?
+Vela.Avalonia.Controls.VelaSplitButton.Command.set -> void
+Vela.Avalonia.Controls.VelaSplitButton.CommandParameter.get -> object?
+Vela.Avalonia.Controls.VelaSplitButton.CommandParameter.set -> void
+Vela.Avalonia.Controls.VelaSplitButton.Content.get -> object?
+Vela.Avalonia.Controls.VelaSplitButton.Content.set -> void
+Vela.Avalonia.Controls.VelaSplitButton.IsOpen.get -> bool
+Vela.Avalonia.Controls.VelaSplitButton.IsOpen.set -> void
+Vela.Avalonia.Controls.VelaSplitButton.LeadingIcon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaSplitButton.LeadingIcon.set -> void
+Vela.Avalonia.Controls.VelaSplitButton.MenuItems.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaMenuItem!>!
+Vela.Avalonia.Controls.VelaSplitButton.MenuMinWidth.get -> double
+Vela.Avalonia.Controls.VelaSplitButton.MenuMinWidth.set -> void
+Vela.Avalonia.Controls.VelaSplitButton.Variant.get -> Vela.Avalonia.Controls.VelaSplitButtonVariant
+Vela.Avalonia.Controls.VelaSplitButton.Variant.set -> void
+Vela.Avalonia.Controls.VelaSplitButton.VelaSplitButton() -> void
+Vela.Avalonia.Controls.VelaSplitButtonVariant
+Vela.Avalonia.Controls.VelaSplitButtonVariant.Primary = 0 -> Vela.Avalonia.Controls.VelaSplitButtonVariant
+Vela.Avalonia.Controls.VelaSplitButtonVariant.Secondary = 1 -> Vela.Avalonia.Controls.VelaSplitButtonVariant
+Vela.Avalonia.Controls.VelaStatusBar
+Vela.Avalonia.Controls.VelaStatusBar.CenterContent.get -> object?
+Vela.Avalonia.Controls.VelaStatusBar.CenterContent.set -> void
+Vela.Avalonia.Controls.VelaStatusBar.IsCompact.get -> bool
+Vela.Avalonia.Controls.VelaStatusBar.IsCompact.set -> void
+Vela.Avalonia.Controls.VelaStatusBar.LeftItems.get -> System.Collections.ObjectModel.ObservableCollection<Avalonia.Controls.Control!>!
+Vela.Avalonia.Controls.VelaStatusBar.RightItems.get -> System.Collections.ObjectModel.ObservableCollection<Avalonia.Controls.Control!>!
+Vela.Avalonia.Controls.VelaStatusBar.ShowTopBorder.get -> bool
+Vela.Avalonia.Controls.VelaStatusBar.ShowTopBorder.set -> void
+Vela.Avalonia.Controls.VelaStatusBar.VelaStatusBar() -> void
+Vela.Avalonia.Controls.VelaStatusBarItem
+Vela.Avalonia.Controls.VelaStatusBarItem.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaStatusBarItem.Icon.set -> void
+Vela.Avalonia.Controls.VelaStatusBarItem.IsInteractive.get -> bool
+Vela.Avalonia.Controls.VelaStatusBarItem.IsInteractive.set -> void
+Vela.Avalonia.Controls.VelaStatusBarItem.ShowIndicatorDot.get -> bool
+Vela.Avalonia.Controls.VelaStatusBarItem.ShowIndicatorDot.set -> void
+Vela.Avalonia.Controls.VelaStatusBarItem.Text.get -> string?
+Vela.Avalonia.Controls.VelaStatusBarItem.Text.set -> void
+Vela.Avalonia.Controls.VelaStatusBarItem.Tone.get -> Vela.Avalonia.Controls.VelaStatusTone
+Vela.Avalonia.Controls.VelaStatusBarItem.Tone.set -> void
+Vela.Avalonia.Controls.VelaStatusBarItem.VelaStatusBarItem() -> void
+Vela.Avalonia.Controls.VelaStatusBarSeparator
+Vela.Avalonia.Controls.VelaStatusBarSeparator.VelaStatusBarSeparator() -> void
+Vela.Avalonia.Controls.VelaStatusTone
+Vela.Avalonia.Controls.VelaStatusTone.Accent = 1 -> Vela.Avalonia.Controls.VelaStatusTone
+Vela.Avalonia.Controls.VelaStatusTone.Danger = 4 -> Vela.Avalonia.Controls.VelaStatusTone
+Vela.Avalonia.Controls.VelaStatusTone.Info = 5 -> Vela.Avalonia.Controls.VelaStatusTone
+Vela.Avalonia.Controls.VelaStatusTone.Neutral = 0 -> Vela.Avalonia.Controls.VelaStatusTone
+Vela.Avalonia.Controls.VelaStatusTone.Success = 2 -> Vela.Avalonia.Controls.VelaStatusTone
+Vela.Avalonia.Controls.VelaStatusTone.Warning = 3 -> Vela.Avalonia.Controls.VelaStatusTone
+Vela.Avalonia.Controls.VelaStepStatus
+Vela.Avalonia.Controls.VelaStepStatus.Complete = 2 -> Vela.Avalonia.Controls.VelaStepStatus
+Vela.Avalonia.Controls.VelaStepStatus.Current = 1 -> Vela.Avalonia.Controls.VelaStepStatus
+Vela.Avalonia.Controls.VelaStepStatus.Error = 3 -> Vela.Avalonia.Controls.VelaStepStatus
+Vela.Avalonia.Controls.VelaStepStatus.Upcoming = 0 -> Vela.Avalonia.Controls.VelaStepStatus
+Vela.Avalonia.Controls.VelaStepper
+Vela.Avalonia.Controls.VelaStepper.AllowStepNavigation.get -> bool
+Vela.Avalonia.Controls.VelaStepper.AllowStepNavigation.set -> void
+Vela.Avalonia.Controls.VelaStepper.CurrentStep.get -> int
+Vela.Avalonia.Controls.VelaStepper.CurrentStep.set -> void
+Vela.Avalonia.Controls.VelaStepper.Orientation.get -> Vela.Avalonia.Controls.VelaStepperOrientation
+Vela.Avalonia.Controls.VelaStepper.Orientation.set -> void
+Vela.Avalonia.Controls.VelaStepper.StepSelected -> System.EventHandler<int>?
+Vela.Avalonia.Controls.VelaStepper.Steps.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaStepperItem!>!
+Vela.Avalonia.Controls.VelaStepper.VelaStepper() -> void
+Vela.Avalonia.Controls.VelaStepperItem
+Vela.Avalonia.Controls.VelaStepperItem.Description.get -> string?
+Vela.Avalonia.Controls.VelaStepperItem.Description.set -> void
+Vela.Avalonia.Controls.VelaStepperItem.ErrorText.get -> string?
+Vela.Avalonia.Controls.VelaStepperItem.ErrorText.set -> void
+Vela.Avalonia.Controls.VelaStepperItem.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaStepperItem.Icon.set -> void
+Vela.Avalonia.Controls.VelaStepperItem.Title.get -> string?
+Vela.Avalonia.Controls.VelaStepperItem.Title.set -> void
+Vela.Avalonia.Controls.VelaStepperItem.VelaStepperItem() -> void
+Vela.Avalonia.Controls.VelaStepperOrientation
+Vela.Avalonia.Controls.VelaStepperOrientation.Horizontal = 0 -> Vela.Avalonia.Controls.VelaStepperOrientation
+Vela.Avalonia.Controls.VelaStepperOrientation.Vertical = 1 -> Vela.Avalonia.Controls.VelaStepperOrientation
+Vela.Avalonia.Controls.VelaTagInput
+Vela.Avalonia.Controls.VelaTagInput.Description.get -> string?
+Vela.Avalonia.Controls.VelaTagInput.Description.set -> void
+Vela.Avalonia.Controls.VelaTagInput.Label.get -> string?
+Vela.Avalonia.Controls.VelaTagInput.Label.set -> void
+Vela.Avalonia.Controls.VelaTagInput.MaxTags.get -> int
+Vela.Avalonia.Controls.VelaTagInput.MaxTags.set -> void
+Vela.Avalonia.Controls.VelaTagInput.PlaceholderText.get -> string?
+Vela.Avalonia.Controls.VelaTagInput.PlaceholderText.set -> void
+Vela.Avalonia.Controls.VelaTagInput.Tags.get -> System.Collections.ObjectModel.ObservableCollection<string!>!
+Vela.Avalonia.Controls.VelaTagInput.VelaTagInput() -> void
+Vela.Avalonia.Controls.VelaTitleBarVisibilityMode
+Vela.Avalonia.Controls.VelaTitleBarVisibilityMode.AutoHidden = 3 -> Vela.Avalonia.Controls.VelaTitleBarVisibilityMode
+Vela.Avalonia.Controls.VelaTitleBarVisibilityMode.Hidden = 2 -> Vela.Avalonia.Controls.VelaTitleBarVisibilityMode
+Vela.Avalonia.Controls.VelaTitleBarVisibilityMode.Unchanged = 0 -> Vela.Avalonia.Controls.VelaTitleBarVisibilityMode
+Vela.Avalonia.Controls.VelaTitleBarVisibilityMode.Visible = 1 -> Vela.Avalonia.Controls.VelaTitleBarVisibilityMode
+Vela.Avalonia.Controls.VelaToastHost
+Vela.Avalonia.Controls.VelaToastHost.MaxVisible.get -> int
+Vela.Avalonia.Controls.VelaToastHost.MaxVisible.set -> void
+Vela.Avalonia.Controls.VelaToastHost.Show(Vela.Avalonia.Controls.VelaToastOptions! options) -> void
+Vela.Avalonia.Controls.VelaToastHost.Show(string! title, string? description = null, Vela.Avalonia.Controls.VelaToastTone tone = Vela.Avalonia.Controls.VelaToastTone.Neutral, System.TimeSpan? duration = null, string? actionLabel = null, System.Action? onAction = null) -> void
+Vela.Avalonia.Controls.VelaToastHost.ShowWithHandle(Vela.Avalonia.Controls.VelaToastOptions! options) -> System.IDisposable!
+Vela.Avalonia.Controls.VelaToastHost.VelaToastHost() -> void
+Vela.Avalonia.Controls.VelaToastOptions
+Vela.Avalonia.Controls.VelaToastOptions.ActionLabel.get -> string?
+Vela.Avalonia.Controls.VelaToastOptions.ActionLabel.init -> void
+Vela.Avalonia.Controls.VelaToastOptions.Content.get -> Avalonia.Controls.Control?
+Vela.Avalonia.Controls.VelaToastOptions.Content.init -> void
+Vela.Avalonia.Controls.VelaToastOptions.Description.get -> string?
+Vela.Avalonia.Controls.VelaToastOptions.Description.init -> void
+Vela.Avalonia.Controls.VelaToastOptions.DismissOnClick.get -> bool
+Vela.Avalonia.Controls.VelaToastOptions.DismissOnClick.init -> void
+Vela.Avalonia.Controls.VelaToastOptions.Duration.get -> System.TimeSpan
+Vela.Avalonia.Controls.VelaToastOptions.Duration.init -> void
+Vela.Avalonia.Controls.VelaToastOptions.OnAction.get -> System.Action?
+Vela.Avalonia.Controls.VelaToastOptions.OnAction.init -> void
+Vela.Avalonia.Controls.VelaToastOptions.Title.get -> string!
+Vela.Avalonia.Controls.VelaToastOptions.Title.init -> void
+Vela.Avalonia.Controls.VelaToastOptions.Tone.get -> Vela.Avalonia.Controls.VelaToastTone
+Vela.Avalonia.Controls.VelaToastOptions.Tone.init -> void
+Vela.Avalonia.Controls.VelaToastOptions.VelaToastOptions() -> void
+Vela.Avalonia.Controls.VelaToastTone
+Vela.Avalonia.Controls.VelaToastTone.Danger = 3 -> Vela.Avalonia.Controls.VelaToastTone
+Vela.Avalonia.Controls.VelaToastTone.Info = 4 -> Vela.Avalonia.Controls.VelaToastTone
+Vela.Avalonia.Controls.VelaToastTone.Neutral = 0 -> Vela.Avalonia.Controls.VelaToastTone
+Vela.Avalonia.Controls.VelaToastTone.Success = 1 -> Vela.Avalonia.Controls.VelaToastTone
+Vela.Avalonia.Controls.VelaToastTone.Warning = 2 -> Vela.Avalonia.Controls.VelaToastTone
+Vela.Avalonia.Controls.VelaToolBar
+Vela.Avalonia.Controls.VelaToolBar.IsCompact.get -> bool
+Vela.Avalonia.Controls.VelaToolBar.IsCompact.set -> void
+Vela.Avalonia.Controls.VelaToolBar.ItemSpacing.get -> double
+Vela.Avalonia.Controls.VelaToolBar.ItemSpacing.set -> void
+Vela.Avalonia.Controls.VelaToolBar.Items.get -> System.Collections.ObjectModel.ObservableCollection<Avalonia.Controls.Control!>!
+Vela.Avalonia.Controls.VelaToolBar.Orientation.get -> Avalonia.Layout.Orientation
+Vela.Avalonia.Controls.VelaToolBar.Orientation.set -> void
+Vela.Avalonia.Controls.VelaToolBar.TrailingItems.get -> System.Collections.ObjectModel.ObservableCollection<Avalonia.Controls.Control!>!
+Vela.Avalonia.Controls.VelaToolBar.Variant.get -> Vela.Avalonia.Controls.VelaToolBarVariant
+Vela.Avalonia.Controls.VelaToolBar.Variant.set -> void
+Vela.Avalonia.Controls.VelaToolBar.VelaToolBar() -> void
+Vela.Avalonia.Controls.VelaToolBarButton
+Vela.Avalonia.Controls.VelaToolBarButton.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaToolBarButton.Icon.set -> void
+Vela.Avalonia.Controls.VelaToolBarButton.IsCompact.get -> bool
+Vela.Avalonia.Controls.VelaToolBarButton.IsCompact.set -> void
+Vela.Avalonia.Controls.VelaToolBarButton.Label.get -> string?
+Vela.Avalonia.Controls.VelaToolBarButton.Label.set -> void
+Vela.Avalonia.Controls.VelaToolBarButton.VelaToolBarButton() -> void
+Vela.Avalonia.Controls.VelaToolBarSeparator
+Vela.Avalonia.Controls.VelaToolBarSeparator.Orientation.get -> Avalonia.Layout.Orientation
+Vela.Avalonia.Controls.VelaToolBarSeparator.Orientation.set -> void
+Vela.Avalonia.Controls.VelaToolBarSeparator.VelaToolBarSeparator() -> void
+Vela.Avalonia.Controls.VelaToolBarToggleButton
+Vela.Avalonia.Controls.VelaToolBarToggleButton.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaToolBarToggleButton.Icon.set -> void
+Vela.Avalonia.Controls.VelaToolBarToggleButton.IsCompact.get -> bool
+Vela.Avalonia.Controls.VelaToolBarToggleButton.IsCompact.set -> void
+Vela.Avalonia.Controls.VelaToolBarToggleButton.Label.get -> string?
+Vela.Avalonia.Controls.VelaToolBarToggleButton.Label.set -> void
+Vela.Avalonia.Controls.VelaToolBarToggleButton.VelaToolBarToggleButton() -> void
+Vela.Avalonia.Controls.VelaToolBarVariant
+Vela.Avalonia.Controls.VelaToolBarVariant.Borderless = 2 -> Vela.Avalonia.Controls.VelaToolBarVariant
+Vela.Avalonia.Controls.VelaToolBarVariant.Floating = 1 -> Vela.Avalonia.Controls.VelaToolBarVariant
+Vela.Avalonia.Controls.VelaToolBarVariant.Standard = 0 -> Vela.Avalonia.Controls.VelaToolBarVariant
+Vela.Avalonia.Controls.VelaWindow
+Vela.Avalonia.Controls.VelaWindow.BackgroundAnimated.get -> bool
+Vela.Avalonia.Controls.VelaWindow.BackgroundAnimated.set -> void
+Vela.Avalonia.Controls.VelaWindow.BackgroundContent.get -> object?
+Vela.Avalonia.Controls.VelaWindow.BackgroundContent.set -> void
+Vela.Avalonia.Controls.VelaWindow.BackgroundContentOpacity.get -> double
+Vela.Avalonia.Controls.VelaWindow.BackgroundContentOpacity.set -> void
+Vela.Avalonia.Controls.VelaWindow.BackgroundForceSoftwareRendering.get -> bool
+Vela.Avalonia.Controls.VelaWindow.BackgroundForceSoftwareRendering.set -> void
+Vela.Avalonia.Controls.VelaWindow.BackgroundIntensity.get -> double
+Vela.Avalonia.Controls.VelaWindow.BackgroundIntensity.set -> void
+Vela.Avalonia.Controls.VelaWindow.BackgroundMaterial.get -> Vela.Avalonia.Controls.VelaWindowMaterial
+Vela.Avalonia.Controls.VelaWindow.BackgroundMaterial.set -> void
+Vela.Avalonia.Controls.VelaWindow.BackgroundPreset.get -> Vela.Avalonia.Tokens.VelaShaderBackgroundPreset
+Vela.Avalonia.Controls.VelaWindow.BackgroundPreset.set -> void
+Vela.Avalonia.Controls.VelaWindow.BackgroundShaderCode.get -> string?
+Vela.Avalonia.Controls.VelaWindow.BackgroundShaderCode.set -> void
+Vela.Avalonia.Controls.VelaWindow.BackgroundShaderFile.get -> string?
+Vela.Avalonia.Controls.VelaWindow.BackgroundShaderFile.set -> void
+Vela.Avalonia.Controls.VelaWindow.BackgroundSpeed.get -> double
+Vela.Avalonia.Controls.VelaWindow.BackgroundSpeed.set -> void
+Vela.Avalonia.Controls.VelaWindow.BackgroundTransitionDuration.get -> double
+Vela.Avalonia.Controls.VelaWindow.BackgroundTransitionDuration.set -> void
+Vela.Avalonia.Controls.VelaWindow.BottomBarBackground.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaWindow.BottomBarBackground.set -> void
+Vela.Avalonia.Controls.VelaWindow.BottomBarBorderBrush.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaWindow.BottomBarBorderBrush.set -> void
+Vela.Avalonia.Controls.VelaWindow.BottomBarCenterContent.get -> object?
+Vela.Avalonia.Controls.VelaWindow.BottomBarCenterContent.set -> void
+Vela.Avalonia.Controls.VelaWindow.BottomBarContent.get -> object?
+Vela.Avalonia.Controls.VelaWindow.BottomBarContent.set -> void
+Vela.Avalonia.Controls.VelaWindow.BottomBarHeight.get -> double
+Vela.Avalonia.Controls.VelaWindow.BottomBarHeight.set -> void
+Vela.Avalonia.Controls.VelaWindow.BottomBarLeftContent.get -> object?
+Vela.Avalonia.Controls.VelaWindow.BottomBarLeftContent.set -> void
+Vela.Avalonia.Controls.VelaWindow.BottomBarPadding.get -> Avalonia.Thickness
+Vela.Avalonia.Controls.VelaWindow.BottomBarPadding.set -> void
+Vela.Avalonia.Controls.VelaWindow.BottomBarRightContent.get -> object?
+Vela.Avalonia.Controls.VelaWindow.BottomBarRightContent.set -> void
+Vela.Avalonia.Controls.VelaWindow.CanFullScreen.get -> bool
+Vela.Avalonia.Controls.VelaWindow.CanFullScreen.set -> void
+Vela.Avalonia.Controls.VelaWindow.CanPin.get -> bool
+Vela.Avalonia.Controls.VelaWindow.CanPin.set -> void
+Vela.Avalonia.Controls.VelaWindow.CloseBypassingTray() -> void
+Vela.Avalonia.Controls.VelaWindow.EffectiveBottomBarVisible.get -> bool
+Vela.Avalonia.Controls.VelaWindow.EffectiveRootCornerRadius.get -> Avalonia.CornerRadius
+Vela.Avalonia.Controls.VelaWindow.EffectiveTitleBarVisible.get -> bool
+Vela.Avalonia.Controls.VelaWindow.EnableWindowsSnapLayout.get -> bool
+Vela.Avalonia.Controls.VelaWindow.EnableWindowsSnapLayout.set -> void
+Vela.Avalonia.Controls.VelaWindow.ExtendContentIntoTitleBar.get -> bool
+Vela.Avalonia.Controls.VelaWindow.ExtendContentIntoTitleBar.set -> void
+Vela.Avalonia.Controls.VelaWindow.Hosts.get -> Avalonia.Controls.Controls!
+Vela.Avalonia.Controls.VelaWindow.Hosts.set -> void
+Vela.Avalonia.Controls.VelaWindow.IsBottomBarVisible.get -> bool
+Vela.Avalonia.Controls.VelaWindow.IsBottomBarVisible.set -> void
+Vela.Avalonia.Controls.VelaWindow.IsShaderBackgroundActive.get -> bool
+Vela.Avalonia.Controls.VelaWindow.IsTitleBarVisible.get -> bool
+Vela.Avalonia.Controls.VelaWindow.IsTitleBarVisible.set -> void
+Vela.Avalonia.Controls.VelaWindow.MaxHeightScreenRatio.get -> double
+Vela.Avalonia.Controls.VelaWindow.MaxHeightScreenRatio.set -> void
+Vela.Avalonia.Controls.VelaWindow.MaxWidthScreenRatio.get -> double
+Vela.Avalonia.Controls.VelaWindow.MaxWidthScreenRatio.set -> void
+Vela.Avalonia.Controls.VelaWindow.PreviousVisibleWindowState.get -> Avalonia.Controls.WindowState
+Vela.Avalonia.Controls.VelaWindow.RootCornerRadius.get -> Avalonia.CornerRadius
+Vela.Avalonia.Controls.VelaWindow.RootCornerRadius.set -> void
+Vela.Avalonia.Controls.VelaWindow.ShowBottomBarDivider.get -> bool
+Vela.Avalonia.Controls.VelaWindow.ShowBottomBarDivider.set -> void
+Vela.Avalonia.Controls.VelaWindow.ShowCustomCaptionButtons.get -> bool
+Vela.Avalonia.Controls.VelaWindow.ShowDefaultTitle.get -> bool
+Vela.Avalonia.Controls.VelaWindow.ShowTitle.get -> bool
+Vela.Avalonia.Controls.VelaWindow.ShowTitle.set -> void
+Vela.Avalonia.Controls.VelaWindow.ShowTitleBarBackground.get -> bool
+Vela.Avalonia.Controls.VelaWindow.ShowTitleBarBackground.set -> void
+Vela.Avalonia.Controls.VelaWindow.ShowTitleBarDivider.get -> bool
+Vela.Avalonia.Controls.VelaWindow.ShowTitleBarDivider.set -> void
+Vela.Avalonia.Controls.VelaWindow.TitleBarAutoHideDelay.get -> int
+Vela.Avalonia.Controls.VelaWindow.TitleBarAutoHideDelay.set -> void
+Vela.Avalonia.Controls.VelaWindow.TitleBarAutoShowDelay.get -> int
+Vela.Avalonia.Controls.VelaWindow.TitleBarAutoShowDelay.set -> void
+Vela.Avalonia.Controls.VelaWindow.TitleBarBackground.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaWindow.TitleBarBackground.set -> void
+Vela.Avalonia.Controls.VelaWindow.TitleBarBorderBrush.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaWindow.TitleBarBorderBrush.set -> void
+Vela.Avalonia.Controls.VelaWindow.TitleBarCenterContent.get -> object?
+Vela.Avalonia.Controls.VelaWindow.TitleBarCenterContent.set -> void
+Vela.Avalonia.Controls.VelaWindow.TitleBarContent.get -> object?
+Vela.Avalonia.Controls.VelaWindow.TitleBarContent.set -> void
+Vela.Avalonia.Controls.VelaWindow.TitleBarHeight.get -> double
+Vela.Avalonia.Controls.VelaWindow.TitleBarHeight.set -> void
+Vela.Avalonia.Controls.VelaWindow.TitleBarLeftContent.get -> object?
+Vela.Avalonia.Controls.VelaWindow.TitleBarLeftContent.set -> void
+Vela.Avalonia.Controls.VelaWindow.TitleBarPadding.get -> Avalonia.Thickness
+Vela.Avalonia.Controls.VelaWindow.TitleBarRightContent.get -> object?
+Vela.Avalonia.Controls.VelaWindow.TitleBarRightContent.set -> void
+Vela.Avalonia.Controls.VelaWindow.TitleBarVisibilityOnFullScreen.get -> Vela.Avalonia.Controls.VelaTitleBarVisibilityMode
+Vela.Avalonia.Controls.VelaWindow.TitleBarVisibilityOnFullScreen.set -> void
+Vela.Avalonia.Controls.VelaWindow.ToggleFullScreen() -> void
+Vela.Avalonia.Controls.VelaWindow.ToggleMaximize() -> void
+Vela.Avalonia.Controls.VelaWindow.TrayIcon.get -> Vela.Avalonia.Primitives.IVelaWindowTrayAttachment?
+Vela.Avalonia.Controls.VelaWindow.TrayIcon.set -> void
+Vela.Avalonia.Controls.VelaWindow.UseCustomTitleBar.get -> bool
+Vela.Avalonia.Controls.VelaWindow.UseCustomTitleBar.set -> void
+Vela.Avalonia.Controls.VelaWindow.VelaWindow() -> void
+Vela.Avalonia.Controls.VelaWindow.WindowChromeMode.get -> Vela.Avalonia.Controls.VelaWindowChromeMode
+Vela.Avalonia.Controls.VelaWindow.WindowChromeMode.set -> void
+Vela.Avalonia.Controls.VelaWindowChromeMode
+Vela.Avalonia.Controls.VelaWindowChromeMode.Auto = 0 -> Vela.Avalonia.Controls.VelaWindowChromeMode
+Vela.Avalonia.Controls.VelaWindowChromeMode.MacOS = 2 -> Vela.Avalonia.Controls.VelaWindowChromeMode
+Vela.Avalonia.Controls.VelaWindowChromeMode.Windows = 1 -> Vela.Avalonia.Controls.VelaWindowChromeMode
+Vela.Avalonia.Controls.VelaWindowMaterial
+Vela.Avalonia.Controls.VelaWindowMaterial.AcrylicBlur = 3 -> Vela.Avalonia.Controls.VelaWindowMaterial
+Vela.Avalonia.Controls.VelaWindowMaterial.Mica = 2 -> Vela.Avalonia.Controls.VelaWindowMaterial
+Vela.Avalonia.Controls.VelaWindowMaterial.Shader = 1 -> Vela.Avalonia.Controls.VelaWindowMaterial
+Vela.Avalonia.Controls.VelaWindowMaterial.Solid = 0 -> Vela.Avalonia.Controls.VelaWindowMaterial
+Vela.Avalonia.Motion.SpringChannel
+Vela.Avalonia.Motion.SpringChannel.IsAnimating.get -> bool
+Vela.Avalonia.Motion.SpringChannel.Jump(double value) -> void
+Vela.Avalonia.Motion.SpringChannel.SetTarget(double target, Vela.Avalonia.Motion.SpringSpec? spec = null, double? initialVelocity = null) -> void
+Vela.Avalonia.Motion.SpringChannel.Spec.get -> Vela.Avalonia.Motion.SpringSpec
+Vela.Avalonia.Motion.SpringChannel.SpringChannel(double initial = 0, Vela.Avalonia.Motion.SpringSpec? spec = null) -> void
+Vela.Avalonia.Motion.SpringChannel.Step(double dtSeconds) -> bool
+Vela.Avalonia.Motion.SpringChannel.Target.get -> double
+Vela.Avalonia.Motion.SpringChannel.Value.get -> double
+Vela.Avalonia.Motion.SpringChannel.Velocity.get -> double
+Vela.Avalonia.Motion.SpringGlideTrack
+Vela.Avalonia.Motion.SpringGlideTrack.AttachIndicator(Avalonia.Controls.Control? indicator) -> void
+Vela.Avalonia.Motion.SpringGlideTrack.ConfigureAxis(bool trackVertical, bool driveHeight) -> void
+Vela.Avalonia.Motion.SpringGlideTrack.HasPositioned.get -> bool
+Vela.Avalonia.Motion.SpringGlideTrack.Hide(bool resetPosition = false, bool animate = true) -> void
+Vela.Avalonia.Motion.SpringGlideTrack.MoveTo(Avalonia.Rect targetBounds, bool animate) -> void
+Vela.Avalonia.Motion.SpringGlideTrack.MoveToTarget(Avalonia.Visual! track, Avalonia.Visual! target, bool animate, Avalonia.Thickness inset = default(Avalonia.Thickness)) -> void
+Vela.Avalonia.Motion.SpringGlideTrack.SpringGlideTrack(Avalonia.Visual! owner, Vela.Avalonia.Motion.SpringSpec? spec = null, bool trackVertical = false, bool driveHeight = false) -> void
+Vela.Avalonia.Motion.SpringGlideTrack.Stop() -> void
+Vela.Avalonia.Motion.SpringPresenceController
+Vela.Avalonia.Motion.SpringPresenceController.IsOpen.get -> bool
+Vela.Avalonia.Motion.SpringPresenceController.Progress.get -> double
+Vela.Avalonia.Motion.SpringPresenceController.SetOpen(bool open, bool animate = true) -> void
+Vela.Avalonia.Motion.SpringPresenceController.SpringPresenceController(Avalonia.Visual! owner, System.Action<double, bool>! onApply, System.Action? onHidden = null, Vela.Avalonia.Motion.SpringSpec? enterSpec = null, Vela.Avalonia.Motion.SpringSpec? exitSpec = null) -> void
+Vela.Avalonia.Motion.SpringPresenceController.Stop() -> void
+Vela.Avalonia.Motion.SpringRunner
+Vela.Avalonia.Motion.SpringRunner.IsRunning.get -> bool
+Vela.Avalonia.Motion.SpringRunner.SpringRunner(Avalonia.Visual! owner, System.Func<double, bool>! onTick) -> void
+Vela.Avalonia.Motion.SpringRunner.Stop() -> void
+Vela.Avalonia.Motion.SpringRunner.Wake() -> void
+Vela.Avalonia.Motion.SpringSpec
+Vela.Avalonia.Motion.SpringSpec.Damping.get -> double
+Vela.Avalonia.Motion.SpringSpec.Damping.init -> void
+Vela.Avalonia.Motion.SpringSpec.Deconstruct(out double Stiffness, out double Damping, out double Mass, out double RestDelta, out double RestSpeed) -> void
+Vela.Avalonia.Motion.SpringSpec.Equals(Vela.Avalonia.Motion.SpringSpec other) -> bool
+Vela.Avalonia.Motion.SpringSpec.Mass.get -> double
+Vela.Avalonia.Motion.SpringSpec.Mass.init -> void
+Vela.Avalonia.Motion.SpringSpec.RestDelta.get -> double
+Vela.Avalonia.Motion.SpringSpec.RestDelta.init -> void
+Vela.Avalonia.Motion.SpringSpec.RestSpeed.get -> double
+Vela.Avalonia.Motion.SpringSpec.RestSpeed.init -> void
+Vela.Avalonia.Motion.SpringSpec.SpringSpec() -> void
+Vela.Avalonia.Motion.SpringSpec.SpringSpec(double Stiffness, double Damping, double Mass = 1, double RestDelta = 0.001, double RestSpeed = 0.005) -> void
+Vela.Avalonia.Motion.SpringSpec.Stiffness.get -> double
+Vela.Avalonia.Motion.SpringSpec.Stiffness.init -> void
+Vela.Avalonia.Motion.VelaAppLifecycle
+Vela.Avalonia.Motion.VelaBrushTransition
+Vela.Avalonia.Motion.VelaBrushTransition.ConfiguredDuration.get -> System.TimeSpan
+Vela.Avalonia.Motion.VelaBrushTransition.VelaBrushTransition() -> void
+Vela.Avalonia.Motion.VelaMotion
+Vela.Avalonia.Motion.VelaMotionOptions
+Vela.Avalonia.Motion.VelaMotionTokens
+Vela.Avalonia.Motion.VelaMotionTokens.Durations
+Vela.Avalonia.Motion.VelaMotionTokens.Easings
+Vela.Avalonia.Motion.VelaMotionTokens.Springs
+Vela.Avalonia.Primitives.IVelaSurfaceProvider
+Vela.Avalonia.Primitives.IVelaSurfaceProvider.CanCreateSurface(Vela.Avalonia.Tokens.VelaSurfaceMaterial material) -> bool
+Vela.Avalonia.Primitives.IVelaSurfaceProvider.CreateLens(Vela.Avalonia.Primitives.VelaLensRequest! request) -> Avalonia.Controls.Control?
+Vela.Avalonia.Primitives.IVelaSurfaceProvider.CreateProgressiveBlur(Vela.Avalonia.Primitives.VelaProgressiveBlurRequest! request) -> Avalonia.Controls.Control?
+Vela.Avalonia.Primitives.IVelaSurfaceProvider.CreateShaderBackground(Vela.Avalonia.Primitives.VelaShaderBackgroundRequest! request) -> Avalonia.Controls.Control?
+Vela.Avalonia.Primitives.IVelaSurfaceProvider.CreateSurface(Vela.Avalonia.Primitives.VelaSurfaceRequest! request, Avalonia.Controls.Control? content) -> Avalonia.Controls.Control?
+Vela.Avalonia.Primitives.IVelaWindowTrayAttachment
+Vela.Avalonia.Primitives.IVelaWindowTrayAttachment.AttachToWindow(Avalonia.Controls.Window! window) -> void
+Vela.Avalonia.Primitives.IVelaWindowTrayAttachment.Detach() -> void
+Vela.Avalonia.Primitives.IVelaWindowTrayAttachment.DetachFromWindow() -> void
+Vela.Avalonia.Primitives.IVelaWindowTrayAttachment.RequestRealClose() -> void
+Vela.Avalonia.Primitives.IVelaWindowTrayAttachment.TargetWindow.get -> Avalonia.Controls.Window?
+Vela.Avalonia.Primitives.VelaAssist
+Vela.Avalonia.Primitives.VelaCheckMark
+Vela.Avalonia.Primitives.VelaCheckMark.DashMorph.get -> double
+Vela.Avalonia.Primitives.VelaCheckMark.DashMorph.set -> void
+Vela.Avalonia.Primitives.VelaCheckMark.DrawProgress.get -> double
+Vela.Avalonia.Primitives.VelaCheckMark.DrawProgress.set -> void
+Vela.Avalonia.Primitives.VelaCheckMark.State.get -> bool?
+Vela.Avalonia.Primitives.VelaCheckMark.State.set -> void
+Vela.Avalonia.Primitives.VelaCheckMark.Stroke.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Primitives.VelaCheckMark.Stroke.set -> void
+Vela.Avalonia.Primitives.VelaCheckMark.VelaCheckMark() -> void
+Vela.Avalonia.Primitives.VelaEffectiveVisibility
+Vela.Avalonia.Primitives.VelaGlassInteractionState
+Vela.Avalonia.Primitives.VelaGlassInteractionState.Changed -> System.EventHandler?
+Vela.Avalonia.Primitives.VelaGlassInteractionState.IsRefractionSuspended.get -> bool
+Vela.Avalonia.Primitives.VelaGlassInteractionState.IsScrolling.get -> bool
+Vela.Avalonia.Primitives.VelaGlassInteractionState.ReportScroll() -> void
+Vela.Avalonia.Primitives.VelaGlassInteractionState.SuspendRefractionOnScroll.get -> bool
+Vela.Avalonia.Primitives.VelaGlassInteractionState.SuspendRefractionOnScroll.set -> void
+Vela.Avalonia.Primitives.VelaLensRequest
+Vela.Avalonia.Primitives.VelaLensRequest.<Clone>$() -> Vela.Avalonia.Primitives.VelaLensRequest!
+Vela.Avalonia.Primitives.VelaLensRequest.BevelWidth.get -> double
+Vela.Avalonia.Primitives.VelaLensRequest.BevelWidth.init -> void
+Vela.Avalonia.Primitives.VelaLensRequest.CornerRadius.get -> Avalonia.CornerRadius
+Vela.Avalonia.Primitives.VelaLensRequest.CornerRadius.init -> void
+Vela.Avalonia.Primitives.VelaLensRequest.Dispersion.get -> double
+Vela.Avalonia.Primitives.VelaLensRequest.Dispersion.init -> void
+Vela.Avalonia.Primitives.VelaLensRequest.Equals(Vela.Avalonia.Primitives.VelaLensRequest? other) -> bool
+Vela.Avalonia.Primitives.VelaLensRequest.Refraction.get -> double
+Vela.Avalonia.Primitives.VelaLensRequest.Refraction.init -> void
+Vela.Avalonia.Primitives.VelaLensRequest.VelaLensRequest() -> void
+Vela.Avalonia.Primitives.VelaListAssist
+Vela.Avalonia.Primitives.VelaObservableList<T>
+Vela.Avalonia.Primitives.VelaObservableList<T>.ReplaceAll(System.Collections.Generic.IEnumerable<T>! items) -> void
+Vela.Avalonia.Primitives.VelaObservableList<T>.VelaObservableList() -> void
+Vela.Avalonia.Primitives.VelaProgressiveBlurEdge
+Vela.Avalonia.Primitives.VelaProgressiveBlurEdge.Bottom = 1 -> Vela.Avalonia.Primitives.VelaProgressiveBlurEdge
+Vela.Avalonia.Primitives.VelaProgressiveBlurEdge.Top = 0 -> Vela.Avalonia.Primitives.VelaProgressiveBlurEdge
+Vela.Avalonia.Primitives.VelaProgressiveBlurRequest
+Vela.Avalonia.Primitives.VelaProgressiveBlurRequest.<Clone>$() -> Vela.Avalonia.Primitives.VelaProgressiveBlurRequest!
+Vela.Avalonia.Primitives.VelaProgressiveBlurRequest.BlurRadius.get -> double
+Vela.Avalonia.Primitives.VelaProgressiveBlurRequest.BlurRadius.init -> void
+Vela.Avalonia.Primitives.VelaProgressiveBlurRequest.Edge.get -> Vela.Avalonia.Primitives.VelaProgressiveBlurEdge
+Vela.Avalonia.Primitives.VelaProgressiveBlurRequest.Edge.init -> void
+Vela.Avalonia.Primitives.VelaProgressiveBlurRequest.Equals(Vela.Avalonia.Primitives.VelaProgressiveBlurRequest? other) -> bool
+Vela.Avalonia.Primitives.VelaProgressiveBlurRequest.FeatherStart.get -> double
+Vela.Avalonia.Primitives.VelaProgressiveBlurRequest.FeatherStart.init -> void
+Vela.Avalonia.Primitives.VelaProgressiveBlurRequest.TintBrushResourceKey.get -> string?
+Vela.Avalonia.Primitives.VelaProgressiveBlurRequest.TintBrushResourceKey.init -> void
+Vela.Avalonia.Primitives.VelaProgressiveBlurRequest.VelaProgressiveBlurRequest() -> void
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.<Clone>$() -> Vela.Avalonia.Primitives.VelaShaderBackgroundRequest!
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.Equals(Vela.Avalonia.Primitives.VelaShaderBackgroundRequest? other) -> bool
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.ForceSoftwareRenderingProperty.get -> Avalonia.AvaloniaProperty!
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.ForceSoftwareRenderingProperty.init -> void
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.Host.get -> Avalonia.AvaloniaObject!
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.Host.init -> void
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.IntensityProperty.get -> Avalonia.AvaloniaProperty!
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.IntensityProperty.init -> void
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.IsAnimatedProperty.get -> Avalonia.AvaloniaProperty!
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.IsAnimatedProperty.init -> void
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.OpacityProperty.get -> Avalonia.AvaloniaProperty!
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.OpacityProperty.init -> void
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.PresetProperty.get -> Avalonia.AvaloniaProperty!
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.PresetProperty.init -> void
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.ShaderCodeProperty.get -> Avalonia.AvaloniaProperty!
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.ShaderCodeProperty.init -> void
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.ShaderFileProperty.get -> Avalonia.AvaloniaProperty!
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.ShaderFileProperty.init -> void
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.SpeedProperty.get -> Avalonia.AvaloniaProperty!
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.SpeedProperty.init -> void
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.TransitionDurationProperty.get -> Avalonia.AvaloniaProperty!
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.TransitionDurationProperty.init -> void
+Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.VelaShaderBackgroundRequest() -> void
+Vela.Avalonia.Primitives.VelaSurfaceRegistry
+Vela.Avalonia.Primitives.VelaSurfaceRequest
+Vela.Avalonia.Primitives.VelaSurfaceRequest.<Clone>$() -> Vela.Avalonia.Primitives.VelaSurfaceRequest!
+Vela.Avalonia.Primitives.VelaSurfaceRequest.BevelWidth.get -> double
+Vela.Avalonia.Primitives.VelaSurfaceRequest.BevelWidth.init -> void
+Vela.Avalonia.Primitives.VelaSurfaceRequest.BlurRadius.get -> double
+Vela.Avalonia.Primitives.VelaSurfaceRequest.BlurRadius.init -> void
+Vela.Avalonia.Primitives.VelaSurfaceRequest.CornerRadius.get -> Avalonia.CornerRadius
+Vela.Avalonia.Primitives.VelaSurfaceRequest.CornerRadius.init -> void
+Vela.Avalonia.Primitives.VelaSurfaceRequest.Dispersion.get -> double
+Vela.Avalonia.Primitives.VelaSurfaceRequest.Dispersion.init -> void
+Vela.Avalonia.Primitives.VelaSurfaceRequest.Equals(Vela.Avalonia.Primitives.VelaSurfaceRequest? other) -> bool
+Vela.Avalonia.Primitives.VelaSurfaceRequest.Material.get -> Vela.Avalonia.Tokens.VelaSurfaceMaterial
+Vela.Avalonia.Primitives.VelaSurfaceRequest.Material.init -> void
+Vela.Avalonia.Primitives.VelaSurfaceRequest.MaxWidth.get -> double?
+Vela.Avalonia.Primitives.VelaSurfaceRequest.MaxWidth.init -> void
+Vela.Avalonia.Primitives.VelaSurfaceRequest.MinWidth.get -> double?
+Vela.Avalonia.Primitives.VelaSurfaceRequest.MinWidth.init -> void
+Vela.Avalonia.Primitives.VelaSurfaceRequest.Padding.get -> Avalonia.Thickness
+Vela.Avalonia.Primitives.VelaSurfaceRequest.Padding.init -> void
+Vela.Avalonia.Primitives.VelaSurfaceRequest.Refraction.get -> double
+Vela.Avalonia.Primitives.VelaSurfaceRequest.Refraction.init -> void
+Vela.Avalonia.Primitives.VelaSurfaceRequest.RimThickness.get -> Avalonia.Thickness
+Vela.Avalonia.Primitives.VelaSurfaceRequest.RimThickness.init -> void
+Vela.Avalonia.Primitives.VelaSurfaceRequest.ShadowResourceKey.get -> string?
+Vela.Avalonia.Primitives.VelaSurfaceRequest.ShadowResourceKey.init -> void
+Vela.Avalonia.Primitives.VelaSurfaceRequest.Specular.get -> double
+Vela.Avalonia.Primitives.VelaSurfaceRequest.Specular.init -> void
+Vela.Avalonia.Primitives.VelaSurfaceRequest.TintLevel.get -> Vela.Avalonia.Tokens.VelaGlassTintLevel
+Vela.Avalonia.Primitives.VelaSurfaceRequest.TintLevel.init -> void
+Vela.Avalonia.Primitives.VelaSurfaceRequest.VelaSurfaceRequest() -> void
+Vela.Avalonia.Primitives.VelaTopLevelSuspension
+Vela.Avalonia.Primitives.VelaTopLevelSuspension.IsSuspended.get -> bool
+Vela.Avalonia.Primitives.VelaTopLevelSuspension.Subscribe(System.Action<bool>! onChanged) -> System.IDisposable!
+Vela.Avalonia.Tokens.VelaAccent
+Vela.Avalonia.Tokens.VelaAccent.Amber = 4 -> Vela.Avalonia.Tokens.VelaAccent
+Vela.Avalonia.Tokens.VelaAccent.Blue = 2 -> Vela.Avalonia.Tokens.VelaAccent
+Vela.Avalonia.Tokens.VelaAccent.Coral = 6 -> Vela.Avalonia.Tokens.VelaAccent
+Vela.Avalonia.Tokens.VelaAccent.Green = 3 -> Vela.Avalonia.Tokens.VelaAccent
+Vela.Avalonia.Tokens.VelaAccent.Neutral = 0 -> Vela.Avalonia.Tokens.VelaAccent
+Vela.Avalonia.Tokens.VelaAccent.Orange = 5 -> Vela.Avalonia.Tokens.VelaAccent
+Vela.Avalonia.Tokens.VelaAccent.Rose = 7 -> Vela.Avalonia.Tokens.VelaAccent
+Vela.Avalonia.Tokens.VelaAccent.Violet = 1 -> Vela.Avalonia.Tokens.VelaAccent
+Vela.Avalonia.Tokens.VelaAccentPalette
+Vela.Avalonia.Tokens.VelaAccentPalette.Accent.get -> Avalonia.Media.Color
+Vela.Avalonia.Tokens.VelaAccentPalette.Accent.init -> void
+Vela.Avalonia.Tokens.VelaAccentPalette.AccentForeground.get -> Avalonia.Media.Color
+Vela.Avalonia.Tokens.VelaAccentPalette.AccentForeground.init -> void
+Vela.Avalonia.Tokens.VelaAccentPalette.AccentStrong.get -> Avalonia.Media.Color
+Vela.Avalonia.Tokens.VelaAccentPalette.AccentStrong.init -> void
+Vela.Avalonia.Tokens.VelaAccentPalette.AccentSubtle.get -> Avalonia.Media.Color
+Vela.Avalonia.Tokens.VelaAccentPalette.AccentSubtle.init -> void
+Vela.Avalonia.Tokens.VelaAccentPalette.ControlFill.get -> Avalonia.Media.Color
+Vela.Avalonia.Tokens.VelaAccentPalette.ControlFill.init -> void
+Vela.Avalonia.Tokens.VelaAccentPalette.ControlGlyph.get -> Avalonia.Media.Color
+Vela.Avalonia.Tokens.VelaAccentPalette.ControlGlyph.init -> void
+Vela.Avalonia.Tokens.VelaAccentPalette.ControlOn.get -> Avalonia.Media.Color
+Vela.Avalonia.Tokens.VelaAccentPalette.ControlOn.init -> void
+Vela.Avalonia.Tokens.VelaAccentPalette.ControlOnSubtle.get -> Avalonia.Media.Color
+Vela.Avalonia.Tokens.VelaAccentPalette.ControlOnSubtle.init -> void
+Vela.Avalonia.Tokens.VelaAccentPalette.ControlThumbOn.get -> Avalonia.Media.Color
+Vela.Avalonia.Tokens.VelaAccentPalette.ControlThumbOn.init -> void
+Vela.Avalonia.Tokens.VelaAccentPalette.Deconstruct(out Avalonia.Media.Color Accent, out Avalonia.Media.Color AccentStrong, out Avalonia.Media.Color AccentSubtle, out Avalonia.Media.Color AccentForeground, out Avalonia.Media.Color ControlOn, out Avalonia.Media.Color ControlThumbOn, out Avalonia.Media.Color ControlGlyph, out Avalonia.Media.Color ControlFill, out Avalonia.Media.Color ControlOnSubtle, out Avalonia.Media.Color Series1, out Avalonia.Media.Color Series2, out Avalonia.Media.Color Series3, out Avalonia.Media.Color Series4) -> void
+Vela.Avalonia.Tokens.VelaAccentPalette.Equals(Vela.Avalonia.Tokens.VelaAccentPalette other) -> bool
+Vela.Avalonia.Tokens.VelaAccentPalette.Series1.get -> Avalonia.Media.Color
+Vela.Avalonia.Tokens.VelaAccentPalette.Series1.init -> void
+Vela.Avalonia.Tokens.VelaAccentPalette.Series2.get -> Avalonia.Media.Color
+Vela.Avalonia.Tokens.VelaAccentPalette.Series2.init -> void
+Vela.Avalonia.Tokens.VelaAccentPalette.Series3.get -> Avalonia.Media.Color
+Vela.Avalonia.Tokens.VelaAccentPalette.Series3.init -> void
+Vela.Avalonia.Tokens.VelaAccentPalette.Series4.get -> Avalonia.Media.Color
+Vela.Avalonia.Tokens.VelaAccentPalette.Series4.init -> void
+Vela.Avalonia.Tokens.VelaAccentPalette.VelaAccentPalette() -> void
+Vela.Avalonia.Tokens.VelaAccentPalette.VelaAccentPalette(Avalonia.Media.Color Accent, Avalonia.Media.Color AccentStrong, Avalonia.Media.Color AccentSubtle, Avalonia.Media.Color AccentForeground, Avalonia.Media.Color ControlOn, Avalonia.Media.Color ControlThumbOn, Avalonia.Media.Color ControlGlyph, Avalonia.Media.Color ControlFill, Avalonia.Media.Color ControlOnSubtle, Avalonia.Media.Color Series1, Avalonia.Media.Color Series2, Avalonia.Media.Color Series3, Avalonia.Media.Color Series4) -> void
+Vela.Avalonia.Tokens.VelaAccentPalettes
+Vela.Avalonia.Tokens.VelaButtonVariant
+Vela.Avalonia.Tokens.VelaButtonVariant.Danger = 3 -> Vela.Avalonia.Tokens.VelaButtonVariant
+Vela.Avalonia.Tokens.VelaButtonVariant.Ghost = 2 -> Vela.Avalonia.Tokens.VelaButtonVariant
+Vela.Avalonia.Tokens.VelaButtonVariant.Primary = 0 -> Vela.Avalonia.Tokens.VelaButtonVariant
+Vela.Avalonia.Tokens.VelaButtonVariant.Secondary = 1 -> Vela.Avalonia.Tokens.VelaButtonVariant
+Vela.Avalonia.Tokens.VelaControlSize
+Vela.Avalonia.Tokens.VelaControlSize.Large = 2 -> Vela.Avalonia.Tokens.VelaControlSize
+Vela.Avalonia.Tokens.VelaControlSize.Medium = 1 -> Vela.Avalonia.Tokens.VelaControlSize
+Vela.Avalonia.Tokens.VelaControlSize.Small = 0 -> Vela.Avalonia.Tokens.VelaControlSize
+Vela.Avalonia.Tokens.VelaDataDensity
+Vela.Avalonia.Tokens.VelaDataDensity.Comfortable = 2 -> Vela.Avalonia.Tokens.VelaDataDensity
+Vela.Avalonia.Tokens.VelaDataDensity.Compact = 0 -> Vela.Avalonia.Tokens.VelaDataDensity
+Vela.Avalonia.Tokens.VelaDataDensity.Standard = 1 -> Vela.Avalonia.Tokens.VelaDataDensity
+Vela.Avalonia.Tokens.VelaGlassTintLevel
+Vela.Avalonia.Tokens.VelaGlassTintLevel.HighContrast = 2 -> Vela.Avalonia.Tokens.VelaGlassTintLevel
+Vela.Avalonia.Tokens.VelaGlassTintLevel.None = 0 -> Vela.Avalonia.Tokens.VelaGlassTintLevel
+Vela.Avalonia.Tokens.VelaGlassTintLevel.Standard = 1 -> Vela.Avalonia.Tokens.VelaGlassTintLevel
+Vela.Avalonia.Tokens.VelaListBoxVariant
+Vela.Avalonia.Tokens.VelaListBoxVariant.Card = 0 -> Vela.Avalonia.Tokens.VelaListBoxVariant
+Vela.Avalonia.Tokens.VelaListBoxVariant.Inset = 2 -> Vela.Avalonia.Tokens.VelaListBoxVariant
+Vela.Avalonia.Tokens.VelaListBoxVariant.Plain = 1 -> Vela.Avalonia.Tokens.VelaListBoxVariant
+Vela.Avalonia.Tokens.VelaShaderBackgroundPreset
+Vela.Avalonia.Tokens.VelaShaderBackgroundPreset.Aurora = 1 -> Vela.Avalonia.Tokens.VelaShaderBackgroundPreset
+Vela.Avalonia.Tokens.VelaShaderBackgroundPreset.Glow = 4 -> Vela.Avalonia.Tokens.VelaShaderBackgroundPreset
+Vela.Avalonia.Tokens.VelaShaderBackgroundPreset.Gradient = 3 -> Vela.Avalonia.Tokens.VelaShaderBackgroundPreset
+Vela.Avalonia.Tokens.VelaShaderBackgroundPreset.Mesh = 0 -> Vela.Avalonia.Tokens.VelaShaderBackgroundPreset
+Vela.Avalonia.Tokens.VelaShaderBackgroundPreset.Silk = 2 -> Vela.Avalonia.Tokens.VelaShaderBackgroundPreset
+Vela.Avalonia.Tokens.VelaSurfaceMaterial
+Vela.Avalonia.Tokens.VelaSurfaceMaterial.Frosted = 1 -> Vela.Avalonia.Tokens.VelaSurfaceMaterial
+Vela.Avalonia.Tokens.VelaSurfaceMaterial.GlassCard = 3 -> Vela.Avalonia.Tokens.VelaSurfaceMaterial
+Vela.Avalonia.Tokens.VelaSurfaceMaterial.LiquidGlass = 2 -> Vela.Avalonia.Tokens.VelaSurfaceMaterial
+Vela.Avalonia.Tokens.VelaSurfaceMaterial.Solid = 0 -> Vela.Avalonia.Tokens.VelaSurfaceMaterial
+Vela.Avalonia.Tokens.VelaSurfaceProfile
+Vela.Avalonia.Tokens.VelaSurfaceProfile.Ambient = 1 -> Vela.Avalonia.Tokens.VelaSurfaceProfile
+Vela.Avalonia.Tokens.VelaSurfaceProfile.Opaque = 0 -> Vela.Avalonia.Tokens.VelaSurfaceProfile
+Vela.Avalonia.VelaTheme
+Vela.Avalonia.VelaTheme.Accent.get -> Vela.Avalonia.Tokens.VelaAccent
+Vela.Avalonia.VelaTheme.Accent.set -> void
+Vela.Avalonia.VelaTheme.SurfaceProfile.get -> Vela.Avalonia.Tokens.VelaSurfaceProfile
+Vela.Avalonia.VelaTheme.SurfaceProfile.set -> void
+Vela.Avalonia.VelaTheme.VelaTheme(System.IServiceProvider? sp = null) -> void
+override Vela.Avalonia.Controls.VelaAccordion.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaAccordionItem.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaAccordionItem.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaAccordionItem.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaAccordionItem.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaAlert.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaAlert.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaAlert.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaAlert.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaAnimatedCounter.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaAnimatedCounter.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaAvatar.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaAvatar.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaAvatar.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaAvatar.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaAvatarGroup.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaAvatarGroup.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaBackgroundLayer.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaBackgroundLayer.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaBadge.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaBreadcrumb.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaBreadcrumb.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaBreadcrumb.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaBusyOverlay.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaBusyOverlay.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaBusyOverlay.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaBusyOverlay.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaCalendar.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaCalendar.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaCalendar.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaColorBarCanvas.Render(Avalonia.Media.DrawingContext! context) -> void
+override Vela.Avalonia.Controls.VelaColorPicker.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaColorPicker.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaColorPicker.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaColorPicker.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaColorSpectrumCanvas.Render(Avalonia.Media.DrawingContext! context) -> void
+override Vela.Avalonia.Controls.VelaComboBox.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaComboBox.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaComboBox.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaCommandPalette.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaCommandPalette.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaCommandPalette.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaCopyButton.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaCopyButton.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaCopyButton.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaDatePicker.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDatePicker.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaDialogHost.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDialogHost.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDialogHost.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDockBar.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDockBar.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDockBar.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDockBar.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaDrawerHost.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDrawerHost.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDropdownButton.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDropdownButton.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDropdownButton.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaElasticSlider.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaElasticSlider.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaElasticSlider.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaElasticSlider.OnKeyDown(Avalonia.Input.KeyEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaEmptyState.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaEmptyState.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaEmptyState.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaFloatingBar.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaFloatingBar.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaFloatingBar.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaMenuBar.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaMenuBar.OnKeyDown(Avalonia.Input.KeyEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaMenuBar.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaMenuBarItem.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaMenuBarItem.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaMetricCard.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaNavItem.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaNavItem.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaNavItem.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaNavSectionHeader.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaNavigationView.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaNavigationView.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaNavigationView.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaNavigationView.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaPageSwitchMetrics.GetHashCode() -> int
+override Vela.Avalonia.Controls.VelaPagination.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaPagination.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaPagination.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaPopover.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaPopover.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaPopover.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaPopupSurface.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaPopupSurface.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaProgress.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaProgress.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaProgress.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaProgress.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaResizablePanels.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaResizablePanels.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaRulerSlider.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaRulerSlider.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaRulerSlider.OnKeyDown(Avalonia.Input.KeyEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaRulerSlider.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaRulerTape.Render(Avalonia.Media.DrawingContext! context) -> void
+override Vela.Avalonia.Controls.VelaScrubInput.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaScrubInput.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaScrubInput.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaSegmentedControl.CreateContainerForItemOverride(object? item, int index, object? recycleKey) -> Avalonia.Controls.Control!
+override Vela.Avalonia.Controls.VelaSegmentedControl.NeedsContainerOverride(object? item, int index, out object? recycleKey) -> bool
+override Vela.Avalonia.Controls.VelaSegmentedControl.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaSegmentedControl.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaSegmentedControl.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaSegmentedControl.OnKeyDown(Avalonia.Input.KeyEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaSegmentedControl.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaSegmentedItem.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaSettingsGroup.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaSettingsGroup.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaSettingsRow.ArrangeOverride(Avalonia.Size finalSize) -> Avalonia.Size
+override Vela.Avalonia.Controls.VelaSettingsRow.MeasureOverride(Avalonia.Size availableSize) -> Avalonia.Size
+override Vela.Avalonia.Controls.VelaSettingsRow.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaSettingsRow.OnPointerCaptureLost(Avalonia.Input.PointerCaptureLostEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaSettingsRow.OnPointerPressed(Avalonia.Input.PointerPressedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaSettingsRow.OnPointerReleased(Avalonia.Input.PointerReleasedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaSettingsRow.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaSkeleton.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaSkeleton.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaSkeleton.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaSpinnerRing.Render(Avalonia.Media.DrawingContext! context) -> void
+override Vela.Avalonia.Controls.VelaSplitButton.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaSplitButton.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaSplitButton.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaStatusBar.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaStatusBar.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaStatusBarItem.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaStepper.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaStepper.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaStepper.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaStepper.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaTagInput.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaTagInput.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaTagInput.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaTagInput.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaToolBar.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaToolBar.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaToolBarButton.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaToolBarToggleButton.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaWindow.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaWindow.OnClosed(System.EventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaWindow.OnPointerMoved(Avalonia.Input.PointerEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaWindow.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Motion.SpringSpec.GetHashCode() -> int
+override Vela.Avalonia.Motion.VelaBrushTransition.OnPropertyChanged(Avalonia.AvaloniaPropertyChangedEventArgs! change) -> void
+override Vela.Avalonia.Primitives.VelaCheckMark.Render(Avalonia.Media.DrawingContext! context) -> void
+override Vela.Avalonia.Primitives.VelaLensRequest.Equals(object? obj) -> bool
+override Vela.Avalonia.Primitives.VelaLensRequest.GetHashCode() -> int
+override Vela.Avalonia.Primitives.VelaLensRequest.ToString() -> string!
+override Vela.Avalonia.Primitives.VelaProgressiveBlurRequest.Equals(object? obj) -> bool
+override Vela.Avalonia.Primitives.VelaProgressiveBlurRequest.GetHashCode() -> int
+override Vela.Avalonia.Primitives.VelaProgressiveBlurRequest.ToString() -> string!
+override Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.Equals(object? obj) -> bool
+override Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.GetHashCode() -> int
+override Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.ToString() -> string!
+override Vela.Avalonia.Primitives.VelaSurfaceRequest.Equals(object? obj) -> bool
+override Vela.Avalonia.Primitives.VelaSurfaceRequest.GetHashCode() -> int
+override Vela.Avalonia.Primitives.VelaSurfaceRequest.ToString() -> string!
+override Vela.Avalonia.Tokens.VelaAccentPalette.GetHashCode() -> int
+static Vela.Avalonia.Controls.VelaBackdropCacheHelper.ApplyBlur(Avalonia.Controls.Border? target, bool enabled, double radius) -> void
+static Vela.Avalonia.Controls.VelaBackdropCacheHelper.Release(Avalonia.Controls.Border? target) -> void
+static Vela.Avalonia.Controls.VelaBackdropCacheHelper.ResumeSubtree(Avalonia.Visual? root) -> void
+static Vela.Avalonia.Controls.VelaBackdropCacheHelper.SuspendSubtree(Avalonia.Visual? root) -> void
+static Vela.Avalonia.Controls.VelaContextMenu.GetMenu(Avalonia.Controls.Control! control) -> Vela.Avalonia.Controls.VelaContextMenu?
+static Vela.Avalonia.Controls.VelaContextMenu.SetMenu(Avalonia.Controls.Control! control, Vela.Avalonia.Controls.VelaContextMenu? value) -> void
+static Vela.Avalonia.Controls.VelaDialogHost.Find(Avalonia.Visual! visual) -> Vela.Avalonia.Controls.VelaDialogHost?
+static Vela.Avalonia.Controls.VelaPageSwitchMetrics.operator !=(Vela.Avalonia.Controls.VelaPageSwitchMetrics left, Vela.Avalonia.Controls.VelaPageSwitchMetrics right) -> bool
+static Vela.Avalonia.Controls.VelaPageSwitchMetrics.operator ==(Vela.Avalonia.Controls.VelaPageSwitchMetrics left, Vela.Avalonia.Controls.VelaPageSwitchMetrics right) -> bool
+static Vela.Avalonia.Controls.VelaPopupSurface.ComputeShadowCompensatedOffsets(Avalonia.Controls.PlacementMode placement, Avalonia.Thickness shadowMargin, double horizontalOffset, double verticalOffset) -> (double HorizontalOffset, double VerticalOffset)
+static Vela.Avalonia.Controls.VelaResourceBinding.Bind(Avalonia.AvaloniaObject! target, Avalonia.AvaloniaProperty! property, string! resourceKey) -> System.IDisposable!
+static Vela.Avalonia.Controls.VelaResourceBinding.Create(string! resourceKey) -> Avalonia.Markup.Xaml.MarkupExtensions.DynamicResourceExtension!
+static Vela.Avalonia.Controls.VelaWindow.AttachWindowsSnapLayout(Avalonia.Controls.Window! window, Avalonia.Controls.Button! maximizeButton) -> System.IDisposable!
+static Vela.Avalonia.Motion.SpringSpec.FromVisualDuration(double visualDurationSeconds, double bounce = 0, double restDelta = 0.001, double? restSpeed = null) -> Vela.Avalonia.Motion.SpringSpec
+static Vela.Avalonia.Motion.SpringSpec.operator !=(Vela.Avalonia.Motion.SpringSpec left, Vela.Avalonia.Motion.SpringSpec right) -> bool
+static Vela.Avalonia.Motion.SpringSpec.operator ==(Vela.Avalonia.Motion.SpringSpec left, Vela.Avalonia.Motion.SpringSpec right) -> bool
+static Vela.Avalonia.Motion.VelaAppLifecycle.BackgroundSuspendedChanged -> System.EventHandler?
+static Vela.Avalonia.Motion.VelaAppLifecycle.IsBackgroundSuspended.get -> bool
+static Vela.Avalonia.Motion.VelaAppLifecycle.SetBackgroundSuspended(bool suspended) -> void
+static Vela.Avalonia.Motion.VelaMotion.GetComboBoxChevronEnabled(Avalonia.Controls.ComboBox! element) -> bool
+static Vela.Avalonia.Motion.VelaMotion.GetIsReducedMotion(Avalonia.StyledElement! element) -> bool
+static Vela.Avalonia.Motion.VelaMotion.GetPressScaleEnabled(Avalonia.Controls.Control! element) -> bool
+static Vela.Avalonia.Motion.VelaMotion.GetRotateAngle(Avalonia.Visual! element) -> double
+static Vela.Avalonia.Motion.VelaMotion.GetSelectionRingEnabled(Avalonia.Controls.ListBox! element) -> bool
+static Vela.Avalonia.Motion.VelaMotion.GetSwitchThumbEnabled(Avalonia.Controls.ToggleSwitch! element) -> bool
+static Vela.Avalonia.Motion.VelaMotion.GetTabGlideEnabled(Avalonia.Controls.TabControl! element) -> bool
+static Vela.Avalonia.Motion.VelaMotion.IsReducedMotionEffective(Avalonia.StyledElement? element) -> bool
+static Vela.Avalonia.Motion.VelaMotion.SetComboBoxChevronEnabled(Avalonia.Controls.ComboBox! element, bool value) -> void
+static Vela.Avalonia.Motion.VelaMotion.SetIsReducedMotion(Avalonia.StyledElement! element, bool value) -> void
+static Vela.Avalonia.Motion.VelaMotion.SetPressScaleEnabled(Avalonia.Controls.Control! element, bool value) -> void
+static Vela.Avalonia.Motion.VelaMotion.SetRotateAngle(Avalonia.Visual! element, double value) -> void
+static Vela.Avalonia.Motion.VelaMotion.SetSelectionRingEnabled(Avalonia.Controls.ListBox! element, bool value) -> void
+static Vela.Avalonia.Motion.VelaMotion.SetSwitchThumbEnabled(Avalonia.Controls.ToggleSwitch! element, bool value) -> void
+static Vela.Avalonia.Motion.VelaMotion.SetTabGlideEnabled(Avalonia.Controls.TabControl! element, bool value) -> void
+static Vela.Avalonia.Motion.VelaMotionOptions.EnableBrushTransitions.get -> bool
+static Vela.Avalonia.Motion.VelaMotionOptions.EnableBrushTransitions.set -> void
+static Vela.Avalonia.Motion.VelaMotionOptions.EnableBrushTransitionsChanged -> System.EventHandler?
+static Vela.Avalonia.Motion.VelaMotionOptions.ReducedMotion.get -> bool
+static Vela.Avalonia.Motion.VelaMotionOptions.ReducedMotion.set -> void
+static Vela.Avalonia.Motion.VelaMotionOptions.ReducedMotionChanged -> System.EventHandler?
+static Vela.Avalonia.Primitives.VelaAssist.GetBadge(Avalonia.Controls.Control! element) -> object?
+static Vela.Avalonia.Primitives.VelaAssist.GetDescription(Avalonia.Controls.Control! element) -> string?
+static Vela.Avalonia.Primitives.VelaAssist.GetErrorMessage(Avalonia.Controls.Control! element) -> string?
+static Vela.Avalonia.Primitives.VelaAssist.GetIcon(Avalonia.Controls.Control! element) -> Avalonia.Media.Geometry?
+static Vela.Avalonia.Primitives.VelaAssist.GetIsClearable(Avalonia.Controls.TextBox! element) -> bool
+static Vela.Avalonia.Primitives.VelaAssist.GetIsLoading(Avalonia.Controls.Button! element) -> bool
+static Vela.Avalonia.Primitives.VelaAssist.GetLabel(Avalonia.Controls.Control! element) -> string?
+static Vela.Avalonia.Primitives.VelaAssist.GetLeadingIcon(Avalonia.Controls.Control! element) -> Avalonia.Media.Geometry?
+static Vela.Avalonia.Primitives.VelaAssist.GetMeta(Avalonia.Controls.Control! element) -> string?
+static Vela.Avalonia.Primitives.VelaAssist.GetSize(Avalonia.Controls.Control! element) -> Vela.Avalonia.Tokens.VelaControlSize
+static Vela.Avalonia.Primitives.VelaAssist.GetVariant(Avalonia.Controls.Button! element) -> Vela.Avalonia.Tokens.VelaButtonVariant?
+static Vela.Avalonia.Primitives.VelaAssist.SetBadge(Avalonia.Controls.Control! element, object? value) -> void
+static Vela.Avalonia.Primitives.VelaAssist.SetDescription(Avalonia.Controls.Control! element, string? value) -> void
+static Vela.Avalonia.Primitives.VelaAssist.SetErrorMessage(Avalonia.Controls.Control! element, string? value) -> void
+static Vela.Avalonia.Primitives.VelaAssist.SetIcon(Avalonia.Controls.Control! element, Avalonia.Media.Geometry? value) -> void
+static Vela.Avalonia.Primitives.VelaAssist.SetIsClearable(Avalonia.Controls.TextBox! element, bool value) -> void
+static Vela.Avalonia.Primitives.VelaAssist.SetIsLoading(Avalonia.Controls.Button! element, bool value) -> void
+static Vela.Avalonia.Primitives.VelaAssist.SetLabel(Avalonia.Controls.Control! element, string? value) -> void
+static Vela.Avalonia.Primitives.VelaAssist.SetLeadingIcon(Avalonia.Controls.Control! element, Avalonia.Media.Geometry? value) -> void
+static Vela.Avalonia.Primitives.VelaAssist.SetMeta(Avalonia.Controls.Control! element, string? value) -> void
+static Vela.Avalonia.Primitives.VelaAssist.SetSize(Avalonia.Controls.Control! element, Vela.Avalonia.Tokens.VelaControlSize value) -> void
+static Vela.Avalonia.Primitives.VelaAssist.SetVariant(Avalonia.Controls.Button! element, Vela.Avalonia.Tokens.VelaButtonVariant? value) -> void
+static Vela.Avalonia.Primitives.VelaEffectiveVisibility.Subscribe(Avalonia.Visual! visual, System.Action<bool>! onChanged, out bool isEffectivelyVisible) -> System.IDisposable!
+static Vela.Avalonia.Primitives.VelaGlassInteractionState.For(Avalonia.Controls.TopLevel! topLevel) -> Vela.Avalonia.Primitives.VelaGlassInteractionState!
+static Vela.Avalonia.Primitives.VelaLensRequest.operator !=(Vela.Avalonia.Primitives.VelaLensRequest? left, Vela.Avalonia.Primitives.VelaLensRequest? right) -> bool
+static Vela.Avalonia.Primitives.VelaLensRequest.operator ==(Vela.Avalonia.Primitives.VelaLensRequest? left, Vela.Avalonia.Primitives.VelaLensRequest? right) -> bool
+static Vela.Avalonia.Primitives.VelaListAssist.GetDensity(Avalonia.Controls.ListBox! element) -> Vela.Avalonia.Tokens.VelaDataDensity
+static Vela.Avalonia.Primitives.VelaListAssist.GetEmptyContent(Avalonia.Controls.ListBox! element) -> object?
+static Vela.Avalonia.Primitives.VelaListAssist.GetFooter(Avalonia.Controls.ListBox! element) -> object?
+static Vela.Avalonia.Primitives.VelaListAssist.GetHeader(Avalonia.Controls.ListBox! element) -> object?
+static Vela.Avalonia.Primitives.VelaListAssist.GetIsEmpty(Avalonia.Controls.ListBox! element) -> bool
+static Vela.Avalonia.Primitives.VelaListAssist.GetShowCheckmarks(Avalonia.Controls.ListBox! element) -> bool
+static Vela.Avalonia.Primitives.VelaListAssist.GetShowDividers(Avalonia.Controls.ListBox! element) -> bool
+static Vela.Avalonia.Primitives.VelaListAssist.GetShowSelectionIndicator(Avalonia.Controls.ListBox! element) -> bool
+static Vela.Avalonia.Primitives.VelaListAssist.GetVariant(Avalonia.Controls.ListBox! element) -> Vela.Avalonia.Tokens.VelaListBoxVariant
+static Vela.Avalonia.Primitives.VelaListAssist.SetDensity(Avalonia.Controls.ListBox! element, Vela.Avalonia.Tokens.VelaDataDensity value) -> void
+static Vela.Avalonia.Primitives.VelaListAssist.SetEmptyContent(Avalonia.Controls.ListBox! element, object? value) -> void
+static Vela.Avalonia.Primitives.VelaListAssist.SetFooter(Avalonia.Controls.ListBox! element, object? value) -> void
+static Vela.Avalonia.Primitives.VelaListAssist.SetHeader(Avalonia.Controls.ListBox! element, object? value) -> void
+static Vela.Avalonia.Primitives.VelaListAssist.SetIsEmpty(Avalonia.Controls.ListBox! element, bool value) -> void
+static Vela.Avalonia.Primitives.VelaListAssist.SetShowCheckmarks(Avalonia.Controls.ListBox! element, bool value) -> void
+static Vela.Avalonia.Primitives.VelaListAssist.SetShowDividers(Avalonia.Controls.ListBox! element, bool value) -> void
+static Vela.Avalonia.Primitives.VelaListAssist.SetShowSelectionIndicator(Avalonia.Controls.ListBox! element, bool value) -> void
+static Vela.Avalonia.Primitives.VelaListAssist.SetVariant(Avalonia.Controls.ListBox! element, Vela.Avalonia.Tokens.VelaListBoxVariant value) -> void
+static Vela.Avalonia.Primitives.VelaProgressiveBlurRequest.operator !=(Vela.Avalonia.Primitives.VelaProgressiveBlurRequest? left, Vela.Avalonia.Primitives.VelaProgressiveBlurRequest? right) -> bool
+static Vela.Avalonia.Primitives.VelaProgressiveBlurRequest.operator ==(Vela.Avalonia.Primitives.VelaProgressiveBlurRequest? left, Vela.Avalonia.Primitives.VelaProgressiveBlurRequest? right) -> bool
+static Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.operator !=(Vela.Avalonia.Primitives.VelaShaderBackgroundRequest? left, Vela.Avalonia.Primitives.VelaShaderBackgroundRequest? right) -> bool
+static Vela.Avalonia.Primitives.VelaShaderBackgroundRequest.operator ==(Vela.Avalonia.Primitives.VelaShaderBackgroundRequest? left, Vela.Avalonia.Primitives.VelaShaderBackgroundRequest? right) -> bool
+static Vela.Avalonia.Primitives.VelaSurfaceRegistry.Clear() -> void
+static Vela.Avalonia.Primitives.VelaSurfaceRegistry.CreateLens(Vela.Avalonia.Primitives.VelaLensRequest! request) -> Avalonia.Controls.Control?
+static Vela.Avalonia.Primitives.VelaSurfaceRegistry.CreateProgressiveBlur(Vela.Avalonia.Primitives.VelaProgressiveBlurRequest! request) -> Avalonia.Controls.Control?
+static Vela.Avalonia.Primitives.VelaSurfaceRegistry.CreateShaderBackground(Vela.Avalonia.Primitives.VelaShaderBackgroundRequest! request) -> Avalonia.Controls.Control?
+static Vela.Avalonia.Primitives.VelaSurfaceRegistry.CreateSurfaceOrFallback(Vela.Avalonia.Primitives.VelaSurfaceRequest! request, Avalonia.Controls.Control? content) -> Avalonia.Controls.Control!
+static Vela.Avalonia.Primitives.VelaSurfaceRegistry.HasProvider.get -> bool
+static Vela.Avalonia.Primitives.VelaSurfaceRegistry.Register(Vela.Avalonia.Primitives.IVelaSurfaceProvider! provider) -> void
+static Vela.Avalonia.Primitives.VelaSurfaceRegistry.TryCreateSurface(Vela.Avalonia.Primitives.VelaSurfaceRequest! request, Avalonia.Controls.Control? content, out Avalonia.Controls.Control? surface) -> bool
+static Vela.Avalonia.Primitives.VelaSurfaceRegistry.Unregister(Vela.Avalonia.Primitives.IVelaSurfaceProvider! provider) -> void
+static Vela.Avalonia.Primitives.VelaSurfaceRequest.operator !=(Vela.Avalonia.Primitives.VelaSurfaceRequest? left, Vela.Avalonia.Primitives.VelaSurfaceRequest? right) -> bool
+static Vela.Avalonia.Primitives.VelaSurfaceRequest.operator ==(Vela.Avalonia.Primitives.VelaSurfaceRequest? left, Vela.Avalonia.Primitives.VelaSurfaceRequest? right) -> bool
+static Vela.Avalonia.Primitives.VelaTopLevelSuspension.For(Avalonia.Controls.TopLevel! topLevel) -> Vela.Avalonia.Primitives.VelaTopLevelSuspension!
+static Vela.Avalonia.Primitives.VelaTopLevelSuspension.Subscribe(Avalonia.Visual! visual, System.Action<bool>! onChanged, out bool isSuspended) -> System.IDisposable?
+static Vela.Avalonia.Tokens.VelaAccentPalette.operator !=(Vela.Avalonia.Tokens.VelaAccentPalette left, Vela.Avalonia.Tokens.VelaAccentPalette right) -> bool
+static Vela.Avalonia.Tokens.VelaAccentPalette.operator ==(Vela.Avalonia.Tokens.VelaAccentPalette left, Vela.Avalonia.Tokens.VelaAccentPalette right) -> bool
+static Vela.Avalonia.Tokens.VelaAccentPalettes.Get(Vela.Avalonia.Tokens.VelaAccent accent, bool isDark) -> Vela.Avalonia.Tokens.VelaAccentPalette
+static Vela.Avalonia.VelaTheme.AccentChanged -> System.EventHandler<Vela.Avalonia.Tokens.VelaAccent>?
+static Vela.Avalonia.VelaTheme.SurfaceProfileChanged -> System.EventHandler<Vela.Avalonia.Tokens.VelaSurfaceProfile>?
+static readonly Vela.Avalonia.Controls.VelaAccordion.AllowMultipleProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaAccordionItem.HeaderPaddingProperty -> Avalonia.StyledProperty<Avalonia.Thickness>!
+static readonly Vela.Avalonia.Controls.VelaAccordionItem.IsExpandedProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaAlert.ActionContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaAlert.DescriptionProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaAlert.IsDismissibleProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaAlert.TitleProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaAlert.ToneProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaAlertTone>!
+static readonly Vela.Avalonia.Controls.VelaAnimatedCounter.DecimalsProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaAnimatedCounter.PrefixProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaAnimatedCounter.SuffixProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaAnimatedCounter.ValueProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaAvatar.ComputedInitialsProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaAvatar!, string!>!
+static readonly Vela.Avalonia.Controls.VelaAvatar.DisplayNameProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaAvatar.InitialsProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaAvatar.SizeProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaAvatarSize>!
+static readonly Vela.Avalonia.Controls.VelaAvatar.SourceProperty -> Avalonia.StyledProperty<Avalonia.Media.IImage?>!
+static readonly Vela.Avalonia.Controls.VelaAvatar.StatusProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaAvatarStatus>!
+static readonly Vela.Avalonia.Controls.VelaAvatar.ToneProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaAvatarTone>!
+static readonly Vela.Avalonia.Controls.VelaAvatarGroup.MaxVisibleProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaAvatarGroup.OverlapProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaAvatarGroup.SizeProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaAvatarSize>!
+static readonly Vela.Avalonia.Controls.VelaBackgroundLayer.BlurRadiusProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaBackgroundLayer.ContentOpacityProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaBackgroundLayer.ImageSourceProperty -> Avalonia.StyledProperty<Avalonia.Media.IImage?>!
+static readonly Vela.Avalonia.Controls.VelaBackgroundLayer.OverlayBrushProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaBackgroundLayer.OverlayOpacityProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaBackgroundLayer.StretchProperty -> Avalonia.StyledProperty<Avalonia.Media.Stretch>!
+static readonly Vela.Avalonia.Controls.VelaBadge.IsOutlineProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaBadge.IsPillProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaBadge.ShowDotProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaBadge.SizeProperty -> Avalonia.StyledProperty<Vela.Avalonia.Tokens.VelaControlSize>!
+static readonly Vela.Avalonia.Controls.VelaBadge.ToneProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaBadgeTone>!
+static readonly Vela.Avalonia.Controls.VelaBreadcrumbItem.CommandParameterProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaBreadcrumbItem.CommandProperty -> Avalonia.StyledProperty<System.Windows.Input.ICommand?>!
+static readonly Vela.Avalonia.Controls.VelaBreadcrumbItem.IconProperty -> Avalonia.StyledProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Controls.VelaBreadcrumbItem.LabelProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaBusyOverlay.BlurRadiusProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaBusyOverlay.ContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaBusyOverlay.IsBusyProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaBusyOverlay.MessageProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaBusyOverlay.UseBackdropBlurProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaCalendar.DisplayMonthProperty -> Avalonia.StyledProperty<System.DateTime>!
+static readonly Vela.Avalonia.Controls.VelaCalendar.SelectedDateProperty -> Avalonia.StyledProperty<System.DateTime?>!
+static readonly Vela.Avalonia.Controls.VelaCollapsePanel.IsExpandedProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaColorPicker.ContrastBackgroundProperty -> Avalonia.StyledProperty<Avalonia.Media.Color?>!
+static readonly Vela.Avalonia.Controls.VelaColorPicker.ContrastGradeProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaColorPicker!, string!>!
+static readonly Vela.Avalonia.Controls.VelaColorPicker.ContrastRatioTextProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaColorPicker!, string!>!
+static readonly Vela.Avalonia.Controls.VelaColorPicker.FormatLabelProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaColorPicker!, string!>!
+static readonly Vela.Avalonia.Controls.VelaColorPicker.FormatProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaColorFormat>!
+static readonly Vela.Avalonia.Controls.VelaColorPicker.HexTextProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaColorPicker!, string!>!
+static readonly Vela.Avalonia.Controls.VelaColorPicker.IsInlineProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaColorPicker.IsOpenProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaColorPicker.LabelProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaColorPicker.PreviewBrushProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaColorPicker!, Avalonia.Media.IBrush!>!
+static readonly Vela.Avalonia.Controls.VelaColorPicker.SelectedColorProperty -> Avalonia.StyledProperty<Avalonia.Media.Color>!
+static readonly Vela.Avalonia.Controls.VelaColorPicker.ShowAlphaProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaColorPicker.ShowContrastProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaComboBox.DescriptionProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaComboBox.DisplaySelectorProperty -> Avalonia.StyledProperty<System.Func<object!, string!>?>!
+static readonly Vela.Avalonia.Controls.VelaComboBox.EmptyTextProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaComboBox.IsDropDownOpenProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaComboBox.ItemsSourceProperty -> Avalonia.StyledProperty<System.Collections.IEnumerable?>!
+static readonly Vela.Avalonia.Controls.VelaComboBox.LabelProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaComboBox.PlaceholderTextProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaComboBox.SelectedItemProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.ClearSearchOnOpenProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.CloseOnEscapeProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.CloseOnScrimClickProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.EmptyTextProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.EnableGlobalShortcutProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.FooterContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.HeaderContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.IsOpenProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.PanelCornerRadiusProperty -> Avalonia.StyledProperty<Avalonia.CornerRadius>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.PanelMarginProperty -> Avalonia.StyledProperty<Avalonia.Thickness>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.PanelMaxHeightProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.PanelWidthProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.PlaceholderTextProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.ResultsContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.SearchCommandProperty -> Avalonia.StyledProperty<System.Windows.Input.ICommand?>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.SearchRightContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.SearchTextProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.ShowClearButtonProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.ShowEscBadgeProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaCommandPalette.UseLiquidGlassProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaContextMenu.HorizontalOffsetProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaContextMenu.IsOpenProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaContextMenu!, bool>!
+static readonly Vela.Avalonia.Controls.VelaContextMenu.MenuMaxHeightProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaContextMenu.MenuMinWidthProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaContextMenu.MenuProperty -> Avalonia.AttachedProperty<Vela.Avalonia.Controls.VelaContextMenu?>!
+static readonly Vela.Avalonia.Controls.VelaContextMenu.PlacementProperty -> Avalonia.StyledProperty<Avalonia.Controls.PlacementMode>!
+static readonly Vela.Avalonia.Controls.VelaContextMenu.VerticalOffsetProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaCopyButton.CopiedLabelProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaCopyButton.CopyTextProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaCopyButton.DisplayLabelProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaCopyButton!, string!>!
+static readonly Vela.Avalonia.Controls.VelaCopyButton.IconOnlyProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaCopyButton.IsCopiedProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaCopyButton!, bool>!
+static readonly Vela.Avalonia.Controls.VelaCopyButton.LabelProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaCopyButton.ResetDelayMsProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaCopyButton.VariantProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaCopyButtonVariant>!
+static readonly Vela.Avalonia.Controls.VelaDatePicker.DateFormatProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaDatePicker.DisplayTextProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaDatePicker!, string!>!
+static readonly Vela.Avalonia.Controls.VelaDatePicker.IsDropDownOpenProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDatePicker.LabelProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaDatePicker.PlaceholderTextProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaDatePicker.SelectedDateProperty -> Avalonia.StyledProperty<System.DateTime?>!
+static readonly Vela.Avalonia.Controls.VelaDialogHost.DefaultMaterialProperty -> Avalonia.StyledProperty<Vela.Avalonia.Tokens.VelaSurfaceMaterial>!
+static readonly Vela.Avalonia.Controls.VelaDialogHost.DefaultStyleProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaDialogStyle>!
+static readonly Vela.Avalonia.Controls.VelaDockBar.DockHeightProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaDockBar.DockWidthProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaDockBar.ExpandedSearchWidthProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaDockBar.IsSearchExpandedProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDockBar.MaterialProperty -> Avalonia.StyledProperty<Vela.Avalonia.Tokens.VelaSurfaceMaterial>!
+static readonly Vela.Avalonia.Controls.VelaDockBar.OrientationProperty -> Avalonia.StyledProperty<Avalonia.Layout.Orientation>!
+static readonly Vela.Avalonia.Controls.VelaDockBar.SearchModeProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaDockSearchMode>!
+static readonly Vela.Avalonia.Controls.VelaDockBar.SearchPlaceholderProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaDockBar.SearchTextProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaDockBar.SelectedIndexProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaDockBar.SelectedItemProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaDockItem?>!
+static readonly Vela.Avalonia.Controls.VelaDockBar.ShowSearchProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDockBar.ShowShadowProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDockItem.BadgeProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaDockItem.HeaderProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaDockItem.IconProperty -> Avalonia.StyledProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Controls.VelaDockItem.IsEnabledProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDockItem.TagProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaDockItem.ToolTipProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaDropdownButton.ContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaDropdownButton.IsOpenProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDropdownButton.LeadingIconProperty -> Avalonia.StyledProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Controls.VelaDropdownButton.MenuMinWidthProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaElasticSlider.AnimateProgrammaticChangesProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaElasticSlider.FormattedValueProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaElasticSlider!, string!>!
+static readonly Vela.Avalonia.Controls.VelaElasticSlider.LabelProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaElasticSlider.MarksProperty -> Avalonia.StyledProperty<System.Collections.Generic.IReadOnlyList<double>?>!
+static readonly Vela.Avalonia.Controls.VelaElasticSlider.MaximumProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaElasticSlider.MinimumProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaElasticSlider.ShowValueProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaElasticSlider.StepProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaElasticSlider.ValueProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaElasticSlider.ValueSuffixProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaEmptyState.ActionContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaEmptyState.DescriptionProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaEmptyState.IconProperty -> Avalonia.StyledProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Controls.VelaEmptyState.TitleProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaFloatingBar.GlassBlurRadiusProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaFloatingBar.UseLiquidGlassProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaFloatingBarItem.CommandProperty -> Avalonia.StyledProperty<System.Windows.Input.ICommand?>!
+static readonly Vela.Avalonia.Controls.VelaFloatingBarItem.IconProperty -> Avalonia.StyledProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Controls.VelaFloatingBarItem.IsActiveProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaFloatingBarItem.IsSeparatorProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaFloatingBarItem.IsToggleProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaFloatingBarItem.LabelProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaFloatingBarItem.ToolTipTextProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaMenuBar.IsCompactProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaMenuBar.SurfaceMaterialProperty -> Avalonia.StyledProperty<Vela.Avalonia.Tokens.VelaSurfaceMaterial>!
+static readonly Vela.Avalonia.Controls.VelaMenuBarItem.HeaderProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaMenuBarItem.IsCompactProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaMenuBarItem.IsOpenProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaMenuBarItem.MinMenuWidthProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaMenuBarItem.SurfaceMaterialProperty -> Avalonia.StyledProperty<Vela.Avalonia.Tokens.VelaSurfaceMaterial>!
+static readonly Vela.Avalonia.Controls.VelaMenuItem.CommandParameterProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaMenuItem.CommandProperty -> Avalonia.StyledProperty<System.Windows.Input.ICommand?>!
+static readonly Vela.Avalonia.Controls.VelaMenuItem.HeaderProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaMenuItem.IconProperty -> Avalonia.StyledProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Controls.VelaMenuItem.IsCheckedProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaMenuItem.IsDestructiveProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaMenuItem.IsEnabledProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaMenuItem.IsSeparatorProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaMenuItem.IsVisibleProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaMenuItem.ShortcutProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaMetricCard.CaptionProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaMetricCard.DecimalsProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaMetricCard.DeltaProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaMetricCard.DeltaToneProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaBadgeTone>!
+static readonly Vela.Avalonia.Controls.VelaMetricCard.IconProperty -> Avalonia.StyledProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Controls.VelaMetricCard.LabelProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaMetricCard.PrefixProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaMetricCard.SuffixProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaMetricCard.ValueProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaNavItem.BadgeProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaNavItem.CategoryProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaNavItem.EffectiveExpandedProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaNavItem!, bool>!
+static readonly Vela.Avalonia.Controls.VelaNavItem.HasChildrenProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaNavItem!, bool>!
+static readonly Vela.Avalonia.Controls.VelaNavItem.HeaderProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaNavItem.IconProperty -> Avalonia.StyledProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Controls.VelaNavItem.IsExpandedProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaNavItem.IsSelectedProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaNavItem.LabelOpacityProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaNavItem!, double>!
+static readonly Vela.Avalonia.Controls.VelaNavItem.PageContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaNavItem.PageFactoryProperty -> Avalonia.StyledProperty<System.Func<object?>?>!
+static readonly Vela.Avalonia.Controls.VelaNavSectionHeader.DividerOpacityProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaNavSectionHeader!, double>!
+static readonly Vela.Avalonia.Controls.VelaNavSectionHeader.HeaderProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaNavSectionHeader.LabelOpacityProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaNavSectionHeader!, double>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.BackgroundContentOpacityProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.BackgroundContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.BottomBarBackgroundProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.BottomBarCenterContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.BottomBarContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.BottomBarHeightProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.BottomBarLeftContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.BottomBarPaddingProperty -> Avalonia.StyledProperty<Avalonia.Thickness>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.BottomBarRightContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.BrandTitleProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.CompactFooterProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.CompactHeaderProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.CompactPaneLengthProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.ContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.DisplayModeProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaNavigationDisplayMode>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.EffectiveBottomBarVisibleProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaNavigationView!, bool>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.FooterProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.FrostedBlurRadiusProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.HeaderProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.IsBottomBarVisibleProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.IsPaneOpenProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.IsPaneToggleVisibleProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.IsSearchVisibleProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.MaxCachedPagesProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.OpenPaneLengthProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.PageCacheModeProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaPageCacheMode>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.PageFactoryProperty -> Avalonia.StyledProperty<System.Func<object!, object?>?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.PageTemplateProperty -> Avalonia.StyledProperty<Avalonia.Controls.Templates.IDataTemplate?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.PageTransitionModeProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaPageTransitionMode>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.PaneVariantProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaNavigationPaneVariant>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.SearchTextProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.SelectedIndexProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.SelectedItemProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaNavItem?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.ShowBottomBarDividerProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.ShowTopBarBreadcrumbProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.ShowTopBarDividerProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.ShowTopBarProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.TopBarBackgroundProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.TopBarCenterContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.TopBarContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.TopBarCustomContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.TopBarHeightProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaNavigationView.TopBarLeftContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaPageDeck.MaxCachedPagesProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaPageDeck.PageCacheModeProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaPageCacheMode>!
+static readonly Vela.Avalonia.Controls.VelaPageDeck.PageTemplateProperty -> Avalonia.StyledProperty<Avalonia.Controls.Templates.IDataTemplate?>!
+static readonly Vela.Avalonia.Controls.VelaPageDeck.TransitionModeProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaPageTransitionMode>!
+static readonly Vela.Avalonia.Controls.VelaPagination.CurrentPageProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaPagination.MaxVisiblePagesProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaPagination.TotalPagesProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaPopover.HorizontalOffsetProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaPopover.IsOpenProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaPopover.PlacementProperty -> Avalonia.StyledProperty<Avalonia.Controls.PlacementMode>!
+static readonly Vela.Avalonia.Controls.VelaPopover.PopoverContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaPopover.VerticalOffsetProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaPopupSurface.DefaultShadowMargin -> Avalonia.Thickness
+static readonly Vela.Avalonia.Controls.VelaPopupSurface.EnterOffsetXProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaPopupSurface.EnterOffsetYProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaProgress.DisplayPercentProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaProgress!, string!>!
+static readonly Vela.Avalonia.Controls.VelaProgress.IsIndeterminateProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaProgress.LabelProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaProgress.MaximumProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaProgress.MinimumProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaProgress.ShowValueProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaProgress.ValueProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaResizablePane.ContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaResizablePane.DefaultShareProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaResizablePane.HeaderProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaResizablePane.IsCollapsedProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaResizablePane.IsCollapsibleProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaResizablePane.MaxSizeProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaResizablePane.MinSizeProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaResizablePanels.OrientationProperty -> Avalonia.StyledProperty<Avalonia.Layout.Orientation>!
+static readonly Vela.Avalonia.Controls.VelaRulerSlider.FormatStringProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaRulerSlider.FormattedValueProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaRulerSlider!, string!>!
+static readonly Vela.Avalonia.Controls.VelaRulerSlider.LabelProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaRulerSlider.MajorEveryProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaRulerSlider.MaximumProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaRulerSlider.MinimumProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaRulerSlider.StepProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaRulerSlider.TickSpacingProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaRulerSlider.UnitProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaRulerSlider.ValueProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaScrubInput.HandleTextProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Controls.VelaScrubInput.LabelProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaScrubInput.MaximumProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaScrubInput.MinimumProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaScrubInput.PixelsPerStepProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaScrubInput.StepProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaScrubInput.UnitProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaScrubInput.ValueProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaSettingsGroup.DescriptionProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaSettingsGroup.HeaderActionProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaSettingsGroup.HeaderProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaSettingsRow.CommandParameterProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaSettingsRow.CommandProperty -> Avalonia.StyledProperty<System.Windows.Input.ICommand?>!
+static readonly Vela.Avalonia.Controls.VelaSettingsRow.CompactBreakpointProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaSettingsRow.ContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaSettingsRow.DescriptionProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaSettingsRow.IconProperty -> Avalonia.StyledProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Controls.VelaSettingsRow.IsClickableProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaSettingsRow.ShowChevronProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaSettingsRow.TitleProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaSkeleton.IsCircleProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaSkeleton.IsLoadingProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaSpinnerRing.ForegroundProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaSpinnerRing.IsActiveProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaSpinnerRing.StrokeThicknessProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaSplitButton.CommandParameterProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaSplitButton.CommandProperty -> Avalonia.StyledProperty<System.Windows.Input.ICommand?>!
+static readonly Vela.Avalonia.Controls.VelaSplitButton.ContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaSplitButton.IsOpenProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaSplitButton.LeadingIconProperty -> Avalonia.StyledProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Controls.VelaSplitButton.MenuMinWidthProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaSplitButton.VariantProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaSplitButtonVariant>!
+static readonly Vela.Avalonia.Controls.VelaStatusBar.CenterContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaStatusBar.IsCompactProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaStatusBar.ShowTopBorderProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaStatusBarItem.IconProperty -> Avalonia.StyledProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Controls.VelaStatusBarItem.IsInteractiveProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaStatusBarItem.ShowIndicatorDotProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaStatusBarItem.TextProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaStatusBarItem.ToneProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaStatusTone>!
+static readonly Vela.Avalonia.Controls.VelaStepper.AllowStepNavigationProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaStepper.CurrentStepProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaStepper.OrientationProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaStepperOrientation>!
+static readonly Vela.Avalonia.Controls.VelaStepperItem.DescriptionProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaStepperItem.ErrorTextProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaStepperItem.IconProperty -> Avalonia.StyledProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Controls.VelaStepperItem.TitleProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaTagInput.DescriptionProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaTagInput.LabelProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaTagInput.MaxTagsProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaTagInput.PlaceholderTextProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaToastHost.MaxVisibleProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaToolBar.IsCompactProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaToolBar.ItemSpacingProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaToolBar.OrientationProperty -> Avalonia.StyledProperty<Avalonia.Layout.Orientation>!
+static readonly Vela.Avalonia.Controls.VelaToolBar.VariantProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaToolBarVariant>!
+static readonly Vela.Avalonia.Controls.VelaToolBarButton.IconProperty -> Avalonia.StyledProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Controls.VelaToolBarButton.IsCompactProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaToolBarButton.LabelProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaToolBarSeparator.OrientationProperty -> Avalonia.StyledProperty<Avalonia.Layout.Orientation>!
+static readonly Vela.Avalonia.Controls.VelaToolBarToggleButton.IconProperty -> Avalonia.StyledProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Controls.VelaToolBarToggleButton.IsCompactProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaToolBarToggleButton.LabelProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BackgroundAnimatedProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BackgroundContentOpacityProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BackgroundContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BackgroundForceSoftwareRenderingProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BackgroundIntensityProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BackgroundMaterialProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaWindowMaterial>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BackgroundPresetProperty -> Avalonia.StyledProperty<Vela.Avalonia.Tokens.VelaShaderBackgroundPreset>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BackgroundShaderCodeProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BackgroundShaderFileProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BackgroundSpeedProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BackgroundTransitionDurationProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BottomBarBackgroundProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BottomBarBorderBrushProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BottomBarCenterContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BottomBarContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BottomBarHeightProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BottomBarLeftContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BottomBarPaddingProperty -> Avalonia.StyledProperty<Avalonia.Thickness>!
+static readonly Vela.Avalonia.Controls.VelaWindow.BottomBarRightContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.CanFullScreenProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.CanPinProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.EffectiveBottomBarVisibleProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaWindow!, bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.EffectiveRootCornerRadiusProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaWindow!, Avalonia.CornerRadius>!
+static readonly Vela.Avalonia.Controls.VelaWindow.EffectiveTitleBarVisibleProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaWindow!, bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.EnableWindowsSnapLayoutProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.ExtendContentIntoTitleBarProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.HostsProperty -> Avalonia.StyledProperty<Avalonia.Controls.Controls!>!
+static readonly Vela.Avalonia.Controls.VelaWindow.IsBottomBarVisibleProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.IsShaderBackgroundActiveProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaWindow!, bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.IsTitleBarVisibleProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.MaxHeightScreenRatioProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaWindow.MaxWidthScreenRatioProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaWindow.PreviousVisibleWindowStateProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaWindow!, Avalonia.Controls.WindowState>!
+static readonly Vela.Avalonia.Controls.VelaWindow.RootCornerRadiusProperty -> Avalonia.StyledProperty<Avalonia.CornerRadius>!
+static readonly Vela.Avalonia.Controls.VelaWindow.ShowBottomBarDividerProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.ShowCustomCaptionButtonsProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaWindow!, bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.ShowDefaultTitleProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaWindow!, bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.ShowTitleBarBackgroundProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.ShowTitleBarDividerProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.ShowTitleProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.TitleBarAutoHideDelayProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaWindow.TitleBarAutoShowDelayProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaWindow.TitleBarBackgroundProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.TitleBarBorderBrushProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.TitleBarCenterContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.TitleBarContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.TitleBarHeightProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaWindow.TitleBarLeftContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.TitleBarPaddingProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaWindow!, Avalonia.Thickness>!
+static readonly Vela.Avalonia.Controls.VelaWindow.TitleBarRightContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.TitleBarVisibilityOnFullScreenProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaTitleBarVisibilityMode>!
+static readonly Vela.Avalonia.Controls.VelaWindow.TrayIconProperty -> Avalonia.StyledProperty<Vela.Avalonia.Primitives.IVelaWindowTrayAttachment?>!
+static readonly Vela.Avalonia.Controls.VelaWindow.UseCustomTitleBarProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaWindow.WindowChromeModeProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaWindowChromeMode>!
+static readonly Vela.Avalonia.Motion.VelaMotion.ComboBoxChevronEnabledProperty -> Avalonia.AttachedProperty<bool>!
+static readonly Vela.Avalonia.Motion.VelaMotion.IsReducedMotionProperty -> Avalonia.AttachedProperty<bool>!
+static readonly Vela.Avalonia.Motion.VelaMotion.PressScaleEnabledProperty -> Avalonia.AttachedProperty<bool>!
+static readonly Vela.Avalonia.Motion.VelaMotion.RotateAngleProperty -> Avalonia.AttachedProperty<double>!
+static readonly Vela.Avalonia.Motion.VelaMotion.SelectionRingEnabledProperty -> Avalonia.AttachedProperty<bool>!
+static readonly Vela.Avalonia.Motion.VelaMotion.SwitchThumbEnabledProperty -> Avalonia.AttachedProperty<bool>!
+static readonly Vela.Avalonia.Motion.VelaMotion.TabGlideEnabledProperty -> Avalonia.AttachedProperty<bool>!
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Durations.Considered -> System.TimeSpan
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Durations.Exit -> System.TimeSpan
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Durations.Fast -> System.TimeSpan
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Durations.Instant -> System.TimeSpan
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Durations.Standard -> System.TimeSpan
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Easings.Enter -> Avalonia.Animation.Easings.Easing!
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Easings.Exit -> Avalonia.Animation.Easings.Easing!
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Easings.InOut -> Avalonia.Animation.Easings.Easing!
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Easings.Standard -> Avalonia.Animation.Easings.Easing!
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Springs.ChartPop -> Vela.Avalonia.Motion.SpringSpec
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Springs.ChartReveal -> Vela.Avalonia.Motion.SpringSpec
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Springs.ChartSettle -> Vela.Avalonia.Motion.SpringSpec
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Springs.Gentle -> Vela.Avalonia.Motion.SpringSpec
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Springs.Morph -> Vela.Avalonia.Motion.SpringSpec
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Springs.Responsive -> Vela.Avalonia.Motion.SpringSpec
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Springs.Smooth -> Vela.Avalonia.Motion.SpringSpec
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Springs.SnapBack -> Vela.Avalonia.Motion.SpringSpec
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Springs.Snappy -> Vela.Avalonia.Motion.SpringSpec
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Springs.SwitchGlide -> Vela.Avalonia.Motion.SpringSpec
+static readonly Vela.Avalonia.Motion.VelaMotionTokens.Springs.TrailingBubble -> Vela.Avalonia.Motion.SpringSpec
+static readonly Vela.Avalonia.Primitives.VelaAssist.BadgeProperty -> Avalonia.AttachedProperty<object?>!
+static readonly Vela.Avalonia.Primitives.VelaAssist.DescriptionProperty -> Avalonia.AttachedProperty<string?>!
+static readonly Vela.Avalonia.Primitives.VelaAssist.ErrorMessageProperty -> Avalonia.AttachedProperty<string?>!
+static readonly Vela.Avalonia.Primitives.VelaAssist.IconProperty -> Avalonia.AttachedProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Primitives.VelaAssist.IsClearableProperty -> Avalonia.AttachedProperty<bool>!
+static readonly Vela.Avalonia.Primitives.VelaAssist.IsLoadingProperty -> Avalonia.AttachedProperty<bool>!
+static readonly Vela.Avalonia.Primitives.VelaAssist.LabelProperty -> Avalonia.AttachedProperty<string?>!
+static readonly Vela.Avalonia.Primitives.VelaAssist.LeadingIconProperty -> Avalonia.AttachedProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Primitives.VelaAssist.MetaProperty -> Avalonia.AttachedProperty<string?>!
+static readonly Vela.Avalonia.Primitives.VelaAssist.SizeProperty -> Avalonia.AttachedProperty<Vela.Avalonia.Tokens.VelaControlSize>!
+static readonly Vela.Avalonia.Primitives.VelaAssist.VariantProperty -> Avalonia.AttachedProperty<Vela.Avalonia.Tokens.VelaButtonVariant?>!
+static readonly Vela.Avalonia.Primitives.VelaCheckMark.DashMorphProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Primitives.VelaCheckMark.DrawProgressProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Primitives.VelaCheckMark.StateProperty -> Avalonia.StyledProperty<bool?>!
+static readonly Vela.Avalonia.Primitives.VelaCheckMark.StrokeProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Primitives.VelaListAssist.DensityProperty -> Avalonia.AttachedProperty<Vela.Avalonia.Tokens.VelaDataDensity>!
+static readonly Vela.Avalonia.Primitives.VelaListAssist.EmptyContentProperty -> Avalonia.AttachedProperty<object?>!
+static readonly Vela.Avalonia.Primitives.VelaListAssist.FooterProperty -> Avalonia.AttachedProperty<object?>!
+static readonly Vela.Avalonia.Primitives.VelaListAssist.HeaderProperty -> Avalonia.AttachedProperty<object?>!
+static readonly Vela.Avalonia.Primitives.VelaListAssist.IsEmptyProperty -> Avalonia.AttachedProperty<bool>!
+static readonly Vela.Avalonia.Primitives.VelaListAssist.ShowCheckmarksProperty -> Avalonia.AttachedProperty<bool>!
+static readonly Vela.Avalonia.Primitives.VelaListAssist.ShowDividersProperty -> Avalonia.AttachedProperty<bool>!
+static readonly Vela.Avalonia.Primitives.VelaListAssist.ShowSelectionIndicatorProperty -> Avalonia.AttachedProperty<bool>!
+static readonly Vela.Avalonia.Primitives.VelaListAssist.VariantProperty -> Avalonia.AttachedProperty<Vela.Avalonia.Tokens.VelaListBoxVariant>!
+static readonly Vela.Avalonia.VelaTheme.AccentProperty -> Avalonia.StyledProperty<Vela.Avalonia.Tokens.VelaAccent>!
+static readonly Vela.Avalonia.VelaTheme.SurfaceProfileProperty -> Avalonia.StyledProperty<Vela.Avalonia.Tokens.VelaSurfaceProfile>!
+~override Vela.Avalonia.Controls.VelaPageSwitchMetrics.Equals(object obj) -> bool
+~override Vela.Avalonia.Controls.VelaPageSwitchMetrics.ToString() -> string
+~override Vela.Avalonia.Motion.SpringSpec.Equals(object obj) -> bool
+~override Vela.Avalonia.Motion.SpringSpec.ToString() -> string
+~override Vela.Avalonia.Tokens.VelaAccentPalette.Equals(object obj) -> bool
+~override Vela.Avalonia.Tokens.VelaAccentPalette.ToString() -> string

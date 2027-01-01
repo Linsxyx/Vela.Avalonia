@@ -74,7 +74,8 @@
                       Theme="{DynamicResource VelaSplitSegmentButtonTheme}"
                       MinHeight="{TemplateBinding MinHeight}"
                       Width="34"
-                      Padding="0">
+                      Padding="0"
+                      AutomationProperties.Name="More actions">
                 <PathIcon x:Name="PART_Chevron"
                           Width="14"
                           Height="14"

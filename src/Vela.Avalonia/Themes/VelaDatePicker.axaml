@@ -21,7 +21,8 @@
                       Theme="{StaticResource VelaIconButtonTheme}"
                       Width="30"
                       Height="30"
-                      CornerRadius="999">
+                      CornerRadius="999"
+                      AutomationProperties.Name="Previous month">
                 <PathIcon Width="15" Height="15" Data="{StaticResource VelaIconChevronLeft}" Foreground="{DynamicResource VelaTextSecondaryBrush}" />
               </Button>
               <Button x:Name="PART_TodayButton"
@@ -35,7 +36,8 @@
                       Theme="{StaticResource VelaIconButtonTheme}"
                       Width="30"
                       Height="30"
-                      CornerRadius="999">
+                      CornerRadius="999"
+                      AutomationProperties.Name="Next month">
                 <PathIcon Width="15" Height="15" Data="{StaticResource VelaIconChevronRight}" Foreground="{DynamicResource VelaTextSecondaryBrush}" />
               </Button>
             </StackPanel>
@@ -126,7 +128,8 @@
                         Height="22"
                         CornerRadius="999"
                         Focusable="False"
-                        IsVisible="False">
+                        IsVisible="False"
+                        AutomationProperties.Name="Clear date">
                   <PathIcon Width="11" Height="11" Data="{StaticResource VelaIconClose}" Foreground="{DynamicResource VelaTextMutedBrush}" />
                 </Button>
               </Grid>

@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
@@ -11,6 +12,7 @@ namespace Vela.Avalonia.Controls;
 /// Supports wallpaper images, arbitrary custom visuals (such as <see cref="VelaShaderBackground"/>),
 /// optional GPU blur, and a theme-adaptive contrast scrim overlay so foreground typography stays crisp.
 /// </summary>
+[TemplatePart("PART_MediaHost", typeof(Panel))]
 public class VelaBackgroundLayer : ContentControl
 {
     public static readonly StyledProperty<IImage?> ImageSourceProperty =

@@ -24,6 +24,9 @@ public enum VelaCopyButtonVariant
 ///   smoothly resize to "Copied" and back without jarring jumps.
 /// </summary>
 [PseudoClasses(":copied", ":plain", ":icon-only")]
+[TemplatePart("PART_Button", typeof(Button))]
+[TemplatePart("PART_CheckIcon", typeof(PathIcon))]
+[TemplatePart("PART_CopyIcon", typeof(PathIcon))]
 public class VelaCopyButton : TemplatedControl
 {
     public static readonly StyledProperty<string?> CopyTextProperty =

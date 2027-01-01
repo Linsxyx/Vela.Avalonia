@@ -15,6 +15,7 @@ namespace Vela.Avalonia.Controls;
 /// Clean, macOS / Arc-inspired grouped settings card with optional section header,
 /// description, and automatic 1px hairline dividers between rows.
 /// </summary>
+[TemplatePart("PART_RowsHost", typeof(StackPanel))]
 public class VelaSettingsGroup : TemplatedControl
 {
     public static readonly StyledProperty<string?> HeaderProperty =

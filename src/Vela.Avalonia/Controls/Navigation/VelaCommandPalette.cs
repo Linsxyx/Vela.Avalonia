@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -531,6 +532,7 @@ public class VelaCommandPalette : ContentControl
         };
         if (this.TryFindResource("VelaIconButtonTheme", ActualThemeVariant, out var iconBtnObj) && iconBtnObj is ControlTheme iconBtnTheme)
             _clearButton.Theme = iconBtnTheme;
+        AutomationProperties.SetName(_clearButton, "Clear search");
         _clearButton.Click += (_, _) =>
         {
             SetSearchTextInternal(string.Empty, raiseEvent: true);

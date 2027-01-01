@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -61,6 +62,7 @@ public class VelaResizablePane : AvaloniaObject
 /// - Optional collapsible panes that snap smoothly closed with a clickable restore pill on the divider
 /// - Double-clicking any divider smoothly springs all panes back to their DefaultShare proportions
 /// </summary>
+[TemplatePart("PART_LayoutPanel", typeof(VelaResizableLayoutPanel))]
 public class VelaResizablePanels : TemplatedControl
 {
     public static readonly StyledProperty<Orientation> OrientationProperty =

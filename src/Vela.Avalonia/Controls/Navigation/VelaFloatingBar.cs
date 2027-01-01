@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -64,6 +65,10 @@ public class VelaFloatingBarItem : AvaloniaObject
 /// Separate soft buttons in a floating glass or surface tray with ONE shared highlight pill
 /// that glides and morphs cleanly between buttons as the pointer moves.
 /// </summary>
+[TemplatePart("PART_GlassHost", typeof(ContentControl))]
+[TemplatePart("PART_Highlight", typeof(Border))]
+[TemplatePart("PART_ItemsHost", typeof(StackPanel))]
+[TemplatePart("PART_Track", typeof(Grid))]
 public class VelaFloatingBar : TemplatedControl
 {
     public static readonly StyledProperty<bool> UseLiquidGlassProperty =

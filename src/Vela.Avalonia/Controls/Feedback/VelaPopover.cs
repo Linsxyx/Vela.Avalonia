@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
@@ -10,6 +11,9 @@ namespace Vela.Avalonia.Controls;
 /// Port of Arc UI's Popover: an anchored floating surface that opens with directional spring entrance
 /// relative to its trigger, with light-dismiss and programmatic IsOpen binding.
 /// </summary>
+[TemplatePart("PART_Popup", typeof(Popup))]
+[TemplatePart("PART_Surface", typeof(VelaPopupSurface))]
+[TemplatePart("PART_TriggerHost", typeof(Control))]
 public class VelaPopover : ContentControl
 {
     public static readonly StyledProperty<object?> PopoverContentProperty =

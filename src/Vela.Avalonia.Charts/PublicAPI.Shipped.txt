@@ -1,0 +1,223 @@
+#nullable enable
+Vela.Avalonia.Charts.VelaActivityHeatmap
+Vela.Avalonia.Charts.VelaActivityHeatmap.CellGap.get -> double
+Vela.Avalonia.Charts.VelaActivityHeatmap.CellGap.set -> void
+Vela.Avalonia.Charts.VelaActivityHeatmap.CellSize.get -> double
+Vela.Avalonia.Charts.VelaActivityHeatmap.CellSize.set -> void
+Vela.Avalonia.Charts.VelaActivityHeatmap.DayLabels.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Vela.Avalonia.Charts.VelaActivityHeatmap.DayLabels.set -> void
+Vela.Avalonia.Charts.VelaActivityHeatmap.Entries.get -> System.Collections.Generic.IReadOnlyList<Vela.Avalonia.Charts.VelaHeatmapEntry!>?
+Vela.Avalonia.Charts.VelaActivityHeatmap.Entries.set -> void
+Vela.Avalonia.Charts.VelaActivityHeatmap.FirstDayOfWeek.get -> System.DayOfWeek
+Vela.Avalonia.Charts.VelaActivityHeatmap.FirstDayOfWeek.set -> void
+Vela.Avalonia.Charts.VelaActivityHeatmap.HoverHintText.get -> string?
+Vela.Avalonia.Charts.VelaActivityHeatmap.HoverHintText.set -> void
+Vela.Avalonia.Charts.VelaActivityHeatmap.MonthLabelFormatter.get -> System.Func<System.DateTime, string!>?
+Vela.Avalonia.Charts.VelaActivityHeatmap.MonthLabelFormatter.set -> void
+Vela.Avalonia.Charts.VelaActivityHeatmap.TooltipFormatter.get -> System.Func<System.DateTime, int, string!>?
+Vela.Avalonia.Charts.VelaActivityHeatmap.TooltipFormatter.set -> void
+Vela.Avalonia.Charts.VelaActivityHeatmap.VelaActivityHeatmap() -> void
+Vela.Avalonia.Charts.VelaActivityHeatmap.Weeks.get -> int
+Vela.Avalonia.Charts.VelaActivityHeatmap.Weeks.set -> void
+Vela.Avalonia.Charts.VelaBarChart
+Vela.Avalonia.Charts.VelaBarChart.AxisLabelFormatter.get -> System.Func<double, string!>?
+Vela.Avalonia.Charts.VelaBarChart.AxisLabelFormatter.set -> void
+Vela.Avalonia.Charts.VelaBarChart.Data.get -> System.Collections.Generic.IReadOnlyList<Vela.Avalonia.Charts.VelaBarDatum!>?
+Vela.Avalonia.Charts.VelaBarChart.Data.set -> void
+Vela.Avalonia.Charts.VelaBarChart.LabelStride.get -> int
+Vela.Avalonia.Charts.VelaBarChart.LabelStride.set -> void
+Vela.Avalonia.Charts.VelaBarChart.ValueFormatter.get -> System.Func<double, string!>?
+Vela.Avalonia.Charts.VelaBarChart.ValueFormatter.set -> void
+Vela.Avalonia.Charts.VelaBarChart.ValuePrefix.get -> string!
+Vela.Avalonia.Charts.VelaBarChart.ValuePrefix.set -> void
+Vela.Avalonia.Charts.VelaBarChart.ValueSuffix.get -> string!
+Vela.Avalonia.Charts.VelaBarChart.ValueSuffix.set -> void
+Vela.Avalonia.Charts.VelaBarChart.VelaBarChart() -> void
+Vela.Avalonia.Charts.VelaBarDatum
+Vela.Avalonia.Charts.VelaBarDatum.<Clone>$() -> Vela.Avalonia.Charts.VelaBarDatum!
+Vela.Avalonia.Charts.VelaBarDatum.Color.get -> Avalonia.Media.Color?
+Vela.Avalonia.Charts.VelaBarDatum.Color.init -> void
+Vela.Avalonia.Charts.VelaBarDatum.Deconstruct(out string! Label, out double Value, out Avalonia.Media.Color? Color) -> void
+Vela.Avalonia.Charts.VelaBarDatum.Equals(Vela.Avalonia.Charts.VelaBarDatum? other) -> bool
+Vela.Avalonia.Charts.VelaBarDatum.Label.get -> string!
+Vela.Avalonia.Charts.VelaBarDatum.Label.init -> void
+Vela.Avalonia.Charts.VelaBarDatum.Value.get -> double
+Vela.Avalonia.Charts.VelaBarDatum.Value.init -> void
+Vela.Avalonia.Charts.VelaBarDatum.VelaBarDatum(string! Label, double Value, Avalonia.Media.Color? Color = null) -> void
+Vela.Avalonia.Charts.VelaDonutChart
+Vela.Avalonia.Charts.VelaDonutChart.Data.get -> System.Collections.Generic.IReadOnlyList<Vela.Avalonia.Charts.VelaDonutDatum!>?
+Vela.Avalonia.Charts.VelaDonutChart.Data.set -> void
+Vela.Avalonia.Charts.VelaDonutChart.RingSize.get -> double
+Vela.Avalonia.Charts.VelaDonutChart.RingSize.set -> void
+Vela.Avalonia.Charts.VelaDonutChart.ShowLegend.get -> bool
+Vela.Avalonia.Charts.VelaDonutChart.ShowLegend.set -> void
+Vela.Avalonia.Charts.VelaDonutChart.Thickness.get -> double
+Vela.Avalonia.Charts.VelaDonutChart.Thickness.set -> void
+Vela.Avalonia.Charts.VelaDonutChart.TotalLabel.get -> string!
+Vela.Avalonia.Charts.VelaDonutChart.TotalLabel.set -> void
+Vela.Avalonia.Charts.VelaDonutChart.Unit.get -> string!
+Vela.Avalonia.Charts.VelaDonutChart.Unit.set -> void
+Vela.Avalonia.Charts.VelaDonutChart.VelaDonutChart() -> void
+Vela.Avalonia.Charts.VelaDonutDatum
+Vela.Avalonia.Charts.VelaDonutDatum.<Clone>$() -> Vela.Avalonia.Charts.VelaDonutDatum!
+Vela.Avalonia.Charts.VelaDonutDatum.Color.get -> Avalonia.Media.Color?
+Vela.Avalonia.Charts.VelaDonutDatum.Color.init -> void
+Vela.Avalonia.Charts.VelaDonutDatum.Deconstruct(out string! Key, out string! Label, out double Value, out Avalonia.Media.Color? Color) -> void
+Vela.Avalonia.Charts.VelaDonutDatum.Equals(Vela.Avalonia.Charts.VelaDonutDatum? other) -> bool
+Vela.Avalonia.Charts.VelaDonutDatum.Key.get -> string!
+Vela.Avalonia.Charts.VelaDonutDatum.Key.init -> void
+Vela.Avalonia.Charts.VelaDonutDatum.Label.get -> string!
+Vela.Avalonia.Charts.VelaDonutDatum.Label.init -> void
+Vela.Avalonia.Charts.VelaDonutDatum.Value.get -> double
+Vela.Avalonia.Charts.VelaDonutDatum.Value.init -> void
+Vela.Avalonia.Charts.VelaDonutDatum.VelaDonutDatum(string! Key, string! Label, double Value, Avalonia.Media.Color? Color = null) -> void
+Vela.Avalonia.Charts.VelaGauge
+Vela.Avalonia.Charts.VelaGauge.Label.get -> string!
+Vela.Avalonia.Charts.VelaGauge.Label.set -> void
+Vela.Avalonia.Charts.VelaGauge.Maximum.get -> double
+Vela.Avalonia.Charts.VelaGauge.Maximum.set -> void
+Vela.Avalonia.Charts.VelaGauge.Minimum.get -> double
+Vela.Avalonia.Charts.VelaGauge.Minimum.set -> void
+Vela.Avalonia.Charts.VelaGauge.StrokeThickness.get -> double
+Vela.Avalonia.Charts.VelaGauge.StrokeThickness.set -> void
+Vela.Avalonia.Charts.VelaGauge.Unit.get -> string!
+Vela.Avalonia.Charts.VelaGauge.Unit.set -> void
+Vela.Avalonia.Charts.VelaGauge.UseSemanticThresholds.get -> bool
+Vela.Avalonia.Charts.VelaGauge.UseSemanticThresholds.set -> void
+Vela.Avalonia.Charts.VelaGauge.Value.get -> double
+Vela.Avalonia.Charts.VelaGauge.Value.set -> void
+Vela.Avalonia.Charts.VelaGauge.VelaGauge() -> void
+Vela.Avalonia.Charts.VelaHeatmapEntry
+Vela.Avalonia.Charts.VelaHeatmapEntry.<Clone>$() -> Vela.Avalonia.Charts.VelaHeatmapEntry!
+Vela.Avalonia.Charts.VelaHeatmapEntry.Count.get -> int
+Vela.Avalonia.Charts.VelaHeatmapEntry.Count.init -> void
+Vela.Avalonia.Charts.VelaHeatmapEntry.Date.get -> System.DateTime
+Vela.Avalonia.Charts.VelaHeatmapEntry.Date.init -> void
+Vela.Avalonia.Charts.VelaHeatmapEntry.Deconstruct(out System.DateTime Date, out int Count) -> void
+Vela.Avalonia.Charts.VelaHeatmapEntry.Equals(Vela.Avalonia.Charts.VelaHeatmapEntry? other) -> bool
+Vela.Avalonia.Charts.VelaHeatmapEntry.VelaHeatmapEntry(System.DateTime Date, int Count) -> void
+Vela.Avalonia.Charts.VelaLineChart
+Vela.Avalonia.Charts.VelaLineChart.Labels.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Vela.Avalonia.Charts.VelaLineChart.Labels.set -> void
+Vela.Avalonia.Charts.VelaLineChart.Series.get -> System.Collections.Generic.IReadOnlyList<Vela.Avalonia.Charts.VelaLineSeries!>?
+Vela.Avalonia.Charts.VelaLineChart.Series.set -> void
+Vela.Avalonia.Charts.VelaLineChart.ShowAreaFill.get -> bool
+Vela.Avalonia.Charts.VelaLineChart.ShowAreaFill.set -> void
+Vela.Avalonia.Charts.VelaLineChart.ShowLegend.get -> bool
+Vela.Avalonia.Charts.VelaLineChart.ShowLegend.set -> void
+Vela.Avalonia.Charts.VelaLineChart.ValuePrefix.get -> string!
+Vela.Avalonia.Charts.VelaLineChart.ValuePrefix.set -> void
+Vela.Avalonia.Charts.VelaLineChart.ValueSuffix.get -> string!
+Vela.Avalonia.Charts.VelaLineChart.ValueSuffix.set -> void
+Vela.Avalonia.Charts.VelaLineChart.VelaLineChart() -> void
+Vela.Avalonia.Charts.VelaLineSeries
+Vela.Avalonia.Charts.VelaLineSeries.<Clone>$() -> Vela.Avalonia.Charts.VelaLineSeries!
+Vela.Avalonia.Charts.VelaLineSeries.Color.get -> Avalonia.Media.Color?
+Vela.Avalonia.Charts.VelaLineSeries.Color.init -> void
+Vela.Avalonia.Charts.VelaLineSeries.Deconstruct(out string! Key, out string! Label, out System.Collections.Generic.IReadOnlyList<double>! Values, out Avalonia.Media.Color? Color) -> void
+Vela.Avalonia.Charts.VelaLineSeries.Equals(Vela.Avalonia.Charts.VelaLineSeries? other) -> bool
+Vela.Avalonia.Charts.VelaLineSeries.Key.get -> string!
+Vela.Avalonia.Charts.VelaLineSeries.Key.init -> void
+Vela.Avalonia.Charts.VelaLineSeries.Label.get -> string!
+Vela.Avalonia.Charts.VelaLineSeries.Label.init -> void
+Vela.Avalonia.Charts.VelaLineSeries.Values.get -> System.Collections.Generic.IReadOnlyList<double>!
+Vela.Avalonia.Charts.VelaLineSeries.Values.init -> void
+Vela.Avalonia.Charts.VelaLineSeries.VelaLineSeries(string! Key, string! Label, System.Collections.Generic.IReadOnlyList<double>! Values, Avalonia.Media.Color? Color = null) -> void
+Vela.Avalonia.Charts.VelaSparkline
+Vela.Avalonia.Charts.VelaSparkline.ShowArea.get -> bool
+Vela.Avalonia.Charts.VelaSparkline.ShowArea.set -> void
+Vela.Avalonia.Charts.VelaSparkline.ShowEndDot.get -> bool
+Vela.Avalonia.Charts.VelaSparkline.ShowEndDot.set -> void
+Vela.Avalonia.Charts.VelaSparkline.StrokeColor.get -> Avalonia.Media.Color?
+Vela.Avalonia.Charts.VelaSparkline.StrokeColor.set -> void
+Vela.Avalonia.Charts.VelaSparkline.Values.get -> System.Collections.Generic.IReadOnlyList<double>?
+Vela.Avalonia.Charts.VelaSparkline.Values.set -> void
+Vela.Avalonia.Charts.VelaSparkline.VelaSparkline() -> void
+override Vela.Avalonia.Charts.VelaActivityHeatmap.MeasureOverride(Avalonia.Size availableSize) -> Avalonia.Size
+override Vela.Avalonia.Charts.VelaActivityHeatmap.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaActivityHeatmap.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaActivityHeatmap.OnPointerExited(Avalonia.Input.PointerEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaActivityHeatmap.OnPointerMoved(Avalonia.Input.PointerEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaActivityHeatmap.Render(Avalonia.Media.DrawingContext! context) -> void
+override Vela.Avalonia.Charts.VelaBarChart.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaBarChart.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaBarChart.OnPointerExited(Avalonia.Input.PointerEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaBarChart.OnPointerMoved(Avalonia.Input.PointerEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaBarChart.Render(Avalonia.Media.DrawingContext! context) -> void
+override Vela.Avalonia.Charts.VelaBarDatum.Equals(object? obj) -> bool
+override Vela.Avalonia.Charts.VelaBarDatum.GetHashCode() -> int
+override Vela.Avalonia.Charts.VelaBarDatum.ToString() -> string!
+override Vela.Avalonia.Charts.VelaDonutChart.MeasureOverride(Avalonia.Size availableSize) -> Avalonia.Size
+override Vela.Avalonia.Charts.VelaDonutChart.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaDonutChart.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaDonutChart.OnPointerExited(Avalonia.Input.PointerEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaDonutChart.OnPointerMoved(Avalonia.Input.PointerEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaDonutChart.OnPointerPressed(Avalonia.Input.PointerPressedEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaDonutChart.Render(Avalonia.Media.DrawingContext! context) -> void
+override Vela.Avalonia.Charts.VelaDonutDatum.Equals(object? obj) -> bool
+override Vela.Avalonia.Charts.VelaDonutDatum.GetHashCode() -> int
+override Vela.Avalonia.Charts.VelaDonutDatum.ToString() -> string!
+override Vela.Avalonia.Charts.VelaGauge.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaGauge.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaGauge.Render(Avalonia.Media.DrawingContext! context) -> void
+override Vela.Avalonia.Charts.VelaHeatmapEntry.Equals(object? obj) -> bool
+override Vela.Avalonia.Charts.VelaHeatmapEntry.GetHashCode() -> int
+override Vela.Avalonia.Charts.VelaHeatmapEntry.ToString() -> string!
+override Vela.Avalonia.Charts.VelaLineChart.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaLineChart.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaLineChart.OnPointerExited(Avalonia.Input.PointerEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaLineChart.OnPointerMoved(Avalonia.Input.PointerEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaLineChart.OnPointerPressed(Avalonia.Input.PointerPressedEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaLineChart.Render(Avalonia.Media.DrawingContext! context) -> void
+override Vela.Avalonia.Charts.VelaLineSeries.Equals(object? obj) -> bool
+override Vela.Avalonia.Charts.VelaLineSeries.GetHashCode() -> int
+override Vela.Avalonia.Charts.VelaLineSeries.ToString() -> string!
+override Vela.Avalonia.Charts.VelaSparkline.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaSparkline.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Charts.VelaSparkline.Render(Avalonia.Media.DrawingContext! context) -> void
+static Vela.Avalonia.Charts.VelaBarDatum.operator !=(Vela.Avalonia.Charts.VelaBarDatum? left, Vela.Avalonia.Charts.VelaBarDatum? right) -> bool
+static Vela.Avalonia.Charts.VelaBarDatum.operator ==(Vela.Avalonia.Charts.VelaBarDatum? left, Vela.Avalonia.Charts.VelaBarDatum? right) -> bool
+static Vela.Avalonia.Charts.VelaDonutDatum.operator !=(Vela.Avalonia.Charts.VelaDonutDatum? left, Vela.Avalonia.Charts.VelaDonutDatum? right) -> bool
+static Vela.Avalonia.Charts.VelaDonutDatum.operator ==(Vela.Avalonia.Charts.VelaDonutDatum? left, Vela.Avalonia.Charts.VelaDonutDatum? right) -> bool
+static Vela.Avalonia.Charts.VelaHeatmapEntry.operator !=(Vela.Avalonia.Charts.VelaHeatmapEntry? left, Vela.Avalonia.Charts.VelaHeatmapEntry? right) -> bool
+static Vela.Avalonia.Charts.VelaHeatmapEntry.operator ==(Vela.Avalonia.Charts.VelaHeatmapEntry? left, Vela.Avalonia.Charts.VelaHeatmapEntry? right) -> bool
+static Vela.Avalonia.Charts.VelaLineSeries.operator !=(Vela.Avalonia.Charts.VelaLineSeries? left, Vela.Avalonia.Charts.VelaLineSeries? right) -> bool
+static Vela.Avalonia.Charts.VelaLineSeries.operator ==(Vela.Avalonia.Charts.VelaLineSeries? left, Vela.Avalonia.Charts.VelaLineSeries? right) -> bool
+static readonly Vela.Avalonia.Charts.VelaActivityHeatmap.CellGapProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Charts.VelaActivityHeatmap.CellSizeProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Charts.VelaActivityHeatmap.DayLabelsProperty -> Avalonia.StyledProperty<System.Collections.Generic.IReadOnlyList<string!>?>!
+static readonly Vela.Avalonia.Charts.VelaActivityHeatmap.EntriesProperty -> Avalonia.StyledProperty<System.Collections.Generic.IReadOnlyList<Vela.Avalonia.Charts.VelaHeatmapEntry!>?>!
+static readonly Vela.Avalonia.Charts.VelaActivityHeatmap.FirstDayOfWeekProperty -> Avalonia.StyledProperty<System.DayOfWeek>!
+static readonly Vela.Avalonia.Charts.VelaActivityHeatmap.HoverHintTextProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Charts.VelaActivityHeatmap.MonthLabelFormatterProperty -> Avalonia.StyledProperty<System.Func<System.DateTime, string!>?>!
+static readonly Vela.Avalonia.Charts.VelaActivityHeatmap.TooltipFormatterProperty -> Avalonia.StyledProperty<System.Func<System.DateTime, int, string!>?>!
+static readonly Vela.Avalonia.Charts.VelaActivityHeatmap.WeeksProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Charts.VelaBarChart.AxisLabelFormatterProperty -> Avalonia.StyledProperty<System.Func<double, string!>?>!
+static readonly Vela.Avalonia.Charts.VelaBarChart.DataProperty -> Avalonia.StyledProperty<System.Collections.Generic.IReadOnlyList<Vela.Avalonia.Charts.VelaBarDatum!>?>!
+static readonly Vela.Avalonia.Charts.VelaBarChart.LabelStrideProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Charts.VelaBarChart.ValueFormatterProperty -> Avalonia.StyledProperty<System.Func<double, string!>?>!
+static readonly Vela.Avalonia.Charts.VelaBarChart.ValuePrefixProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Charts.VelaBarChart.ValueSuffixProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Charts.VelaDonutChart.DataProperty -> Avalonia.StyledProperty<System.Collections.Generic.IReadOnlyList<Vela.Avalonia.Charts.VelaDonutDatum!>?>!
+static readonly Vela.Avalonia.Charts.VelaDonutChart.RingSizeProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Charts.VelaDonutChart.ShowLegendProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Charts.VelaDonutChart.ThicknessProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Charts.VelaDonutChart.TotalLabelProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Charts.VelaDonutChart.UnitProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Charts.VelaGauge.LabelProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Charts.VelaGauge.MaximumProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Charts.VelaGauge.MinimumProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Charts.VelaGauge.StrokeThicknessProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Charts.VelaGauge.UnitProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Charts.VelaGauge.UseSemanticThresholdsProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Charts.VelaGauge.ValueProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Charts.VelaLineChart.LabelsProperty -> Avalonia.StyledProperty<System.Collections.Generic.IReadOnlyList<string!>?>!
+static readonly Vela.Avalonia.Charts.VelaLineChart.SeriesProperty -> Avalonia.StyledProperty<System.Collections.Generic.IReadOnlyList<Vela.Avalonia.Charts.VelaLineSeries!>?>!
+static readonly Vela.Avalonia.Charts.VelaLineChart.ShowAreaFillProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Charts.VelaLineChart.ShowLegendProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Charts.VelaLineChart.ValuePrefixProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Charts.VelaLineChart.ValueSuffixProperty -> Avalonia.StyledProperty<string!>!
+static readonly Vela.Avalonia.Charts.VelaSparkline.ShowAreaProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Charts.VelaSparkline.ShowEndDotProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Charts.VelaSparkline.StrokeColorProperty -> Avalonia.StyledProperty<Avalonia.Media.Color?>!
+static readonly Vela.Avalonia.Charts.VelaSparkline.ValuesProperty -> Avalonia.StyledProperty<System.Collections.Generic.IReadOnlyList<double>?>!

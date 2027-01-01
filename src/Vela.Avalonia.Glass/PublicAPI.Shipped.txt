@@ -1,0 +1,224 @@
+#nullable enable
+Vela.Avalonia.Controls.VelaGlassCard
+Vela.Avalonia.Controls.VelaGlassCard.BlurBackground.get -> bool
+Vela.Avalonia.Controls.VelaGlassCard.BlurBackground.set -> void
+Vela.Avalonia.Controls.VelaGlassCard.BlurRadius.get -> double
+Vela.Avalonia.Controls.VelaGlassCard.BlurRadius.set -> void
+Vela.Avalonia.Controls.VelaGlassCard.CardShadow.get -> Avalonia.Media.BoxShadows
+Vela.Avalonia.Controls.VelaGlassCard.CardShadow.set -> void
+Vela.Avalonia.Controls.VelaGlassCard.RimThickness.get -> Avalonia.Thickness
+Vela.Avalonia.Controls.VelaGlassCard.RimThickness.set -> void
+Vela.Avalonia.Controls.VelaGlassCard.TintLevel.get -> Vela.Avalonia.Tokens.VelaGlassTintLevel
+Vela.Avalonia.Controls.VelaGlassCard.TintLevel.set -> void
+Vela.Avalonia.Controls.VelaGlassCard.VelaGlassCard() -> void
+Vela.Avalonia.Controls.VelaGlassMenu
+Vela.Avalonia.Controls.VelaGlassMenu.ActiveSubmenuParent.get -> Vela.Avalonia.Controls.VelaMenuItem?
+Vela.Avalonia.Controls.VelaGlassMenu.BlurBackground.get -> bool
+Vela.Avalonia.Controls.VelaGlassMenu.BlurBackground.set -> void
+Vela.Avalonia.Controls.VelaGlassMenu.BlurRadius.get -> double
+Vela.Avalonia.Controls.VelaGlassMenu.BlurRadius.set -> void
+Vela.Avalonia.Controls.VelaGlassMenu.Close() -> void
+Vela.Avalonia.Controls.VelaGlassMenu.CloseOnItemClick.get -> bool
+Vela.Avalonia.Controls.VelaGlassMenu.CloseOnItemClick.set -> void
+Vela.Avalonia.Controls.VelaGlassMenu.Closed -> System.EventHandler?
+Vela.Avalonia.Controls.VelaGlassMenu.IsInSubmenu.get -> bool
+Vela.Avalonia.Controls.VelaGlassMenu.IsOpen.get -> bool
+Vela.Avalonia.Controls.VelaGlassMenu.IsOpen.set -> void
+Vela.Avalonia.Controls.VelaGlassMenu.ItemInvoked -> System.EventHandler<Vela.Avalonia.Controls.VelaMenuItem!>?
+Vela.Avalonia.Controls.VelaGlassMenu.Items.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaMenuItem!>!
+Vela.Avalonia.Controls.VelaGlassMenu.MenuCornerRadius.get -> double
+Vela.Avalonia.Controls.VelaGlassMenu.MenuCornerRadius.set -> void
+Vela.Avalonia.Controls.VelaGlassMenu.MenuShadow.get -> Avalonia.Media.BoxShadows
+Vela.Avalonia.Controls.VelaGlassMenu.MenuShadow.set -> void
+Vela.Avalonia.Controls.VelaGlassMenu.MenuWidth.get -> double
+Vela.Avalonia.Controls.VelaGlassMenu.MenuWidth.set -> void
+Vela.Avalonia.Controls.VelaGlassMenu.NavigateBack() -> bool
+Vela.Avalonia.Controls.VelaGlassMenu.NavigateInto(Vela.Avalonia.Controls.VelaMenuItem! submenuParent) -> void
+Vela.Avalonia.Controls.VelaGlassMenu.Open() -> void
+Vela.Avalonia.Controls.VelaGlassMenu.Opened -> System.EventHandler?
+Vela.Avalonia.Controls.VelaGlassMenu.RimThickness.get -> Avalonia.Thickness
+Vela.Avalonia.Controls.VelaGlassMenu.RimThickness.set -> void
+Vela.Avalonia.Controls.VelaGlassMenu.TintLevel.get -> Vela.Avalonia.Tokens.VelaGlassTintLevel
+Vela.Avalonia.Controls.VelaGlassMenu.TintLevel.set -> void
+Vela.Avalonia.Controls.VelaGlassMenu.Toggle() -> void
+Vela.Avalonia.Controls.VelaGlassMenu.TriggerIcon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaGlassMenu.TriggerIcon.set -> void
+Vela.Avalonia.Controls.VelaGlassMenu.TriggerLabel.get -> string?
+Vela.Avalonia.Controls.VelaGlassMenu.TriggerLabel.set -> void
+Vela.Avalonia.Controls.VelaGlassMenu.TriggerSize.get -> double
+Vela.Avalonia.Controls.VelaGlassMenu.TriggerSize.set -> void
+Vela.Avalonia.Controls.VelaGlassMenu.VelaGlassMenu() -> void
+Vela.Avalonia.Controls.VelaGlassRimBorder
+Vela.Avalonia.Controls.VelaGlassRimBorder.RimEndColor.get -> Avalonia.Media.Color
+Vela.Avalonia.Controls.VelaGlassRimBorder.RimEndColor.set -> void
+Vela.Avalonia.Controls.VelaGlassRimBorder.RimMidColor.get -> Avalonia.Media.Color
+Vela.Avalonia.Controls.VelaGlassRimBorder.RimMidColor.set -> void
+Vela.Avalonia.Controls.VelaGlassRimBorder.RimStartColor.get -> Avalonia.Media.Color
+Vela.Avalonia.Controls.VelaGlassRimBorder.RimStartColor.set -> void
+Vela.Avalonia.Controls.VelaGlassRimBorder.VelaGlassRimBorder() -> void
+Vela.Avalonia.Controls.VelaGlassSurfaceProvider
+Vela.Avalonia.Controls.VelaGlassSurfaceProvider.CanCreateSurface(Vela.Avalonia.Tokens.VelaSurfaceMaterial material) -> bool
+Vela.Avalonia.Controls.VelaGlassSurfaceProvider.CreateLens(Vela.Avalonia.Primitives.VelaLensRequest! request) -> Avalonia.Controls.Control!
+Vela.Avalonia.Controls.VelaGlassSurfaceProvider.CreateProgressiveBlur(Vela.Avalonia.Primitives.VelaProgressiveBlurRequest! request) -> Avalonia.Controls.Control!
+Vela.Avalonia.Controls.VelaGlassSurfaceProvider.CreateShaderBackground(Vela.Avalonia.Primitives.VelaShaderBackgroundRequest! request) -> Avalonia.Controls.Control!
+Vela.Avalonia.Controls.VelaGlassSurfaceProvider.CreateSurface(Vela.Avalonia.Primitives.VelaSurfaceRequest! request, Avalonia.Controls.Control? content) -> Avalonia.Controls.Control?
+Vela.Avalonia.Controls.VelaLiquidGlass
+Vela.Avalonia.Controls.VelaLiquidGlass.BevelWidth.get -> double
+Vela.Avalonia.Controls.VelaLiquidGlass.BevelWidth.set -> void
+Vela.Avalonia.Controls.VelaLiquidGlass.BlurRadius.get -> double
+Vela.Avalonia.Controls.VelaLiquidGlass.BlurRadius.set -> void
+Vela.Avalonia.Controls.VelaLiquidGlass.Dispersion.get -> double
+Vela.Avalonia.Controls.VelaLiquidGlass.Dispersion.set -> void
+Vela.Avalonia.Controls.VelaLiquidGlass.EnableRefraction.get -> bool
+Vela.Avalonia.Controls.VelaLiquidGlass.EnableRefraction.set -> void
+Vela.Avalonia.Controls.VelaLiquidGlass.GlassShadow.get -> Avalonia.Media.BoxShadows
+Vela.Avalonia.Controls.VelaLiquidGlass.GlassShadow.set -> void
+Vela.Avalonia.Controls.VelaLiquidGlass.GlassTint.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaLiquidGlass.GlassTint.set -> void
+Vela.Avalonia.Controls.VelaLiquidGlass.Refraction.get -> double
+Vela.Avalonia.Controls.VelaLiquidGlass.Refraction.set -> void
+Vela.Avalonia.Controls.VelaLiquidGlass.Specular.get -> double
+Vela.Avalonia.Controls.VelaLiquidGlass.Specular.set -> void
+Vela.Avalonia.Controls.VelaLiquidGlass.VelaLiquidGlass() -> void
+Vela.Avalonia.Controls.VelaLiquidGlassLens
+Vela.Avalonia.Controls.VelaLiquidGlassLens.BevelWidth.get -> double
+Vela.Avalonia.Controls.VelaLiquidGlassLens.BevelWidth.set -> void
+Vela.Avalonia.Controls.VelaLiquidGlassLens.CornerRadius.get -> Avalonia.CornerRadius
+Vela.Avalonia.Controls.VelaLiquidGlassLens.CornerRadius.set -> void
+Vela.Avalonia.Controls.VelaLiquidGlassLens.Dispersion.get -> double
+Vela.Avalonia.Controls.VelaLiquidGlassLens.Dispersion.set -> void
+Vela.Avalonia.Controls.VelaLiquidGlassLens.EnableRefraction.get -> bool
+Vela.Avalonia.Controls.VelaLiquidGlassLens.EnableRefraction.set -> void
+Vela.Avalonia.Controls.VelaLiquidGlassLens.Refraction.get -> double
+Vela.Avalonia.Controls.VelaLiquidGlassLens.Refraction.set -> void
+Vela.Avalonia.Controls.VelaLiquidGlassLens.Specular.get -> double
+Vela.Avalonia.Controls.VelaLiquidGlassLens.Specular.set -> void
+Vela.Avalonia.Controls.VelaLiquidGlassLens.VelaLiquidGlassLens() -> void
+Vela.Avalonia.Controls.VelaProgressiveBlur
+Vela.Avalonia.Controls.VelaProgressiveBlur.BlurRadius.get -> double
+Vela.Avalonia.Controls.VelaProgressiveBlur.BlurRadius.set -> void
+Vela.Avalonia.Controls.VelaProgressiveBlur.Edge.get -> Vela.Avalonia.Primitives.VelaProgressiveBlurEdge
+Vela.Avalonia.Controls.VelaProgressiveBlur.Edge.set -> void
+Vela.Avalonia.Controls.VelaProgressiveBlur.FeatherStart.get -> double
+Vela.Avalonia.Controls.VelaProgressiveBlur.FeatherStart.set -> void
+Vela.Avalonia.Controls.VelaProgressiveBlur.TintBrush.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaProgressiveBlur.TintBrush.set -> void
+Vela.Avalonia.Controls.VelaProgressiveBlur.VelaProgressiveBlur() -> void
+Vela.Avalonia.Controls.VelaShaderBackground
+Vela.Avalonia.Controls.VelaShaderBackground.CornerRadius.get -> Avalonia.CornerRadius
+Vela.Avalonia.Controls.VelaShaderBackground.CornerRadius.set -> void
+Vela.Avalonia.Controls.VelaShaderBackground.ForceSoftwareRendering.get -> bool
+Vela.Avalonia.Controls.VelaShaderBackground.ForceSoftwareRendering.set -> void
+Vela.Avalonia.Controls.VelaShaderBackground.Intensity.get -> double
+Vela.Avalonia.Controls.VelaShaderBackground.Intensity.set -> void
+Vela.Avalonia.Controls.VelaShaderBackground.IsAnimated.get -> bool
+Vela.Avalonia.Controls.VelaShaderBackground.IsAnimated.set -> void
+Vela.Avalonia.Controls.VelaShaderBackground.MaxFrameRate.get -> double
+Vela.Avalonia.Controls.VelaShaderBackground.MaxFrameRate.set -> void
+Vela.Avalonia.Controls.VelaShaderBackground.PauseWhenWindowInactive.get -> bool
+Vela.Avalonia.Controls.VelaShaderBackground.PauseWhenWindowInactive.set -> void
+Vela.Avalonia.Controls.VelaShaderBackground.Preset.get -> Vela.Avalonia.Tokens.VelaShaderBackgroundPreset
+Vela.Avalonia.Controls.VelaShaderBackground.Preset.set -> void
+Vela.Avalonia.Controls.VelaShaderBackground.PrimaryColor.get -> Avalonia.Media.Color?
+Vela.Avalonia.Controls.VelaShaderBackground.PrimaryColor.set -> void
+Vela.Avalonia.Controls.VelaShaderBackground.SecondaryColor.get -> Avalonia.Media.Color?
+Vela.Avalonia.Controls.VelaShaderBackground.SecondaryColor.set -> void
+Vela.Avalonia.Controls.VelaShaderBackground.ShaderCode.get -> string?
+Vela.Avalonia.Controls.VelaShaderBackground.ShaderCode.set -> void
+Vela.Avalonia.Controls.VelaShaderBackground.ShaderFile.get -> string?
+Vela.Avalonia.Controls.VelaShaderBackground.ShaderFile.set -> void
+Vela.Avalonia.Controls.VelaShaderBackground.Speed.get -> double
+Vela.Avalonia.Controls.VelaShaderBackground.Speed.set -> void
+Vela.Avalonia.Controls.VelaShaderBackground.TertiaryColor.get -> Avalonia.Media.Color?
+Vela.Avalonia.Controls.VelaShaderBackground.TertiaryColor.set -> void
+Vela.Avalonia.Controls.VelaShaderBackground.TransitionDuration.get -> double
+Vela.Avalonia.Controls.VelaShaderBackground.TransitionDuration.set -> void
+Vela.Avalonia.Controls.VelaShaderBackground.VelaShaderBackground() -> void
+Vela.Avalonia.Controls.VelaShaderCompilationException
+Vela.Avalonia.Controls.VelaShaderCompilationException.VelaShaderCompilationException(string! message) -> void
+Vela.Avalonia.Controls.VelaShaderEffect
+Vela.Avalonia.Controls.VelaShaderEffect.Effect.get -> SkiaSharp.SKRuntimeEffect!
+Vela.Avalonia.Controls.VelaShaderEffect.RawSource.get -> string!
+Vela.Avalonia.Glass.VelaGlassTheme
+Vela.Avalonia.Glass.VelaGlassTheme.VelaGlassTheme(System.IServiceProvider? sp = null) -> void
+override Vela.Avalonia.Controls.VelaGlassCard.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaGlassCard.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaGlassCard.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaGlassCard.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaGlassMenu.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaGlassMenu.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaGlassMenu.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaGlassMenu.OnKeyDown(Avalonia.Input.KeyEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaGlassMenu.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaLiquidGlass.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaLiquidGlass.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaLiquidGlass.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaLiquidGlass.OnPropertyChanged(Avalonia.AvaloniaPropertyChangedEventArgs! change) -> void
+override Vela.Avalonia.Controls.VelaLiquidGlass.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaLiquidGlassLens.Render(Avalonia.Media.DrawingContext! context) -> void
+override Vela.Avalonia.Controls.VelaProgressiveBlur.Render(Avalonia.Media.DrawingContext! context) -> void
+override Vela.Avalonia.Controls.VelaShaderBackground.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaShaderBackground.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaShaderBackground.OnPropertyChanged(Avalonia.AvaloniaPropertyChangedEventArgs! change) -> void
+override Vela.Avalonia.Controls.VelaShaderEffect.Equals(object? obj) -> bool
+override Vela.Avalonia.Controls.VelaShaderEffect.GetHashCode() -> int
+override Vela.Avalonia.Controls.VelaShaderEffect.ToString() -> string!
+static Vela.Avalonia.Controls.VelaGlassSurfaceProvider.EnsureRegistered() -> void
+static Vela.Avalonia.Controls.VelaGlassSurfaceProvider.Instance.get -> Vela.Avalonia.Controls.VelaGlassSurfaceProvider!
+static Vela.Avalonia.Controls.VelaShaderEffect.BuiltInAmbient.get -> Vela.Avalonia.Controls.VelaShaderEffect?
+static Vela.Avalonia.Controls.VelaShaderEffect.FromEmbeddedResource(string! resourceName, System.Reflection.Assembly? assembly = null) -> Vela.Avalonia.Controls.VelaShaderEffect!
+static Vela.Avalonia.Controls.VelaShaderEffect.FromString(string! sksl) -> Vela.Avalonia.Controls.VelaShaderEffect!
+static Vela.Avalonia.Controls.VelaShaderEffect.TryFromEmbeddedResource(string! resourceName, out Vela.Avalonia.Controls.VelaShaderEffect? effect, out string? error, System.Reflection.Assembly? assembly = null) -> bool
+static Vela.Avalonia.Controls.VelaShaderEffect.TryFromString(string! sksl, out Vela.Avalonia.Controls.VelaShaderEffect? effect, out string? error) -> bool
+static readonly Vela.Avalonia.Controls.VelaGlassCard.BlurBackgroundProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaGlassCard.BlurRadiusProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaGlassCard.CardShadowProperty -> Avalonia.StyledProperty<Avalonia.Media.BoxShadows>!
+static readonly Vela.Avalonia.Controls.VelaGlassCard.RimThicknessProperty -> Avalonia.StyledProperty<Avalonia.Thickness>!
+static readonly Vela.Avalonia.Controls.VelaGlassCard.TintLevelProperty -> Avalonia.StyledProperty<Vela.Avalonia.Tokens.VelaGlassTintLevel>!
+static readonly Vela.Avalonia.Controls.VelaGlassMenu.BlurBackgroundProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaGlassMenu.BlurRadiusProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaGlassMenu.CloseOnItemClickProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaGlassMenu.IsOpenProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaGlassMenu.MenuCornerRadiusProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaGlassMenu.MenuShadowProperty -> Avalonia.StyledProperty<Avalonia.Media.BoxShadows>!
+static readonly Vela.Avalonia.Controls.VelaGlassMenu.MenuWidthProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaGlassMenu.RimThicknessProperty -> Avalonia.StyledProperty<Avalonia.Thickness>!
+static readonly Vela.Avalonia.Controls.VelaGlassMenu.TintLevelProperty -> Avalonia.StyledProperty<Vela.Avalonia.Tokens.VelaGlassTintLevel>!
+static readonly Vela.Avalonia.Controls.VelaGlassMenu.TriggerIconProperty -> Avalonia.StyledProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Controls.VelaGlassMenu.TriggerLabelProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaGlassMenu.TriggerSizeProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaGlassRimBorder.RimEndColorProperty -> Avalonia.StyledProperty<Avalonia.Media.Color>!
+static readonly Vela.Avalonia.Controls.VelaGlassRimBorder.RimMidColorProperty -> Avalonia.StyledProperty<Avalonia.Media.Color>!
+static readonly Vela.Avalonia.Controls.VelaGlassRimBorder.RimStartColorProperty -> Avalonia.StyledProperty<Avalonia.Media.Color>!
+static readonly Vela.Avalonia.Controls.VelaLiquidGlass.BevelWidthProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaLiquidGlass.BlurRadiusProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaLiquidGlass.DispersionProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaLiquidGlass.EnableRefractionProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaLiquidGlass.GlassShadowProperty -> Avalonia.StyledProperty<Avalonia.Media.BoxShadows>!
+static readonly Vela.Avalonia.Controls.VelaLiquidGlass.GlassTintProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaLiquidGlass.RefractionProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaLiquidGlass.SpecularProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaLiquidGlassLens.BevelWidthProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaLiquidGlassLens.CornerRadiusProperty -> Avalonia.StyledProperty<Avalonia.CornerRadius>!
+static readonly Vela.Avalonia.Controls.VelaLiquidGlassLens.DispersionProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaLiquidGlassLens.EnableRefractionProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaLiquidGlassLens.RefractionProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaLiquidGlassLens.SpecularProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaProgressiveBlur.BlurRadiusProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaProgressiveBlur.EdgeProperty -> Avalonia.StyledProperty<Vela.Avalonia.Primitives.VelaProgressiveBlurEdge>!
+static readonly Vela.Avalonia.Controls.VelaProgressiveBlur.FeatherStartProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaProgressiveBlur.TintBrushProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaShaderBackground.CornerRadiusProperty -> Avalonia.StyledProperty<Avalonia.CornerRadius>!
+static readonly Vela.Avalonia.Controls.VelaShaderBackground.ForceSoftwareRenderingProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaShaderBackground.IntensityProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaShaderBackground.IsAnimatedProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaShaderBackground.MaxFrameRateProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaShaderBackground.PauseWhenWindowInactiveProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaShaderBackground.PresetProperty -> Avalonia.StyledProperty<Vela.Avalonia.Tokens.VelaShaderBackgroundPreset>!
+static readonly Vela.Avalonia.Controls.VelaShaderBackground.PrimaryColorProperty -> Avalonia.StyledProperty<Avalonia.Media.Color?>!
+static readonly Vela.Avalonia.Controls.VelaShaderBackground.SecondaryColorProperty -> Avalonia.StyledProperty<Avalonia.Media.Color?>!
+static readonly Vela.Avalonia.Controls.VelaShaderBackground.ShaderCodeProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaShaderBackground.ShaderFileProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaShaderBackground.SpeedProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaShaderBackground.TertiaryColorProperty -> Avalonia.StyledProperty<Avalonia.Media.Color?>!
+static readonly Vela.Avalonia.Controls.VelaShaderBackground.TransitionDurationProperty -> Avalonia.StyledProperty<double>!

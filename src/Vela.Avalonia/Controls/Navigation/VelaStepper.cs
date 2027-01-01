@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
@@ -56,6 +57,7 @@ public class VelaStepperItem : AvaloniaObject
 /// - Animated checkmark pop-in on completed steps, pulsing focus halo on current step, and error state
 /// - Optional click navigation back to completed steps
 /// </summary>
+[TemplatePart("PART_Host", typeof(Panel))]
 public class VelaStepper : TemplatedControl
 {
     public static readonly StyledProperty<int> CurrentStepProperty =

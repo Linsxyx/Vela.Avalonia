@@ -64,6 +64,11 @@ public sealed class VelaTreeTableRowState
 /// and sticky headers with tree indent guide lines, spring-rotating disclosure chevrons,
 /// level-preserving hierarchical sorting, ancestor-preserving search, and tri-state checkboxes.
 /// </summary>
+[TemplatePart("PART_EmptyHost", typeof(ContentPresenter))]
+[TemplatePart("PART_HeaderPanel", typeof(StackPanel))]
+[TemplatePart("PART_HeaderScroll", typeof(ScrollViewer))]
+[TemplatePart("PART_List", typeof(ListBox))]
+[TemplatePart("PART_ScrollViewer", typeof(ScrollViewer))]
 public class VelaTreeTable : TemplatedControl
 {
     internal const double CheckBoxColumnWidth = 42.0;

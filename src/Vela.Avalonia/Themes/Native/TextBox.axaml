@@ -64,7 +64,8 @@
                         Margin="6,0,-2,0"
                         CornerRadius="999"
                         Focusable="False"
-                        IsVisible="False">
+                        IsVisible="False"
+                        AutomationProperties.Name="Clear text">
                   <PathIcon Width="12"
                             Height="12"
                             Data="{StaticResource VelaIconClose}"

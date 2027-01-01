@@ -16,7 +16,8 @@
                   CornerRadius="10"
                   BorderBrush="{DynamicResource VelaBorderBrush}"
                   BorderThickness="1"
-                  Background="{DynamicResource VelaSurfaceBrush}">
+                  Background="{DynamicResource VelaSurfaceBrush}"
+                  AutomationProperties.Name="Previous page">
             <PathIcon Width="14"
                       Height="14"
                       Data="{StaticResource VelaIconChevronLeft}"
@@ -46,7 +47,8 @@
                   CornerRadius="10"
                   BorderBrush="{DynamicResource VelaBorderBrush}"
                   BorderThickness="1"
-                  Background="{DynamicResource VelaSurfaceBrush}">
+                  Background="{DynamicResource VelaSurfaceBrush}"
+                  AutomationProperties.Name="Next page">
             <PathIcon Width="14"
                       Height="14"
                       Data="{StaticResource VelaIconChevronRight}"

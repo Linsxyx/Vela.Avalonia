@@ -27,6 +27,14 @@ namespace Vela.Avalonia.Controls;
 /// - In-place submenu drill-in with smooth height morphing, checkmarks, shortcuts, and click-outside dismissal
 /// </summary>
 [PseudoClasses(":open")]
+[TemplatePart("PART_BlurBackdrop", typeof(Border))]
+[TemplatePart("PART_Highlight", typeof(Border))]
+[TemplatePart("PART_ItemsHost", typeof(StackPanel))]
+[TemplatePart("PART_MenuLayer", typeof(Grid))]
+[TemplatePart("PART_Shell", typeof(Border))]
+[TemplatePart("PART_TriggerIcon", typeof(PathIcon))]
+[TemplatePart("PART_TriggerLabel", typeof(TextBlock))]
+[TemplatePart("PART_TriggerLayer", typeof(Panel))]
 public class VelaGlassMenu : TemplatedControl, IVelaBackdropCacheOwner
 {
     private static Geometry? s_defaultMoreIcon;

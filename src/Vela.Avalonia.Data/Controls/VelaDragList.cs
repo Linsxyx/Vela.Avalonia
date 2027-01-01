@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Specialized;
 using System.Runtime.CompilerServices;
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -207,6 +208,7 @@ public class VelaDragItem : ContentControl
 /// Uses pointer capture + <see cref="OverlayLayer"/> floating preview + FLIP spring neighbor displacement,
 /// making it suitable for Kanban columns, swimlanes, and sortable lists across Desktop and Browser targets.
 /// </summary>
+[TemplatePart("PART_ItemsPanel", typeof(StackPanel))]
 public class VelaDragList : TemplatedControl
 {
     public static readonly StyledProperty<IEnumerable?> ItemsSourceProperty =

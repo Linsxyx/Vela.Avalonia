@@ -221,6 +221,10 @@ public sealed class VelaSpinnerRing : Control
 /// with spring opacity/scale entrance and exit, blocking underlying pointer hits only while busy.
 /// </summary>
 [PseudoClasses(":busy")]
+[TemplatePart("PART_Backdrop", typeof(Border))]
+[TemplatePart("PART_Overlay", typeof(Grid))]
+[TemplatePart("PART_Pill", typeof(Border))]
+[TemplatePart("PART_Spinner", typeof(VelaSpinnerRing))]
 public class VelaBusyOverlay : TemplatedControl, IVelaBackdropCacheOwner
 {
     public static readonly StyledProperty<object?> ContentProperty =

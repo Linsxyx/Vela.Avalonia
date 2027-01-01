@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
@@ -13,6 +14,9 @@ namespace Vela.Avalonia.Controls;
 /// with an icon badge, crisp title/description, optional primary action slot,
 /// and subtle spring morph feedback when state changes in place.
 /// </summary>
+[TemplatePart("PART_CopyStack", typeof(StackPanel))]
+[TemplatePart("PART_Icon", typeof(PathIcon))]
+[TemplatePart("PART_IconBadge", typeof(Border))]
 public class VelaEmptyState : TemplatedControl
 {
     public static readonly StyledProperty<Geometry?> IconProperty =

@@ -266,7 +266,8 @@
                         Margin="4,0"
                         CornerRadius="8"
                         IsVisible="{TemplateBinding IsPaneToggleVisible}"
-                        ToolTip.Tip="Toggle sidebar">
+                        ToolTip.Tip="Toggle sidebar"
+                        AutomationProperties.Name="Toggle sidebar">
                   <PathIcon x:Name="PART_ToggleIcon"
                             Width="14"
                             Height="14"
@@ -376,7 +377,8 @@
                           Height="30"
                           CornerRadius="8"
                           IsVisible="{TemplateBinding IsPaneToggleVisible}"
-                          ToolTip.Tip="Toggle sidebar">
+                          ToolTip.Tip="Toggle sidebar"
+                          AutomationProperties.Name="Toggle sidebar">
                     <PathIcon Width="15"
                               Height="15"
                               Data="{StaticResource VelaIconSidebar}"

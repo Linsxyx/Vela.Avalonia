@@ -91,6 +91,13 @@ public enum VelaTitleBarVisibilityMode
     ":no-titlebar-bg",
     ":no-titlebar-divider",
     ":no-bottombar-divider")]
+[TemplatePart("PART_CloseButton", typeof(Button))]
+[TemplatePart("PART_FullScreenButton", typeof(Button))]
+[TemplatePart("PART_MaterialShaderHost", typeof(ContentControl))]
+[TemplatePart("PART_MaximizeButton", typeof(Button))]
+[TemplatePart("PART_MinimizeButton", typeof(Button))]
+[TemplatePart("PART_PinButton", typeof(Button))]
+[TemplatePart("PART_TitleBar", typeof(Border))]
 public class VelaWindow : Window
 {
     public static readonly StyledProperty<bool> UseCustomTitleBarProperty =

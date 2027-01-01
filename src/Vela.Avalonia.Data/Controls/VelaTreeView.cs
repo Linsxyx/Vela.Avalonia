@@ -78,6 +78,8 @@ public sealed class VelaTreeRowState
 /// spring-rotating disclosure chevrons, tri-state cascading checkboxes, built-in ancestor-preserving
 /// filtering, single/multi selection, and full keyboard navigation.
 /// </summary>
+[TemplatePart("PART_EmptyHost", typeof(ContentPresenter))]
+[TemplatePart("PART_List", typeof(ListBox))]
 public class VelaTreeView : TemplatedControl
 {
     public static readonly StyledProperty<IEnumerable?> ItemsSourceProperty =

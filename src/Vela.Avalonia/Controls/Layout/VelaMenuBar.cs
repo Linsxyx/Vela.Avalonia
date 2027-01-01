@@ -20,6 +20,10 @@ namespace Vela.Avalonia.Controls;
 /// Opens a <see cref="VelaPopupSurface"/> menu hosting declarative <see cref="VelaMenuItem"/> entries.
 /// </summary>
 [PseudoClasses(":open", ":compact")]
+[TemplatePart("PART_MenuHost", typeof(StackPanel))]
+[TemplatePart("PART_Popup", typeof(Popup))]
+[TemplatePart("PART_PopupSurface", typeof(VelaPopupSurface))]
+[TemplatePart("PART_Trigger", typeof(Button))]
 public class VelaMenuBarItem : TemplatedControl
 {
     public static readonly StyledProperty<string?> HeaderProperty =
@@ -272,6 +276,7 @@ public class VelaMenuBarItem : TemplatedControl
 /// or above workspace content.
 /// </summary>
 [PseudoClasses(":compact")]
+[TemplatePart("PART_ItemsHost", typeof(StackPanel))]
 public class VelaMenuBar : TemplatedControl
 {
     public static readonly StyledProperty<bool> IsCompactProperty =

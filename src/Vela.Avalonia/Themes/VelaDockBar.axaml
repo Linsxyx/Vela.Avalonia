@@ -130,7 +130,8 @@
                           Width="28"
                           Height="28"
                           CornerRadius="999"
-                          ToolTip.Tip="Close search">
+                          ToolTip.Tip="Close search"
+                          AutomationProperties.Name="Close search">
                     <PathIcon Width="12"
                               Height="12"
                               Data="{StaticResource VelaIconClose}"

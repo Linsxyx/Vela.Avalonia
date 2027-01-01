@@ -186,7 +186,8 @@
                           Background="{DynamicResource VelaSurfaceMutedBrush}"
                           BorderBrush="{DynamicResource VelaBorderBrush}"
                           BorderThickness="1"
-                          ToolTip.Tip="Save current color">
+                          ToolTip.Tip="Save current color"
+                        AutomationProperties.Name="Save current color">
                     <PathIcon Width="11"
                               Height="11"
                               Data="{StaticResource VelaIconPlus}"
@@ -316,7 +317,8 @@
                         Background="{DynamicResource VelaSurfaceMutedBrush}"
                         BorderBrush="{DynamicResource VelaBorderBrush}"
                         BorderThickness="1"
-                        ToolTip.Tip="Save current color">
+                        ToolTip.Tip="Save current color"
+                        AutomationProperties.Name="Save current color">
                   <PathIcon Width="11"
                             Height="11"
                             Data="{StaticResource VelaIconPlus}"

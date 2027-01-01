@@ -1,5 +1,6 @@
 using System.Globalization;
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Shapes;
@@ -20,6 +21,13 @@ namespace Vela.Avalonia.Controls;
 /// - Single gliding circular selection disc that springs smoothly between dates
 /// - Subtle today dot indicator + Prev / Today / Next navigation controls
 /// </summary>
+[TemplatePart("PART_DaysContainer", typeof(Grid))]
+[TemplatePart("PART_DaysGrid", typeof(UniformGrid))]
+[TemplatePart("PART_MonthTitle", typeof(TextBlock))]
+[TemplatePart("PART_NextButton", typeof(Button))]
+[TemplatePart("PART_PrevButton", typeof(Button))]
+[TemplatePart("PART_SelectionDisc", typeof(Border))]
+[TemplatePart("PART_TodayButton", typeof(Button))]
 public class VelaCalendar : TemplatedControl
 {
     public static readonly StyledProperty<DateTime?> SelectedDateProperty =

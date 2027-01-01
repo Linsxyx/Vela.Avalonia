@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -11,6 +12,14 @@ namespace Vela.Avalonia.Controls;
 /// Presents a single modal sheet over the host content. <see cref="Close"/> unparents
 /// the body before invoking the callback, so it can be shown again immediately.
 /// </summary>
+[TemplatePart("PART_Body", typeof(Border))]
+[TemplatePart("PART_Chrome", typeof(Control))]
+[TemplatePart("PART_ContentPresenter", typeof(Control))]
+[TemplatePart("PART_Handle", typeof(Control))]
+[TemplatePart("PART_Overlay", typeof(Control))]
+[TemplatePart("PART_Scrim", typeof(Border))]
+[TemplatePart("PART_Sheet", typeof(Border))]
+[TemplatePart("PART_Surface", typeof(Border))]
 public class VelaBottomSheetHost : ContentControl
 {
     public static readonly DirectProperty<VelaBottomSheetHost, bool> IsSheetOpenProperty =

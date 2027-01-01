@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -813,6 +814,7 @@ public class VelaDialogHost : ContentControl
             [!Button.BackgroundProperty] = VelaResourceBinding.Create(bgKey),
             [!Button.BorderBrushProperty] = VelaResourceBinding.Create(borderKey),
         };
+        AutomationProperties.SetName(closeBtn, "Close dialog");
         closeBtn.Click += (_, _) => Close(null);
         return closeBtn;
     }

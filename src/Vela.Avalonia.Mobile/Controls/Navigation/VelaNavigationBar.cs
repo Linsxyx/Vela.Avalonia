@@ -1,5 +1,6 @@
 using System.Windows.Input;
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
@@ -28,6 +29,16 @@ public enum VelaScrollEdgeStyle
 /// Safe-area-aware page header. Without an explicit <see cref="BackCommand"/>,
 /// the back button pops the nearest enclosing <see cref="VelaNavigationStack"/>.
 /// </summary>
+[TemplatePart("PART_Back", typeof(Button))]
+[TemplatePart("PART_BackGlass", typeof(Border))]
+[TemplatePart("PART_InlineTitle", typeof(Control))]
+[TemplatePart("PART_LargeTitle", typeof(Control))]
+[TemplatePart("PART_LargeTitleHost", typeof(Control))]
+[TemplatePart("PART_Leading", typeof(Control))]
+[TemplatePart("PART_PrimaryRow", typeof(Control))]
+[TemplatePart("PART_SafeArea", typeof(VelaSafeArea))]
+[TemplatePart("PART_Surface", typeof(Border))]
+[TemplatePart("PART_Trailing", typeof(Control))]
 public class VelaNavigationBar : TemplatedControl
 {
     private const double SharedTitleHeight = 48;

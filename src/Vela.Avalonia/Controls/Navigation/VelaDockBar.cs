@@ -68,6 +68,22 @@ public class VelaDockItem : AvaloniaObject
 ///   simultaneously compacts into an active-tab return orb (and cleanly restores on Escape/close/tap)
 /// </summary>
 [PseudoClasses(":search-expanded", ":solid", ":frosted", ":glass-card", ":glass", ":vertical", ":no-shadow")]
+[TemplatePart("PART_CompactReturn", typeof(Border))]
+[TemplatePart("PART_CompactReturnIcon", typeof(PathIcon))]
+[TemplatePart("PART_Indicator", typeof(Border))]
+[TemplatePart("PART_RootStack", typeof(StackPanel))]
+[TemplatePart("PART_SearchBackdrop", typeof(Border))]
+[TemplatePart("PART_SearchBox", typeof(TextBox))]
+[TemplatePart("PART_SearchClose", typeof(Button))]
+[TemplatePart("PART_SearchCollapsedHit", typeof(Grid))]
+[TemplatePart("PART_SearchExpandedRow", typeof(Grid))]
+[TemplatePart("PART_SearchLensHost", typeof(ContentControl))]
+[TemplatePart("PART_SearchShell", typeof(Border))]
+[TemplatePart("PART_TabsBackdrop", typeof(Border))]
+[TemplatePart("PART_TabsHost", typeof(StackPanel))]
+[TemplatePart("PART_TabsLensHost", typeof(ContentControl))]
+[TemplatePart("PART_TabsShell", typeof(Border))]
+[TemplatePart("PART_TabsTrack", typeof(Grid))]
 public class VelaDockBar : TemplatedControl, IVelaBackdropCacheOwner
 {
     public static readonly StyledProperty<Orientation> OrientationProperty =

@@ -23,7 +23,8 @@
                 MinHeight="{TemplateBinding MinHeight}"
                 Padding="{TemplateBinding Padding}"
                 Foreground="{TemplateBinding Foreground}"
-                Cursor="Hand">
+                Cursor="Hand"
+                AutomationProperties.Name="{TemplateBinding DisplayLabel}">
           <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
             <Panel Width="15" Height="15" VerticalAlignment="Center">
               <PathIcon x:Name="PART_CopyIcon"

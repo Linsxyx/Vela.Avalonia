@@ -52,7 +52,8 @@
                     CornerRadius="999"
                     VerticalAlignment="Top"
                     Margin="0,-3,-4,0"
-                    IsVisible="{TemplateBinding IsDismissible}">
+                    IsVisible="{TemplateBinding IsDismissible}"
+                    AutomationProperties.Name="Dismiss alert">
               <PathIcon Width="12"
                         Height="12"
                         Data="{StaticResource VelaIconClose}"

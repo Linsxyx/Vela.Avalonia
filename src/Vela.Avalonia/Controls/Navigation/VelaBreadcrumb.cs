@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Windows.Input;
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -50,6 +51,7 @@ public class VelaBreadcrumbItem : AvaloniaObject
 /// Clean horizontal path navigation trail with chevron separators, interactive ancestor buttons,
 /// bold current segment, and spring slide-in when deeper path segments are appended.
 /// </summary>
+[TemplatePart("PART_Host", typeof(StackPanel))]
 public class VelaBreadcrumb : TemplatedControl
 {
     [Content]

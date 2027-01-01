@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
@@ -480,6 +481,7 @@ public sealed class VelaLiquidGlassLens : Control
 /// Liquid Glass container combining Avalonia 12.2's native GPU BackdropEffect blur
 /// with <see cref="VelaLiquidGlassLens"/> optical SDF refraction, chromatic dispersion, and specular rim.
 /// </summary>
+[TemplatePart("PART_BackdropHost", typeof(Border))]
 public class VelaLiquidGlass : ContentControl, IVelaBackdropCacheOwner
 {
     public static readonly StyledProperty<double> BlurRadiusProperty =

@@ -1,5 +1,6 @@
 using System.Windows.Input;
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
@@ -15,6 +16,8 @@ namespace Vela.Avalonia.Controls;
 /// Start a downward pull at the top of the view to run <see cref="RefreshCommand"/>
 /// once on release. Set <see cref="IsRefreshing"/> to false when the operation finishes.
 /// </summary>
+[TemplatePart("PART_ContentPresenter", typeof(Control))]
+[TemplatePart("PART_Spinner", typeof(VelaSpinnerRing))]
 public class VelaPullToRefresh : ContentControl
 {
     public static readonly StyledProperty<bool> IsRefreshingProperty =

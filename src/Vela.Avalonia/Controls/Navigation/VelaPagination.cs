@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
@@ -18,6 +19,11 @@ namespace Vela.Avalonia.Controls;
 /// - Gliding spring active page pill (<see cref="VelaMotionTokens.Springs.Morph"/>) isolated in a Canvas layer
 /// - TwoWay <see cref="CurrentPage"/> binding and <see cref="PageChanged"/> event
 /// </summary>
+[TemplatePart("PART_Indicator", typeof(Border))]
+[TemplatePart("PART_Next", typeof(Button))]
+[TemplatePart("PART_PagesHost", typeof(StackPanel))]
+[TemplatePart("PART_Prev", typeof(Button))]
+[TemplatePart("PART_Track", typeof(Grid))]
 public class VelaPagination : TemplatedControl
 {
     public static readonly StyledProperty<int> CurrentPageProperty =

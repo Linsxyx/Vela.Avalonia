@@ -8,7 +8,7 @@ Read this reference before creating or modifying controls, `ControlTheme`s, moti
 - Define each templated control's `ControlTheme` in its own `ResourceDictionary` keyed by `x:Key="{x:Type ...}"` and override `StyleKeyOverride` on the control class.
 - Expose core control inputs via strongly typed `StyledProperty` or `DirectProperty` rather than relying on an ambiguous `DataContext`. Continue using `DataContext` naturally inside templates and `ItemsControl` scopes.
 - Keep AXAML for templates, styling, and visual composition; use pure C# for layout panels, physics/motion runners, and custom Skia drawing.
-- Declare `[PseudoClasses(...)]` on every control that toggles pseudo-classes, and declare `[TemplatePart("PART_...", typeof(...))]` when defining or updating template contracts.
+- Declare `[PseudoClasses(...)]` on every control that toggles pseudo-classes, declare `[TemplatePart("PART_...", typeof(...))]` for all template parts looked up via `NameScope.Find`, and set `AutomationProperties.Name` on built-in icon-only buttons.
 - **Template selector scoping**:
   - Inside a `ControlTheme`, `/template/` selectors match only elements whose `TemplatedParent` is that themed control.
   - For nested template buttons (e.g., `VelaAccordionItem`, `VelaMenuBarItem`), extract a dedicated `ControlTheme` instead of an inline `<Button.Template>` so reduced-motion selectors work cleanly without leaking styles into user content or inheriting default `Button` chrome.

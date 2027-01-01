@@ -124,6 +124,8 @@ public class VelaToolBarToggleButton : ToggleButton
 /// primary <see cref="Items"/>, and optional <see cref="TrailingItems"/>.
 /// </summary>
 [PseudoClasses(":vertical", ":floating", ":borderless", ":compact")]
+[TemplatePart("PART_ItemsHost", typeof(StackPanel))]
+[TemplatePart("PART_TrailingHost", typeof(StackPanel))]
 public class VelaToolBar : TemplatedControl
 {
     public static readonly StyledProperty<Orientation> OrientationProperty =

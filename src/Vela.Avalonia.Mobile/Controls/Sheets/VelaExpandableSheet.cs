@@ -16,6 +16,13 @@ namespace Vela.Avalonia.Controls;
 /// with the tab bar, so the expanded surface covers the entire available height.
 /// </summary>
 [PseudoClasses(":floating")]
+[TemplatePart("PART_Collapsed", typeof(Control))]
+[TemplatePart("PART_Expanded", typeof(Control))]
+[TemplatePart("PART_Fill", typeof(Border))]
+[TemplatePart("PART_Scrim", typeof(Border))]
+[TemplatePart("PART_SharedElement", typeof(Border))]
+[TemplatePart("PART_Sheet", typeof(Border))]
+[TemplatePart("PART_Surface", typeof(Border))]
 public partial class VelaExpandableSheet : TemplatedControl
 {
     public static readonly StyledProperty<bool> IsExpandedProperty =

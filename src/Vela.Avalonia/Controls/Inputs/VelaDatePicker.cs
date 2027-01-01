@@ -13,6 +13,9 @@ namespace Vela.Avalonia.Controls;
 /// inside a spring-entering <see cref="VelaPopupSurface"/>.
 /// </summary>
 [PseudoClasses(":open", ":has-value")]
+[TemplatePart("PART_Calendar", typeof(VelaCalendar))]
+[TemplatePart("PART_ClearButton", typeof(Button))]
+[TemplatePart("PART_Trigger", typeof(Button))]
 public class VelaDatePicker : TemplatedControl
 {
     public static readonly StyledProperty<string?> LabelProperty =

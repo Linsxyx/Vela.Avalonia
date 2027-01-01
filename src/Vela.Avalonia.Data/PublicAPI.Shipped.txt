@@ -1,0 +1,595 @@
+#nullable enable
+Vela.Avalonia.Controls.VelaColumnLayoutEngine
+Vela.Avalonia.Controls.VelaColumnResizedEventArgs
+Vela.Avalonia.Controls.VelaColumnResizedEventArgs.Column.get -> Vela.Avalonia.Controls.VelaDataGridColumn!
+Vela.Avalonia.Controls.VelaColumnResizedEventArgs.NewWidth.get -> double
+Vela.Avalonia.Controls.VelaColumnResizedEventArgs.OldWidth.get -> double
+Vela.Avalonia.Controls.VelaColumnResizedEventArgs.VelaColumnResizedEventArgs(Vela.Avalonia.Controls.VelaDataGridColumn! column, double oldWidth, double newWidth) -> void
+Vela.Avalonia.Controls.VelaColumnSpec
+Vela.Avalonia.Controls.VelaColumnSpec.AutoWidth.get -> double
+Vela.Avalonia.Controls.VelaColumnSpec.AutoWidth.init -> void
+Vela.Avalonia.Controls.VelaColumnSpec.Deconstruct(out Avalonia.Controls.GridLength Width, out double MinWidth, out double MaxWidth, out double? ExplicitPixelWidth, out double AutoWidth) -> void
+Vela.Avalonia.Controls.VelaColumnSpec.Equals(Vela.Avalonia.Controls.VelaColumnSpec other) -> bool
+Vela.Avalonia.Controls.VelaColumnSpec.ExplicitPixelWidth.get -> double?
+Vela.Avalonia.Controls.VelaColumnSpec.ExplicitPixelWidth.init -> void
+Vela.Avalonia.Controls.VelaColumnSpec.MaxWidth.get -> double
+Vela.Avalonia.Controls.VelaColumnSpec.MaxWidth.init -> void
+Vela.Avalonia.Controls.VelaColumnSpec.MinWidth.get -> double
+Vela.Avalonia.Controls.VelaColumnSpec.MinWidth.init -> void
+Vela.Avalonia.Controls.VelaColumnSpec.VelaColumnSpec() -> void
+Vela.Avalonia.Controls.VelaColumnSpec.VelaColumnSpec(Avalonia.Controls.GridLength Width, double MinWidth, double MaxWidth, double? ExplicitPixelWidth = null, double AutoWidth = 140) -> void
+Vela.Avalonia.Controls.VelaColumnSpec.Width.get -> Avalonia.Controls.GridLength
+Vela.Avalonia.Controls.VelaColumnSpec.Width.init -> void
+Vela.Avalonia.Controls.VelaDataComparer
+Vela.Avalonia.Controls.VelaDataGrid
+Vela.Avalonia.Controls.VelaDataGrid.CanUserResizeColumns.get -> bool
+Vela.Avalonia.Controls.VelaDataGrid.CanUserResizeColumns.set -> void
+Vela.Avalonia.Controls.VelaDataGrid.CanUserSortColumns.get -> bool
+Vela.Avalonia.Controls.VelaDataGrid.CanUserSortColumns.set -> void
+Vela.Avalonia.Controls.VelaDataGrid.ClearSelection() -> void
+Vela.Avalonia.Controls.VelaDataGrid.ClearSort() -> void
+Vela.Avalonia.Controls.VelaDataGrid.ColumnResized -> System.EventHandler<Vela.Avalonia.Controls.VelaColumnResizedEventArgs!>?
+Vela.Avalonia.Controls.VelaDataGrid.Columns.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaDataGridColumn!>!
+Vela.Avalonia.Controls.VelaDataGrid.Density.get -> Vela.Avalonia.Tokens.VelaDataDensity
+Vela.Avalonia.Controls.VelaDataGrid.Density.set -> void
+Vela.Avalonia.Controls.VelaDataGrid.EmptyContent.get -> object?
+Vela.Avalonia.Controls.VelaDataGrid.EmptyContent.set -> void
+Vela.Avalonia.Controls.VelaDataGrid.FilterPredicate.get -> System.Func<object!, bool>?
+Vela.Avalonia.Controls.VelaDataGrid.FilterPredicate.set -> void
+Vela.Avalonia.Controls.VelaDataGrid.FooterContent.get -> object?
+Vela.Avalonia.Controls.VelaDataGrid.FooterContent.set -> void
+Vela.Avalonia.Controls.VelaDataGrid.GetSelectAllState() -> bool?
+Vela.Avalonia.Controls.VelaDataGrid.ItemsSource.get -> System.Collections.IEnumerable?
+Vela.Avalonia.Controls.VelaDataGrid.ItemsSource.set -> void
+Vela.Avalonia.Controls.VelaDataGrid.Refresh() -> void
+Vela.Avalonia.Controls.VelaDataGrid.ResetColumnWidth(Vela.Avalonia.Controls.VelaDataGridColumn! column) -> void
+Vela.Avalonia.Controls.VelaDataGrid.ResizeColumn(Vela.Avalonia.Controls.VelaDataGridColumn! column, double requestedWidth) -> void
+Vela.Avalonia.Controls.VelaDataGrid.RowDoubleTapped -> System.EventHandler<Vela.Avalonia.Controls.VelaDataItemEventArgs!>?
+Vela.Avalonia.Controls.VelaDataGrid.SearchPredicate.get -> System.Func<object!, string!, bool>?
+Vela.Avalonia.Controls.VelaDataGrid.SearchPredicate.set -> void
+Vela.Avalonia.Controls.VelaDataGrid.SearchText.get -> string?
+Vela.Avalonia.Controls.VelaDataGrid.SearchText.set -> void
+Vela.Avalonia.Controls.VelaDataGrid.SelectAll() -> void
+Vela.Avalonia.Controls.VelaDataGrid.SelectedItem.get -> object?
+Vela.Avalonia.Controls.VelaDataGrid.SelectedItem.set -> void
+Vela.Avalonia.Controls.VelaDataGrid.SelectedItems.get -> System.Collections.Generic.IReadOnlyList<object!>!
+Vela.Avalonia.Controls.VelaDataGrid.SelectionChanged -> System.EventHandler?
+Vela.Avalonia.Controls.VelaDataGrid.SelectionMode.get -> Vela.Avalonia.Controls.VelaSelectionMode
+Vela.Avalonia.Controls.VelaDataGrid.SelectionMode.set -> void
+Vela.Avalonia.Controls.VelaDataGrid.ShowAlternatingRows.get -> bool
+Vela.Avalonia.Controls.VelaDataGrid.ShowAlternatingRows.set -> void
+Vela.Avalonia.Controls.VelaDataGrid.ShowCheckBoxes.get -> bool
+Vela.Avalonia.Controls.VelaDataGrid.ShowCheckBoxes.set -> void
+Vela.Avalonia.Controls.VelaDataGrid.ShowHorizontalGridLines.get -> bool
+Vela.Avalonia.Controls.VelaDataGrid.ShowHorizontalGridLines.set -> void
+Vela.Avalonia.Controls.VelaDataGrid.ShowVerticalGridLines.get -> bool
+Vela.Avalonia.Controls.VelaDataGrid.ShowVerticalGridLines.set -> void
+Vela.Avalonia.Controls.VelaDataGrid.SortBy(Vela.Avalonia.Controls.VelaDataGridColumn? column, Vela.Avalonia.Controls.VelaSortDirection direction) -> void
+Vela.Avalonia.Controls.VelaDataGrid.SortChanged -> System.EventHandler<Vela.Avalonia.Controls.VelaSortChangedEventArgs!>?
+Vela.Avalonia.Controls.VelaDataGrid.SortColumn.get -> Vela.Avalonia.Controls.VelaDataGridColumn?
+Vela.Avalonia.Controls.VelaDataGrid.SortDirection.get -> Vela.Avalonia.Controls.VelaSortDirection
+Vela.Avalonia.Controls.VelaDataGrid.ToggleSort(Vela.Avalonia.Controls.VelaDataGridColumn! column) -> void
+Vela.Avalonia.Controls.VelaDataGrid.VelaDataGrid() -> void
+Vela.Avalonia.Controls.VelaDataGrid.VisibleCount.get -> int
+Vela.Avalonia.Controls.VelaDataGrid.VisibleRows.get -> System.Collections.Generic.IReadOnlyList<Vela.Avalonia.Controls.VelaDataGridRowState!>!
+Vela.Avalonia.Controls.VelaDataGridBadgeColumn
+Vela.Avalonia.Controls.VelaDataGridBadgeColumn.Binding.get -> Avalonia.Data.BindingBase?
+Vela.Avalonia.Controls.VelaDataGridBadgeColumn.Binding.set -> void
+Vela.Avalonia.Controls.VelaDataGridBadgeColumn.DefaultTone.get -> Vela.Avalonia.Controls.VelaBadgeTone
+Vela.Avalonia.Controls.VelaDataGridBadgeColumn.DefaultTone.set -> void
+Vela.Avalonia.Controls.VelaDataGridBadgeColumn.IsOutline.get -> bool
+Vela.Avalonia.Controls.VelaDataGridBadgeColumn.IsOutline.set -> void
+Vela.Avalonia.Controls.VelaDataGridBadgeColumn.IsPill.get -> bool
+Vela.Avalonia.Controls.VelaDataGridBadgeColumn.IsPill.set -> void
+Vela.Avalonia.Controls.VelaDataGridBadgeColumn.ShowDot.get -> bool
+Vela.Avalonia.Controls.VelaDataGridBadgeColumn.ShowDot.set -> void
+Vela.Avalonia.Controls.VelaDataGridBadgeColumn.ToneSelector.get -> System.Func<object!, Vela.Avalonia.Controls.VelaBadgeTone>?
+Vela.Avalonia.Controls.VelaDataGridBadgeColumn.ToneSelector.set -> void
+Vela.Avalonia.Controls.VelaDataGridBadgeColumn.ValueSelector.get -> System.Func<object!, object?>?
+Vela.Avalonia.Controls.VelaDataGridBadgeColumn.ValueSelector.set -> void
+Vela.Avalonia.Controls.VelaDataGridBadgeColumn.VelaDataGridBadgeColumn() -> void
+Vela.Avalonia.Controls.VelaDataGridCheckBoxColumn
+Vela.Avalonia.Controls.VelaDataGridCheckBoxColumn.IsReadOnly.get -> bool
+Vela.Avalonia.Controls.VelaDataGridCheckBoxColumn.IsReadOnly.set -> void
+Vela.Avalonia.Controls.VelaDataGridCheckBoxColumn.IsThreeState.get -> bool
+Vela.Avalonia.Controls.VelaDataGridCheckBoxColumn.IsThreeState.set -> void
+Vela.Avalonia.Controls.VelaDataGridCheckBoxColumn.ValueSelector.get -> System.Func<object!, bool?>?
+Vela.Avalonia.Controls.VelaDataGridCheckBoxColumn.ValueSelector.set -> void
+Vela.Avalonia.Controls.VelaDataGridCheckBoxColumn.ValueSetter.get -> System.Action<object!, bool?>?
+Vela.Avalonia.Controls.VelaDataGridCheckBoxColumn.ValueSetter.set -> void
+Vela.Avalonia.Controls.VelaDataGridCheckBoxColumn.VelaDataGridCheckBoxColumn() -> void
+Vela.Avalonia.Controls.VelaDataGridColumn
+Vela.Avalonia.Controls.VelaDataGridColumn.ActualWidth.get -> double
+Vela.Avalonia.Controls.VelaDataGridColumn.CanResize.get -> bool
+Vela.Avalonia.Controls.VelaDataGridColumn.CanResize.set -> void
+Vela.Avalonia.Controls.VelaDataGridColumn.CanSort.get -> bool
+Vela.Avalonia.Controls.VelaDataGridColumn.CanSort.set -> void
+Vela.Avalonia.Controls.VelaDataGridColumn.Header.get -> object?
+Vela.Avalonia.Controls.VelaDataGridColumn.Header.set -> void
+Vela.Avalonia.Controls.VelaDataGridColumn.HorizontalAlignment.get -> Avalonia.Layout.HorizontalAlignment
+Vela.Avalonia.Controls.VelaDataGridColumn.HorizontalAlignment.set -> void
+Vela.Avalonia.Controls.VelaDataGridColumn.IsVisible.get -> bool
+Vela.Avalonia.Controls.VelaDataGridColumn.IsVisible.set -> void
+Vela.Avalonia.Controls.VelaDataGridColumn.MaxWidth.get -> double
+Vela.Avalonia.Controls.VelaDataGridColumn.MaxWidth.set -> void
+Vela.Avalonia.Controls.VelaDataGridColumn.MinWidth.get -> double
+Vela.Avalonia.Controls.VelaDataGridColumn.MinWidth.set -> void
+Vela.Avalonia.Controls.VelaDataGridColumn.SortComparer.get -> System.Collections.Generic.IComparer<object?>?
+Vela.Avalonia.Controls.VelaDataGridColumn.SortComparer.set -> void
+Vela.Avalonia.Controls.VelaDataGridColumn.SortDirection.get -> Vela.Avalonia.Controls.VelaSortDirection
+Vela.Avalonia.Controls.VelaDataGridColumn.SortKeySelector.get -> System.Func<object!, object?>?
+Vela.Avalonia.Controls.VelaDataGridColumn.SortKeySelector.set -> void
+Vela.Avalonia.Controls.VelaDataGridColumn.Tag.get -> object?
+Vela.Avalonia.Controls.VelaDataGridColumn.Tag.set -> void
+Vela.Avalonia.Controls.VelaDataGridColumn.VelaDataGridColumn() -> void
+Vela.Avalonia.Controls.VelaDataGridColumn.Width.get -> Avalonia.Controls.GridLength
+Vela.Avalonia.Controls.VelaDataGridColumn.Width.set -> void
+Vela.Avalonia.Controls.VelaDataGridRowState
+Vela.Avalonia.Controls.VelaDataGridRowState.IsSelected.get -> bool
+Vela.Avalonia.Controls.VelaDataGridRowState.Item.get -> object!
+Vela.Avalonia.Controls.VelaDataGridRowState.RowIndex.get -> int
+Vela.Avalonia.Controls.VelaDataGridTemplateColumn
+Vela.Avalonia.Controls.VelaDataGridTemplateColumn.CellTemplate.get -> Avalonia.Controls.Templates.IDataTemplate?
+Vela.Avalonia.Controls.VelaDataGridTemplateColumn.CellTemplate.set -> void
+Vela.Avalonia.Controls.VelaDataGridTemplateColumn.SearchTextSelector.get -> System.Func<object!, string?>?
+Vela.Avalonia.Controls.VelaDataGridTemplateColumn.SearchTextSelector.set -> void
+Vela.Avalonia.Controls.VelaDataGridTemplateColumn.VelaDataGridTemplateColumn() -> void
+Vela.Avalonia.Controls.VelaDataGridTextColumn
+Vela.Avalonia.Controls.VelaDataGridTextColumn.Binding.get -> Avalonia.Data.BindingBase?
+Vela.Avalonia.Controls.VelaDataGridTextColumn.Binding.set -> void
+Vela.Avalonia.Controls.VelaDataGridTextColumn.FontWeight.get -> Avalonia.Media.FontWeight
+Vela.Avalonia.Controls.VelaDataGridTextColumn.FontWeight.set -> void
+Vela.Avalonia.Controls.VelaDataGridTextColumn.Foreground.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaDataGridTextColumn.Foreground.set -> void
+Vela.Avalonia.Controls.VelaDataGridTextColumn.IsMonospace.get -> bool
+Vela.Avalonia.Controls.VelaDataGridTextColumn.IsMonospace.set -> void
+Vela.Avalonia.Controls.VelaDataGridTextColumn.IsMuted.get -> bool
+Vela.Avalonia.Controls.VelaDataGridTextColumn.IsMuted.set -> void
+Vela.Avalonia.Controls.VelaDataGridTextColumn.StringFormat.get -> string?
+Vela.Avalonia.Controls.VelaDataGridTextColumn.StringFormat.set -> void
+Vela.Avalonia.Controls.VelaDataGridTextColumn.ValueSelector.get -> System.Func<object!, object?>?
+Vela.Avalonia.Controls.VelaDataGridTextColumn.ValueSelector.set -> void
+Vela.Avalonia.Controls.VelaDataGridTextColumn.VelaDataGridTextColumn() -> void
+Vela.Avalonia.Controls.VelaDataItemEventArgs
+Vela.Avalonia.Controls.VelaDataItemEventArgs.Item.get -> object!
+Vela.Avalonia.Controls.VelaDataItemEventArgs.VelaDataItemEventArgs(object! item) -> void
+Vela.Avalonia.Controls.VelaDragDrop
+Vela.Avalonia.Controls.VelaDragEndedEventArgs
+Vela.Avalonia.Controls.VelaDragEndedEventArgs.Canceled.get -> bool
+Vela.Avalonia.Controls.VelaDragEndedEventArgs.Item.get -> object!
+Vela.Avalonia.Controls.VelaDragEndedEventArgs.SourceIndex.get -> int
+Vela.Avalonia.Controls.VelaDragEndedEventArgs.SourceList.get -> Vela.Avalonia.Controls.VelaDragList!
+Vela.Avalonia.Controls.VelaDragEndedEventArgs.TargetIndex.get -> int
+Vela.Avalonia.Controls.VelaDragEndedEventArgs.TargetList.get -> Vela.Avalonia.Controls.VelaDragList?
+Vela.Avalonia.Controls.VelaDragEndedEventArgs.VelaDragEndedEventArgs(object! item, Vela.Avalonia.Controls.VelaDragList! sourceList, int sourceIndex, Vela.Avalonia.Controls.VelaDragList? targetList, int targetIndex, bool canceled) -> void
+Vela.Avalonia.Controls.VelaDragItem
+Vela.Avalonia.Controls.VelaDragItem.VelaDragItem() -> void
+Vela.Avalonia.Controls.VelaDragItemClickedEventArgs
+Vela.Avalonia.Controls.VelaDragItemClickedEventArgs.Index.get -> int
+Vela.Avalonia.Controls.VelaDragItemClickedEventArgs.Item.get -> object!
+Vela.Avalonia.Controls.VelaDragItemClickedEventArgs.VelaDragItemClickedEventArgs(object! item, int index) -> void
+Vela.Avalonia.Controls.VelaDragList
+Vela.Avalonia.Controls.VelaDragList.AutoMoveItems.get -> bool
+Vela.Avalonia.Controls.VelaDragList.AutoMoveItems.set -> void
+Vela.Avalonia.Controls.VelaDragList.CanAcceptDrop.get -> System.Func<Vela.Avalonia.Controls.VelaDragPayload!, bool>?
+Vela.Avalonia.Controls.VelaDragList.CanAcceptDrop.set -> void
+Vela.Avalonia.Controls.VelaDragList.DragEnded -> System.EventHandler<Vela.Avalonia.Controls.VelaDragEndedEventArgs!>?
+Vela.Avalonia.Controls.VelaDragList.DragGroup.get -> string?
+Vela.Avalonia.Controls.VelaDragList.DragGroup.set -> void
+Vela.Avalonia.Controls.VelaDragList.DragPreviewTemplate.get -> Avalonia.Controls.Templates.IDataTemplate?
+Vela.Avalonia.Controls.VelaDragList.DragPreviewTemplate.set -> void
+Vela.Avalonia.Controls.VelaDragList.DragStarted -> System.EventHandler<Vela.Avalonia.Controls.VelaDragStartedEventArgs!>?
+Vela.Avalonia.Controls.VelaDragList.DragThreshold.get -> double
+Vela.Avalonia.Controls.VelaDragList.DragThreshold.set -> void
+Vela.Avalonia.Controls.VelaDragList.EmptyPlaceholderText.get -> string?
+Vela.Avalonia.Controls.VelaDragList.EmptyPlaceholderText.set -> void
+Vela.Avalonia.Controls.VelaDragList.HasItems.get -> bool
+Vela.Avalonia.Controls.VelaDragList.IsDragEnabled.get -> bool
+Vela.Avalonia.Controls.VelaDragList.IsDragEnabled.set -> void
+Vela.Avalonia.Controls.VelaDragList.IsDragging.get -> bool
+Vela.Avalonia.Controls.VelaDragList.IsDropTargetActive.get -> bool
+Vela.Avalonia.Controls.VelaDragList.ItemClicked -> System.EventHandler<Vela.Avalonia.Controls.VelaDragItemClickedEventArgs!>?
+Vela.Avalonia.Controls.VelaDragList.ItemReordered -> System.EventHandler<Vela.Avalonia.Controls.VelaDragMovedEventArgs!>?
+Vela.Avalonia.Controls.VelaDragList.ItemTemplate.get -> Avalonia.Controls.Templates.IDataTemplate?
+Vela.Avalonia.Controls.VelaDragList.ItemTemplate.set -> void
+Vela.Avalonia.Controls.VelaDragList.ItemTransferred -> System.EventHandler<Vela.Avalonia.Controls.VelaDragMovedEventArgs!>?
+Vela.Avalonia.Controls.VelaDragList.ItemsSource.get -> System.Collections.IEnumerable?
+Vela.Avalonia.Controls.VelaDragList.ItemsSource.set -> void
+Vela.Avalonia.Controls.VelaDragList.Orientation.get -> Avalonia.Layout.Orientation
+Vela.Avalonia.Controls.VelaDragList.Orientation.set -> void
+Vela.Avalonia.Controls.VelaDragList.PlaceholderCornerRadius.get -> Avalonia.CornerRadius
+Vela.Avalonia.Controls.VelaDragList.PlaceholderCornerRadius.set -> void
+Vela.Avalonia.Controls.VelaDragList.Spacing.get -> double
+Vela.Avalonia.Controls.VelaDragList.Spacing.set -> void
+Vela.Avalonia.Controls.VelaDragList.VelaDragList() -> void
+Vela.Avalonia.Controls.VelaDragMovedEventArgs
+Vela.Avalonia.Controls.VelaDragMovedEventArgs.Handled.get -> bool
+Vela.Avalonia.Controls.VelaDragMovedEventArgs.Handled.set -> void
+Vela.Avalonia.Controls.VelaDragMovedEventArgs.Item.get -> object!
+Vela.Avalonia.Controls.VelaDragMovedEventArgs.SourceIndex.get -> int
+Vela.Avalonia.Controls.VelaDragMovedEventArgs.SourceList.get -> Vela.Avalonia.Controls.VelaDragList!
+Vela.Avalonia.Controls.VelaDragMovedEventArgs.TargetIndex.get -> int
+Vela.Avalonia.Controls.VelaDragMovedEventArgs.TargetList.get -> Vela.Avalonia.Controls.VelaDragList!
+Vela.Avalonia.Controls.VelaDragMovedEventArgs.VelaDragMovedEventArgs(object! item, Vela.Avalonia.Controls.VelaDragList! sourceList, int sourceIndex, Vela.Avalonia.Controls.VelaDragList! targetList, int targetIndex) -> void
+Vela.Avalonia.Controls.VelaDragPayload
+Vela.Avalonia.Controls.VelaDragPayload.<Clone>$() -> Vela.Avalonia.Controls.VelaDragPayload!
+Vela.Avalonia.Controls.VelaDragPayload.Deconstruct(out object! Item, out Vela.Avalonia.Controls.VelaDragList! SourceList, out int SourceIndex, out string? DragGroup) -> void
+Vela.Avalonia.Controls.VelaDragPayload.DragGroup.get -> string?
+Vela.Avalonia.Controls.VelaDragPayload.DragGroup.init -> void
+Vela.Avalonia.Controls.VelaDragPayload.Equals(Vela.Avalonia.Controls.VelaDragPayload? other) -> bool
+Vela.Avalonia.Controls.VelaDragPayload.Item.get -> object!
+Vela.Avalonia.Controls.VelaDragPayload.Item.init -> void
+Vela.Avalonia.Controls.VelaDragPayload.SourceIndex.get -> int
+Vela.Avalonia.Controls.VelaDragPayload.SourceIndex.init -> void
+Vela.Avalonia.Controls.VelaDragPayload.SourceList.get -> Vela.Avalonia.Controls.VelaDragList!
+Vela.Avalonia.Controls.VelaDragPayload.SourceList.init -> void
+Vela.Avalonia.Controls.VelaDragPayload.VelaDragPayload(object! Item, Vela.Avalonia.Controls.VelaDragList! SourceList, int SourceIndex, string? DragGroup) -> void
+Vela.Avalonia.Controls.VelaDragStartedEventArgs
+Vela.Avalonia.Controls.VelaDragStartedEventArgs.Item.get -> object!
+Vela.Avalonia.Controls.VelaDragStartedEventArgs.SourceIndex.get -> int
+Vela.Avalonia.Controls.VelaDragStartedEventArgs.SourceList.get -> Vela.Avalonia.Controls.VelaDragList!
+Vela.Avalonia.Controls.VelaDragStartedEventArgs.VelaDragStartedEventArgs(object! item, Vela.Avalonia.Controls.VelaDragList! sourceList, int sourceIndex) -> void
+Vela.Avalonia.Controls.VelaSelectionMode
+Vela.Avalonia.Controls.VelaSelectionMode.Multiple = 2 -> Vela.Avalonia.Controls.VelaSelectionMode
+Vela.Avalonia.Controls.VelaSelectionMode.None = 0 -> Vela.Avalonia.Controls.VelaSelectionMode
+Vela.Avalonia.Controls.VelaSelectionMode.Single = 1 -> Vela.Avalonia.Controls.VelaSelectionMode
+Vela.Avalonia.Controls.VelaSortChangedEventArgs
+Vela.Avalonia.Controls.VelaSortChangedEventArgs.Column.get -> Vela.Avalonia.Controls.VelaDataGridColumn?
+Vela.Avalonia.Controls.VelaSortChangedEventArgs.Direction.get -> Vela.Avalonia.Controls.VelaSortDirection
+Vela.Avalonia.Controls.VelaSortChangedEventArgs.VelaSortChangedEventArgs(Vela.Avalonia.Controls.VelaDataGridColumn? column, Vela.Avalonia.Controls.VelaSortDirection direction) -> void
+Vela.Avalonia.Controls.VelaSortDirection
+Vela.Avalonia.Controls.VelaSortDirection.Ascending = 1 -> Vela.Avalonia.Controls.VelaSortDirection
+Vela.Avalonia.Controls.VelaSortDirection.Descending = 2 -> Vela.Avalonia.Controls.VelaSortDirection
+Vela.Avalonia.Controls.VelaSortDirection.None = 0 -> Vela.Avalonia.Controls.VelaSortDirection
+Vela.Avalonia.Controls.VelaTreeChevron
+Vela.Avalonia.Controls.VelaTreeChevron.Foreground.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaTreeChevron.Foreground.set -> void
+Vela.Avalonia.Controls.VelaTreeChevron.HasChildren.get -> bool
+Vela.Avalonia.Controls.VelaTreeChevron.HasChildren.set -> void
+Vela.Avalonia.Controls.VelaTreeChevron.HoverBackground.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaTreeChevron.HoverBackground.set -> void
+Vela.Avalonia.Controls.VelaTreeChevron.IsExpanded.get -> bool
+Vela.Avalonia.Controls.VelaTreeChevron.IsExpanded.set -> void
+Vela.Avalonia.Controls.VelaTreeChevron.SetExpanded(bool expanded, bool animate) -> void
+Vela.Avalonia.Controls.VelaTreeChevron.Toggled -> System.EventHandler?
+Vela.Avalonia.Controls.VelaTreeChevron.VelaTreeChevron() -> void
+Vela.Avalonia.Controls.VelaTreeIndentGuides
+Vela.Avalonia.Controls.VelaTreeIndentGuides.Depth.get -> int
+Vela.Avalonia.Controls.VelaTreeIndentGuides.Depth.set -> void
+Vela.Avalonia.Controls.VelaTreeIndentGuides.IndentSize.get -> double
+Vela.Avalonia.Controls.VelaTreeIndentGuides.IndentSize.set -> void
+Vela.Avalonia.Controls.VelaTreeIndentGuides.LineBrush.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaTreeIndentGuides.LineBrush.set -> void
+Vela.Avalonia.Controls.VelaTreeIndentGuides.ShowGuides.get -> bool
+Vela.Avalonia.Controls.VelaTreeIndentGuides.ShowGuides.set -> void
+Vela.Avalonia.Controls.VelaTreeIndentGuides.VelaTreeIndentGuides() -> void
+Vela.Avalonia.Controls.VelaTreeNode
+Vela.Avalonia.Controls.VelaTreeNode.Badge.get -> string?
+Vela.Avalonia.Controls.VelaTreeNode.Badge.set -> void
+Vela.Avalonia.Controls.VelaTreeNode.BadgeTone.get -> Vela.Avalonia.Controls.VelaBadgeTone
+Vela.Avalonia.Controls.VelaTreeNode.BadgeTone.set -> void
+Vela.Avalonia.Controls.VelaTreeNode.Children.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaTreeNode!>!
+Vela.Avalonia.Controls.VelaTreeNode.Description.get -> string?
+Vela.Avalonia.Controls.VelaTreeNode.Description.set -> void
+Vela.Avalonia.Controls.VelaTreeNode.EffectiveIcon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaTreeNode.ExpandedIcon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaTreeNode.ExpandedIcon.set -> void
+Vela.Avalonia.Controls.VelaTreeNode.HasChildren.get -> bool?
+Vela.Avalonia.Controls.VelaTreeNode.HasChildren.set -> void
+Vela.Avalonia.Controls.VelaTreeNode.Header.get -> string?
+Vela.Avalonia.Controls.VelaTreeNode.Header.set -> void
+Vela.Avalonia.Controls.VelaTreeNode.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaTreeNode.Icon.set -> void
+Vela.Avalonia.Controls.VelaTreeNode.IsChecked.get -> bool?
+Vela.Avalonia.Controls.VelaTreeNode.IsChecked.set -> void
+Vela.Avalonia.Controls.VelaTreeNode.IsEnabled.get -> bool
+Vela.Avalonia.Controls.VelaTreeNode.IsEnabled.set -> void
+Vela.Avalonia.Controls.VelaTreeNode.IsExpanded.get -> bool
+Vela.Avalonia.Controls.VelaTreeNode.IsExpanded.set -> void
+Vela.Avalonia.Controls.VelaTreeNode.OnPropertyChanged(string? propertyName = null) -> void
+Vela.Avalonia.Controls.VelaTreeNode.PropertyChanged -> System.ComponentModel.PropertyChangedEventHandler?
+Vela.Avalonia.Controls.VelaTreeNode.ResolvedHasChildren.get -> bool
+Vela.Avalonia.Controls.VelaTreeNode.SetField<T>(ref T field, T value, string? propertyName = null) -> bool
+Vela.Avalonia.Controls.VelaTreeNode.Tag.get -> object?
+Vela.Avalonia.Controls.VelaTreeNode.Tag.set -> void
+Vela.Avalonia.Controls.VelaTreeNode.VelaTreeNode() -> void
+Vela.Avalonia.Controls.VelaTreeNode.VelaTreeNode(string! header, Avalonia.Media.Geometry? icon = null, string? badge = null, bool isExpanded = false) -> void
+Vela.Avalonia.Controls.VelaTreeRowState
+Vela.Avalonia.Controls.VelaTreeRowState.Badge.get -> string?
+Vela.Avalonia.Controls.VelaTreeRowState.BadgeTone.get -> Vela.Avalonia.Controls.VelaBadgeTone
+Vela.Avalonia.Controls.VelaTreeRowState.Depth.get -> int
+Vela.Avalonia.Controls.VelaTreeRowState.Description.get -> string?
+Vela.Avalonia.Controls.VelaTreeRowState.HasChildren.get -> bool
+Vela.Avalonia.Controls.VelaTreeRowState.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaTreeRowState.IsChecked.get -> bool?
+Vela.Avalonia.Controls.VelaTreeRowState.IsEnabled.get -> bool
+Vela.Avalonia.Controls.VelaTreeRowState.IsExpanded.get -> bool
+Vela.Avalonia.Controls.VelaTreeRowState.IsSelected.get -> bool
+Vela.Avalonia.Controls.VelaTreeRowState.Item.get -> object!
+Vela.Avalonia.Controls.VelaTreeRowState.Label.get -> string!
+Vela.Avalonia.Controls.VelaTreeRowState.Parent.get -> object?
+Vela.Avalonia.Controls.VelaTreeTable
+Vela.Avalonia.Controls.VelaTreeTable.CanUserResizeColumns.get -> bool
+Vela.Avalonia.Controls.VelaTreeTable.CanUserResizeColumns.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.CanUserSortColumns.get -> bool
+Vela.Avalonia.Controls.VelaTreeTable.CanUserSortColumns.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.CascadeCheckState.get -> bool
+Vela.Avalonia.Controls.VelaTreeTable.CascadeCheckState.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.CheckedItems.get -> System.Collections.Generic.IReadOnlyList<object!>!
+Vela.Avalonia.Controls.VelaTreeTable.CheckedItemsChanged -> System.EventHandler?
+Vela.Avalonia.Controls.VelaTreeTable.ChildrenSelector.get -> System.Func<object!, System.Collections.IEnumerable?>?
+Vela.Avalonia.Controls.VelaTreeTable.ChildrenSelector.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.ClearSelection() -> void
+Vela.Avalonia.Controls.VelaTreeTable.ClearSort() -> void
+Vela.Avalonia.Controls.VelaTreeTable.Collapse(object! item) -> void
+Vela.Avalonia.Controls.VelaTreeTable.CollapseAll() -> void
+Vela.Avalonia.Controls.VelaTreeTable.ColumnResized -> System.EventHandler<Vela.Avalonia.Controls.VelaColumnResizedEventArgs!>?
+Vela.Avalonia.Controls.VelaTreeTable.Columns.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaDataGridColumn!>!
+Vela.Avalonia.Controls.VelaTreeTable.Density.get -> Vela.Avalonia.Tokens.VelaDataDensity
+Vela.Avalonia.Controls.VelaTreeTable.Density.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.EmptyContent.get -> object?
+Vela.Avalonia.Controls.VelaTreeTable.EmptyContent.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.Expand(object! item) -> void
+Vela.Avalonia.Controls.VelaTreeTable.ExpandAll() -> void
+Vela.Avalonia.Controls.VelaTreeTable.ExpandOnDoubleClick.get -> bool
+Vela.Avalonia.Controls.VelaTreeTable.ExpandOnDoubleClick.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.FilterPredicate.get -> System.Func<object!, bool>?
+Vela.Avalonia.Controls.VelaTreeTable.FilterPredicate.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.FooterContent.get -> object?
+Vela.Avalonia.Controls.VelaTreeTable.FooterContent.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.GetCheckState(object! item) -> bool?
+Vela.Avalonia.Controls.VelaTreeTable.GetHeaderCheckState() -> bool?
+Vela.Avalonia.Controls.VelaTreeTable.HasChildrenSelector.get -> System.Func<object!, bool>?
+Vela.Avalonia.Controls.VelaTreeTable.HasChildrenSelector.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.IconSelector.get -> System.Func<object!, Avalonia.Media.Geometry?>?
+Vela.Avalonia.Controls.VelaTreeTable.IconSelector.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.IndentSize.get -> double
+Vela.Avalonia.Controls.VelaTreeTable.IndentSize.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.InitialExpandedSelector.get -> System.Func<object!, bool>?
+Vela.Avalonia.Controls.VelaTreeTable.InitialExpandedSelector.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.IsItemExpanded(object! item) -> bool
+Vela.Avalonia.Controls.VelaTreeTable.ItemsSource.get -> System.Collections.IEnumerable?
+Vela.Avalonia.Controls.VelaTreeTable.ItemsSource.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.NodeCollapsed -> System.EventHandler<Vela.Avalonia.Controls.VelaDataItemEventArgs!>?
+Vela.Avalonia.Controls.VelaTreeTable.NodeExpanded -> System.EventHandler<Vela.Avalonia.Controls.VelaDataItemEventArgs!>?
+Vela.Avalonia.Controls.VelaTreeTable.Refresh() -> void
+Vela.Avalonia.Controls.VelaTreeTable.ResetColumnWidth(Vela.Avalonia.Controls.VelaDataGridColumn! column) -> void
+Vela.Avalonia.Controls.VelaTreeTable.ResizeColumn(Vela.Avalonia.Controls.VelaDataGridColumn! column, double requestedWidth) -> void
+Vela.Avalonia.Controls.VelaTreeTable.RowDoubleTapped -> System.EventHandler<Vela.Avalonia.Controls.VelaDataItemEventArgs!>?
+Vela.Avalonia.Controls.VelaTreeTable.SearchPredicate.get -> System.Func<object!, string!, bool>?
+Vela.Avalonia.Controls.VelaTreeTable.SearchPredicate.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.SearchText.get -> string?
+Vela.Avalonia.Controls.VelaTreeTable.SearchText.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.SelectAll() -> void
+Vela.Avalonia.Controls.VelaTreeTable.SelectedItem.get -> object?
+Vela.Avalonia.Controls.VelaTreeTable.SelectedItem.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.SelectedItems.get -> System.Collections.Generic.IReadOnlyList<object!>!
+Vela.Avalonia.Controls.VelaTreeTable.SelectionChanged -> System.EventHandler?
+Vela.Avalonia.Controls.VelaTreeTable.SelectionMode.get -> Vela.Avalonia.Controls.VelaSelectionMode
+Vela.Avalonia.Controls.VelaTreeTable.SelectionMode.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.SetAllChecked(bool isChecked) -> void
+Vela.Avalonia.Controls.VelaTreeTable.SetChecked(object! item, bool isChecked) -> void
+Vela.Avalonia.Controls.VelaTreeTable.ShowAlternatingRows.get -> bool
+Vela.Avalonia.Controls.VelaTreeTable.ShowAlternatingRows.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.ShowCheckBoxes.get -> bool
+Vela.Avalonia.Controls.VelaTreeTable.ShowCheckBoxes.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.ShowGuideLines.get -> bool
+Vela.Avalonia.Controls.VelaTreeTable.ShowGuideLines.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.ShowHorizontalGridLines.get -> bool
+Vela.Avalonia.Controls.VelaTreeTable.ShowHorizontalGridLines.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.ShowVerticalGridLines.get -> bool
+Vela.Avalonia.Controls.VelaTreeTable.ShowVerticalGridLines.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.SortBy(Vela.Avalonia.Controls.VelaDataGridColumn? column, Vela.Avalonia.Controls.VelaSortDirection direction) -> void
+Vela.Avalonia.Controls.VelaTreeTable.SortChanged -> System.EventHandler<Vela.Avalonia.Controls.VelaSortChangedEventArgs!>?
+Vela.Avalonia.Controls.VelaTreeTable.SortColumn.get -> Vela.Avalonia.Controls.VelaDataGridColumn?
+Vela.Avalonia.Controls.VelaTreeTable.SortDirection.get -> Vela.Avalonia.Controls.VelaSortDirection
+Vela.Avalonia.Controls.VelaTreeTable.ToggleExpand(object! item) -> void
+Vela.Avalonia.Controls.VelaTreeTable.ToggleSort(Vela.Avalonia.Controls.VelaDataGridColumn! column) -> void
+Vela.Avalonia.Controls.VelaTreeTable.TreeColumnIndex.get -> int
+Vela.Avalonia.Controls.VelaTreeTable.TreeColumnIndex.set -> void
+Vela.Avalonia.Controls.VelaTreeTable.VelaTreeTable() -> void
+Vela.Avalonia.Controls.VelaTreeTable.VisibleCount.get -> int
+Vela.Avalonia.Controls.VelaTreeTable.VisibleRows.get -> System.Collections.Generic.IReadOnlyList<Vela.Avalonia.Controls.VelaTreeTableRowState!>!
+Vela.Avalonia.Controls.VelaTreeTableRowState
+Vela.Avalonia.Controls.VelaTreeTableRowState.Depth.get -> int
+Vela.Avalonia.Controls.VelaTreeTableRowState.HasChildren.get -> bool
+Vela.Avalonia.Controls.VelaTreeTableRowState.Icon.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaTreeTableRowState.IsChecked.get -> bool?
+Vela.Avalonia.Controls.VelaTreeTableRowState.IsExpanded.get -> bool
+Vela.Avalonia.Controls.VelaTreeTableRowState.IsSelected.get -> bool
+Vela.Avalonia.Controls.VelaTreeTableRowState.Item.get -> object!
+Vela.Avalonia.Controls.VelaTreeTableRowState.Parent.get -> object?
+Vela.Avalonia.Controls.VelaTreeTableRowState.RowIndex.get -> int
+Vela.Avalonia.Controls.VelaTreeView
+Vela.Avalonia.Controls.VelaTreeView.CascadeCheckState.get -> bool
+Vela.Avalonia.Controls.VelaTreeView.CascadeCheckState.set -> void
+Vela.Avalonia.Controls.VelaTreeView.CheckedItems.get -> System.Collections.Generic.IReadOnlyList<object!>!
+Vela.Avalonia.Controls.VelaTreeView.CheckedItemsChanged -> System.EventHandler?
+Vela.Avalonia.Controls.VelaTreeView.ChildrenSelector.get -> System.Func<object!, System.Collections.IEnumerable?>?
+Vela.Avalonia.Controls.VelaTreeView.ChildrenSelector.set -> void
+Vela.Avalonia.Controls.VelaTreeView.ClearSelection() -> void
+Vela.Avalonia.Controls.VelaTreeView.Collapse(object! item) -> void
+Vela.Avalonia.Controls.VelaTreeView.CollapseAll() -> void
+Vela.Avalonia.Controls.VelaTreeView.Density.get -> Vela.Avalonia.Tokens.VelaDataDensity
+Vela.Avalonia.Controls.VelaTreeView.Density.set -> void
+Vela.Avalonia.Controls.VelaTreeView.EmptyContent.get -> object?
+Vela.Avalonia.Controls.VelaTreeView.EmptyContent.set -> void
+Vela.Avalonia.Controls.VelaTreeView.Expand(object! item) -> void
+Vela.Avalonia.Controls.VelaTreeView.ExpandAll() -> void
+Vela.Avalonia.Controls.VelaTreeView.ExpandOnDoubleClick.get -> bool
+Vela.Avalonia.Controls.VelaTreeView.ExpandOnDoubleClick.set -> void
+Vela.Avalonia.Controls.VelaTreeView.FilterPredicate.get -> System.Func<object!, string!, bool>?
+Vela.Avalonia.Controls.VelaTreeView.FilterPredicate.set -> void
+Vela.Avalonia.Controls.VelaTreeView.FilterText.get -> string?
+Vela.Avalonia.Controls.VelaTreeView.FilterText.set -> void
+Vela.Avalonia.Controls.VelaTreeView.GetCheckState(object! item) -> bool?
+Vela.Avalonia.Controls.VelaTreeView.HasChildrenSelector.get -> System.Func<object!, bool>?
+Vela.Avalonia.Controls.VelaTreeView.HasChildrenSelector.set -> void
+Vela.Avalonia.Controls.VelaTreeView.IconSelector.get -> System.Func<object!, Avalonia.Media.Geometry?>?
+Vela.Avalonia.Controls.VelaTreeView.IconSelector.set -> void
+Vela.Avalonia.Controls.VelaTreeView.IndentSize.get -> double
+Vela.Avalonia.Controls.VelaTreeView.IndentSize.set -> void
+Vela.Avalonia.Controls.VelaTreeView.IsItemExpanded(object! item) -> bool
+Vela.Avalonia.Controls.VelaTreeView.ItemInvoked -> System.EventHandler<Vela.Avalonia.Controls.VelaDataItemEventArgs!>?
+Vela.Avalonia.Controls.VelaTreeView.ItemTemplate.get -> Avalonia.Controls.Templates.IDataTemplate?
+Vela.Avalonia.Controls.VelaTreeView.ItemTemplate.set -> void
+Vela.Avalonia.Controls.VelaTreeView.ItemsSource.get -> System.Collections.IEnumerable?
+Vela.Avalonia.Controls.VelaTreeView.ItemsSource.set -> void
+Vela.Avalonia.Controls.VelaTreeView.LabelSelector.get -> System.Func<object!, string?>?
+Vela.Avalonia.Controls.VelaTreeView.LabelSelector.set -> void
+Vela.Avalonia.Controls.VelaTreeView.NodeCollapsed -> System.EventHandler<Vela.Avalonia.Controls.VelaDataItemEventArgs!>?
+Vela.Avalonia.Controls.VelaTreeView.NodeExpanded -> System.EventHandler<Vela.Avalonia.Controls.VelaDataItemEventArgs!>?
+Vela.Avalonia.Controls.VelaTreeView.Nodes.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaTreeNode!>!
+Vela.Avalonia.Controls.VelaTreeView.Refresh() -> void
+Vela.Avalonia.Controls.VelaTreeView.SelectedItem.get -> object?
+Vela.Avalonia.Controls.VelaTreeView.SelectedItem.set -> void
+Vela.Avalonia.Controls.VelaTreeView.SelectedItems.get -> System.Collections.Generic.IReadOnlyList<object!>!
+Vela.Avalonia.Controls.VelaTreeView.SelectionChanged -> System.EventHandler?
+Vela.Avalonia.Controls.VelaTreeView.SelectionMode.get -> Vela.Avalonia.Controls.VelaSelectionMode
+Vela.Avalonia.Controls.VelaTreeView.SelectionMode.set -> void
+Vela.Avalonia.Controls.VelaTreeView.SetChecked(object! item, bool isChecked) -> void
+Vela.Avalonia.Controls.VelaTreeView.ShowCheckBoxes.get -> bool
+Vela.Avalonia.Controls.VelaTreeView.ShowCheckBoxes.set -> void
+Vela.Avalonia.Controls.VelaTreeView.ShowGuideLines.get -> bool
+Vela.Avalonia.Controls.VelaTreeView.ShowGuideLines.set -> void
+Vela.Avalonia.Controls.VelaTreeView.ToggleExpand(object! item) -> void
+Vela.Avalonia.Controls.VelaTreeView.VelaTreeView() -> void
+Vela.Avalonia.Controls.VelaTreeView.VisibleCount.get -> int
+Vela.Avalonia.Controls.VelaTreeView.VisibleRows.get -> System.Collections.Generic.IReadOnlyList<Vela.Avalonia.Controls.VelaTreeRowState!>!
+Vela.Avalonia.Data.VelaDataTheme
+Vela.Avalonia.Data.VelaDataTheme.VelaDataTheme(System.IServiceProvider? sp = null) -> void
+override Vela.Avalonia.Controls.VelaColumnSpec.GetHashCode() -> int
+override Vela.Avalonia.Controls.VelaDataGrid.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDataGrid.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDataGrid.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDataGrid.OnKeyDown(Avalonia.Input.KeyEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDataGrid.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaDragItem.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDragItem.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaDragList.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDragList.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDragList.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaDragList.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaDragPayload.Equals(object? obj) -> bool
+override Vela.Avalonia.Controls.VelaDragPayload.GetHashCode() -> int
+override Vela.Avalonia.Controls.VelaDragPayload.ToString() -> string!
+override Vela.Avalonia.Controls.VelaTreeChevron.Render(Avalonia.Media.DrawingContext! context) -> void
+override Vela.Avalonia.Controls.VelaTreeIndentGuides.Render(Avalonia.Media.DrawingContext! context) -> void
+override Vela.Avalonia.Controls.VelaTreeNode.ToString() -> string!
+override Vela.Avalonia.Controls.VelaTreeTable.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaTreeTable.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaTreeTable.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaTreeTable.OnKeyDown(Avalonia.Input.KeyEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaTreeTable.StyleKeyOverride.get -> System.Type!
+override Vela.Avalonia.Controls.VelaTreeView.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaTreeView.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaTreeView.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaTreeView.OnKeyDown(Avalonia.Input.KeyEventArgs! e) -> void
+override Vela.Avalonia.Controls.VelaTreeView.StyleKeyOverride.get -> System.Type!
+static Vela.Avalonia.Controls.VelaColumnLayoutEngine.GetRowHeight(Vela.Avalonia.Tokens.VelaDataDensity density, bool isTreeView = false) -> double
+static Vela.Avalonia.Controls.VelaColumnLayoutEngine.ResolveWidths(System.Collections.Generic.IReadOnlyList<Vela.Avalonia.Controls.VelaColumnSpec>! columns, double availableWidth) -> double[]!
+static Vela.Avalonia.Controls.VelaColumnSpec.operator !=(Vela.Avalonia.Controls.VelaColumnSpec left, Vela.Avalonia.Controls.VelaColumnSpec right) -> bool
+static Vela.Avalonia.Controls.VelaColumnSpec.operator ==(Vela.Avalonia.Controls.VelaColumnSpec left, Vela.Avalonia.Controls.VelaColumnSpec right) -> bool
+static Vela.Avalonia.Controls.VelaDataComparer.Compare(object? a, object? b) -> int
+static Vela.Avalonia.Controls.VelaDataGridColumn.EvaluateBindingOnce(Avalonia.Data.BindingBase! binding, object! item) -> object?
+static Vela.Avalonia.Controls.VelaDragDrop.GetIsDragHandle(Avalonia.Visual! element) -> bool
+static Vela.Avalonia.Controls.VelaDragDrop.GetIsDraggable(Avalonia.Visual! element) -> bool
+static Vela.Avalonia.Controls.VelaDragDrop.SetIsDragHandle(Avalonia.Visual! element, bool value) -> void
+static Vela.Avalonia.Controls.VelaDragDrop.SetIsDraggable(Avalonia.Visual! element, bool value) -> void
+static Vela.Avalonia.Controls.VelaDragList.CommitMove(Vela.Avalonia.Controls.VelaDragList! sourceList, int sourceIndex, Vela.Avalonia.Controls.VelaDragList! targetList, int targetIndex) -> bool
+static Vela.Avalonia.Controls.VelaDragPayload.operator !=(Vela.Avalonia.Controls.VelaDragPayload? left, Vela.Avalonia.Controls.VelaDragPayload? right) -> bool
+static Vela.Avalonia.Controls.VelaDragPayload.operator ==(Vela.Avalonia.Controls.VelaDragPayload? left, Vela.Avalonia.Controls.VelaDragPayload? right) -> bool
+static readonly Vela.Avalonia.Controls.VelaDataGrid.CanUserResizeColumnsProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDataGrid.CanUserSortColumnsProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDataGrid.DensityProperty -> Avalonia.StyledProperty<Vela.Avalonia.Tokens.VelaDataDensity>!
+static readonly Vela.Avalonia.Controls.VelaDataGrid.EmptyContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaDataGrid.FooterContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaDataGrid.ItemsSourceProperty -> Avalonia.StyledProperty<System.Collections.IEnumerable?>!
+static readonly Vela.Avalonia.Controls.VelaDataGrid.SearchTextProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaDataGrid.SelectedItemProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaDataGrid.SelectionModeProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaSelectionMode>!
+static readonly Vela.Avalonia.Controls.VelaDataGrid.ShowAlternatingRowsProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDataGrid.ShowCheckBoxesProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDataGrid.ShowHorizontalGridLinesProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDataGrid.ShowVerticalGridLinesProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDataGrid.VisibleCountProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaDataGrid!, int>!
+static readonly Vela.Avalonia.Controls.VelaDataGridBadgeColumn.DefaultToneProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaBadgeTone>!
+static readonly Vela.Avalonia.Controls.VelaDataGridBadgeColumn.IsOutlineProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDataGridBadgeColumn.IsPillProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDataGridBadgeColumn.ShowDotProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDataGridCheckBoxColumn.IsReadOnlyProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDataGridCheckBoxColumn.IsThreeStateProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDataGridColumn.CanResizeProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDataGridColumn.CanSortProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDataGridColumn.HeaderProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaDataGridColumn.HorizontalAlignmentProperty -> Avalonia.StyledProperty<Avalonia.Layout.HorizontalAlignment>!
+static readonly Vela.Avalonia.Controls.VelaDataGridColumn.IsVisibleProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDataGridColumn.MaxWidthProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaDataGridColumn.MinWidthProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaDataGridColumn.TagProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaDataGridColumn.WidthProperty -> Avalonia.StyledProperty<Avalonia.Controls.GridLength>!
+static readonly Vela.Avalonia.Controls.VelaDataGridTemplateColumn.CellTemplateProperty -> Avalonia.StyledProperty<Avalonia.Controls.Templates.IDataTemplate?>!
+static readonly Vela.Avalonia.Controls.VelaDataGridTextColumn.FontWeightProperty -> Avalonia.StyledProperty<Avalonia.Media.FontWeight>!
+static readonly Vela.Avalonia.Controls.VelaDataGridTextColumn.ForegroundProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaDataGridTextColumn.IsMonospaceProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDataGridTextColumn.IsMutedProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDataGridTextColumn.StringFormatProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaDragDrop.IsDragHandleProperty -> Avalonia.AttachedProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDragDrop.IsDraggableProperty -> Avalonia.AttachedProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDragList.AutoMoveItemsProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDragList.CanAcceptDropProperty -> Avalonia.StyledProperty<System.Func<Vela.Avalonia.Controls.VelaDragPayload!, bool>?>!
+static readonly Vela.Avalonia.Controls.VelaDragList.DragGroupProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaDragList.DragPreviewTemplateProperty -> Avalonia.StyledProperty<Avalonia.Controls.Templates.IDataTemplate?>!
+static readonly Vela.Avalonia.Controls.VelaDragList.DragThresholdProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaDragList.EmptyPlaceholderTextProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaDragList.HasItemsProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaDragList!, bool>!
+static readonly Vela.Avalonia.Controls.VelaDragList.IsDragEnabledProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaDragList.IsDraggingProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaDragList!, bool>!
+static readonly Vela.Avalonia.Controls.VelaDragList.IsDropTargetActiveProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaDragList!, bool>!
+static readonly Vela.Avalonia.Controls.VelaDragList.ItemTemplateProperty -> Avalonia.StyledProperty<Avalonia.Controls.Templates.IDataTemplate?>!
+static readonly Vela.Avalonia.Controls.VelaDragList.ItemsSourceProperty -> Avalonia.StyledProperty<System.Collections.IEnumerable?>!
+static readonly Vela.Avalonia.Controls.VelaDragList.OrientationProperty -> Avalonia.StyledProperty<Avalonia.Layout.Orientation>!
+static readonly Vela.Avalonia.Controls.VelaDragList.PlaceholderCornerRadiusProperty -> Avalonia.StyledProperty<Avalonia.CornerRadius>!
+static readonly Vela.Avalonia.Controls.VelaDragList.SpacingProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaTreeChevron.ForegroundProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaTreeChevron.HasChildrenProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTreeChevron.HoverBackgroundProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaTreeChevron.IsExpandedProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTreeIndentGuides.DepthProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaTreeIndentGuides.IndentSizeProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaTreeIndentGuides.LineBrushProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaTreeIndentGuides.ShowGuidesProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.CanUserResizeColumnsProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.CanUserSortColumnsProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.CascadeCheckStateProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.DensityProperty -> Avalonia.StyledProperty<Vela.Avalonia.Tokens.VelaDataDensity>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.EmptyContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.ExpandOnDoubleClickProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.FooterContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.IndentSizeProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.ItemsSourceProperty -> Avalonia.StyledProperty<System.Collections.IEnumerable?>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.SearchTextProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.SelectedItemProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.SelectionModeProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaSelectionMode>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.ShowAlternatingRowsProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.ShowCheckBoxesProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.ShowGuideLinesProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.ShowHorizontalGridLinesProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.ShowVerticalGridLinesProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.TreeColumnIndexProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaTreeTable.VisibleCountProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaTreeTable!, int>!
+static readonly Vela.Avalonia.Controls.VelaTreeView.CascadeCheckStateProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTreeView.DensityProperty -> Avalonia.StyledProperty<Vela.Avalonia.Tokens.VelaDataDensity>!
+static readonly Vela.Avalonia.Controls.VelaTreeView.EmptyContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaTreeView.ExpandOnDoubleClickProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTreeView.FilterTextProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaTreeView.IndentSizeProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaTreeView.ItemTemplateProperty -> Avalonia.StyledProperty<Avalonia.Controls.Templates.IDataTemplate?>!
+static readonly Vela.Avalonia.Controls.VelaTreeView.ItemsSourceProperty -> Avalonia.StyledProperty<System.Collections.IEnumerable?>!
+static readonly Vela.Avalonia.Controls.VelaTreeView.SelectedItemProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaTreeView.SelectionModeProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaSelectionMode>!
+static readonly Vela.Avalonia.Controls.VelaTreeView.ShowCheckBoxesProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTreeView.ShowGuideLinesProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTreeView.VisibleCountProperty -> Avalonia.DirectProperty<Vela.Avalonia.Controls.VelaTreeView!, int>!
+~override Vela.Avalonia.Controls.VelaColumnSpec.Equals(object obj) -> bool
+~override Vela.Avalonia.Controls.VelaColumnSpec.ToString() -> string

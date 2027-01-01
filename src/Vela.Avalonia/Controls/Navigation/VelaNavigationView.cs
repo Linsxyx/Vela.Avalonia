@@ -87,6 +87,9 @@ public class VelaNavSectionHeader : TemplatedControl
 /// and nested <see cref="Children"/> rendered with a vertical tree guide line and spring collapse animation.
 /// </summary>
 [PseudoClasses(":selected", ":compact", ":top", ":has-badge", ":has-icon", ":has-children", ":expanded", ":child", ":footer-item")]
+[TemplatePart("PART_Chevron", typeof(PathIcon))]
+[TemplatePart("PART_ChildrenHost", typeof(StackPanel))]
+[TemplatePart("PART_RowBorder", typeof(Border))]
 public class VelaNavItem : TemplatedControl
 {
     public static readonly StyledProperty<string?> HeaderProperty =
@@ -362,6 +365,21 @@ public class VelaNavItem : TemplatedControl
 /// - Dual Left / Top display modes, Standard / Floating / Frosted pane variants, and smooth zero-reflow collapse to 60px icon rail
 /// </summary>
 [PseudoClasses(":left", ":top", ":open", ":compact", ":floating", ":frosted", ":topbar", ":has-background-content", ":no-topbar-divider", ":no-bottombar-divider")]
+[TemplatePart("PART_ActiveIndicator", typeof(Border))]
+[TemplatePart("PART_CompactFooterHost", typeof(Panel))]
+[TemplatePart("PART_CompactHeaderHost", typeof(Panel))]
+[TemplatePart("PART_FooterHost", typeof(Panel))]
+[TemplatePart("PART_FooterItemsHost", typeof(StackPanel))]
+[TemplatePart("PART_HeaderHost", typeof(Panel))]
+[TemplatePart("PART_ItemsHost", typeof(StackPanel))]
+[TemplatePart("PART_NavTrack", typeof(Panel))]
+[TemplatePart("PART_PageDeck", typeof(VelaPageDeck))]
+[TemplatePart("PART_Pane", typeof(Border))]
+[TemplatePart("PART_PaneToggle", typeof(Button))]
+[TemplatePart("PART_SearchFold", typeof(Panel))]
+[TemplatePart("PART_ToggleIcon", typeof(PathIcon))]
+[TemplatePart("PART_TopBarToggle", typeof(Button))]
+[TemplatePart("PART_TopBreadcrumb", typeof(VelaBreadcrumb))]
 public class VelaNavigationView : TemplatedControl
 {
     public static readonly StyledProperty<VelaNavigationDisplayMode> DisplayModeProperty =

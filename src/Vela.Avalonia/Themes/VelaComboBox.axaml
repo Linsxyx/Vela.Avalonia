@@ -44,7 +44,8 @@
                         Width="24"
                         Height="24"
                         CornerRadius="7"
-                        Focusable="False">
+                        Focusable="False"
+                        AutomationProperties.Name="Toggle dropdown">
                   <PathIcon x:Name="PART_Chevron"
                             Width="14"
                             Height="14"
@@ -60,7 +61,8 @@
                         Margin="2,0"
                         CornerRadius="999"
                         Focusable="False"
-                        IsVisible="False">
+                        IsVisible="False"
+                        AutomationProperties.Name="Clear selection">
                   <PathIcon Width="11"
                             Height="11"
                             Data="{StaticResource VelaIconClose}"

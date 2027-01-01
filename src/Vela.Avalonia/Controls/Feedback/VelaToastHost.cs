@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
@@ -383,6 +384,7 @@ public class VelaToastHost : Panel
                     [!PathIcon.ForegroundProperty] = VelaResourceBinding.Create("VelaTextMutedBrush"),
                 },
             };
+            AutomationProperties.SetName(closeBtn, "Dismiss notification");
             closeBtn.Click += (_, _) => Dismiss();
             Grid.SetColumn(closeBtn, 3);
             grid.Children.Add(closeBtn);

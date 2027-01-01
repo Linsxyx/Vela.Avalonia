@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
+using Avalonia.Data;
 using Avalonia.Interactivity;
 using Vela.Avalonia.Motion;
 
@@ -20,6 +21,7 @@ public enum VelaAlertTone
 /// optional action slot, and spring-animated height+opacity dismissal.
 /// </summary>
 [PseudoClasses(":info", ":success", ":warning", ":danger")]
+[TemplatePart("PART_DismissButton", typeof(Button))]
 public class VelaAlert : TemplatedControl
 {
     public static readonly StyledProperty<VelaAlertTone> ToneProperty =
@@ -54,6 +56,11 @@ public class VelaAlert : TemplatedControl
     private Button? _dismissButton;
     private bool _dismissHandlersAttached;
     private bool _dismissing;
+    private IDisposable? _opacityOverride;
+    private IDisposable? _heightOverride;
+    private IDisposable? _visibleOverride;
+    private IDisposable? _hitTestOverride;
+    private IDisposable? _clipOverride;
 
     static VelaAlert()
     {
@@ -116,18 +123,20 @@ public class VelaAlert : TemplatedControl
             return;
 
         _dismissing = true;
-        IsHitTestVisible = false;
+        SetAnimationOverride(ref _hitTestOverride, IsHitTestVisibleProperty, false);
 
         if (VelaMotion.IsReducedMotionEffective(this) || Bounds.Height <= 0)
         {
-            IsVisible = false;
+            SetAnimationOverride(ref _visibleOverride, IsVisibleProperty, false);
             Dismissed?.Invoke(this, EventArgs.Empty);
             return;
         }
 
-        ClipToBounds = true;
-        _opacitySpring.Jump(1.0);
-        _heightSpring.Jump(Bounds.Height);
+        var startOpacity = Opacity;
+        var startHeight = Bounds.Height;
+        SetAnimationOverride(ref _clipOverride, ClipToBoundsProperty, true);
+        _opacitySpring.Jump(startOpacity);
+        _heightSpring.Jump(startHeight);
         _opacitySpring.SetTarget(0.0, VelaMotionTokens.Springs.Snappy);
         _heightSpring.SetTarget(0.0, VelaMotionTokens.Springs.Smooth);
         _runner.Wake();
@@ -137,10 +146,7 @@ public class VelaAlert : TemplatedControl
     {
         _dismissing = false;
         _runner.Stop();
-        Height = double.NaN;
-        Opacity = 1.0;
-        IsHitTestVisible = true;
-        IsVisible = true;
+        ClearDismissOverrides();
     }
 
     private void OnDismissClick(object? sender, RoutedEventArgs e) => Dismiss();
@@ -150,17 +156,40 @@ public class VelaAlert : TemplatedControl
         var active = _opacitySpring.Step(dt);
         active |= _heightSpring.Step(dt);
 
-        Opacity = Math.Clamp(_opacitySpring.Value, 0.0, 1.0);
-        Height = Math.Max(0.0, _heightSpring.Value);
+        SetAnimationOverride(ref _opacityOverride, OpacityProperty, Math.Clamp(_opacitySpring.Value, 0.0, 1.0));
+        SetAnimationOverride(ref _heightOverride, HeightProperty, Math.Max(0.0, _heightSpring.Value));
 
         if (!active && _dismissing)
         {
-            IsVisible = false;
-            Height = double.NaN;
+            ClearOverride(ref _heightOverride);
+            ClearOverride(ref _clipOverride);
+            SetAnimationOverride(ref _visibleOverride, IsVisibleProperty, false);
             Dismissed?.Invoke(this, EventArgs.Empty);
         }
 
         return active;
+    }
+
+    private void SetAnimationOverride<T>(ref IDisposable? slot, StyledProperty<T> property, T value)
+    {
+        var next = SetValue(property, value, BindingPriority.Animation);
+        slot?.Dispose();
+        slot = next;
+    }
+
+    private static void ClearOverride(ref IDisposable? slot)
+    {
+        slot?.Dispose();
+        slot = null;
+    }
+
+    private void ClearDismissOverrides()
+    {
+        ClearOverride(ref _heightOverride);
+        ClearOverride(ref _opacityOverride);
+        ClearOverride(ref _clipOverride);
+        ClearOverride(ref _hitTestOverride);
+        ClearOverride(ref _visibleOverride);
     }
 
     private void UpdatePseudoClasses()

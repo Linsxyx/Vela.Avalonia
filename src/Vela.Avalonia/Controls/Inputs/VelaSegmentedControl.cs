@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -14,6 +15,9 @@ public class VelaSegmentedItem : ListBoxItem
     protected override Type StyleKeyOverride => typeof(VelaSegmentedItem);
 }
 
+[TemplatePart("PART_Indicator", typeof(Border))]
+[TemplatePart("PART_Scroller", typeof(ScrollViewer))]
+[TemplatePart("PART_Track", typeof(Panel))]
 public class VelaSegmentedControl : ListBox
 {
     private readonly SpringChannel _xSpring = new(0.0, VelaMotionTokens.Springs.Morph);

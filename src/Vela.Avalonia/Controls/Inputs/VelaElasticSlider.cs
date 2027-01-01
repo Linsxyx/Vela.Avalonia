@@ -1,5 +1,6 @@
 using System.Globalization;
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
@@ -9,6 +10,13 @@ using Vela.Avalonia.Motion;
 
 namespace Vela.Avalonia.Controls;
 
+[TemplatePart("PART_Bubble", typeof(Border))]
+[TemplatePart("PART_Fill", typeof(Border))]
+[TemplatePart("PART_HitArea", typeof(Control))]
+[TemplatePart("PART_Readout", typeof(TextBlock))]
+[TemplatePart("PART_Thumb", typeof(Border))]
+[TemplatePart("PART_Ticks", typeof(Canvas))]
+[TemplatePart("PART_Track", typeof(Border))]
 public class VelaElasticSlider : TemplatedControl
 {
     private const double ThumbSize = 24.0;

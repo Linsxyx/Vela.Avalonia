@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -15,6 +16,9 @@ namespace Vela.Avalonia.Controls;
 /// page and its transition partner participate in layout. A cancelled edge swipe
 /// leaves the stack and both pages' navigation lifecycles untouched.
 /// </summary>
+[TemplatePart("PART_Dim", typeof(Border))]
+[TemplatePart("PART_Front", typeof(Border))]
+[TemplatePart("PART_Under", typeof(Border))]
 public class VelaNavigationStack : TemplatedControl
 {
     public static readonly StyledProperty<object?> RootContentProperty =

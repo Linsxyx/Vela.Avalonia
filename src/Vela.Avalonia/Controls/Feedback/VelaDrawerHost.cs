@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Templates;
@@ -369,6 +370,7 @@ public class VelaDrawerHost : ContentControl
             };
             if (this.TryFindResource("VelaIconButtonTheme", ActualThemeVariant, out var themeObj) && themeObj is ControlTheme ct)
                 closeBtn.Theme = ct;
+            AutomationProperties.SetName(closeBtn, "Close drawer");
             closeBtn.Click += (_, _) => Close();
             Grid.SetColumn(closeBtn, 2);
             headerGrid.Children.Add(closeBtn);

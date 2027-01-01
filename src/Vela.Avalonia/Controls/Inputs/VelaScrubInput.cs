@@ -20,6 +20,10 @@ namespace Vela.Avalonia.Controls;
 /// - Direct numeric typing including basic arithmetic (+, -, *, /)
 /// </summary>
 [PseudoClasses(":scrubbing", ":focused")]
+[TemplatePart("PART_Fill", typeof(Border))]
+[TemplatePart("PART_Handle", typeof(Control))]
+[TemplatePart("PART_Input", typeof(TextBox))]
+[TemplatePart("PART_Shell", typeof(Border))]
 public class VelaScrubInput : TemplatedControl
 {
     private const double StrainLimit = 10.0;

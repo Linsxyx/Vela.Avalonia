@@ -113,6 +113,11 @@ public class VelaMenuItem : StyledElement
 /// - Gliding hover highlight pill that smoothly tracks pointer across items and tints softly on destructive actions
 /// </summary>
 [PseudoClasses(":open")]
+[TemplatePart("PART_Chevron", typeof(PathIcon))]
+[TemplatePart("PART_Highlight", typeof(Border))]
+[TemplatePart("PART_ItemsHost", typeof(StackPanel))]
+[TemplatePart("PART_MenuTrack", typeof(Grid))]
+[TemplatePart("PART_Trigger", typeof(Button))]
 public class VelaDropdownButton : TemplatedControl
 {
     public static readonly StyledProperty<object?> ContentProperty =

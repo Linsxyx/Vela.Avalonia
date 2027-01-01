@@ -20,6 +20,13 @@ namespace Vela.Avalonia.Controls;
 /// - Clear button, checkmark on selected option, empty-state message, and spring chevron
 /// </summary>
 [PseudoClasses(":open", ":has-value")]
+[TemplatePart("PART_Chevron", typeof(PathIcon))]
+[TemplatePart("PART_ClearButton", typeof(Button))]
+[TemplatePart("PART_EmptyLabel", typeof(TextBlock))]
+[TemplatePart("PART_ListBox", typeof(ListBox))]
+[TemplatePart("PART_Popup", typeof(Popup))]
+[TemplatePart("PART_SearchBox", typeof(TextBox))]
+[TemplatePart("PART_ToggleButton", typeof(Button))]
 public class VelaComboBox : TemplatedControl
 {
     public static readonly StyledProperty<string?> LabelProperty =

@@ -1,0 +1,230 @@
+#nullable enable
+Vela.Avalonia.Controls.VelaTrayBadgeTone
+Vela.Avalonia.Controls.VelaTrayBadgeTone.Accent = 0 -> Vela.Avalonia.Controls.VelaTrayBadgeTone
+Vela.Avalonia.Controls.VelaTrayBadgeTone.Danger = 4 -> Vela.Avalonia.Controls.VelaTrayBadgeTone
+Vela.Avalonia.Controls.VelaTrayBadgeTone.Info = 5 -> Vela.Avalonia.Controls.VelaTrayBadgeTone
+Vela.Avalonia.Controls.VelaTrayBadgeTone.Neutral = 1 -> Vela.Avalonia.Controls.VelaTrayBadgeTone
+Vela.Avalonia.Controls.VelaTrayBadgeTone.Success = 2 -> Vela.Avalonia.Controls.VelaTrayBadgeTone
+Vela.Avalonia.Controls.VelaTrayBadgeTone.Warning = 3 -> Vela.Avalonia.Controls.VelaTrayBadgeTone
+Vela.Avalonia.Controls.VelaTrayBadgeVariant
+Vela.Avalonia.Controls.VelaTrayBadgeVariant.Count = 2 -> Vela.Avalonia.Controls.VelaTrayBadgeVariant
+Vela.Avalonia.Controls.VelaTrayBadgeVariant.Dot = 1 -> Vela.Avalonia.Controls.VelaTrayBadgeVariant
+Vela.Avalonia.Controls.VelaTrayBadgeVariant.None = 0 -> Vela.Avalonia.Controls.VelaTrayBadgeVariant
+Vela.Avalonia.Controls.VelaTrayClickBehavior
+Vela.Avalonia.Controls.VelaTrayClickBehavior.Default = 0 -> Vela.Avalonia.Controls.VelaTrayClickBehavior
+Vela.Avalonia.Controls.VelaTrayClickBehavior.InvokeCommand = 4 -> Vela.Avalonia.Controls.VelaTrayClickBehavior
+Vela.Avalonia.Controls.VelaTrayClickBehavior.None = 5 -> Vela.Avalonia.Controls.VelaTrayClickBehavior
+Vela.Avalonia.Controls.VelaTrayClickBehavior.RestoreMainWindow = 3 -> Vela.Avalonia.Controls.VelaTrayClickBehavior
+Vela.Avalonia.Controls.VelaTrayClickBehavior.ToggleFlyout = 1 -> Vela.Avalonia.Controls.VelaTrayClickBehavior
+Vela.Avalonia.Controls.VelaTrayClickBehavior.ToggleMainWindow = 2 -> Vela.Avalonia.Controls.VelaTrayClickBehavior
+Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult
+Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult.AnchoredAtTop.get -> bool
+Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult.AnchoredAtTop.init -> void
+Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult.Deconstruct(out Avalonia.PixelPoint Position, out bool AnchoredAtTop) -> void
+Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult.Equals(Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult other) -> bool
+Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult.Position.get -> Avalonia.PixelPoint
+Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult.Position.init -> void
+Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult.VelaTrayFlyoutLayoutResult() -> void
+Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult.VelaTrayFlyoutLayoutResult(Avalonia.PixelPoint Position, bool AnchoredAtTop) -> void
+Vela.Avalonia.Controls.VelaTrayFlyoutPlacement
+Vela.Avalonia.Controls.VelaTrayFlyoutPlacement.Auto = 0 -> Vela.Avalonia.Controls.VelaTrayFlyoutPlacement
+Vela.Avalonia.Controls.VelaTrayFlyoutPlacement.BottomLeft = 4 -> Vela.Avalonia.Controls.VelaTrayFlyoutPlacement
+Vela.Avalonia.Controls.VelaTrayFlyoutPlacement.BottomRight = 3 -> Vela.Avalonia.Controls.VelaTrayFlyoutPlacement
+Vela.Avalonia.Controls.VelaTrayFlyoutPlacement.TopLeft = 2 -> Vela.Avalonia.Controls.VelaTrayFlyoutPlacement
+Vela.Avalonia.Controls.VelaTrayFlyoutPlacement.TopRight = 1 -> Vela.Avalonia.Controls.VelaTrayFlyoutPlacement
+Vela.Avalonia.Controls.VelaTrayFlyoutPositioner
+Vela.Avalonia.Controls.VelaTrayIcon
+Vela.Avalonia.Controls.VelaTrayIcon.Attach(Avalonia.Application? application = null) -> void
+Vela.Avalonia.Controls.VelaTrayIcon.AttachToWindow(Avalonia.Controls.Window! window) -> void
+Vela.Avalonia.Controls.VelaTrayIcon.BadgeBrush.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaTrayIcon.BadgeBrush.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.BadgeCount.get -> int
+Vela.Avalonia.Controls.VelaTrayIcon.BadgeCount.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.BadgeTone.get -> Vela.Avalonia.Controls.VelaTrayBadgeTone
+Vela.Avalonia.Controls.VelaTrayIcon.BadgeTone.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.BadgeVariant.get -> Vela.Avalonia.Controls.VelaTrayBadgeVariant
+Vela.Avalonia.Controls.VelaTrayIcon.BadgeVariant.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.BuildRenderSpec(out SkiaSharp.SKBitmap? ownedSourceBitmap, int? pixelSizeOverride = null, bool? isDarkOverride = null) -> Vela.Avalonia.Controls.VelaTrayIconRenderSpec
+Vela.Avalonia.Controls.VelaTrayIcon.ClickBehavior.get -> Vela.Avalonia.Controls.VelaTrayClickBehavior
+Vela.Avalonia.Controls.VelaTrayIcon.ClickBehavior.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.Clicked -> System.EventHandler?
+Vela.Avalonia.Controls.VelaTrayIcon.CloseToTray.get -> bool
+Vela.Avalonia.Controls.VelaTrayIcon.CloseToTray.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.Command.get -> System.Windows.Input.ICommand?
+Vela.Avalonia.Controls.VelaTrayIcon.Command.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.CommandParameter.get -> object?
+Vela.Avalonia.Controls.VelaTrayIcon.CommandParameter.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.Detach() -> void
+Vela.Avalonia.Controls.VelaTrayIcon.DetachFromWindow() -> void
+Vela.Avalonia.Controls.VelaTrayIcon.Dispose() -> void
+Vela.Avalonia.Controls.VelaTrayIcon.EffectivePresentation.get -> Vela.Avalonia.Controls.VelaTrayPresentation
+Vela.Avalonia.Controls.VelaTrayIcon.FlyoutClosed -> System.EventHandler?
+Vela.Avalonia.Controls.VelaTrayIcon.FlyoutFooter.get -> object?
+Vela.Avalonia.Controls.VelaTrayIcon.FlyoutFooter.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.FlyoutHeader.get -> object?
+Vela.Avalonia.Controls.VelaTrayIcon.FlyoutHeader.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.FlyoutMaxWidth.get -> double
+Vela.Avalonia.Controls.VelaTrayIcon.FlyoutMaxWidth.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.FlyoutMinWidth.get -> double
+Vela.Avalonia.Controls.VelaTrayIcon.FlyoutMinWidth.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.FlyoutOpened -> System.EventHandler?
+Vela.Avalonia.Controls.VelaTrayIcon.FlyoutOpening -> System.EventHandler?
+Vela.Avalonia.Controls.VelaTrayIcon.FlyoutPadding.get -> Avalonia.Thickness
+Vela.Avalonia.Controls.VelaTrayIcon.FlyoutPadding.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.FlyoutPlacement.get -> Vela.Avalonia.Controls.VelaTrayFlyoutPlacement
+Vela.Avalonia.Controls.VelaTrayIcon.FlyoutPlacement.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.HideFlyout() -> void
+Vela.Avalonia.Controls.VelaTrayIcon.HideWindowToTray() -> void
+Vela.Avalonia.Controls.VelaTrayIcon.Icon.get -> Avalonia.Controls.WindowIcon?
+Vela.Avalonia.Controls.VelaTrayIcon.Icon.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.IconBackground.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaTrayIcon.IconBackground.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.IconBitmap.get -> Avalonia.Media.Imaging.Bitmap?
+Vela.Avalonia.Controls.VelaTrayIcon.IconBitmap.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.IconBrush.get -> Avalonia.Media.IBrush?
+Vela.Avalonia.Controls.VelaTrayIcon.IconBrush.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.IconGeometry.get -> Avalonia.Media.Geometry?
+Vela.Avalonia.Controls.VelaTrayIcon.IconGeometry.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.IconPathData.get -> string?
+Vela.Avalonia.Controls.VelaTrayIcon.IconPathData.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.IconPixelSize.get -> int
+Vela.Avalonia.Controls.VelaTrayIcon.IconPixelSize.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.IconThemeMode.get -> Vela.Avalonia.Controls.VelaTrayIconThemeMode
+Vela.Avalonia.Controls.VelaTrayIcon.IconThemeMode.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.IsAttached.get -> bool
+Vela.Avalonia.Controls.VelaTrayIcon.IsFlyoutOpen.get -> bool
+Vela.Avalonia.Controls.VelaTrayIcon.IsVisible.get -> bool
+Vela.Avalonia.Controls.VelaTrayIcon.IsVisible.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.MenuItems.get -> System.Collections.ObjectModel.ObservableCollection<Vela.Avalonia.Controls.VelaMenuItem!>!
+Vela.Avalonia.Controls.VelaTrayIcon.MinimizeToTray.get -> bool
+Vela.Avalonia.Controls.VelaTrayIcon.MinimizeToTray.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.PopoverContent.get -> object?
+Vela.Avalonia.Controls.VelaTrayIcon.PopoverContent.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.Presentation.get -> Vela.Avalonia.Controls.VelaTrayPresentation
+Vela.Avalonia.Controls.VelaTrayIcon.Presentation.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.Progress.get -> double?
+Vela.Avalonia.Controls.VelaTrayIcon.Progress.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.RenderIconPng(int? pixelSizeOverride = null, bool? isDarkOverride = null) -> byte[]!
+Vela.Avalonia.Controls.VelaTrayIcon.RenderPreviewBitmap(int? pixelSizeOverride = null, bool? isDarkOverride = null) -> Avalonia.Media.Imaging.Bitmap?
+Vela.Avalonia.Controls.VelaTrayIcon.RenderedIconChanged -> System.EventHandler?
+Vela.Avalonia.Controls.VelaTrayIcon.RequestRealClose() -> void
+Vela.Avalonia.Controls.VelaTrayIcon.RestoreWindow() -> void
+Vela.Avalonia.Controls.VelaTrayIcon.RightClickBehavior.get -> Vela.Avalonia.Controls.VelaTrayClickBehavior
+Vela.Avalonia.Controls.VelaTrayIcon.RightClickBehavior.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.RightClicked -> System.EventHandler?
+Vela.Avalonia.Controls.VelaTrayIcon.ShouldUseMacOsTemplateIcon(bool? isMacOsOverride = null) -> bool
+Vela.Avalonia.Controls.VelaTrayIcon.ShowFlyout(Avalonia.PixelPoint? anchorPoint = null) -> void
+Vela.Avalonia.Controls.VelaTrayIcon.SurfaceMaterial.get -> Vela.Avalonia.Tokens.VelaSurfaceMaterial
+Vela.Avalonia.Controls.VelaTrayIcon.SurfaceMaterial.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.TargetWindow.get -> Avalonia.Controls.Window?
+Vela.Avalonia.Controls.VelaTrayIcon.TargetWindow.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.ToggleFlyout(Avalonia.PixelPoint? anchorPoint = null) -> void
+Vela.Avalonia.Controls.VelaTrayIcon.ToggleWindowVisibility() -> void
+Vela.Avalonia.Controls.VelaTrayIcon.ToolTipText.get -> string?
+Vela.Avalonia.Controls.VelaTrayIcon.ToolTipText.set -> void
+Vela.Avalonia.Controls.VelaTrayIcon.VelaTrayIcon() -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.BackgroundFillColor.get -> SkiaSharp.SKColor?
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.BackgroundFillColor.init -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.BadgeBackgroundColor.get -> SkiaSharp.SKColor
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.BadgeBackgroundColor.init -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.BadgeCount.get -> int
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.BadgeCount.init -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.BadgeForegroundColor.get -> SkiaSharp.SKColor
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.BadgeForegroundColor.init -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.BadgeVariant.get -> Vela.Avalonia.Controls.VelaTrayBadgeVariant
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.BadgeVariant.init -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.CornerRadiusFraction.get -> float
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.CornerRadiusFraction.init -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.Equals(Vela.Avalonia.Controls.VelaTrayIconRenderSpec other) -> bool
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.ForegroundColor.get -> SkiaSharp.SKColor
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.ForegroundColor.init -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.PaddingFraction.get -> float
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.PaddingFraction.init -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.PathData.get -> string?
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.PathData.init -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.PixelSize.get -> int
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.PixelSize.init -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.Progress.get -> double?
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.Progress.init -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.ProgressColor.get -> SkiaSharp.SKColor
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.ProgressColor.init -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.ProgressTrackColor.get -> SkiaSharp.SKColor
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.ProgressTrackColor.init -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.SourceBitmap.get -> SkiaSharp.SKBitmap?
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.SourceBitmap.init -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.TintSourceBitmap.get -> bool
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.TintSourceBitmap.init -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderSpec.VelaTrayIconRenderSpec() -> void
+Vela.Avalonia.Controls.VelaTrayIconRenderer
+Vela.Avalonia.Controls.VelaTrayIconThemeMode
+Vela.Avalonia.Controls.VelaTrayIconThemeMode.Auto = 0 -> Vela.Avalonia.Controls.VelaTrayIconThemeMode
+Vela.Avalonia.Controls.VelaTrayIconThemeMode.MonochromeDark = 1 -> Vela.Avalonia.Controls.VelaTrayIconThemeMode
+Vela.Avalonia.Controls.VelaTrayIconThemeMode.MonochromeLight = 2 -> Vela.Avalonia.Controls.VelaTrayIconThemeMode
+Vela.Avalonia.Controls.VelaTrayIconThemeMode.Original = 4 -> Vela.Avalonia.Controls.VelaTrayIconThemeMode
+Vela.Avalonia.Controls.VelaTrayIconThemeMode.Template = 3 -> Vela.Avalonia.Controls.VelaTrayIconThemeMode
+Vela.Avalonia.Controls.VelaTrayPresentation
+Vela.Avalonia.Controls.VelaTrayPresentation.CommandOnly = 3 -> Vela.Avalonia.Controls.VelaTrayPresentation
+Vela.Avalonia.Controls.VelaTrayPresentation.Native = 2 -> Vela.Avalonia.Controls.VelaTrayPresentation
+Vela.Avalonia.Controls.VelaTrayPresentation.VelaMenu = 0 -> Vela.Avalonia.Controls.VelaTrayPresentation
+Vela.Avalonia.Controls.VelaTrayPresentation.VelaPopover = 1 -> Vela.Avalonia.Controls.VelaTrayPresentation
+const Vela.Avalonia.Controls.VelaTrayIconRenderer.DefaultEmblemPathData = "M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" -> string!
+override Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult.GetHashCode() -> int
+override Vela.Avalonia.Controls.VelaTrayIconRenderSpec.GetHashCode() -> int
+static Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult.operator !=(Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult left, Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult right) -> bool
+static Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult.operator ==(Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult left, Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult right) -> bool
+static Vela.Avalonia.Controls.VelaTrayFlyoutPositioner.ComputePosition(Avalonia.PixelRect workingArea, Avalonia.PixelSize flyoutPixelSize, Avalonia.PixelPoint? anchorPoint, Vela.Avalonia.Controls.VelaTrayFlyoutPlacement placement, bool isMacOS, int edgeMarginPx = 10) -> Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult
+static Vela.Avalonia.Controls.VelaTrayFlyoutPositioner.ResolveScreen(Avalonia.Controls.Screens? screens, Avalonia.PixelPoint? anchorPoint) -> Avalonia.Platform.Screen?
+static Vela.Avalonia.Controls.VelaTrayFlyoutPositioner.TryGetCursorScreenPosition(double macOsPrimaryScaling = 1) -> Avalonia.PixelPoint?
+static Vela.Avalonia.Controls.VelaTrayIcon.GetInstance(Avalonia.Application! app) -> Vela.Avalonia.Controls.VelaTrayIcon?
+static Vela.Avalonia.Controls.VelaTrayIcon.IsPlatformSupported.get -> bool
+static Vela.Avalonia.Controls.VelaTrayIcon.SetInstance(Avalonia.Application! app, Vela.Avalonia.Controls.VelaTrayIcon? value) -> void
+static Vela.Avalonia.Controls.VelaTrayIconRenderSpec.Default.get -> Vela.Avalonia.Controls.VelaTrayIconRenderSpec
+static Vela.Avalonia.Controls.VelaTrayIconRenderSpec.operator !=(Vela.Avalonia.Controls.VelaTrayIconRenderSpec left, Vela.Avalonia.Controls.VelaTrayIconRenderSpec right) -> bool
+static Vela.Avalonia.Controls.VelaTrayIconRenderSpec.operator ==(Vela.Avalonia.Controls.VelaTrayIconRenderSpec left, Vela.Avalonia.Controls.VelaTrayIconRenderSpec right) -> bool
+static Vela.Avalonia.Controls.VelaTrayIconRenderer.DecodeAvaloniaBitmap(Avalonia.Media.Imaging.Bitmap! bitmap) -> SkiaSharp.SKBitmap?
+static Vela.Avalonia.Controls.VelaTrayIconRenderer.FormatBadgeCount(int count) -> string!
+static Vela.Avalonia.Controls.VelaTrayIconRenderer.RasterizeGeometry(Avalonia.Media.Geometry! geometry, int pixelSize, Avalonia.Media.Color color) -> SkiaSharp.SKBitmap?
+static Vela.Avalonia.Controls.VelaTrayIconRenderer.RenderAvaloniaBitmap(in Vela.Avalonia.Controls.VelaTrayIconRenderSpec spec) -> Avalonia.Media.Imaging.Bitmap?
+static Vela.Avalonia.Controls.VelaTrayIconRenderer.RenderBitmap(in Vela.Avalonia.Controls.VelaTrayIconRenderSpec spec) -> SkiaSharp.SKBitmap!
+static Vela.Avalonia.Controls.VelaTrayIconRenderer.RenderMenuItemBitmap(Avalonia.Media.Geometry! geometry, Avalonia.Media.Color color, int pixelSize = 32) -> Avalonia.Media.Imaging.Bitmap?
+static Vela.Avalonia.Controls.VelaTrayIconRenderer.RenderPng(in Vela.Avalonia.Controls.VelaTrayIconRenderSpec spec) -> byte[]!
+static Vela.Avalonia.Controls.VelaTrayIconRenderer.RenderWindowIcon(in Vela.Avalonia.Controls.VelaTrayIconRenderSpec spec) -> Avalonia.Controls.WindowIcon?
+static Vela.Avalonia.Controls.VelaTrayIconRenderer.ResolveBadgeColors(Vela.Avalonia.Controls.VelaTrayBadgeTone tone, Avalonia.Media.Color accentColor, Avalonia.Media.Color accentForeground, bool isDark) -> (SkiaSharp.SKColor Background, SkiaSharp.SKColor Foreground)
+static Vela.Avalonia.Controls.VelaTrayIconRenderer.ToSKColor(Avalonia.Media.Color color) -> SkiaSharp.SKColor
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.BadgeBrushProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.BadgeCountProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.BadgeToneProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaTrayBadgeTone>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.BadgeVariantProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaTrayBadgeVariant>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.ClickBehaviorProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaTrayClickBehavior>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.CloseToTrayProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.CommandParameterProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.CommandProperty -> Avalonia.StyledProperty<System.Windows.Input.ICommand?>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.FlyoutFooterProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.FlyoutHeaderProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.FlyoutMaxWidthProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.FlyoutMinWidthProperty -> Avalonia.StyledProperty<double>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.FlyoutPaddingProperty -> Avalonia.StyledProperty<Avalonia.Thickness>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.FlyoutPlacementProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaTrayFlyoutPlacement>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.IconBackgroundProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.IconBitmapProperty -> Avalonia.StyledProperty<Avalonia.Media.Imaging.Bitmap?>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.IconBrushProperty -> Avalonia.StyledProperty<Avalonia.Media.IBrush?>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.IconGeometryProperty -> Avalonia.StyledProperty<Avalonia.Media.Geometry?>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.IconPathDataProperty -> Avalonia.StyledProperty<string?>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.IconPixelSizeProperty -> Avalonia.StyledProperty<int>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.IconProperty -> Avalonia.StyledProperty<Avalonia.Controls.WindowIcon?>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.IconThemeModeProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaTrayIconThemeMode>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.InstanceProperty -> Avalonia.AttachedProperty<Vela.Avalonia.Controls.VelaTrayIcon?>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.IsVisibleProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.MinimizeToTrayProperty -> Avalonia.StyledProperty<bool>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.PopoverContentProperty -> Avalonia.StyledProperty<object?>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.PresentationProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaTrayPresentation>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.ProgressProperty -> Avalonia.StyledProperty<double?>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.RightClickBehaviorProperty -> Avalonia.StyledProperty<Vela.Avalonia.Controls.VelaTrayClickBehavior>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.SurfaceMaterialProperty -> Avalonia.StyledProperty<Vela.Avalonia.Tokens.VelaSurfaceMaterial>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.TargetWindowProperty -> Avalonia.StyledProperty<Avalonia.Controls.Window?>!
+static readonly Vela.Avalonia.Controls.VelaTrayIcon.ToolTipTextProperty -> Avalonia.StyledProperty<string?>!
+~override Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult.Equals(object obj) -> bool
+~override Vela.Avalonia.Controls.VelaTrayFlyoutLayoutResult.ToString() -> string
+~override Vela.Avalonia.Controls.VelaTrayIconRenderSpec.Equals(object obj) -> bool
+~override Vela.Avalonia.Controls.VelaTrayIconRenderSpec.ToString() -> string

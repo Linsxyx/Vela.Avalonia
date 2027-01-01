@@ -1,5 +1,7 @@
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
@@ -20,6 +22,8 @@ namespace Vela.Avalonia.Controls;
 /// - Spring pop-in on newly created tags, duplicate prevention, optional MaxTags cap
 /// </summary>
 [PseudoClasses(":focused")]
+[TemplatePart("PART_Shell", typeof(Border))]
+[TemplatePart("PART_WrapHost", typeof(WrapPanel))]
 public class VelaTagInput : TemplatedControl
 {
     public static readonly StyledProperty<string?> LabelProperty =
@@ -46,28 +50,73 @@ public class VelaTagInput : TemplatedControl
     private WrapPanel? _wrapHost;
     private TextBox? _entryBox;
     private Border? _shell;
+    private bool _shellHandlersAttached;
+    private readonly List<AnimatedTagPill> _pills = new();
+
+    static VelaTagInput()
+    {
+        PlaceholderTextProperty.Changed.AddClassHandler<VelaTagInput>((c, _) => c.SyncEntryPlaceholder());
+    }
 
     public VelaTagInput()
     {
-        Tags.CollectionChanged += (_, _) => RebuildTags();
+        Tags.CollectionChanged += OnTagsCollectionChanged;
     }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
 
-        if (_shell is not null)
-            _shell.PointerPressed -= OnShellPointerPressed;
-        _wrapHost?.Children.Clear();
+        DetachShellHandlers();
+        DetachHostChildren();
 
         _wrapHost = e.NameScope.Find<WrapPanel>("PART_WrapHost");
         _shell = e.NameScope.Find<Border>("PART_Shell");
 
-        if (_shell is not null)
-            _shell.PointerPressed += OnShellPointerPressed;
+        AttachShellHandlers();
 
         EnsureEntryBox();
-        RebuildTags();
+        MountHostChildren(animateLast: false);
+    }
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        AttachShellHandlers();
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnDetachedFromVisualTree(e);
+        DetachShellHandlers();
+    }
+
+    private void AttachShellHandlers()
+    {
+        if (_shellHandlersAttached || _shell is null)
+            return;
+
+        _shell.PointerPressed += OnShellPointerPressed;
+        _shellHandlersAttached = true;
+    }
+
+    private void DetachShellHandlers()
+    {
+        if (!_shellHandlersAttached || _shell is null)
+        {
+            _shellHandlersAttached = false;
+            return;
+        }
+
+        _shell.PointerPressed -= OnShellPointerPressed;
+        _shellHandlersAttached = false;
+    }
+
+    private void DetachHostChildren()
+    {
+        if (_wrapHost is not null)
+            _wrapHost.Children.Clear();
+        _pills.Clear();
     }
 
     private void EnsureEntryBox()
@@ -132,26 +181,161 @@ public class VelaTagInput : TemplatedControl
         _entryBox.Text = string.Empty;
     }
 
-    private void RebuildTags()
+    private void OnTagsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
-        if (_wrapHost is null) return;
-        EnsureEntryBox();
+        if (_wrapHost is null)
+            return;
 
-        _wrapHost.Children.Clear();
-        for (var i = 0; i < Tags.Count; i++)
+        EnsureEntryBox();
+        EnsureEntryBoxMounted();
+
+        switch (e.Action)
         {
-            var tag = Tags[i];
-            var animateIn = i == Tags.Count - 1;
-            _wrapHost.Children.Add(new AnimatedTagPill(tag, () => Tags.Remove(tag), animateIn));
+            case NotifyCollectionChangedAction.Add when e.NewItems is not null:
+            {
+                var insertAt = e.NewStartingIndex >= 0 && e.NewStartingIndex <= _pills.Count
+                    ? e.NewStartingIndex
+                    : _pills.Count;
+
+                var offset = 0;
+                for (var i = 0; i < e.NewItems.Count; i++)
+                {
+                    if (e.NewItems[i] is not string tag)
+                        continue;
+
+                    var pill = CreatePill(tag, animateIn: true);
+                    _pills.Insert(insertAt + offset, pill);
+                    _wrapHost.Children.Insert(insertAt + offset, pill);
+                    offset++;
+                }
+
+                break;
+            }
+
+            case NotifyCollectionChangedAction.Remove when e.OldItems is not null && e.OldStartingIndex >= 0:
+            {
+                for (var i = 0; i < e.OldItems.Count; i++)
+                {
+                    var idx = e.OldStartingIndex;
+                    if (idx < 0 || idx >= _pills.Count)
+                        break;
+
+                    var pill = _pills[idx];
+                    _pills.RemoveAt(idx);
+                    _wrapHost.Children.Remove(pill);
+                }
+
+                break;
+            }
+
+            case NotifyCollectionChangedAction.Replace when e.NewItems is not null && e.OldStartingIndex >= 0:
+            {
+                for (var i = 0; i < e.NewItems.Count; i++)
+                {
+                    var idx = e.OldStartingIndex + i;
+                    if (idx < 0 || idx >= _pills.Count || e.NewItems[i] is not string nextTag)
+                        continue;
+
+                    _pills[idx].UpdateTag(nextTag);
+                }
+
+                break;
+            }
+
+            case NotifyCollectionChangedAction.Move when e.OldStartingIndex >= 0 && e.NewStartingIndex >= 0 && e.OldItems is { Count: 1 }:
+            {
+                if (e.OldStartingIndex < _pills.Count && e.NewStartingIndex < _pills.Count)
+                {
+                    var pill = _pills[e.OldStartingIndex];
+                    _pills.RemoveAt(e.OldStartingIndex);
+                    _pills.Insert(e.NewStartingIndex, pill);
+
+                    var currentHostIndex = _wrapHost.Children.IndexOf(pill);
+                    if (currentHostIndex >= 0 && currentHostIndex != e.NewStartingIndex)
+                        _wrapHost.Children.Move(currentHostIndex, e.NewStartingIndex);
+                }
+
+                break;
+            }
+
+            default:
+            {
+                ResetPillsPreservingEntryBox();
+                break;
+            }
         }
 
-        if (_entryBox is not null)
+        SyncEntryPlaceholder();
+    }
+
+    private void MountHostChildren(bool animateLast)
+    {
+        if (_wrapHost is null)
+            return;
+
+        EnsureEntryBox();
+        _wrapHost.Children.Clear();
+        _pills.Clear();
+
+        for (var i = 0; i < Tags.Count; i++)
+        {
+            var pill = CreatePill(Tags[i], animateIn: animateLast && i == Tags.Count - 1);
+            _pills.Add(pill);
+            _wrapHost.Children.Add(pill);
+        }
+
+        EnsureEntryBoxMounted();
+        SyncEntryPlaceholder();
+    }
+
+    private void ResetPillsPreservingEntryBox()
+    {
+        if (_wrapHost is null)
+            return;
+
+        for (var i = 0; i < _pills.Count; i++)
+            _wrapHost.Children.Remove(_pills[i]);
+        _pills.Clear();
+
+        for (var i = 0; i < Tags.Count; i++)
+        {
+            var pill = CreatePill(Tags[i], animateIn: false);
+            _pills.Add(pill);
+            _wrapHost.Children.Insert(i, pill);
+        }
+
+        EnsureEntryBoxMounted();
+    }
+
+    private void EnsureEntryBoxMounted()
+    {
+        if (_wrapHost is null || _entryBox is null)
+            return;
+
+        if (!ReferenceEquals(_entryBox.Parent, _wrapHost))
         {
             if (_entryBox.Parent is Panel oldPanel)
                 oldPanel.Children.Remove(_entryBox);
-            _entryBox.PlaceholderText = Tags.Count == 0 ? PlaceholderText : "Add more...";
             _wrapHost.Children.Add(_entryBox);
         }
+    }
+
+    private void SyncEntryPlaceholder()
+    {
+        if (_entryBox is not null)
+            _entryBox.PlaceholderText = Tags.Count == 0 ? PlaceholderText : "Add more...";
+    }
+
+    private AnimatedTagPill CreatePill(string tag, bool animateIn) =>
+        new(tag, RemovePill, animateIn);
+
+    private void RemovePill(AnimatedTagPill pill)
+    {
+        var idx = _pills.IndexOf(pill);
+        if (idx >= 0 && idx < Tags.Count)
+            Tags.RemoveAt(idx);
+        else
+            Tags.Remove(pill.TagText);
     }
 
     private sealed class AnimatedTagPill : Border
@@ -160,10 +344,16 @@ public class VelaTagInput : TemplatedControl
         private readonly SpringChannel _opacity = new(0.0, VelaMotionTokens.Springs.Snappy);
         private readonly SpringRunner _runner;
         private readonly ScaleTransform _scaleTransform = new(1.0, 1.0);
+        private readonly TextBlock _label;
+        private readonly Button _closeBtn;
         private readonly bool _animateIn;
+        private bool _hasEntered;
 
-        public AnimatedTagPill(string text, Action onRemove, bool animateIn)
+        public string TagText { get; private set; }
+
+        public AnimatedTagPill(string text, Action<AnimatedTagPill> onRemove, bool animateIn)
         {
+            TagText = text;
             _animateIn = animateIn;
             _runner = new SpringRunner(this, OnTick);
 
@@ -177,7 +367,7 @@ public class VelaTagInput : TemplatedControl
             this[!BackgroundProperty] = VelaResourceBinding.Create("VelaSurfaceMutedBrush");
             this[!BorderBrushProperty] = VelaResourceBinding.Create("VelaBorderBrush");
 
-            var closeBtn = new Button
+            _closeBtn = new Button
             {
                 Width = 20,
                 Height = 20,
@@ -191,40 +381,48 @@ public class VelaTagInput : TemplatedControl
                     [!PathIcon.ForegroundProperty] = VelaResourceBinding.Create("VelaTextSecondaryBrush"),
                 },
             };
-            closeBtn[!ThemeProperty] = VelaResourceBinding.Create("VelaIconButtonTheme");
-            closeBtn.Click += (_, _) => onRemove();
+            AutomationProperties.SetName(_closeBtn, $"Remove {text}");
+            _closeBtn[!ThemeProperty] = VelaResourceBinding.Create("VelaIconButtonTheme");
+            _closeBtn.Click += (_, _) => onRemove(this);
+
+            _label = new TextBlock
+            {
+                Text = text,
+                FontSize = 13,
+                FontWeight = FontWeight.Medium,
+                VerticalAlignment = VerticalAlignment.Center,
+                [!TextBlock.ForegroundProperty] = VelaResourceBinding.Create("VelaForegroundBrush"),
+            };
 
             Child = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
                 Spacing = 4,
                 VerticalAlignment = VerticalAlignment.Center,
-                Children =
-                {
-                    new TextBlock
-                    {
-                        Text = text,
-                        FontSize = 13,
-                        FontWeight = FontWeight.Medium,
-                        VerticalAlignment = VerticalAlignment.Center,
-                        [!TextBlock.ForegroundProperty] = VelaResourceBinding.Create("VelaForegroundBrush"),
-                    },
-                    closeBtn,
-                },
+                Children = { _label, _closeBtn },
             };
+        }
+
+        public void UpdateTag(string text)
+        {
+            TagText = text;
+            _label.Text = text;
+            AutomationProperties.SetName(_closeBtn, $"Remove {text}");
         }
 
         protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
         {
             base.OnAttachedToVisualTree(e);
-            if (!_animateIn || VelaMotion.IsReducedMotionEffective(this))
+            if (_hasEntered || !_animateIn || VelaMotion.IsReducedMotionEffective(this))
             {
+                _hasEntered = true;
                 _scale.Jump(1.0);
                 _opacity.Jump(1.0);
                 ApplyVisuals();
                 return;
             }
 
+            _hasEntered = true;
             _scale.Jump(0.86);
             _opacity.Jump(0.0);
             ApplyVisuals();

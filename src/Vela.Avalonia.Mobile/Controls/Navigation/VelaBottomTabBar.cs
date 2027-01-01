@@ -24,6 +24,10 @@ public enum VelaBottomTabBarVariant
 
 /// <summary>A touch destination with an optional selected glyph and notification badge.</summary>
 [PseudoClasses(":selected")]
+[TemplatePart("PART_Badge", typeof(Control))]
+[TemplatePart("PART_Icon", typeof(Control))]
+[TemplatePart("PART_Item", typeof(Control))]
+[TemplatePart("PART_Label", typeof(Control))]
 public class VelaBottomTabItem : Button
 {
     public static readonly StyledProperty<string?> HeaderProperty =
@@ -130,6 +134,20 @@ public class VelaBottomTabItem : Button
 /// <see cref="HideProgress"/> to the expansion progress of a persistent sheet.
 /// </summary>
 [PseudoClasses(":floating")]
+[TemplatePart("PART_Clip", typeof(Border))]
+[TemplatePart("PART_Expand", typeof(Button))]
+[TemplatePart("PART_Indicator", typeof(Border))]
+[TemplatePart("PART_Items", typeof(Panel))]
+[TemplatePart("PART_Lens", typeof(Border))]
+[TemplatePart("PART_OrbSurface", typeof(Border))]
+[TemplatePart("PART_Pill", typeof(Control))]
+[TemplatePart("PART_Rim", typeof(Border))]
+[TemplatePart("PART_Root", typeof(Control))]
+[TemplatePart("PART_Row", typeof(Control))]
+[TemplatePart("PART_SafeArea", typeof(VelaSafeArea))]
+[TemplatePart("PART_Surface", typeof(Border))]
+[TemplatePart("PART_Track", typeof(Control))]
+[TemplatePart("PART_TrailingOrb", typeof(Control))]
 public class VelaBottomTabBar : TemplatedControl
 {
     public static readonly StyledProperty<VelaBottomTabBarVariant> VariantProperty =
